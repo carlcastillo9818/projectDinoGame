@@ -1,0 +1,3 @@
+width 5120 divisible by 32
+height 640 div by 32
+

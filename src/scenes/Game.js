@@ -1,0 +1,189 @@
+/*
+early september until 9/10/24 -> worked on implementing main character, first level, physics, some animations, and
+collision for tilemap layers.  CONTINUE WORKING ON ADDING SCENE OBJECTS INTO THE TILEMAP IN TILED APP.
+Also continue working on adding character animations via Phaser js file.
+*/
+import { Scene } from 'phaser';
+
+export class Game extends Scene
+{
+    constructor ()
+    {
+        super('Game');
+    }
+
+    create ()
+    {
+        // print test statement - delete later
+        console.log('Game.create');
+
+
+        // create tilemap and add tileset imgs to it
+        const map = this.make.tilemap({ key: 'map' });
+        const tileset = map.addTilesetImage('daylightbackground', 'skytiles');
+        const tileset2 = map.addTilesetImage('Grass', 'grasstiles');
+        const skylayer = map.createLayer('sky-layer', tileset, 0, 0);
+        const grasslayer = map.createLayer('grass-layer', tileset2, 0, 0);
+        
+        //grasslayer.setCollisionByProperty({ collides: true });
+        //By passing -1 you tell Phaser to add collision to all 
+        //tiles which index is not set to -1, meaning we have 
+        //collision for all tiles. (There's no tile which index is -1)
+        //grasslayer.setCollisionByExclusion(-1);
+        grasslayer.setCollisionByProperty({ collides: true });
+
+
+        // old grasslayer.setCollision([0]);
+
+        // old grasslayer.setCollisionBetween(1,100);
+        // background ground set by cameras main
+        //this.cameras.main.setBackgroundColor(0x00ff00);
+
+        // test to see if LEVEL 1 background appears, but disable this afterwards
+        //this.bg = this.add.image(2559,320, 'lvl1bg');
+
+        //Creates a new Arcade Sprite object with a Static body.
+
+        /**
+         * In Arcade Physics there are two types of physics bodies:
+         * Dynamic and Static. A dynamic body is one that can move 
+         * around via forces such as velocity or acceleration. It can
+         * bounce and collide with other objects and that collision 
+         * is influenced by the mass of the body and other elements.
+         */
+
+        // (used for testing physics) platform = this.physics.add.staticSprite(500,620,'rainbowvoid');
+
+        //the creation of a Physics Sprite and the creation of some animations that it can use.
+        /* The sprite was created via the Physics Game Object Factory (this.physics.add) 
+        which means it has a Dynamic Physics body by default. */
+        this.playerDino = this.physics.add.sprite(300, 100, 'dino1');
+
+        //set the bounds of the main camera to the size of the background.
+        // set width to be the same as the BACKGROUND PNG FILE (if using a static image)
+        this.cameras.main.setBounds(0, 0, 2000, 640);
+        
+        
+        // make camera follow player
+        this.cameras.main.startFollow(this.playerDino);
+
+        console.log(`The height of the player (internal height) ${this.playerDino.displayHeight}`);
+        console.log(`The width of the player  (internal width) ${this.playerDino.displayWidth}`);
+        console.log(`The x position of the player is ${this.playerDino.x}`);
+
+        // setSize - Sets the internal size of this Game Object, as used for frame or physics body creation.
+        this.playerDino.setSize(263, 420);
+
+        /* setBounce - Bounce is the amount of restitution, or elasticity, the body has when it collides with another object.
+    A value of 1 means that it will retain its full velocity after the rebound. A value of 0 means it will not rebound at all. */
+        //playerPaddle.setBounce(0.8);
+
+        //setScale - Sets the scale of this Game Object (Vertical and horizontal) 
+        // -- this is like changing the actual sprite size!
+        this.playerDino.setScale(0.3, 0.3);
+
+        /* setPushable Sets if this Body can be pushed by another Body.
+        A body that cannot be pushed will reflect back all of the velocity it is given to the colliding body. 
+        If that body is also not pushable, then the separation will be split between them evenly.
+        If you want your body to never move or seperate at all, see the setImmovable method. */
+        this.playerDino.setPushable(false);
+
+        this.playerDino.setCollideWorldBounds(true);
+        /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions. 
+        As we set the game to be 1000 x 600 then the player won't be able to run outside of this area. 
+        It will stop the player from being able to run off the edges of the screen or jump through the top.*/
+
+        //  old but use in case -> this.player = new Player(this, 25, 400).collideWith(this.platform);
+
+        // add collision between the player and the grass layer
+        this.physics.add.collider(this.playerDino, grasslayer);
+
+
+        //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
+        //repeat - The number of times to repeat playback of the current animation. -1 val means animation will repeat forever
+        this.anims.create({
+            key: 'idle',
+            frames: this.anims.generateFrameNumbers('dino1', { start: 0,end:0}),
+            frameRate: 10,
+            repeat: -1
+        });
+
+        this.anims.create({
+            key: 'right',
+            frames: this.anims.generateFrameNumbers('dino1', { start: 0,end:3}),
+            frameRate: 7,
+            repeat: -1
+        });
+
+        this.anims.create({
+            key: 'left',
+            frames: this.anims.generateFrameNumbers('dino1', { start: 0,end:3}),
+            frameRate: 7,
+            repeat: -1
+        });
+
+        /**
+         * This populates the cursors object with four properties: up, down, left, right, 
+         * that are all instances of Key objects. Then all we need to do is poll these in 
+         * our update loop.
+         */
+        this.cursors = this.input.keyboard.createCursorKeys();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        // on screen text (TEMPLATE CODE, DELETE LATER)
+        //this.add.text(512, 384, 'project dino work in progress\nmade by Cranatis', {
+        //    fontFamily: 'Arial Black', fontSize: 38, color: '#ffffff',
+        //    stroke: '#000000', strokeThickness: 8,
+        //    align: 'center'
+        //}).setOrigin(0.5);
+
+
+
+        // clicking event causes game scene to go to game over scene  (TEMPLATE CODE, DELETE LATER)
+        //this.input.once('pointerdown', () => {
+
+        //   this.scene.start('GameOver');
+
+        //});
+    }
+
+    update(){
+        console.log(`The x position of the player is ${this.playerDino.x}`);
+
+        // mario moving to the left
+        if (this.cursors.left.isDown) {
+            this.playerDino.setVelocityX(-200).setFlipX(true);
+            this.playerDino.body.onFloor() && this.playerDino.play('left', true);
+        } else if (this.cursors.right.isDown) {
+            // mario moving to the right
+            this.playerDino.setVelocityX(200).setFlipX(false);
+            this.playerDino.body.onFloor() && this.playerDino.play('right', true);
+        } else {
+            // mario standing still
+            this.playerDino.setVelocityX(0);
+            this.playerDino.body.onFloor() && this.playerDino.play('idle', true);
+
+
+        }
+
+        // mario is jumping
+        // check that the sprites body is on the floor otherwise you can hit jump while already in the air
+        if ((this.cursors.space.isDown && this.playerDino.body.onFloor())) {
+            this.playerDino.setVelocityY(-350);
+        }
+
+    }
+}

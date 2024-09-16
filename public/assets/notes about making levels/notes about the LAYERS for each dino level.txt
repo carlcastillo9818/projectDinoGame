@@ -1,0 +1,20 @@
+notes about the LAYERS for each level for project dino platformer game:
+
+for level 1:
+
+IN PHASER3:
+set the blue background as background image in phaser
+
+IN TILED APP:
+tilemap layers:
+layer 1 consists of houses (without the roofs), trees, power pole, flag
+
+layer 2 (platforms) consists of long green ground block as a platform along with gray box blocks, long wooden X blocks, brown rectangle blocks, and house roof blocks, and power pole (3 lines) blocks
+
+layer 3 (spikes) consists of all spike blocks and spike rectangles blocks
+
+layer 4 (npcs including the friend supporting character)
+
+layer 5 (dino robot enemies)
+
+layer 6 (the time portal object)

@@ -1,0 +1,6 @@
+what to do if your phaser3 javascript game is not updating after a change:
+In Phaser 3, if you’re experiencing issues with your JavaScript files not updating, there are a few things you can check and try:
+
+Browser Cache: Sometimes, browsers cache files, including JavaScript files. When you make changes to your code, the browser might still load the cached version. To ensure that you’re always loading the latest version, try the following:
+Hard Refresh: Press Ctrl + F5 (or Cmd + Shift + R on Mac) to perform a hard refresh in your browser. This forces the browser to fetch the latest files from the server.
+Disable Cache: While developing, open your browser’s developer tools (usually by pressing F12 or right-clicking and selecting “Inspect”). Go to the “Network” tab and check the “Disable cache” option. This ensures that the browser always fetches fresh files.
