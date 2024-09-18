@@ -1,4 +1,7 @@
 /*
+9/18/24 - Added more background items via layer and tilesets for the first level. Also figured out
+how to set the world bounds and removed the invisible wall problem that I was having for the past few weeks.
+
 early september until 9/10/24 -> worked on implementing main character, first level, physics, some animations, and
 collision for tilemap layers.  CONTINUE WORKING ON ADDING SCENE OBJECTS INTO THE TILEMAP IN TILED APP.
 Also continue working on adding character animations via Phaser js file.
@@ -20,11 +23,18 @@ export class Game extends Scene
 
         // create tilemap and add tileset imgs to it
         const map = this.make.tilemap({ key: 'map' });
+        //  args for tilesets will be tileset's name in TILED app, and key of the image used for the tileset
         const tileset = map.addTilesetImage('daylightbackground', 'skytiles');
         const tileset2 = map.addTilesetImage('Grass', 'grasstiles');
+        const tileset3 = map.addTilesetImage('America Flag', 'flagtiles');
+        const tileset4 = map.addTilesetImage('house1', 'house1tiles');
+        const tileset5 = map.addTilesetImage('Tree', 'treetiles');
+
+        // args for create layer will be the layers name in TILED app, the tileset var name, x position, y position
         const skylayer = map.createLayer('sky-layer', tileset, 0, 0);
         const grasslayer = map.createLayer('grass-layer', tileset2, 0, 0);
-        
+        const htpflayer = map.createLayer('housetreepoleflag-layer',[tileset3,tileset4,tileset5],0,0);
+
         //grasslayer.setCollisionByProperty({ collides: true });
         //By passing -1 you tell Phaser to add collision to all 
         //tiles which index is not set to -1, meaning we have 
@@ -36,7 +46,8 @@ export class Game extends Scene
         // old grasslayer.setCollision([0]);
 
         // old grasslayer.setCollisionBetween(1,100);
-        // background ground set by cameras main
+
+        // background color set by cameras main
         //this.cameras.main.setBackgroundColor(0x00ff00);
 
         // test to see if LEVEL 1 background appears, but disable this afterwards
@@ -59,13 +70,17 @@ export class Game extends Scene
         which means it has a Dynamic Physics body by default. */
         this.playerDino = this.physics.add.sprite(300, 100, 'dino1');
 
-        //set the bounds of the main camera to the size of the background.
-        // set width to be the same as the BACKGROUND PNG FILE (if using a static image)
-        this.cameras.main.setBounds(0, 0, 2000, 640);
-        
+        //Set World Bounds: Define the boundaries of the game world (using the tilemap's width and height).
+        this.physics.world.setBounds(0, 0, map.widthInPixels,map.heightInPixels);
+
+        //set the bounds of the main camera to the size of the tilemap's  width and height.
+        this.cameras.main.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
         
         // make camera follow player
         this.cameras.main.startFollow(this.playerDino);
+
+        // zooming in on the player (optional)
+        //this.cameras.main.setZoom(2);
 
         console.log(`The height of the player (internal height) ${this.playerDino.displayHeight}`);
         console.log(`The width of the player  (internal width) ${this.playerDino.displayWidth}`);

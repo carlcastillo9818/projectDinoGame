@@ -13,8 +13,10 @@ const config = {
     parent: 'game-container',
     backgroundColor: '#028af8',
     scale: {
+        // Fit to window
         mode: Phaser.Scale.FIT,
-       autoCenter: Phaser.Scale.CENTER_BOTH
+        // Center vertically and horizontally
+        autoCenter: Phaser.Scale.CENTER_BOTH
     },
     physics: {
         default: 'arcade',

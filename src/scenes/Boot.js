@@ -18,9 +18,17 @@ export class Boot extends Scene
         this.load.spritesheet('dino1', 'assets/sprites/Dino Walking Art Sprite.png', { frameWidth: 512, frameHeight: 470});
         //this.load.spritesheet('dino1', 'assets/sprites/Dino1stForm - Copy.png', { frameWidth: 32, frameHeight: 32}); old colored blocks spritesheet
 
-        // load tilemap and tileset
+
+
+
+        // load tileset images 
         this.load.image('skytiles', 'assets/backgrounds/daylightbackground.png');
         this.load.image('grasstiles', 'assets/backgrounds/Grass.png');
+        this.load.image('flagtiles', 'assets/backgrounds/America Flag.png');
+        this.load.image('house1tiles', 'assets/backgrounds/house1.png');
+        this.load.image('treetiles', 'assets/backgrounds/Tree.png');
+
+        //load tilemap json file
         this.load.tilemapTiledJSON('map', 'assets/level1map.json');
 
         
