@@ -1,4 +1,10 @@
 /*
+
+10/8/24 Ported the Github Repo (clone) into my Macbook Air to allow for
+portable work to be done when I'm not able to use my Windows Desktop machine.
+I'm still working on drawing new levels for the game (via my iPad) but I will return to coding the 
+rest of the first level soon.
+
 9/18/24 - Added more background items via layer and tilesets for the first level. Also figured out
 how to set the world bounds and removed the invisible wall problem that I was having for the past few weeks.
 
