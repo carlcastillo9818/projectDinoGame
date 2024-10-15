@@ -1,4 +1,16 @@
 /*
+Carlos for next time, work on implementing the platform block tilemap and tileset into the CODE files.
+Look at what you did for the grass blocks when you made them collidable and also when you imported tilesheet and
+tilemap files for the grass blocks.
+
+10/15/24 Starting work on coding the first level again.  Checking all the code created so far
+and adding more level sprites in the tilemap through the Tiled App.  Work on making the level
+look as close to the sample level image that Rania provided in the google drive phase 2 -> level art assets ->
+'level 1 prototype just a background' file.  I managed to implement a better spritesheet for the main char dino
+that includes jump animations and walking animations together in one file.  I also implemented some platform block
+images into the platform folder and implemented more houses in the background. I resized a lot of things to scale
+properly with existing objects that were already in the level.
+
 
 10/8/24 Ported the Github Repo (clone) into my Macbook Air to allow for
 portable work to be done when I'm not able to use my Windows Desktop machine.
@@ -122,6 +134,8 @@ export class Game extends Scene
 
         //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
         //repeat - The number of times to repeat playback of the current animation. -1 val means animation will repeat forever
+        // key - a custom name you set for the specific animation that will play (you can make this name up yourself)
+        // frames - use the texture key (ex: dino1) and then set the sprites from the spritesheet to play in the animation
         this.anims.create({
             key: 'idle',
             frames: this.anims.generateFrameNumbers('dino1', { start: 0,end:0}),
@@ -139,6 +153,13 @@ export class Game extends Scene
         this.anims.create({
             key: 'left',
             frames: this.anims.generateFrameNumbers('dino1', { start: 0,end:3}),
+            frameRate: 7,
+            repeat: -1
+        });
+
+        this.anims.create({
+            key: 'jump',
+            frames: this.anims.generateFrameNumbers('dino1',{start:4,end:7}),
             frameRate: 7,
             repeat: -1
         });
@@ -184,26 +205,27 @@ export class Game extends Scene
     update(){
         console.log(`The x position of the player is ${this.playerDino.x}`);
 
-        // mario moving to the left
+        // dino moving to the left
         if (this.cursors.left.isDown) {
             this.playerDino.setVelocityX(-200).setFlipX(true);
             this.playerDino.body.onFloor() && this.playerDino.play('left', true);
         } else if (this.cursors.right.isDown) {
-            // mario moving to the right
+            // dino moving to the right
             this.playerDino.setVelocityX(200).setFlipX(false);
             this.playerDino.body.onFloor() && this.playerDino.play('right', true);
         } else {
-            // mario standing still
+            // dino standing still
             this.playerDino.setVelocityX(0);
             this.playerDino.body.onFloor() && this.playerDino.play('idle', true);
 
 
         }
 
-        // mario is jumping
+        // dino is jumping
         // check that the sprites body is on the floor otherwise you can hit jump while already in the air
         if ((this.cursors.space.isDown && this.playerDino.body.onFloor())) {
             this.playerDino.setVelocityY(-350);
+            this.playerDino.play('jump',true);
         }
 
     }

@@ -1,3 +1,0 @@
-for a spritesheet of 2 sprites only, it was 1024x470 (powers of 2)
-
-for more sprites, multiply the original dimensions by 2 (width and height)

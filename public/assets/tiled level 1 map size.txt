@@ -1,8 +1,0 @@
-tiled level 1 map size
-
-width:160 tiles
-height: 20 tiles 
-= translates to 5120x640 pixels.
-
-
-tilesize: width and height is 32 px.

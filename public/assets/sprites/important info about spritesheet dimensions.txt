@@ -1,0 +1,10 @@
+single sprite size dimension for DINOSAUR GREEN sprite was 512x470
+
+when looking at a spritesheet of 2 sprites (SINGLE ROW), size dimens was 1024x470 
+when looking at a spritesheet of 4 sprites (SINGLE ROW), size dimens was 2048x940 (multiply initial dimens by 2)
+
+for more sprite beyond that, multiply the current dimensions above by 2 (width and height)
+
+if you have a sprite sheet that has multiple rows then make sure to adjust the HEIGHT but you can keep the same width when it was just one row of sprites.
+
+If you need to resize sprite sheet, make sure all width and heights are divisible by 32!!!
