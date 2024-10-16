@@ -1,5 +1,5 @@
 /*
-Carlos for next time, work on implementing the platform block tilemap and tileset into the CODE files.
+10/16/24  working on implementing the platform blocks/houses tilemaps and tilesets into the CODE files.
 Look at what you did for the grass blocks when you made them collidable and also when you imported tilesheet and
 tilemap files for the grass blocks.
 
@@ -47,19 +47,25 @@ export class Game extends Scene
         const tileset3 = map.addTilesetImage('America Flag', 'flagtiles');
         const tileset4 = map.addTilesetImage('house1', 'house1tiles');
         const tileset5 = map.addTilesetImage('Tree', 'treetiles');
-
+        const tileset6 = map.addTilesetImage('house2','house2tiles');
+        const tileset7 = map.addTilesetImage('Square Platform Lower', 'lowerblocktiles');
+        
         // args for create layer will be the layers name in TILED app, the tileset var name, x position, y position
         const skylayer = map.createLayer('sky-layer', tileset, 0, 0);
         const grasslayer = map.createLayer('grass-layer', tileset2, 0, 0);
-        const htpflayer = map.createLayer('housetreepoleflag-layer',[tileset3,tileset4,tileset5],0,0);
+        //htpf means house,tree,power pole, flag
+        const htpflayer = map.createLayer('housetreepoleflag-layer',[tileset3,tileset4,tileset5,tileset6],0,0);
+        const platformslayer = map.createLayer('platforms-layer',[tileset7],0,0);
 
+        // old code commented out!!
         //grasslayer.setCollisionByProperty({ collides: true });
         //By passing -1 you tell Phaser to add collision to all 
         //tiles which index is not set to -1, meaning we have 
         //collision for all tiles. (There's no tile which index is -1)
         //grasslayer.setCollisionByExclusion(-1);
-        grasslayer.setCollisionByProperty({ collides: true });
 
+        grasslayer.setCollisionByProperty({ collides: true });
+        platformslayer.setCollisionByProperty({collides:true});
 
         // old grasslayer.setCollision([0]);
 
@@ -105,7 +111,7 @@ export class Game extends Scene
         console.log(`The x position of the player is ${this.playerDino.x}`);
 
         // setSize - Sets the internal size of this Game Object, as used for frame or physics body creation.
-        this.playerDino.setSize(263, 420);
+        this.playerDino.setSize(263, 420); // original was 263,420
 
         /* setBounce - Bounce is the amount of restitution, or elasticity, the body has when it collides with another object.
     A value of 1 means that it will retain its full velocity after the rebound. A value of 0 means it will not rebound at all. */
@@ -128,8 +134,9 @@ export class Game extends Scene
 
         //  old but use in case -> this.player = new Player(this, 25, 400).collideWith(this.platform);
 
-        // add collision between the player and the grass layer
+        // add collision between the player and the specified layer that was defined above
         this.physics.add.collider(this.playerDino, grasslayer);
+        this.physics.add.collider(this.playerDino, platformslayer);
 
 
         //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
@@ -159,7 +166,7 @@ export class Game extends Scene
 
         this.anims.create({
             key: 'jump',
-            frames: this.anims.generateFrameNumbers('dino1',{start:4,end:7}),
+            frames: this.anims.generateFrameNumbers('dino1',{start:7,end:7}),
             frameRate: 7,
             repeat: -1
         });
@@ -224,7 +231,7 @@ export class Game extends Scene
         // dino is jumping
         // check that the sprites body is on the floor otherwise you can hit jump while already in the air
         if ((this.cursors.space.isDown && this.playerDino.body.onFloor())) {
-            this.playerDino.setVelocityY(-350);
+            this.playerDino.setVelocityY(-550);
             this.playerDino.play('jump',true);
         }
 
