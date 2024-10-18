@@ -166,7 +166,7 @@ export class Game extends Scene
 
         this.anims.create({
             key: 'jump',
-            frames: this.anims.generateFrameNumbers('dino1',{start:7,end:7}),
+            frames: this.anims.generateFrameNumbers('dino1',{start:4,end:7}),
             frameRate: 7,
             repeat: -1
         });
