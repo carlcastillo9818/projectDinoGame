@@ -20,7 +20,7 @@ export class Boot extends Scene
         // this.load.spritesheet('dino1', 'assets/sprites/Dino1stForm - Copy.png', { frameWidth: 32, frameHeight: 32});
         //this.load.spritesheet('dino1', 'assets/sprites/Dino Walking Art Sprite.png', { frameWidth: 512, frameHeight: 470});
         
-        this.load.spritesheet('dino1', 'assets/sprites/Dino Art Sprite Jump and Walk.png', { frameWidth: 512, frameHeight: 480});
+        this.load.spritesheet('dino1', 'assets/sprites/Dino Art Sprite Jump and Walk - Copy.png', { frameWidth: 512, frameHeight: 435});
         
  
 

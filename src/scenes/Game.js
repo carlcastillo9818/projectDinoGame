@@ -111,7 +111,7 @@ export class Game extends Scene
         console.log(`The x position of the player is ${this.playerDino.x}`);
 
         // setSize - Sets the internal size of this Game Object, as used for frame or physics body creation.
-        this.playerDino.setSize(263, 420); // original was 263,420
+        this.playerDino.setSize(263, 420); // original was 263,420 (width and height)
 
         /* setBounce - Bounce is the amount of restitution, or elasticity, the body has when it collides with another object.
     A value of 1 means that it will retain its full velocity after the rebound. A value of 0 means it will not rebound at all. */
