@@ -1,4 +1,11 @@
 /*
+10/19/24  Added more platform blocks, changed the positioning of the dinosaur by altering its setSize (physics box) values,
+added a house with roof, and added power pole.  Next time add the physical platforms to the power pole and keep adding rest of the
+levels objects.
+
+10/18/24  Adjusted dino spritesheet sprite positions so that the dinosaurs legs
+can properly be positioend on platform blocks.  Keep working on this tomorrow
+
 10/16/24  working on implementing the platform blocks/houses tilemaps and tilesets into the CODE files.
 Look at what you did for the grass blocks when you made them collidable and also when you imported tilesheet and
 tilemap files for the grass blocks.
@@ -49,13 +56,15 @@ export class Game extends Scene
         const tileset5 = map.addTilesetImage('Tree', 'treetiles');
         const tileset6 = map.addTilesetImage('house2','house2tiles');
         const tileset7 = map.addTilesetImage('Square Platform Lower', 'lowerblocktiles');
-        
+        const tileset8 = map.addTilesetImage('Square Platform Upper', 'upperblocktiles');
+        const tileset9 = map.addTilesetImage('roof 2', 'roof2');
+
         // args for create layer will be the layers name in TILED app, the tileset var name, x position, y position
         const skylayer = map.createLayer('sky-layer', tileset, 0, 0);
         const grasslayer = map.createLayer('grass-layer', tileset2, 0, 0);
         //htpf means house,tree,power pole, flag
         const htpflayer = map.createLayer('housetreepoleflag-layer',[tileset3,tileset4,tileset5,tileset6],0,0);
-        const platformslayer = map.createLayer('platforms-layer',[tileset7],0,0);
+        const platformslayer = map.createLayer('platforms-layer',[tileset7,tileset8,tileset9],0,0);
 
         // old code commented out!!
         //grasslayer.setCollisionByProperty({ collides: true });
@@ -111,7 +120,7 @@ export class Game extends Scene
         console.log(`The x position of the player is ${this.playerDino.x}`);
 
         // setSize - Sets the internal size of this Game Object, as used for frame or physics body creation.
-        this.playerDino.setSize(263, 420); // original was 263,420 (width and height)
+        this.playerDino.setSize(200, 200); // original was 263,420 (width and height)
 
         /* setBounce - Bounce is the amount of restitution, or elasticity, the body has when it collides with another object.
     A value of 1 means that it will retain its full velocity after the rebound. A value of 0 means it will not rebound at all. */
@@ -231,7 +240,7 @@ export class Game extends Scene
         // dino is jumping
         // check that the sprites body is on the floor otherwise you can hit jump while already in the air
         if ((this.cursors.space.isDown && this.playerDino.body.onFloor())) {
-            this.playerDino.setVelocityY(-550);
+            this.playerDino.setVelocityY(-490);
             this.playerDino.play('jump',true);
         }
 
