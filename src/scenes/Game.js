@@ -1,4 +1,8 @@
 /*
+10/20/24   Added block platforms, power pole platforms, tall platforms
+and added new controls for the dinosaur to run if shift key is held down.
+Next thing to add is the green house with the roof but you must decide if the roof should be collidable or not.
+
 10/19/24  Added more platform blocks, changed the positioning of the dinosaur by altering its setSize (physics box) values,
 added a house with roof, and added power pole.  Next time add the physical platforms to the power pole and keep adding rest of the
 levels objects.
@@ -58,13 +62,18 @@ export class Game extends Scene
         const tileset7 = map.addTilesetImage('Square Platform Lower', 'lowerblocktiles');
         const tileset8 = map.addTilesetImage('Square Platform Upper', 'upperblocktiles');
         const tileset9 = map.addTilesetImage('roof 2', 'roof2');
+        const tileset10 = map.addTilesetImage('Pole 1', 'pole1');
+        const tileset11 = map.addTilesetImage('pole 2', 'pole2');
+        const tileset12 = map.addTilesetImage('Pole 3', 'pole3');
+        const tileset13 = map.addTilesetImage('Pole Platform', 'brownpoletiles');
+        const tileset14 = map.addTilesetImage('Rectangle Vertical', 'rectvert');
 
         // args for create layer will be the layers name in TILED app, the tileset var name, x position, y position
         const skylayer = map.createLayer('sky-layer', tileset, 0, 0);
         const grasslayer = map.createLayer('grass-layer', tileset2, 0, 0);
         //htpf means house,tree,power pole, flag
-        const htpflayer = map.createLayer('housetreepoleflag-layer',[tileset3,tileset4,tileset5,tileset6],0,0);
-        const platformslayer = map.createLayer('platforms-layer',[tileset7,tileset8,tileset9],0,0);
+        const htpflayer = map.createLayer('housetreepoleflag-layer',[tileset3,tileset4,tileset5,tileset6,tileset13],0,0);
+        const platformslayer = map.createLayer('platforms-layer',[tileset7,tileset8,tileset9,tileset10,tileset11,tileset12,tileset14],0,0);
 
         // old code commented out!!
         //grasslayer.setCollisionByProperty({ collides: true });
@@ -188,25 +197,12 @@ export class Game extends Scene
         this.cursors = this.input.keyboard.createCursorKeys();
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
         // on screen text (TEMPLATE CODE, DELETE LATER)
-        //this.add.text(512, 384, 'project dino work in progress\nmade by Cranatis', {
-        //    fontFamily: 'Arial Black', fontSize: 38, color: '#ffffff',
-        //    stroke: '#000000', strokeThickness: 8,
-        //    align: 'center'
-        //}).setOrigin(0.5);
+        this.add.text(512, 50, 'project dino work in progress\nmade by Cranatis', {
+            fontFamily: 'Arial Black', fontSize: 38, color: '#ffffff',
+            stroke: '#000000', strokeThickness: 8,
+            align: 'center'
+        }).setOrigin(0.5);
 
 
 
@@ -223,18 +219,36 @@ export class Game extends Scene
 
         // dino moving to the left
         if (this.cursors.left.isDown) {
-            this.playerDino.setVelocityX(-200).setFlipX(true);
-            this.playerDino.body.onFloor() && this.playerDino.play('left', true);
+            // dino is running right
+            if (this.cursors.shift.isDown) {
+                this.playerDino.setVelocityX(-300).setFlipX(true);
+                // the code line below allows for proper animations to play when dino is moving to the left AND touching a floor
+                this.playerDino.body.onFloor() && this.playerDino.play('left', true);
+            }
+            else{
+                // dino is walking left
+                this.playerDino.setVelocityX(-200).setFlipX(true);
+                this.playerDino.body.onFloor() && this.playerDino.play('left', true);
+            }
         } else if (this.cursors.right.isDown) {
             // dino moving to the right
-            this.playerDino.setVelocityX(200).setFlipX(false);
-            this.playerDino.body.onFloor() && this.playerDino.play('right', true);
-        } else {
+
+            // dino is running right
+            if (this.cursors.shift.isDown) {
+                this.playerDino.setVelocityX(300).setFlipX(false);
+                // the code line below allows for proper animations to play when dino is moving to the right  AND touching a floor
+                this.playerDino.body.onFloor() && this.playerDino.play('right', true);
+            }
+            else{
+                // dino is walking right            
+                this.playerDino.setVelocityX(200).setFlipX(false);
+                this.playerDino.body.onFloor() && this.playerDino.play('right', true);
+            }
+        } 
+        else {
             // dino standing still
             this.playerDino.setVelocityX(0);
             this.playerDino.body.onFloor() && this.playerDino.play('idle', true);
-
-
         }
 
         // dino is jumping
@@ -243,6 +257,5 @@ export class Game extends Scene
             this.playerDino.setVelocityY(-490);
             this.playerDino.play('jump',true);
         }
-
     }
 }

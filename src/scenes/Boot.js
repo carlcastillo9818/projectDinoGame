@@ -27,18 +27,28 @@ export class Boot extends Scene
 
 
         // load tileset images 
+
+        // BACKGROUNDS layer -> dino can jump or walk through these
         this.load.image('skytiles', 'assets/backgrounds/daylightbackground.png');
         this.load.image('grasstiles', 'assets/backgrounds/Grass.png');
         this.load.image('flagtiles', 'assets/backgrounds/America Flag.png');
         this.load.image('house1tiles', 'assets/backgrounds/house1.png');
         this.load.image('treetiles', 'assets/backgrounds/Tree.png');
+        this.load.image('brownpoletiles', 'assets/backgrounds/Pole Platform.png');
+
+
+        // OBSTACLES PLATFORMS layer -> dino can collide with these  
         this.load.image('house2tiles', 'assets/backgrounds/house2.png');
         this.load.image('lowerblocktiles', 'assets/platforms and obstacles/Square Platform Lower.png');
         this.load.image('upperblocktiles', 'assets/platforms and obstacles/Square Platform Upper.png');
         // I ended up taking roof 1 and merging it with house 1 tiles so roof 1 is part of house 1 tiles.
         this.load.image('roof2', 'assets/platforms and obstacles/roof 2.png');
+        this.load.image('pole1', 'assets/platforms and obstacles/Pole 1.png');
+        this.load.image('pole2', 'assets/platforms and obstacles/pole 2.png');
+        this.load.image('pole3', 'assets/platforms and obstacles/Pole 3.png');
+        this.load.image('rectvert', 'assets/platforms and obstacles/Rectangle Vertical.png');
 
-        //load tilemap json file
+        //load tilemap json file (which contains objects from ALL the tilesets above, can be viewed in Tiled app)
         this.load.tilemapTiledJSON('map', 'assets/level1map.json');
 
         
