@@ -1,4 +1,9 @@
 /*
+10/22/24  Added another house building and more block platforms.  Adjusted the size of the dino to scale better with the platforming objects.
+Next things to add are the final set of blocks at the end of the level.  After that, I will test out the platforming sections in a demo and
+make proper adjustments so it all plays smoothly. Then it will be time to work on adding NPC characters such as human allies, robot dino enemies,
+and the time portal at the end of the level, and the three powerups scattered through the level (or just one powerup for this level).  
+
 10/20/24   Added block platforms, power pole platforms, tall platforms
 and added new controls for the dinosaur to run if shift key is held down.
 Next thing to add is the green house with the roof but you must decide if the roof should be collidable or not.
@@ -67,13 +72,18 @@ export class Game extends Scene
         const tileset12 = map.addTilesetImage('Pole 3', 'pole3');
         const tileset13 = map.addTilesetImage('Pole Platform', 'brownpoletiles');
         const tileset14 = map.addTilesetImage('Rectangle Vertical', 'rectvert');
+        const tileset15 = map.addTilesetImage('roof 3','roof3');
+        const tileset16 = map.addTilesetImage('building 3', 'building3tiles');
+        const tileset17 = map.addTilesetImage('house 4', 'house4tiles');
+        const tileset18 = map.addTilesetImage('roof 4', 'roof4');
+
 
         // args for create layer will be the layers name in TILED app, the tileset var name, x position, y position
         const skylayer = map.createLayer('sky-layer', tileset, 0, 0);
         const grasslayer = map.createLayer('grass-layer', tileset2, 0, 0);
         //htpf means house,tree,power pole, flag
-        const htpflayer = map.createLayer('housetreepoleflag-layer',[tileset3,tileset4,tileset5,tileset6,tileset13],0,0);
-        const platformslayer = map.createLayer('platforms-layer',[tileset7,tileset8,tileset9,tileset10,tileset11,tileset12,tileset14],0,0);
+        const htpflayer = map.createLayer('housetreepoleflag-layer',[tileset3,tileset4,tileset5,tileset6,tileset13,tileset16,tileset17],0,0);
+        const platformslayer = map.createLayer('platforms-layer', [tileset7, tileset8, tileset9, tileset10, tileset11, tileset12, tileset14, tileset15,tileset18],0,0);
 
         // old code commented out!!
         //grasslayer.setCollisionByProperty({ collides: true });
@@ -110,7 +120,7 @@ export class Game extends Scene
         //the creation of a Physics Sprite and the creation of some animations that it can use.
         /* The sprite was created via the Physics Game Object Factory (this.physics.add) 
         which means it has a Dynamic Physics body by default. */
-        this.playerDino = this.physics.add.sprite(300, 100, 'dino1');
+        this.playerDino = this.physics.add.sprite(3800, 100, 'dino1');
 
         //Set World Bounds: Define the boundaries of the game world (using the tilemap's width and height).
         this.physics.world.setBounds(0, 0, map.widthInPixels,map.heightInPixels);
@@ -129,7 +139,7 @@ export class Game extends Scene
         console.log(`The x position of the player is ${this.playerDino.x}`);
 
         // setSize - Sets the internal size of this Game Object, as used for frame or physics body creation.
-        this.playerDino.setSize(200, 200); // original was 263,420 (width and height)
+        this.playerDino.setSize(100, 100); // original was 263,420 (width and height)
 
         /* setBounce - Bounce is the amount of restitution, or elasticity, the body has when it collides with another object.
     A value of 1 means that it will retain its full velocity after the rebound. A value of 0 means it will not rebound at all. */
@@ -137,7 +147,7 @@ export class Game extends Scene
 
         //setScale - Sets the scale of this Game Object (Vertical and horizontal) 
         // -- this is like changing the actual sprite size!
-        this.playerDino.setScale(0.3, 0.3);
+        this.playerDino.setScale(0.24, 0.24);
 
         /* setPushable Sets if this Body can be pushed by another Body.
         A body that cannot be pushed will reflect back all of the velocity it is given to the colliding body. 
