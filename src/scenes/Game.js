@@ -1,8 +1,13 @@
 /*
-10/22/24  Added another house building and more block platforms.  Adjusted the size of the dino to scale better with the platforming objects.
-Next things to add are the final set of blocks at the end of the level.  After that, I will test out the platforming sections in a demo and
+10/24/24
+Started adjusting and moving level blocks more to the left, to give more space to the end of the level.  
+After that, I will test out the platforming sections in a demo and
 make proper adjustments so it all plays smoothly. Then it will be time to work on adding NPC characters such as human allies, robot dino enemies,
 and the time portal at the end of the level, and the three powerups scattered through the level (or just one powerup for this level).  
+
+
+10/22/24  Added another house building and more block platforms.  Adjusted the size of the dino to scale better with the platforming objects.
+Next things to add are the final set of blocks at the end of the level.  
 
 10/20/24   Added block platforms, power pole platforms, tall platforms
 and added new controls for the dinosaur to run if shift key is held down.
@@ -76,14 +81,15 @@ export class Game extends Scene
         const tileset16 = map.addTilesetImage('building 3', 'building3tiles');
         const tileset17 = map.addTilesetImage('house 4', 'house4tiles');
         const tileset18 = map.addTilesetImage('roof 4', 'roof4');
-
+        const tileset19 = map.addTilesetImage('Horizontal Rectangle', 'horizontalRect');
 
         // args for create layer will be the layers name in TILED app, the tileset var name, x position, y position
         const skylayer = map.createLayer('sky-layer', tileset, 0, 0);
         const grasslayer = map.createLayer('grass-layer', tileset2, 0, 0);
         //htpf means house,tree,power pole, flag
         const htpflayer = map.createLayer('housetreepoleflag-layer',[tileset3,tileset4,tileset5,tileset6,tileset13,tileset16,tileset17],0,0);
-        const platformslayer = map.createLayer('platforms-layer', [tileset7, tileset8, tileset9, tileset10, tileset11, tileset12, tileset14, tileset15,tileset18],0,0);
+        const platformslayer = map.createLayer('platforms-layer', [tileset7, tileset8, tileset9, tileset10, tileset11, tileset12, 
+            tileset14, tileset15,tileset18,tileset19],0,0);
 
         // old code commented out!!
         //grasslayer.setCollisionByProperty({ collides: true });
@@ -120,7 +126,7 @@ export class Game extends Scene
         //the creation of a Physics Sprite and the creation of some animations that it can use.
         /* The sprite was created via the Physics Game Object Factory (this.physics.add) 
         which means it has a Dynamic Physics body by default. */
-        this.playerDino = this.physics.add.sprite(3800, 100, 'dino1');
+        this.playerDino = this.physics.add.sprite(4200, 100, 'dino1');
 
         //Set World Bounds: Define the boundaries of the game world (using the tilemap's width and height).
         this.physics.world.setBounds(0, 0, map.widthInPixels,map.heightInPixels);

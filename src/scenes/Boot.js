@@ -50,6 +50,7 @@ export class Boot extends Scene
         this.load.image('rectvert', 'assets/platforms and obstacles/Rectangle Vertical.png');
         this.load.image('roof3', 'assets/platforms and obstacles/roof 3.png');
         this.load.image('roof4', 'assets/platforms and obstacles/roof 4.png');
+        this.load.image('horizontalRect','assets/platforms and obstacles/Horizontal Rectangle.png');
 
         //load tilemap json file (which contains objects from ALL the tilesets above, can be viewed in Tiled app)
         this.load.tilemapTiledJSON('map', 'assets/level1map.json');
