@@ -1,9 +1,14 @@
 /*
-10/24/24
-Started adjusting and moving level blocks more to the left, to give more space to the end of the level.  
+10/26/24
+Adjusted the rest of the level and now have enough space on the far right side to place the time portal later.
+Added spikes blocks to the level but these still have to be added into the code itself (I only put them in through the TILED app).
 After that, I will test out the platforming sections in a demo and
 make proper adjustments so it all plays smoothly. Then it will be time to work on adding NPC characters such as human allies, robot dino enemies,
 and the time portal at the end of the level, and the three powerups scattered through the level (or just one powerup for this level).  
+
+
+10/24/24
+Started adjusting and moving level blocks more to the left, to give more space to the end of the level.  
 
 
 10/22/24  Added another house building and more block platforms.  Adjusted the size of the dino to scale better with the platforming objects.
