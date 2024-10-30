@@ -1,12 +1,12 @@
 /*
 10/30/24
-Added more spikes to the level through the tiled app.  Must implement UPSIDE DOWN spikes into the level via Tiled then
-implement all the spikes into the javascript phaser 3 code below.
+Added more spikes to the level through the tiled app.  Must implement UPSIDE DOWN spikes into the level via Tiled.  
+ADD COLLISION FOR ALL SPIKES (even the upside down ones).
+
 After that, I will test out the platforming sections in a demo and
 make proper adjustments so it all plays smoothly. Then it will be time to work on adding NPC characters such as human allies, 
 robot dino enemies, and the time portal at the end of the level, and the three powerups scattered through the level
 (or just one powerup for this level).  
-
 
 
 10/26/24
@@ -95,6 +95,8 @@ export class Game extends Scene
         const tileset17 = map.addTilesetImage('house 4', 'house4tiles');
         const tileset18 = map.addTilesetImage('roof 4', 'roof4');
         const tileset19 = map.addTilesetImage('Horizontal Rectangle', 'horizontalRect');
+        const tileset20 = map.addTilesetImage('Square Spike', 'spikes1');
+        const tileset21 = map.addTilesetImage('Spike', 'spikes2');
 
         // args for create layer will be the layers name in TILED app, the tileset var name, x position, y position
         const skylayer = map.createLayer('sky-layer', tileset, 0, 0);
@@ -103,6 +105,7 @@ export class Game extends Scene
         const htpflayer = map.createLayer('housetreepoleflag-layer',[tileset3,tileset4,tileset5,tileset6,tileset13,tileset16,tileset17],0,0);
         const platformslayer = map.createLayer('platforms-layer', [tileset7, tileset8, tileset9, tileset10, tileset11, tileset12, 
             tileset14, tileset15,tileset18,tileset19],0,0);
+        const spikeslayer = map.createLayer('spikes-layer',[tileset20, tileset21]);
 
         // old code commented out!!
         //grasslayer.setCollisionByProperty({ collides: true });
@@ -113,6 +116,7 @@ export class Game extends Scene
 
         grasslayer.setCollisionByProperty({ collides: true });
         platformslayer.setCollisionByProperty({collides:true});
+        spikeslayer.setCollisionByProperty({ collides: true });
 
         // old grasslayer.setCollision([0]);
 
@@ -139,7 +143,7 @@ export class Game extends Scene
         //the creation of a Physics Sprite and the creation of some animations that it can use.
         /* The sprite was created via the Physics Game Object Factory (this.physics.add) 
         which means it has a Dynamic Physics body by default. */
-        this.playerDino = this.physics.add.sprite(4200, 100, 'dino1');
+        this.playerDino = this.physics.add.sprite(1000, 100, 'dino1');
 
         //Set World Bounds: Define the boundaries of the game world (using the tilemap's width and height).
         this.physics.world.setBounds(0, 0, map.widthInPixels,map.heightInPixels);
@@ -166,7 +170,7 @@ export class Game extends Scene
 
         //setScale - Sets the scale of this Game Object (Vertical and horizontal) 
         // -- this is like changing the actual sprite size!
-        this.playerDino.setScale(0.24, 0.24);
+        this.playerDino.setScale(0.25, 0.25);
 
         /* setPushable Sets if this Body can be pushed by another Body.
         A body that cannot be pushed will reflect back all of the velocity it is given to the colliding body. 
@@ -184,6 +188,7 @@ export class Game extends Scene
         // add collision between the player and the specified layer that was defined above
         this.physics.add.collider(this.playerDino, grasslayer);
         this.physics.add.collider(this.playerDino, platformslayer);
+        this.physics.add.collider(this.playerDino, spikeslayer);
 
 
         //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
