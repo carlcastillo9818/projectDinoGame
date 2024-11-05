@@ -55,6 +55,7 @@ export class Boot extends Scene
         // SPIKES layer -> dino can collide with these and they will LOSE the level.
         this.load.image('spikes1','assets/platforms and obstacles/Square Spike.png');
         this.load.image('spikes2', 'assets/platforms and obstacles/Spike.png');
+        this.load.image('spikes3', 'assets/platforms and obstacles/UpsideDownSpike.png');
 
         //load tilemap json file (which contains objects from ALL the tilesets above, can be viewed in Tiled app)
         this.load.tilemapTiledJSON('map', 'assets/level1map.json');

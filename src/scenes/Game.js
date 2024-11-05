@@ -1,7 +1,21 @@
 /*
+11/5/24 Took a short break from working on the game due to some life events happening. Back to it now.  
+Added normal and UPSIDE DOWN spikes into the level via tiled and in the JS code.
+Added collision for all spikes (even the upside down ones).
+Tested the platforming sections in a demo and
+made proper adjustments to the collision so it all plays smoothly. 
+
+Next time: work on adding NPC characters such as human allies, 
+robot dino enemies, and the time portal at the end of the level, and the three powerups scattered through the level
+(or just one powerup for this level).  
+Some of these will have to be animated, include several animation states for each character or object listed.
+
+
+
+
 10/30/24
-Added more spikes to the level through the tiled app.  Must implement UPSIDE DOWN spikes into the level via Tiled.  
-ADD COLLISION FOR ALL SPIKES (even the upside down ones).
+Added more spikes to the level through the tiled app.  Must implement UPSIDE DOWN spikes into the level 
+via Tiled and JS code.  THEN FOCUS ON ADDING COLLISION FOR ALL SPIKES (even the upside down ones).
 
 After that, I will test out the platforming sections in a demo and
 make proper adjustments so it all plays smoothly. Then it will be time to work on adding NPC characters such as human allies, 
@@ -97,6 +111,7 @@ export class Game extends Scene
         const tileset19 = map.addTilesetImage('Horizontal Rectangle', 'horizontalRect');
         const tileset20 = map.addTilesetImage('Square Spike', 'spikes1');
         const tileset21 = map.addTilesetImage('Spike', 'spikes2');
+        const tileset22 = map.addTilesetImage('UpsideDownSpike', 'spikes3');
 
         // args for create layer will be the layers name in TILED app, the tileset var name, x position, y position
         const skylayer = map.createLayer('sky-layer', tileset, 0, 0);
@@ -105,7 +120,7 @@ export class Game extends Scene
         const htpflayer = map.createLayer('housetreepoleflag-layer',[tileset3,tileset4,tileset5,tileset6,tileset13,tileset16,tileset17],0,0);
         const platformslayer = map.createLayer('platforms-layer', [tileset7, tileset8, tileset9, tileset10, tileset11, tileset12, 
             tileset14, tileset15,tileset18,tileset19],0,0);
-        const spikeslayer = map.createLayer('spikes-layer',[tileset20, tileset21]);
+        const spikeslayer = map.createLayer('spikes-layer',[tileset20, tileset21,tileset22]);
 
         // old code commented out!!
         //grasslayer.setCollisionByProperty({ collides: true });
