@@ -1,15 +1,24 @@
 /*
+11/10/24 Started to add NPC characters such as human allies.  Basic sprites placed within the level by using the handy
+object layer functionality in Tiled app and then importing the sprite images into phaser3 project.  The object layer in tiled
+tells phaser3 where the sprite will be placed by using little red markers throughout the level that can only be seen in tiled app.
+The different sprites get placed down on each red marker and are differentiated by their custom property 'spritename' value which could be
+carl or farmer1 or something else.
+
+Still have to add robot dino enemies, and the time portal object at the end of the level, and three powerups scattered through the level
+(or just one powerup for this level).  
+Some of these will have to be animated, include several animation states for each character or object listed.
+
+
+
+
+
+
 11/5/24 Took a short break from working on the game due to some life events happening. Back to it now.  
 Added normal and UPSIDE DOWN spikes into the level via tiled and in the JS code.
 Added collision for all spikes (even the upside down ones).
 Tested the platforming sections in a demo and
 made proper adjustments to the collision so it all plays smoothly. 
-
-Next time: work on adding NPC characters such as human allies, 
-robot dino enemies, and the time portal at the end of the level, and the three powerups scattered through the level
-(or just one powerup for this level).  
-Some of these will have to be animated, include several animation states for each character or object listed.
-
 
 
 
@@ -122,20 +131,36 @@ export class Game extends Scene
             tileset14, tileset15,tileset18,tileset19],0,0);
         const spikeslayer = map.createLayer('spikes-layer',[tileset20, tileset21,tileset22]);
 
-        // old code commented out!!
-        //grasslayer.setCollisionByProperty({ collides: true });
-        //By passing -1 you tell Phaser to add collision to all 
-        //tiles which index is not set to -1, meaning we have 
-        //collision for all tiles. (There's no tile which index is -1)
-        //grasslayer.setCollisionByExclusion(-1);
-
         grasslayer.setCollisionByProperty({ collides: true });
         platformslayer.setCollisionByProperty({collides:true});
         spikeslayer.setCollisionByProperty({ collides: true });
 
-        // old grasslayer.setCollision([0]);
 
-        // old grasslayer.setCollisionBetween(1,100);
+        // 11-10-24
+        // Create sprites from objects in the object layer 
+        // implemented object layer from tiled into phaser3.
+        //Try to use the 'Insert Points' command to place the spot where the sprite should go in the object layer in the TILED app.
+        // the getObjectLayer arg will be the name of your object layer in the tiled app (I set my first object layer to be called HumanNPCs).
+
+        const objectLayer = map.getObjectLayer('HumanNPCs');
+        objectLayer.objects.forEach((object) => { 
+            let sprite; 
+
+            // 11-10-24 Managed to troubleshoot this section
+            // the object.properties.sprite should be object.properties[0].value instead, this will work correctly
+            // here the game is deciding which sprite image to assign to the sprite var within the object layer that I created in the tiled app.
+            // example: carl will be picked if the objects' custom property 'spritename' has the value of 'carl' in the tiled app (separate from this window)
+            
+            if (object.properties[0].value === 'carl') { 
+                sprite = this.add.sprite(object.x, object.y, 'spriteImage'); 
+                console.log("sprite picked was the carl sprite");
+            } else if (object.properties[0].value === 'farmer1') { 
+                sprite = this.add.sprite(object.x, object.y, 'spriteImage2'); 
+                console.log("sprite picked was the farmer sprite");
+            } 
+            // Adjust the sprite's origin to match the object's position 
+            sprite.setOrigin(0.5);
+        });
 
         // background color set by cameras main
         //this.cameras.main.setBackgroundColor(0x00ff00);

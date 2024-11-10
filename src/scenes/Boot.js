@@ -14,15 +14,24 @@ export class Boot extends Scene
 
         this.load.image('background', 'assets/bg.png');
         this.load.image('lvl1bg','assets/backgrounds/daylightbackground.png');
-        // width and height of the frame in pixels
 
+        
+        // width and height of the frame in pixels
         // old code for loading in green dinosaur
         // this.load.spritesheet('dino1', 'assets/sprites/Dino1stForm - Copy.png', { frameWidth: 32, frameHeight: 32});
         //this.load.spritesheet('dino1', 'assets/sprites/Dino Walking Art Sprite.png', { frameWidth: 512, frameHeight: 470});
         
+
+        // load sprites images
+
         // original width height was 512 and 480
+        // dinosaur
         this.load.spritesheet('dino1', 'assets/sprites/Dino Art Sprite Jump and Walk.png', { frameWidth: 512, frameHeight: 480});
         
+        // human npcs
+        this.load.image('spriteImage','assets/sprites/Carls.png');
+        this.load.image('spriteImage2', 'assets/sprites/Farmer 1.png');
+
  
 
 

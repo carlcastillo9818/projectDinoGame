@@ -163,9 +163,57 @@
          "width":160,
          "x":0,
          "y":0
+        }, 
+        {
+         "color":"#ff0a64",
+         "draworder":"topdown",
+         "id":14,
+         "name":"HumanNPCs",
+         "objects":[
+                {
+                 "height":0,
+                 "id":18,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"carl"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":448.926480156148,
+                 "y":554.326610279766
+                }, 
+                {
+                 "height":0,
+                 "id":19,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"farmer1"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":719.583604424203,
+                 "y":553.0253741054
+                }],
+         "opacity":1,
+         "type":"objectgroup",
+         "visible":true,
+         "x":0,
+         "y":0
         }],
- "nextlayerid":14,
- "nextobjectid":1,
+ "nextlayerid":17,
+ "nextobjectid":22,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.0",
@@ -2420,6 +2468,32 @@
                          "value":true
                         }]
                 }],
+         "tilewidth":32
+        }, 
+        {
+         "columns":4,
+         "firstgid":4919,
+         "image":"sprites\/Carls.png",
+         "imageheight":320,
+         "imagewidth":128,
+         "margin":0,
+         "name":"Carls",
+         "spacing":0,
+         "tilecount":40,
+         "tileheight":32,
+         "tilewidth":32
+        }, 
+        {
+         "columns":4,
+         "firstgid":4959,
+         "image":"sprites\/Farmer 1.png",
+         "imageheight":320,
+         "imagewidth":128,
+         "margin":0,
+         "name":"Farmer 1",
+         "spacing":0,
+         "tilecount":40,
+         "tileheight":32,
          "tilewidth":32
         }],
  "tilewidth":32,
