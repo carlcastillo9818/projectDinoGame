@@ -29,9 +29,9 @@ export class Boot extends Scene
         this.load.spritesheet('dino1', 'assets/sprites/Dino Art Sprite Jump and Walk.png', { frameWidth: 512, frameHeight: 480});
         
         // human npcs
-        this.load.image('spriteImage','assets/sprites/Carls.png');
-        this.load.image('spriteImage2', 'assets/sprites/Farmer 1.png');
-
+        this.load.image('carlImage','assets/sprites/Carls.png');
+        this.load.image('farmerImage1', 'assets/sprites/Farmer 1.png');
+        this.load.image('horseImage1','assets/sprites/Horse 1.png');
  
 
 

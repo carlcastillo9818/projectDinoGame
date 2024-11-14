@@ -1,13 +1,21 @@
 /*
+11/14 Continued adding NPC characters to the level 1 map such as farmers and horses.
+
+Still have to add robot dino enemies, and the time portal object at the end of the level, and three powerups scattered through the level
+(or just one powerup for this level).  
+
+Some of these will have to be animated, include several animation states for each character or object listed.
+
+
+
+11/11 to 11/13 busy with new job tasks and training
+
+
 11/10/24 Started to add NPC characters such as human allies.  Basic sprites placed within the level by using the handy
 object layer functionality in Tiled app and then importing the sprite images into phaser3 project.  The object layer in tiled
 tells phaser3 where the sprite will be placed by using little red markers throughout the level that can only be seen in tiled app.
 The different sprites get placed down on each red marker and are differentiated by their custom property 'spritename' value which could be
-carl or farmer1 or something else.
-
-Still have to add robot dino enemies, and the time portal object at the end of the level, and three powerups scattered through the level
-(or just one powerup for this level).  
-Some of these will have to be animated, include several animation states for each character or object listed.
+'carl' or 'farmer1' or something else.
 
 
 
@@ -141,7 +149,6 @@ export class Game extends Scene
         // implemented object layer from tiled into phaser3.
         //Try to use the 'Insert Points' command to place the spot where the sprite should go in the object layer in the TILED app.
         // the getObjectLayer arg will be the name of your object layer in the tiled app (I set my first object layer to be called HumanNPCs).
-
         const objectLayer = map.getObjectLayer('HumanNPCs');
         objectLayer.objects.forEach((object) => { 
             let sprite; 
@@ -152,15 +159,35 @@ export class Game extends Scene
             // example: carl will be picked if the objects' custom property 'spritename' has the value of 'carl' in the tiled app (separate from this window)
             
             if (object.properties[0].value === 'carl') { 
-                sprite = this.add.sprite(object.x, object.y, 'spriteImage'); 
+                sprite = this.add.sprite(object.x, object.y, 'carlImage'); 
                 console.log("sprite picked was the carl sprite");
             } else if (object.properties[0].value === 'farmer1') { 
-                sprite = this.add.sprite(object.x, object.y, 'spriteImage2'); 
+                sprite = this.add.sprite(object.x, object.y, 'farmerImage1'); 
                 console.log("sprite picked was the farmer sprite");
             } 
             // Adjust the sprite's origin to match the object's position 
             sprite.setOrigin(0.5);
         });
+
+        // this object layer handles all the HORSE sprites instead.
+        const objectLayer2 = map.getObjectLayer('HorseNPCs');
+        objectLayer2.objects.forEach((object) => {
+            let sprite;
+            if (object.properties[0].value === 'horse1') {
+                sprite = this.add.sprite(object.x, object.y, 'horseImage1');
+                console.log("sprite picked was the horse 1 sprite");
+            }
+            // keep adding horses here
+
+            // Adjust the sprite's origin to match the object's position 
+            sprite.setOrigin(0.5);
+        });
+
+
+
+
+
+
 
         // background color set by cameras main
         //this.cameras.main.setBackgroundColor(0x00ff00);
@@ -210,7 +237,7 @@ export class Game extends Scene
 
         //setScale - Sets the scale of this Game Object (Vertical and horizontal) 
         // -- this is like changing the actual sprite size!
-        this.playerDino.setScale(0.25, 0.25);
+        this.playerDino.setScale(0.28, 0.28);
 
         /* setPushable Sets if this Body can be pushed by another Body.
         A body that cannot be pushed will reflect back all of the velocity it is given to the colliding body. 
