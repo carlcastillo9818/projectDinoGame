@@ -205,6 +205,78 @@
                  "width":0,
                  "x":1583.25027109087,
                  "y":469.0253741054
+                }, 
+                {
+                 "height":0,
+                 "id":31,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"farmer2"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":1756,
+                 "y":465.333333333333
+                }, 
+                {
+                 "height":0,
+                 "id":32,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"soldier1"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":3056,
+                 "y":469.333333333333
+                }, 
+                {
+                 "height":0,
+                 "id":33,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"soldier2"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":3136,
+                 "y":465.333333333333
+                }, 
+                {
+                 "height":0,
+                 "id":34,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"gwashington"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":4857.33333333333,
+                 "y":536
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -234,6 +306,24 @@
                  "width":0,
                  "x":656,
                  "y":482.666666666667
+                }, 
+                {
+                 "height":0,
+                 "id":30,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"horse2"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":1653.33333333333,
+                 "y":480
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -241,8 +331,8 @@
          "x":0,
          "y":0
         }],
- "nextlayerid":20,
- "nextobjectid":30,
+ "nextlayerid":21,
+ "nextobjectid":35,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.0",
@@ -2533,6 +2623,19 @@
          "imagewidth":160,
          "margin":0,
          "name":"Horse 1",
+         "spacing":0,
+         "tilecount":20,
+         "tileheight":32,
+         "tilewidth":32
+        }, 
+        {
+         "columns":5,
+         "firstgid":4959,
+         "image":"sprites\/Horse 2.png",
+         "imageheight":128,
+         "imagewidth":160,
+         "margin":0,
+         "name":"Horse 2",
          "spacing":0,
          "tilecount":20,
          "tileheight":32,

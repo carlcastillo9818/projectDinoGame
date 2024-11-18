@@ -1,10 +1,14 @@
 /*
-11/14 Continued adding NPC characters to the level 1 map such as farmers and horses.
+11/18 Continued adding NPC characters to the level 1 map such as soldiers, george washington, horses.
 
 Still have to add robot dino enemies, and the time portal object at the end of the level, and three powerups scattered through the level
 (or just one powerup for this level).  
 
 Some of these will have to be animated, include several animation states for each character or object listed.
+
+
+
+11/14 Continued adding NPC characters to the level 1 map such as farmers and horses.
 
 
 
@@ -145,7 +149,7 @@ export class Game extends Scene
 
 
         // 11-10-24
-        // Create sprites from objects in the object layer 
+        // Create sprites from objects in the object layer (all human based characters)
         // implemented object layer from tiled into phaser3.
         //Try to use the 'Insert Points' command to place the spot where the sprite should go in the object layer in the TILED app.
         // the getObjectLayer arg will be the name of your object layer in the tiled app (I set my first object layer to be called HumanNPCs).
@@ -159,12 +163,25 @@ export class Game extends Scene
             // example: carl will be picked if the objects' custom property 'spritename' has the value of 'carl' in the tiled app (separate from this window)
             
             if (object.properties[0].value === 'carl') { 
-                sprite = this.add.sprite(object.x, object.y, 'carlImage'); 
+                sprite = this.add.sprite(object.x, object.y, 'carlImg'); 
                 console.log("sprite picked was the carl sprite");
             } else if (object.properties[0].value === 'farmer1') { 
-                sprite = this.add.sprite(object.x, object.y, 'farmerImage1'); 
-                console.log("sprite picked was the farmer sprite");
-            } 
+                sprite = this.add.sprite(object.x, object.y, 'farmerImg1'); 
+                console.log("sprite picked was the farmer sprite1");
+            } else if (object.properties[0].value === 'farmer2') {
+                sprite = this.add.sprite(object.x, object.y, 'farmerImg2');
+                console.log("sprite picked was the farmer sprite2");
+            } else if (object.properties[0].value === 'soldier1') {
+                sprite = this.add.sprite(object.x, object.y, 'soldierImg1');
+                console.log("sprite picked was the soldier1 sprite");
+            } else if (object.properties[0].value === 'soldier2') {
+                sprite = this.add.sprite(object.x, object.y, 'soldierImg2');
+                console.log("sprite picked was the soldier2 sprite");
+            } else if (object.properties[0].value === 'gwashington') {
+                sprite = this.add.sprite(object.x, object.y, 'gwashingtonImg');
+                console.log("sprite picked was the george washington sprite");
+            }
+
             // Adjust the sprite's origin to match the object's position 
             sprite.setOrigin(0.5);
         });
@@ -174,8 +191,11 @@ export class Game extends Scene
         objectLayer2.objects.forEach((object) => {
             let sprite;
             if (object.properties[0].value === 'horse1') {
-                sprite = this.add.sprite(object.x, object.y, 'horseImage1');
+                sprite = this.add.sprite(object.x, object.y, 'horseImg1');
                 console.log("sprite picked was the horse 1 sprite");
+            } else if (object.properties[0].value === 'horse2') {
+                sprite = this.add.sprite(object.x, object.y, 'horseImg2');
+                console.log("sprite picked was the horse2 sprite");
             }
             // keep adding horses here
 
