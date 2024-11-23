@@ -1,4 +1,9 @@
 /*
+11/23/24 Added at least one enemy robot tyrano NPCs. 
+Still have to add robot teras and triceras ENEMY npcs and the time portal object at the end of the level,
+and three powerups scattered through the level
+(or just one powerup for this level).  
+
 11/18 Continued adding NPC characters to the level 1 map such as soldiers, george washington, horses.
 
 Still have to add robot dino enemies, and the time portal object at the end of the level, and three powerups scattered through the level
@@ -148,7 +153,6 @@ export class Game extends Scene
         spikeslayer.setCollisionByProperty({ collides: true });
 
 
-        // 11-10-24
         // Create sprites from objects in the object layer (all human based characters)
         // implemented object layer from tiled into phaser3.
         //Try to use the 'Insert Points' command to place the spot where the sprite should go in the object layer in the TILED app.
@@ -203,7 +207,19 @@ export class Game extends Scene
             sprite.setOrigin(0.5);
         });
 
+        // this object layer handles all the HORSE sprites instead.
+        const objectLayer3 = map.getObjectLayer('RobotTyranoNPCs');
+        objectLayer3.objects.forEach((object) => {
+            let sprite;
+            if (object.properties[0].value === 'trex') {
+                sprite = this.add.sprite(object.x, object.y, 'tyranoImg');
+                console.log("sprite picked was the tyrano sprite");
+            }
+            // keep adding horses here
 
+            // Adjust the sprite's origin to match the object's position 
+            sprite.setOrigin(0.5);
+        });
 
 
 

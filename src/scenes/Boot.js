@@ -32,11 +32,16 @@ export class Boot extends Scene
         this.load.image('carlImg','assets/sprites/Carls.png');
         this.load.image('farmerImg1', 'assets/sprites/Farmer 1.png');
         this.load.image('farmerImg2', 'assets/sprites/Farmer 2.png');
-        this.load.image('horseImg1','assets/sprites/Horse 1.png');
-        this.load.image('horseImg2', 'assets/sprites/Horse 2.png');
         this.load.image('soldierImg1', 'assets/sprites/Gun guy 1.png');
         this.load.image('soldierImg2', 'assets/sprites/Gun guy 2.png');
         this.load.image('gwashingtonImg', 'assets/sprites/George Washington.png');
+
+        // horse npcs
+        this.load.image('horseImg1', 'assets/sprites/Horse 1.png');
+        this.load.image('horseImg2', 'assets/sprites/Horse 2.png');
+
+        // robot t-rex npcs
+        this.load.image('tyranoImg', 'assets/sprites/Trex Robot.png');
 
 
 

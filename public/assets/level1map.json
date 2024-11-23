@@ -330,9 +330,38 @@
          "visible":true,
          "x":0,
          "y":0
+        }, 
+        {
+         "draworder":"topdown",
+         "id":21,
+         "name":"RobotTyranoNPCs",
+         "objects":[
+                {
+                 "height":0,
+                 "id":35,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"trex"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":1084,
+                 "y":261.333333333333
+                }],
+         "opacity":1,
+         "type":"objectgroup",
+         "visible":true,
+         "x":0,
+         "y":0
         }],
- "nextlayerid":21,
- "nextobjectid":35,
+ "nextlayerid":24,
+ "nextobjectid":36,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.0",
@@ -2638,6 +2667,19 @@
          "name":"Horse 2",
          "spacing":0,
          "tilecount":20,
+         "tileheight":32,
+         "tilewidth":32
+        }, 
+        {
+         "columns":32,
+         "firstgid":4979,
+         "image":"sprites\/Trex Robot.png",
+         "imageheight":480,
+         "imagewidth":1024,
+         "margin":0,
+         "name":"Trex Robot",
+         "spacing":0,
+         "tilecount":480,
          "tileheight":32,
          "tilewidth":32
         }],
