@@ -41,7 +41,7 @@ export class Boot extends Scene
         this.load.image('horseImg2', 'assets/sprites/Horse 2.png');
 
         // robot t-rex npcs
-        this.load.image('tyranoImg', 'assets/sprites/Trex Robot.png');
+        this.load.spritesheet('roboTyrano', 'assets/sprites/Trex Robot.png', {frameWidth: 512,frameHeight:480});
 
 
 

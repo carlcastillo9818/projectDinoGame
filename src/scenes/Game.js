@@ -1,8 +1,17 @@
 /*
-11/23/24 Added at least one enemy robot tyrano NPCs. 
+11/29/24  Implemented animation for the robot tyrano and imported the robot sprite into the game level 
+using object layer and arrays via Phaser3 and Tiled working together.  Tested one robo tyrano in the level
+and implemented direction code so the enemy will change direction after reaching a certain x position to the left
+and to the right.  Tested multiple robo tyranos in the level and they appeared properly but for now I will limit it to one
+robo tyrano enemy.
+
 Still have to add robot teras and triceras ENEMY npcs and the time portal object at the end of the level,
 and three powerups scattered through the level
 (or just one powerup for this level).  
+
+
+
+11/23/24 Added at least one enemy robot tyrano NPCs. 
 
 11/18 Continued adding NPC characters to the level 1 map such as soldiers, george washington, horses.
 
@@ -207,21 +216,51 @@ export class Game extends Scene
             sprite.setOrigin(0.5);
         });
 
-        // this object layer handles all the HORSE sprites instead.
-        const objectLayer3 = map.getObjectLayer('RobotTyranoNPCs');
-        objectLayer3.objects.forEach((object) => {
-            let sprite;
-            if (object.properties[0].value === 'trex') {
-                sprite = this.add.sprite(object.x, object.y, 'tyranoImg');
-                console.log("sprite picked was the tyrano sprite");
-            }
-            // keep adding horses here
 
-            // Adjust the sprite's origin to match the object's position 
-            sprite.setOrigin(0.5);
+
+        // robot dino tyrano animations
+        // please note: the key should NOT be the same as the key for the main character animations, otherwise they will overlap and cause issues
+        this.anims.create({
+            key: 'roboright',
+            frames: this.anims.generateFrameNumbers('roboTyrano', { start: 0, end: 1 }),
+            frameRate: 7,
+            repeat: -1
+        });
+
+        this.anims.create({
+            key: 'roboleft',
+            frames: this.anims.generateFrameNumbers('roboTyrano', { start: 0, end: 1 }),
+            frameRate: 7,
+            repeat: -1
         });
 
 
+        // this object layer handles all the ROBOT TYRANO sprites instead.
+        const objectLayer3 = map.getObjectLayer('RobotTyranoNPCs');
+        // this enemyobjects var holds an array of all objects in the object layer
+        const enemyObjects = objectLayer3.objects.filter(obj => obj.properties.some(prop => prop.name === 'spritename' && prop.value === 'trex'));
+        // enemies is a group of physics sprites
+        this.enemies = this.physics.add.group({ 
+            classType: Phaser.Physics.Arcade.Sprite 
+        }); 
+        
+        // for each enemy in the array, spawn them in using the coordinates of each spawn point marker in the Tiled app
+        // , then set properties such as collision, scale, and animation play.
+        enemyObjects.forEach(enemyObj => {
+            const enemy = this.enemies.create(enemyObj.x, enemyObj.y, 'roboTyrano'); 
+            enemy.setCollideWorldBounds(true);
+            enemy.setScale(0.28, 0.28);
+            this.physics.add.collider(enemy, platformslayer);
+            enemy.direction = 1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
+            enemy.play('roboright');
+        });
+
+
+        // old code delete later
+        // Create the tyrano enemy at a specific location 
+        //this.enemy = this.physics.add.sprite(700, 700, 'enemy'); 
+        //this.enemy.play('walk');
+        //this.enemy.setCollideWorldBounds(true);
 
 
 
@@ -279,13 +318,13 @@ export class Game extends Scene
         A body that cannot be pushed will reflect back all of the velocity it is given to the colliding body. 
         If that body is also not pushable, then the separation will be split between them evenly.
         If you want your body to never move or seperate at all, see the setImmovable method. */
-        this.playerDino.setPushable(false);
+        //this.playerDino.setPushable(false);
 
-        this.playerDino.setCollideWorldBounds(true);
-        /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions. 
+        /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions.
         As we set the game to be 1000 x 600 then the player won't be able to run outside of this area. 
         It will stop the player from being able to run off the edges of the screen or jump through the top.*/
-
+        this.playerDino.setCollideWorldBounds(true);
+ 
         //  old but use in case -> this.player = new Player(this, 25, 400).collideWith(this.platform);
 
         // add collision between the player and the specified layer that was defined above
@@ -294,6 +333,7 @@ export class Game extends Scene
         this.physics.add.collider(this.playerDino, spikeslayer);
 
 
+        // main character animations
         //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
         //repeat - The number of times to repeat playback of the current animation. -1 val means animation will repeat forever
         // key - a custom name you set for the specific animation that will play (you can make this name up yourself)
@@ -351,12 +391,15 @@ export class Game extends Scene
         //});
     }
 
+    
+
+
     update(){
         console.log(`The x position of the player is ${this.playerDino.x}`);
 
         // dino moving to the left
         if (this.cursors.left.isDown) {
-            // dino is running right
+            // dino is running left
             if (this.cursors.shift.isDown) {
                 this.playerDino.setVelocityX(-300).setFlipX(true);
                 // the code line below allows for proper animations to play when dino is moving to the left AND touching a floor
@@ -373,7 +416,7 @@ export class Game extends Scene
             // dino is running right
             if (this.cursors.shift.isDown) {
                 this.playerDino.setVelocityX(300).setFlipX(false);
-                // the code line below allows for proper animations to play when dino is moving to the right  AND touching a floor
+                // the code line below allows for proper animations to play when dino is moving to the right AND touching a floor
                 this.playerDino.body.onFloor() && this.playerDino.play('right', true);
             }
             else{
@@ -394,5 +437,29 @@ export class Game extends Scene
             this.playerDino.setVelocityY(-490);
             this.playerDino.play('jump',true);
         }
+        
+        // update the enemy robot tyranos position (constantly)
+        this.enemies.children.iterate(function (enemy) {
+            // initially each robo tyrano enemy will move in the right direction
+            let numberOfSteps = 5; // could be set to 10,20,etc. to make the dinosaur move faster
+
+            // x position will get updated in the correct direction each time
+            enemy.x += numberOfSteps * enemy.direction;
+            
+            // when the robo reaches the right boundary then reverse its direction to the left
+            if(enemy.x >= 1400){
+                enemy.direction = -1;
+                enemy.setFlipX(true);
+                enemy.play('roboleft');
+            }
+            // when robo reaches the left boundary then reverse its direction to the right
+            else if (enemy.x <= 1000) {
+                enemy.direction = 1;
+                enemy.setFlipX(false);
+                enemy.play('roboright');
+                
+            }
+            // Example movement logic });
+        });
     }
 }
