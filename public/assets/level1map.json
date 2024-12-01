@@ -203,8 +203,8 @@
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":1583.25027109087,
-                 "y":469.0253741054
+                 "x":1532.97533000682,
+                 "y":468.239828150962
                 }, 
                 {
                  "height":0,
@@ -323,7 +323,7 @@
                  "visible":true,
                  "width":0,
                  "x":1653.33333333333,
-                 "y":480
+                 "y":499.997643362137
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -338,7 +338,7 @@
          "objects":[
                 {
                  "height":66,
-                 "id":39,
+                 "id":42,
                  "name":"",
                  "properties":[
                         {
@@ -350,8 +350,70 @@
                  "type":"",
                  "visible":true,
                  "width":49,
-                 "x":1054,
-                 "y":156
+                 "x":3626.43897861796,
+                 "y":486.40918801624
+                }, 
+                {
+                 "height":66,
+                 "id":50,
+                 "name":"",
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"trex"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":49,
+                 "x":1120.67709645807,
+                 "y":445.790424191516
+                }],
+         "opacity":1,
+         "type":"objectgroup",
+         "visible":true,
+         "x":0,
+         "y":0
+        }, 
+        {
+         "draworder":"topdown",
+         "id":24,
+         "name":"RobotTriceraNPCs",
+         "objects":[
+                {
+                 "height":61.1093701034158,
+                 "id":47,
+                 "name":"",
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"tcera"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":92.4475086179879,
+                 "x":3367.3163265033,
+                 "y":479.018122551995
+                }, 
+                {
+                 "height":61.1094,
+                 "id":49,
+                 "name":"",
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"tcera"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":92.4475,
+                 "x":1251.49816673213,
+                 "y":159.547420974077
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -359,8 +421,8 @@
          "x":0,
          "y":0
         }],
- "nextlayerid":24,
- "nextobjectid":42,
+ "nextlayerid":25,
+ "nextobjectid":51,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.0",

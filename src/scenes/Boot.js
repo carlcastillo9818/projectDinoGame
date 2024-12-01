@@ -43,6 +43,8 @@ export class Boot extends Scene
         // robot t-rex npcs
         this.load.spritesheet('roboTyrano', 'assets/sprites/Trex Robot.png', {frameWidth: 512,frameHeight:480});
 
+        // robot triceratops npc
+        this.load.spritesheet('roboTricera', 'assets/sprites/Triceratops Robot.png', { frameWidth: 576, frameHeight: 320 });
 
 
         // load tileset images 
