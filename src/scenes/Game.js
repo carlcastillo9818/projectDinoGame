@@ -1,4 +1,14 @@
 /*
+12/7/24
+Worked on fine tuning the enemy npcs direction of movement and introduced a third enemy type -> pterosaur in the first level.
+Added a basic time portal sprite that appears at the end of the level.
+Cleaned up several pieces of  code including for the sky background layer to be implemented in a simpler way.
+
+FOR NEXT TIME: ask rania to resize time portal sprite img and add frames of animation for the swirl effect on the time portal sprite.
+I can test play the level to see how it plays and fine tune any portions of the level.  then I can start working on collision events between
+main character and the enemy npcs and the spike platforms.  also I can work on getting npcs to talk (george washington only or even other npcs too).  
+I can add music to the level.  
+
 12/1/24
 implemented multiple triceratops and tyrano enemy NPCs with their animations into the code and the Tiled app.
 I also included custom wall boundaries for each npc so they can walk and turns around and changes direction (just like you did for the trex yesterday).
@@ -10,7 +20,7 @@ and implemented direction code so the enemy will change direction after reaching
 and to the right.  Tested multiple robo tyranos in the level and they appeared properly but for now I will limit it to one
 robo tyrano enemy.
 
-Still have to add robot teras and triceras ENEMY npcs and the time portal object at the end of the level,
+Still have to add robot pteras and triceras ENEMY npcs and the time portal object at the end of the level,
 and three powerups scattered through the level
 (or just one powerup for this level).  
 
@@ -125,12 +135,17 @@ export class Game extends Scene
     {
         // print test statement - delete later
         console.log('Game.create');
-
-
         // create tilemap and add tileset imgs to it
         const map = this.make.tilemap({ key: 'map' });
         //  args for tilesets will be tileset's name in TILED app, and key of the image used for the tileset
-        const tileset = map.addTilesetImage('daylightbackground', 'skytiles');
+        // OLD CODE - DELETE IT LATER
+        //const tileset = map.addTilesetImage('daylightbackground', 'skytiles');
+
+        // Add the image layer from Tiled to the scene 
+        let blueskyBG = this.add.image(0, 0, 'skybg'); 
+        // Adjust the position and size of the background img layer if needed 
+        blueskyBG.setPosition(2560, 320); 
+
         const tileset2 = map.addTilesetImage('Grass', 'grasstiles');
         const tileset3 = map.addTilesetImage('America Flag', 'flagtiles');
         const tileset4 = map.addTilesetImage('house1', 'house1tiles');
@@ -154,7 +169,8 @@ export class Game extends Scene
         const tileset22 = map.addTilesetImage('UpsideDownSpike', 'spikes3');
 
         // args for create layer will be the layers name in TILED app, the tileset var name, x position, y position
-        const skylayer = map.createLayer('sky-layer', tileset, 0, 0);
+        //const skylayer = map.createLayer('sky-layer', tileset, 0, 0); OLD CODE DELETE LATER
+
         const grasslayer = map.createLayer('grass-layer', tileset2, 0, 0);
         //htpf means house,tree,power pole, flag
         const htpflayer = map.createLayer('housetreepoleflag-layer',[tileset3,tileset4,tileset5,tileset6,tileset13,tileset16,tileset17],0,0);
@@ -228,14 +244,14 @@ export class Game extends Scene
         this.anims.create({
             key: 'robotrexright',
             frames: this.anims.generateFrameNumbers('roboTyrano', { start: 0, end: 1 }),
-            frameRate: 7,
+            frameRate: 5,
             repeat: -1
         });
 
         this.anims.create({
             key: 'robotrexleft',
             frames: this.anims.generateFrameNumbers('roboTyrano', { start: 0, end: 1 }),
-            frameRate: 7,
+            frameRate: 5,
             repeat: -1
         });
 
@@ -259,6 +275,7 @@ export class Game extends Scene
         // for each enemy in the array, spawn them in using the coordinates of each spawn point marker in the Tiled app
         // , then set properties such as collision, scale, and animation play.
         //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
+        // tyrano robot npc loop code
         enemyObjects.forEach(enemyObj => {
             const enemy = this.enemies.create(enemyObj.x, enemyObj.y, 'roboTyrano'); 
             enemy.setCollideWorldBounds(true);
@@ -277,14 +294,14 @@ export class Game extends Scene
         this.anims.create({
             key: 'robotriceraright',
             frames: this.anims.generateFrameNumbers('roboTricera', { start: 0, end: 1 }),
-            frameRate: 7,
+            frameRate: 5,
             repeat: -1
         });
 
         this.anims.create({
             key: 'robotriceraleft',
             frames: this.anims.generateFrameNumbers('roboTricera', { start: 0, end: 1 }),
-            frameRate: 7,
+            frameRate: 5,
             repeat: -1
         });
 
@@ -296,6 +313,7 @@ export class Game extends Scene
         });
 
     
+        // triceratops robot npc loop code
         enemyObjects2.forEach(enemyObj => {
             const enemy = this.enemies2.create(enemyObj.x, enemyObj.y, 'roboTricera');
             enemy.setCollideWorldBounds(true);
@@ -309,17 +327,66 @@ export class Game extends Scene
         });
 
 
+        // robot dino pterasaur animations
+        // please note: the key should NOT be the same as the key for the main character animations, otherwise they will overlap and cause issues
+        this.anims.create({
+            key: 'robotpterasright',
+            frames: this.anims.generateFrameNumbers('roboPteras', { start: 0, end: 1 }),
+            frameRate: 5,
+            repeat: -1
+        });
+
+        this.anims.create({
+            key: 'robotpterasleft',
+            frames: this.anims.generateFrameNumbers('roboPteras', { start: 0, end: 1 }),
+            frameRate: 5,
+            repeat: -1
+        });
+
+        // this object layer handles all the ROBOT TRICERATOPS sprites instead.
+        const objectLayer5 = map.getObjectLayer('RobotPterasNPCs');
+        const enemyObjects3 = objectLayer5.objects.filter(obj => obj.properties.some(prop => prop.name === 'spritename' && prop.value === 'pteras'));
+        this.enemies3 = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite
+        });
 
 
+        // triceratops robot npc loop code
+        enemyObjects3.forEach(enemyObj => {
+            const enemy = this.enemies3.create(enemyObj.x, enemyObj.y, 'roboPteras');
+            enemy.setCollideWorldBounds(true);
+            enemy.setScale(0.28, 0.28);
+            //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
+            enemy.tiledID = enemyObj.id
+            enemy.direction = -1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
+            /**
+            This property determines whether the body is affected by world gravity. Setting it to false means the body will ignore gravity.
+             */
+            enemy.body.allowGravity = false;
+            enemy.play('robotpterasright');
+        });
 
-        // background color set by cameras main
-        //this.cameras.main.setBackgroundColor(0x00ff00);
 
-        // test to see if LEVEL 1 background appears, but disable this afterwards
-        //this.bg = this.add.image(2559,320, 'lvl1bg');
+        // this object layer handles time sprite object layer
+        const objectLayer6 = map.getObjectLayer('timePortal');
+        const timePortalObjs = objectLayer6.objects.filter(obj => obj.properties.some(prop => prop.name === 'spritename' && prop.value === 'portal'));
+        this.timePortals = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite
+        });
+
+        // create time portal obj array (although there will only be one time portal in this level)
+        // adjust parameters such as collision and scale for the time portal until its just right 
+        timePortalObjs.forEach(timePortalObj => {
+            const portal = this.timePortals.create(timePortalObj.x, timePortalObj.y, 'timePortal');
+            portal.setCollideWorldBounds(true);
+            portal.setScale(0.35,0.35);
+            this.physics.add.collider(portal, grasslayer);
+
+            //enemy.play('robotpterasright');
+        });
+
 
         //Creates a new Arcade Sprite object with a Static body.
-
         /**
          * In Arcade Physics there are two types of physics bodies:
          * Dynamic and Static. A dynamic body is one that can move 
@@ -327,13 +394,12 @@ export class Game extends Scene
          * bounce and collide with other objects and that collision 
          * is influenced by the mass of the body and other elements.
          */
-
         // (used for testing physics) platform = this.physics.add.staticSprite(500,620,'rainbowvoid');
 
         //the creation of a Physics Sprite and the creation of some animations that it can use.
         /* The sprite was created via the Physics Game Object Factory (this.physics.add) 
         which means it has a Dynamic Physics body by default. */
-        this.playerDino = this.physics.add.sprite(3400, 100, 'dino1');
+        this.playerDino = this.physics.add.sprite(4700, 100, 'dino1');
 
         //Set World Bounds: Define the boundaries of the game world (using the tilemap's width and height).
         this.physics.world.setBounds(0, 0, map.widthInPixels,map.heightInPixels);
@@ -546,13 +612,13 @@ export class Game extends Scene
                 // when the robo reaches the right boundary then reverse its direction to the left
                 if (enemy.x >= 1400) {
                     enemy.direction = -1;
-                    enemy.setFlipX(true);
+                    enemy.setFlipX(false);
                     enemy.play('robotriceraleft');
                 }
                 // when robo reaches the left boundary then reverse its direction to the right
                 else if (enemy.x <= 1000) {
                     enemy.direction = 1;
-                    enemy.setFlipX(false);
+                    enemy.setFlipX(true);
                     enemy.play('robotriceraright');
 
                 }
@@ -570,6 +636,49 @@ export class Game extends Scene
                     enemy.direction = 1;
                     enemy.setFlipX(true);
                     enemy.play('robotriceraright');
+                }
+            }
+            // Example movement logic });
+        });
+
+
+
+        // update the enemy robot pterosaur position (constantly)
+        this.enemies3.children.iterate(function (enemy) {
+            // initially each robo tricera enemy will move in the right direction
+            let numberOfSteps = 3; // could be set to 10,20,etc. to make the dinosaur move faster
+
+            // x position will get updated in the correct direction each time
+            enemy.x += numberOfSteps * enemy.direction;
+
+            if (enemy.tiledID == 54) {
+                // this block will handle the FIRST robot pterosaur that appears near the beginning of the level.
+
+                // when the robo reaches the right boundary then reverse its direction to the left
+                if (enemy.x >= 3500) {
+                    enemy.direction = -1;
+                    enemy.setFlipX(false);
+                    enemy.play('robotpterasleft');
+                }
+                // when robo reaches the left boundary then reverse its direction to the right
+                else if (enemy.x <= 3000) {
+                    enemy.direction = 1;
+                    enemy.setFlipX(true);
+                    enemy.play('robotpterasright');
+
+                }
+                // put Example movement logic here });
+            }
+            else if (enemy.tiledID == 56){
+                if (enemy.x >= 2000){
+                    enemy.direction = -1;
+                    enemy.setFlipX(false);
+                    enemy.play('robotpterasleft');
+                }
+                else if (enemy.x <= 1500){
+                    enemy.direction = 1;
+                    enemy.setFlipX(true);
+                    enemy.play('robotpterasright');
                 }
             }
             // Example movement logic });

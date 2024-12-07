@@ -44,13 +44,18 @@ export class Boot extends Scene
         this.load.spritesheet('roboTyrano', 'assets/sprites/Trex Robot.png', {frameWidth: 512,frameHeight:480});
 
         // robot triceratops npc
-        this.load.spritesheet('roboTricera', 'assets/sprites/Triceratops Robot.png', { frameWidth: 576, frameHeight: 320 });
+        this.load.spritesheet('roboTricera', 'assets/sprites/Triceratops Robot.png', { frameWidth: 864, frameHeight: 480 });
 
+        // robot terasaur npc (flying)
+        this.load.spritesheet('roboPteras', 'assets/sprites/Flying Dino Ptesaurus.png', { frameWidth: 672, frameHeight: 480 });
+
+        // TIME PORTAL that appears at the end of the level (it will have multiple frames of animation for the swirl effect)
+        this.load.spritesheet('timePortal','assets/sprites/time machine 1.png', {frameWidth:640, frameHeight:480});
 
         // load tileset images 
 
         // BACKGROUNDS layer -> dino can jump or walk through these
-        this.load.image('skytiles', 'assets/backgrounds/daylightbackground.png');
+        this.load.image('skybg', 'assets/backgrounds/daylightbackground.png');
         this.load.image('grasstiles', 'assets/backgrounds/Grass.png');
         this.load.image('flagtiles', 'assets/backgrounds/America Flag.png');
         this.load.image('house1tiles', 'assets/backgrounds/house1.png');
