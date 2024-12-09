@@ -1,13 +1,25 @@
 /*
+12/9/24
+Worked on optimizing jump controls for the player characeter, specifically controlling how high the player jumps
+when the player puts more pressure on the space bar jump key.  Less pressure results in a smaller jump, this makes it
+feel more like a traditional platformer game. Implemented new spikes to the level as well and adjusted size of enemies. 
+
+FOR NEXT TIME: ask rania to resize time portal sprite img and add frames of animation for the swirl effect 
+on the time portal sprite.
+
+Keep test playing the level to see how it plays and fine tune any portions of the level. 
+Work on collision events between main character and the enemy npcs and the spike platforms. 
+Work on getting npcs to talk (george washington only or even other npcs too).  
+Add music to the level.  
+
+
 12/7/24
-Worked on fine tuning the enemy npcs direction of movement and introduced a third enemy type -> pterosaur in the first level.
+Worked on fine tuning the enemy npcs direction of movement and introduced a third enemy type -> pterosaur in the 
+first level.
 Added a basic time portal sprite that appears at the end of the level.
 Cleaned up several pieces of  code including for the sky background layer to be implemented in a simpler way.
 
-FOR NEXT TIME: ask rania to resize time portal sprite img and add frames of animation for the swirl effect on the time portal sprite.
-I can test play the level to see how it plays and fine tune any portions of the level.  then I can start working on collision events between
-main character and the enemy npcs and the spike platforms.  also I can work on getting npcs to talk (george washington only or even other npcs too).  
-I can add music to the level.  
+
 
 12/1/24
 implemented multiple triceratops and tyrano enemy NPCs with their animations into the code and the Tiled app.
@@ -279,7 +291,7 @@ export class Game extends Scene
         enemyObjects.forEach(enemyObj => {
             const enemy = this.enemies.create(enemyObj.x, enemyObj.y, 'roboTyrano'); 
             enemy.setCollideWorldBounds(true);
-            enemy.setScale(0.28, 0.28);
+            enemy.setScale(0.26, 0.26);
             enemy.tiledID = enemyObj.id
             this.physics.add.collider(enemy, grasslayer);
             this.physics.add.collider(enemy, platformslayer);
@@ -317,7 +329,7 @@ export class Game extends Scene
         enemyObjects2.forEach(enemyObj => {
             const enemy = this.enemies2.create(enemyObj.x, enemyObj.y, 'roboTricera');
             enemy.setCollideWorldBounds(true);
-            enemy.setScale(0.25, 0.25);
+            enemy.setScale(0.21, 0.21);
             //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
             enemy.tiledID = enemyObj.id
             this.physics.add.collider(enemy, grasslayer);
@@ -355,7 +367,7 @@ export class Game extends Scene
         enemyObjects3.forEach(enemyObj => {
             const enemy = this.enemies3.create(enemyObj.x, enemyObj.y, 'roboPteras');
             enemy.setCollideWorldBounds(true);
-            enemy.setScale(0.28, 0.28);
+            enemy.setScale(0.25, 0.25);
             //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
             enemy.tiledID = enemyObj.id
             enemy.direction = -1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
@@ -399,7 +411,10 @@ export class Game extends Scene
         //the creation of a Physics Sprite and the creation of some animations that it can use.
         /* The sprite was created via the Physics Game Object Factory (this.physics.add) 
         which means it has a Dynamic Physics body by default. */
-        this.playerDino = this.physics.add.sprite(4700, 100, 'dino1');
+        // 130 (x pos) puts you at beginning of level
+        // 4100 (x pos) puts you at end of level
+        // 2000 (x pos) right before the first set of spikes
+        this.playerDino = this.physics.add.sprite(130, 515, 'dino1');
 
         //Set World Bounds: Define the boundaries of the game world (using the tilemap's width and height).
         this.physics.world.setBounds(0, 0, map.widthInPixels,map.heightInPixels);
@@ -418,7 +433,7 @@ export class Game extends Scene
         console.log(`The x position of the player is ${this.playerDino.x}`);
 
         // setSize - Sets the internal size of this Game Object, as used for frame or physics body creation. (not the sprite image size)
-        this.playerDino.setSize(150, 145); // original was 263,420 (width and height)
+        this.playerDino.setSize(150, 150); // original was 263,420 (width and height)
 
         /* setBounce - Bounce is the amount of restitution, or elasticity, the body has when it collides with another object.
     A value of 1 means that it will retain its full velocity after the rebound. A value of 0 means it will not rebound at all. */
@@ -486,6 +501,13 @@ export class Game extends Scene
          */
         this.cursors = this.input.keyboard.createCursorKeys();
 
+        //Detect spacebar press and release. Handle events with two custom methods.
+        this.input.keyboard.on('keydown-SPACE', this.handleSpaceDown, this); 
+        this.input.keyboard.on('keyup-SPACE', this.handleSpaceUp, this);
+
+        this.spaceDownTime = 0; // To track spacebar press duration 
+        this.isJumping = false; // To check if the player is currently jumping
+        this.maxJumpDuration = 500; // Maximum jump duration in milliseconds
 
         // on screen text (TEMPLATE CODE, DELETE LATER)
         this.add.text(512, 50, 'project dino work in progress\nmade by Cranatis', {
@@ -493,8 +515,6 @@ export class Game extends Scene
             stroke: '#000000', strokeThickness: 8,
             align: 'center'
         }).setOrigin(0.5);
-
-
 
         // clicking event causes game scene to go to game over scene  (TEMPLATE CODE, DELETE LATER)
         //this.input.once('pointerdown', () => {
@@ -504,11 +524,45 @@ export class Game extends Scene
         //});
     }
 
-    
 
+    // these two custom functions handle the player jump event
+    // when the player presses down on the spacebar, records the start time and sets the jump state to be active
+    handleSpaceDown() {
+        if (this.playerDino.body.onFloor()) {
+            this.spaceDownTime = this.time.now; // Record the time the spacebar is pressed 
+            this.isJumping = true; // Player has started jumping
+            this.playerDino.setVelocityY(-130); // Initial jump force 
+            this.playerDino.play('jump', true); // play jump animation
+        }
+    } 
+    
+    // when the player is done jumping and lets go of the spacebar bring them back down
+    handleSpaceUp() { 
+            this.isJumping = false; // Reset the jumping state 
+    }
 
     update(){
         console.log(`The x position of the player is ${this.playerDino.x}`);
+        
+        /**
+         * Continuously calculates the holdDuration while the spacebar is held down and 
+         * adjusts the additionalForce accordingly. 
+         * The Phaser.Math.Clamp function ensures the force doesn't exceed a certain maximum.
+         * 
+         */
+        if (this.isJumping) {
+            const holdDuration = this.time.now - this.spaceDownTime; 
+            const additionalForce = Phaser.Math.Clamp(holdDuration * 2, 0, 134); // Adjust multiplier and max force as needed 
+            
+            // make sure the jump force doesnt keep increasing forever
+            if (holdDuration < this.maxJumpDuration){
+                this.playerDino.setVelocityY(-130 - additionalForce); // Apply additional force 
+            }else{
+                this.isJumping = false; // stop applying extra jump force after reaching the max duration, 
+                //the character wont jump anymore
+            }
+
+        }
 
         // dino moving to the left
         if (this.cursors.left.isDown) {
@@ -544,13 +598,7 @@ export class Game extends Scene
             this.playerDino.body.onFloor() && this.playerDino.play('idle', true);
         }
 
-        // dino is jumping
-        // check that the sprites body is on the floor otherwise you can hit jump while already in the air
-        if ((this.cursors.space.isDown && this.playerDino.body.onFloor())) {
-            this.playerDino.setVelocityY(-510);
-            this.playerDino.play('jump',true);
-        }
-        
+
         // update the enemy robot tyranos position (constantly)
         this.enemies.children.iterate(function (enemy) {
             // initially each robo tyrano enemy will move in the right direction
