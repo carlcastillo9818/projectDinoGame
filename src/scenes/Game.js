@@ -1,6 +1,18 @@
 /*
+12/14/24
+Adjusted jump and movement for player character, changed size of triceratops enemies (will do the same for robo t rex
+and robo pterosaur).  Changed some of the platforms.  
+
+FOR NEXT TIME: ask rania to resize time portal sprite img and add frames of animation for the swirl effect 
+on the time portal sprite.
+
+Keep test playing the level to see how it plays and fine tune any portions of the level. 
+Work on collision events between main character and the enemy npcs and the spike platforms. 
+Work on getting npcs to talk (george washington only or even other npcs too).  
+Add music to the level.  
+
 12/9/24
-Worked on optimizing jump controls for the player characeter, specifically controlling how high the player jumps
+Worked on optimizing jump controls for the player character, specifically controlling how high the player jumps
 when the player puts more pressure on the space bar jump key.  Less pressure results in a smaller jump, this makes it
 feel more like a traditional platformer game. Implemented new spikes to the level as well and adjusted size of enemies. 
 
@@ -329,7 +341,10 @@ export class Game extends Scene
         enemyObjects2.forEach(enemyObj => {
             const enemy = this.enemies2.create(enemyObj.x, enemyObj.y, 'roboTricera');
             enemy.setCollideWorldBounds(true);
-            enemy.setScale(0.21, 0.21);
+            // custom scale (for the image)
+            enemy.setScale(0.19,0.19);
+            // custom physics size (the internal size or the pink box you see in the debug mode)
+            enemy.setSize(220,220);
             //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
             enemy.tiledID = enemyObj.id
             this.physics.add.collider(enemy, grasslayer);
@@ -433,7 +448,7 @@ export class Game extends Scene
         console.log(`The x position of the player is ${this.playerDino.x}`);
 
         // setSize - Sets the internal size of this Game Object, as used for frame or physics body creation. (not the sprite image size)
-        this.playerDino.setSize(150, 150); // original was 263,420 (width and height)
+        this.playerDino.setSize(150, 220); // original was 263,420 (width and height)
 
         /* setBounce - Bounce is the amount of restitution, or elasticity, the body has when it collides with another object.
     A value of 1 means that it will retain its full velocity after the rebound. A value of 0 means it will not rebound at all. */
@@ -441,7 +456,7 @@ export class Game extends Scene
 
         //setScale - Sets the scale of this Game Object (Vertical and horizontal) 
         // -- this is like changing the actual sprite size!
-        this.playerDino.setScale(0.28, 0.28);
+        this.playerDino.setScale(0.26, 0.26);
 
         /* setPushable Sets if this Body can be pushed by another Body.
         A body that cannot be pushed will reflect back all of the velocity it is given to the colliding body. 
@@ -686,21 +701,20 @@ export class Game extends Scene
                     enemy.play('robotriceraright');
                 }
             }
-            // Example movement logic });
         });
 
 
 
         // update the enemy robot pterosaur position (constantly)
         this.enemies3.children.iterate(function (enemy) {
-            // initially each robo tricera enemy will move in the right direction
+            // initially each robo pterosaur enemy will move in the right direction
             let numberOfSteps = 3; // could be set to 10,20,etc. to make the dinosaur move faster
 
             // x position will get updated in the correct direction each time
             enemy.x += numberOfSteps * enemy.direction;
 
             if (enemy.tiledID == 54) {
-                // this block will handle the FIRST robot pterosaur that appears near the beginning of the level.
+                // this block will handle the SECOND robot pterosaur that appears near the beginning of the level.
 
                 // when the robo reaches the right boundary then reverse its direction to the left
                 if (enemy.x >= 3500) {
@@ -715,15 +729,15 @@ export class Game extends Scene
                     enemy.play('robotpterasright');
 
                 }
-                // put Example movement logic here });
             }
+            // this block handles the first pterosaur near the beginning of the level
             else if (enemy.tiledID == 56){
                 if (enemy.x >= 2000){
                     enemy.direction = -1;
                     enemy.setFlipX(false);
                     enemy.play('robotpterasleft');
                 }
-                else if (enemy.x <= 1500){
+                else if (enemy.x <= 1300){
                     enemy.direction = 1;
                     enemy.setFlipX(true);
                     enemy.play('robotpterasright');
