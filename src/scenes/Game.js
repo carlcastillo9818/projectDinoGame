@@ -1,15 +1,28 @@
 /*
+12/16/24
+Started working on collisionCallBack event handler function for the player character vs the robot t-rex.  Player falls down the screen
+if they touch the robo enemy. Must play around with death animation, physics, and also implement other types of collision (such as if the player
+jumps on the robots head instead of touching its side).  After this is finished, I will test it and then repeat this whole collision process
+for the other enemies on the map too.
+
+
+FOR NEXT TIME: ask rania to resize time portal sprite, the human npcs, the horse npcs, all the robot enemies, 
+the spike objects in the spike layer, the platforms in the platform layer, the houses, trees, pole, and flags layers.
+
+ask rania to draw new sprite frames to simulate a swirl effect 
+on the time portal sprite. ask rania to draw attack animation sprites for the main character.
+for later, ask rania to draw attack animations for the robot enemies.
+
+
 12/14/24
 Adjusted jump and movement for player character, changed size of triceratops enemies (will do the same for robo t rex
 and robo pterosaur).  Changed some of the platforms.  
 
-FOR NEXT TIME: ask rania to resize time portal sprite img and add frames of animation for the swirl effect 
-on the time portal sprite.
 
 Keep test playing the level to see how it plays and fine tune any portions of the level. 
 Work on collision events between main character and the enemy npcs and the spike platforms. 
 Work on getting npcs to talk (george washington only or even other npcs too).  
-Add music to the level.  
+Add music and sound effects to the level.  
 
 12/9/24
 Worked on optimizing jump controls for the player character, specifically controlling how high the player jumps
@@ -205,6 +218,7 @@ export class Game extends Scene
         grasslayer.setCollisionByProperty({ collides: true });
         platformslayer.setCollisionByProperty({collides:true});
         spikeslayer.setCollisionByProperty({ collides: true });
+        htpflayer.setCollisionByProperty({ collides: true });
 
 
         // Create sprites from objects in the object layer (all human based characters)
@@ -262,6 +276,80 @@ export class Game extends Scene
         });
 
 
+        //the creation of a Physics Sprite and the creation of some animations that it can use.
+        /* The sprite was created via the Physics Game Object Factory (this.physics.add) 
+        which means it has a Dynamic Physics body by default. */
+        // 130 (x pos) puts you at beginning of level
+        // 4100 (x pos) puts you at end of level
+        // 2000 (x pos) right before the first set of spikes
+        this.playerDino = this.physics.add.sprite(130, 515, 'dino1');
+        //Set World Bounds: Define the boundaries of the game world (using the tilemap's width and height).
+        this.physics.world.setBounds(0, 0, map.widthInPixels,map.heightInPixels);
+        //set the bounds of the main camera to the size of the tilemap's  width and height.
+        this.cameras.main.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
+        // make camera follow player
+        this.cameras.main.startFollow(this.playerDino);
+
+        console.log(`The height of the player (internal height) ${this.playerDino.displayHeight}`);
+        console.log(`The width of the player  (internal width) ${this.playerDino.displayWidth}`);
+        console.log(`The x position of the player is ${this.playerDino.x}`);
+
+        // setSize - Sets the internal size of this Game Object, as used for frame or physics body creation. (not the sprite image size)
+        this.playerDino.setSize(150, 220); // original was 263,420 (width and height)
+        //setScale - Sets the scale of this Game Object (Vertical and horizontal) 
+        // -- this is like changing the actual sprite size!
+        this.playerDino.setScale(0.26, 0.26);
+
+        /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions.
+        As we set the game to be 1000 x 600 then the player won't be able to run outside of this area. 
+        It will stop the player from being able to run off the edges of the screen or jump through the top.*/
+        this.playerDino.setCollideWorldBounds(true);
+ 
+        // add collision between the player and the specific layers that were defined above
+        this.physics.add.collider(this.playerDino, grasslayer);
+        this.physics.add.collider(this.playerDino, platformslayer);
+        this.physics.add.collider(this.playerDino, spikeslayer);
+        this.physics.add.collider(this.playerDino, htpflayer);
+
+        // main character animations
+        //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
+        //repeat - The number of times to repeat playback of the current animation. -1 val means animation will repeat forever
+        // key - a custom name you set for the specific animation that will play (you can make this name up yourself)
+        // frames - use the texture key (ex: dino1) and then set the sprites from the spritesheet to play in the animation
+        this.anims.create({
+            key: 'idle',
+            frames: this.anims.generateFrameNumbers('dino1', { start: 0,end:0}),
+            frameRate: 10,
+            repeat: -1
+        });
+
+        this.anims.create({
+            key: 'right',
+            frames: this.anims.generateFrameNumbers('dino1', { start: 0,end:3}),
+            frameRate: 7,
+            repeat: -1
+        });
+
+        this.anims.create({
+            key: 'left',
+            frames: this.anims.generateFrameNumbers('dino1', { start: 0,end:3}),
+            frameRate: 7,
+            repeat: -1
+        });
+
+        this.anims.create({
+            key: 'jump',
+            frames: this.anims.generateFrameNumbers('dino1',{start:4,end:7}),
+            frameRate: 7,
+            repeat: -1
+        });
+
+        this.anims.create({
+            key: 'die',
+            frames: this.anims.generateFrameNumbers('dinoDie', { start: 0,end:1}),
+            frameRate: 7,
+            repeat: -1
+        });
 
         // robot dino tyrano animations
         // please note: the key should NOT be the same as the key for the main character animations, otherwise they will overlap and cause issues
@@ -292,26 +380,58 @@ export class Game extends Scene
         // this enemyobjects var holds an array of all objects in the object layer
         const enemyObjects = objectLayer3.objects.filter(obj => obj.properties.some(prop => prop.name === 'spritename' && prop.value === 'trex'));
         // enemies is a group of physics sprites
-        this.enemies = this.physics.add.group({ 
-            classType: Phaser.Physics.Arcade.Sprite 
-        }); 
-        
+        this.enemies = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite
+        });
+
         // for each enemy in the array, spawn them in using the coordinates of each spawn point marker in the Tiled app
         // , then set properties such as collision, scale, and animation play.
         //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
         // tyrano robot npc loop code
         enemyObjects.forEach(enemyObj => {
-            const enemy = this.enemies.create(enemyObj.x, enemyObj.y, 'roboTyrano'); 
+            const enemy = this.enemies.create(enemyObj.x, enemyObj.y, 'roboTyrano');
             enemy.setCollideWorldBounds(true);
-            enemy.setScale(0.26, 0.26);
+            enemy.setScale(0.24, 0.24);
             enemy.tiledID = enemyObj.id
             this.physics.add.collider(enemy, grasslayer);
             this.physics.add.collider(enemy, platformslayer);
+            // Make the enemy body immovable (I implemented this because prior to this, the player was accidentally pushing the enemy when they collided!)
+            enemy.body.immovable = true
             enemy.direction = 1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
             enemy.play('robotrexright');
         });
 
+        // Add a collider between playerDino and enemies group 
+        this.physics.add.collider(this.playerDino, this.enemies, collisionCallback, null, this);
 
+        // Collision callback function (this will handle the event in which player collides with the enemy t-rex robot)
+        function collisionCallback(playerDino, enemy) {
+            console.log('Player collided with T-REX ROBOT!'); // Add collision handling logic here
+            // player should die if they're in their small green form
+            
+            // if they're in their bigger blue form then revert them back to green form
+
+            // when player char dies, they should fall through the bottom of the screen similar to classic mario
+            // Disable collision on every side of the players collision box within the world bounds 
+            playerDino.setCollideWorldBounds(false);
+            playerDino.body.checkCollision.up = false; 
+            playerDino.body.checkCollision.down = false; 
+            playerDino.body.checkCollision.left = false; 
+            playerDino.body.checkCollision.right = false; 
+            // play custom death fall animation for the player char
+            this.playerDino.play('die', true)
+            // make player rise up a little bit then drop during their death animation
+            this.playerDino.y += -100 // change this to velocity or acceleration if needed.....
+
+            // player shouldnt be able to move the character back up if they die,  keyboard will not work during this time until game restarts
+
+            // then make the scene restart. the time delay will allow for any animations to be shown before the game level resets.
+            // 1000 represents 1000 miliseconds of time
+            this.time.delayedCall(1000, () => { this.scene.restart(); }, [], this);
+
+            // Set gravity to make the player fall faster (this one is optional)
+            //playerDino.body.setGravityY(300);
+        };
 
         // robot dino tyrano animations
         // please note: the key should NOT be the same as the key for the main character animations, otherwise they will overlap and cause issues
@@ -336,15 +456,15 @@ export class Game extends Scene
             classType: Phaser.Physics.Arcade.Sprite
         });
 
-    
+
         // triceratops robot npc loop code
         enemyObjects2.forEach(enemyObj => {
             const enemy = this.enemies2.create(enemyObj.x, enemyObj.y, 'roboTricera');
             enemy.setCollideWorldBounds(true);
             // custom scale (for the image)
-            enemy.setScale(0.19,0.19);
+            enemy.setScale(0.19, 0.19);
             // custom physics size (the internal size or the pink box you see in the debug mode)
-            enemy.setSize(220,220);
+            enemy.setSize(220, 220);
             //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
             enemy.tiledID = enemyObj.id
             this.physics.add.collider(enemy, grasslayer);
@@ -382,7 +502,7 @@ export class Game extends Scene
         enemyObjects3.forEach(enemyObj => {
             const enemy = this.enemies3.create(enemyObj.x, enemyObj.y, 'roboPteras');
             enemy.setCollideWorldBounds(true);
-            enemy.setScale(0.25, 0.25);
+            enemy.setScale(0.24, 0.24);
             //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
             enemy.tiledID = enemyObj.id
             enemy.direction = -1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
@@ -406,107 +526,10 @@ export class Game extends Scene
         timePortalObjs.forEach(timePortalObj => {
             const portal = this.timePortals.create(timePortalObj.x, timePortalObj.y, 'timePortal');
             portal.setCollideWorldBounds(true);
-            portal.setScale(0.35,0.35);
+            portal.setScale(0.35, 0.35);
             this.physics.add.collider(portal, grasslayer);
 
             //enemy.play('robotpterasright');
-        });
-
-
-        //Creates a new Arcade Sprite object with a Static body.
-        /**
-         * In Arcade Physics there are two types of physics bodies:
-         * Dynamic and Static. A dynamic body is one that can move 
-         * around via forces such as velocity or acceleration. It can
-         * bounce and collide with other objects and that collision 
-         * is influenced by the mass of the body and other elements.
-         */
-        // (used for testing physics) platform = this.physics.add.staticSprite(500,620,'rainbowvoid');
-
-        //the creation of a Physics Sprite and the creation of some animations that it can use.
-        /* The sprite was created via the Physics Game Object Factory (this.physics.add) 
-        which means it has a Dynamic Physics body by default. */
-        // 130 (x pos) puts you at beginning of level
-        // 4100 (x pos) puts you at end of level
-        // 2000 (x pos) right before the first set of spikes
-        this.playerDino = this.physics.add.sprite(130, 515, 'dino1');
-
-        //Set World Bounds: Define the boundaries of the game world (using the tilemap's width and height).
-        this.physics.world.setBounds(0, 0, map.widthInPixels,map.heightInPixels);
-
-        //set the bounds of the main camera to the size of the tilemap's  width and height.
-        this.cameras.main.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
-        
-        // make camera follow player
-        this.cameras.main.startFollow(this.playerDino);
-
-        // zooming in on the player (optional)
-        //this.cameras.main.setZoom(2);
-
-        console.log(`The height of the player (internal height) ${this.playerDino.displayHeight}`);
-        console.log(`The width of the player  (internal width) ${this.playerDino.displayWidth}`);
-        console.log(`The x position of the player is ${this.playerDino.x}`);
-
-        // setSize - Sets the internal size of this Game Object, as used for frame or physics body creation. (not the sprite image size)
-        this.playerDino.setSize(150, 220); // original was 263,420 (width and height)
-
-        /* setBounce - Bounce is the amount of restitution, or elasticity, the body has when it collides with another object.
-    A value of 1 means that it will retain its full velocity after the rebound. A value of 0 means it will not rebound at all. */
-        //playerPaddle.setBounce(0.8);
-
-        //setScale - Sets the scale of this Game Object (Vertical and horizontal) 
-        // -- this is like changing the actual sprite size!
-        this.playerDino.setScale(0.26, 0.26);
-
-        /* setPushable Sets if this Body can be pushed by another Body.
-        A body that cannot be pushed will reflect back all of the velocity it is given to the colliding body. 
-        If that body is also not pushable, then the separation will be split between them evenly.
-        If you want your body to never move or seperate at all, see the setImmovable method. */
-        //this.playerDino.setPushable(false);
-
-        /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions.
-        As we set the game to be 1000 x 600 then the player won't be able to run outside of this area. 
-        It will stop the player from being able to run off the edges of the screen or jump through the top.*/
-        this.playerDino.setCollideWorldBounds(true);
- 
-        //  old but use in case -> this.player = new Player(this, 25, 400).collideWith(this.platform);
-
-        // add collision between the player and the specific layers that were defined above
-        this.physics.add.collider(this.playerDino, grasslayer);
-        this.physics.add.collider(this.playerDino, platformslayer);
-        this.physics.add.collider(this.playerDino, spikeslayer);
-
-        // main character animations
-        //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
-        //repeat - The number of times to repeat playback of the current animation. -1 val means animation will repeat forever
-        // key - a custom name you set for the specific animation that will play (you can make this name up yourself)
-        // frames - use the texture key (ex: dino1) and then set the sprites from the spritesheet to play in the animation
-        this.anims.create({
-            key: 'idle',
-            frames: this.anims.generateFrameNumbers('dino1', { start: 0,end:0}),
-            frameRate: 10,
-            repeat: -1
-        });
-
-        this.anims.create({
-            key: 'right',
-            frames: this.anims.generateFrameNumbers('dino1', { start: 0,end:3}),
-            frameRate: 7,
-            repeat: -1
-        });
-
-        this.anims.create({
-            key: 'left',
-            frames: this.anims.generateFrameNumbers('dino1', { start: 0,end:3}),
-            frameRate: 7,
-            repeat: -1
-        });
-
-        this.anims.create({
-            key: 'jump',
-            frames: this.anims.generateFrameNumbers('dino1',{start:4,end:7}),
-            frameRate: 7,
-            repeat: -1
         });
 
         /**
@@ -531,12 +554,7 @@ export class Game extends Scene
             align: 'center'
         }).setOrigin(0.5);
 
-        // clicking event causes game scene to go to game over scene  (TEMPLATE CODE, DELETE LATER)
-        //this.input.once('pointerdown', () => {
 
-        //   this.scene.start('GameOver');
-
-        //});
     }
 
 
