@@ -1,17 +1,28 @@
 /*
+12/21/24 back from a busy week at my normal jobs....
+Worked further on the collisionCallBack event handler, improving on the player and robo dino code when they collide with each other.
+Consider whether playerDino.body.enable should be in the code or removed...
+
 12/16/24
 Started working on collisionCallBack event handler function for the player character vs the robot t-rex.  Player falls down the screen
-if they touch the robo enemy. Must play around with death animation, physics, and also implement other types of collision (such as if the player
-jumps on the robots head instead of touching its side).  After this is finished, I will test it and then repeat this whole collision process
-for the other enemies on the map too.
+if they touch the robo enemy. Must play around with death animation, physics, and also implement code to handle if the player
+jumps on the robots head or their side then what should happen?).  After this is finished, I will test it and then repeat this 
+whole collision process for the other enemies on the map too.
 
 
-FOR NEXT TIME: ask rania to resize time portal sprite, the human npcs, the horse npcs, all the robot enemies, 
-the spike objects in the spike layer, the platforms in the platform layer, the houses, trees, pole, and flags layers.
-
-ask rania to draw new sprite frames to simulate a swirl effect 
-on the time portal sprite. ask rania to draw attack animation sprites for the main character.
-for later, ask rania to draw attack animations for the robot enemies.
+Ask rania to do the following tasks:
+resize time portal sprite,
+resize the human npcs, 
+resize the horse npcs, 
+resize all the robot enemy sprites, 
+resize the spike sprites in the spike layer, 
+resize the platforms sprites in the platform layer, 
+resize the houses, trees, pole, and flags sprite layers.
+draw new sprite frames to simulate a swirl effect on the time portal sprite, 
+draw attack animations for the robot enemies,
+draw death animation for the robot enemies.
+draw attack animation sprites for the main char,
+draw death animation for the main char.
 
 
 12/14/24
@@ -407,30 +418,51 @@ export class Game extends Scene
         // Collision callback function (this will handle the event in which player collides with the enemy t-rex robot)
         function collisionCallback(playerDino, enemy) {
             console.log('Player collided with T-REX ROBOT!'); // Add collision handling logic here
-            // player should die if they're in their small green form
-            
-            // if they're in their bigger blue form then revert them back to green form
-
+            // if player is in their small green form then player should die and level should restart
             // when player char dies, they should fall through the bottom of the screen similar to classic mario
+
+            // set whole enemy to be immovable
+            enemy.setImmovable(true);
+
+            // make player rise up a little bit  then drop by using velocity during their death animation
+            playerDino.setVelocityY(-400);
+            playerDino.setVelocityX(0);
+            
+            // player shouldnt be able to move the character back up if they die, keyboard will not work during this time until game restarts
+            this.input.keyboard.enabled = false;
+
+
+            // play custom death fall animation for the player char 
+            playerDino.play('die', true);
+
             // Disable collision on every side of the players collision box within the world bounds 
             playerDino.setCollideWorldBounds(false);
-            playerDino.body.checkCollision.up = false; 
-            playerDino.body.checkCollision.down = false; 
-            playerDino.body.checkCollision.left = false; 
-            playerDino.body.checkCollision.right = false; 
-            // play custom death fall animation for the player char
-            this.playerDino.play('die', true)
-            // make player rise up a little bit then drop during their death animation
-            this.playerDino.y += -100 // change this to velocity or acceleration if needed.....
+            playerDino.body.checkCollision.up = false;
+            playerDino.body.checkCollision.down = false;
+            playerDino.body.checkCollision.left = false;
+            playerDino.body.checkCollision.right = false;
 
-            // player shouldnt be able to move the character back up if they die,  keyboard will not work during this time until game restarts
+            // prevent bouncing of the player sprite by disabling its physics body  (maybe remove this? or keep it? 12/21)
+            playerDino.body.enable = false;
 
-            // then make the scene restart. the time delay will allow for any animations to be shown before the game level resets.
-            // 1000 represents 1000 miliseconds of time
-            this.time.delayedCall(1000, () => { this.scene.restart(); }, [], this);
+            // reenable the players physics body
+            this.time.delayedCall(100, () => {
+                playerDino.body.enable = true; // (maybe remove this? or keep it? 12/21)
+                playerDino.body.setGravityY(1000);
 
-            // Set gravity to make the player fall faster (this one is optional)
-            //playerDino.body.setGravityY(300);
+            }, [], this);
+            // make the game level restart at this point
+            this.time.delayedCall(1800,()=>{
+                this.scene.restart();
+                this.input.keyboard.enabled = true
+                // Tip: let player move around  when level restarts and enable their physics body  again
+
+            },[],this);
+
+            // else if they're in their bigger blue form then revert them back to green form first
+
+
+
         };
 
         // robot dino tyrano animations
