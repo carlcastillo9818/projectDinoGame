@@ -1,4 +1,17 @@
 /*
+12/22/24  Tested out the level further with the player char colliding with the robo t-rex enemies throughout the level to see 
+how the collision events play out...
+
+Added list of tasks for rania to do (Resizing several image png files)
+after she finishes those then make sure to assign her these next tasks:
+
+draw new sprite frames to simulate a swirl effect on the time portal sprite,
+draw attack animations for the robot enemies,
+draw death animation for the robot enemies.
+draw attack animation sprites for the main char,
+draw death animation for the main char.
+
+
 12/21/24 back from a busy week at my normal jobs....
 Worked further on the collisionCallBack event handler, improving on the player and robo dino code when they collide with each other.
 Consider whether playerDino.body.enable should be in the code or removed...
