@@ -1,6 +1,8 @@
 /*
-12/22/24  Tested out the level further with the player char colliding with the robo t-rex enemies throughout the level to see 
-how the collision events play out...
+12/27/24 I set the event handler to overlap instead of collider between the player character and the robo t-rex. I rearranged
+the code inside the event handler method and also deleted some lines of code in there.  Now the player dino will fall through
+the bottom when it touches the robo trex from the left side, top side, but I must check right side next.   I also have to clean
+the code layout in the overlap method because its messy.
 
 Added list of tasks for rania to do (Resizing several image png files)
 after she finishes those then make sure to assign her these next tasks:
@@ -11,6 +13,12 @@ draw death animation for the robot enemies.
 draw attack animation sprites for the main char,
 draw death animation for the main char.
 
+12/25/24
+I still have to work on fixing the issue where the player  goes up in velocity but when they
+touch the enemy again, they bounce up AGAIN which shouldn't happen.
+        
+12/22/24  Tested out the level further with the player char colliding with the robo t-rex enemies throughout the level to see 
+how the collision events play out...
 
 12/21/24 back from a busy week at my normal jobs....
 Worked further on the collisionCallBack event handler, improving on the player and robo dino code when they collide with each other.
@@ -416,6 +424,8 @@ export class Game extends Scene
             const enemy = this.enemies.create(enemyObj.x, enemyObj.y, 'roboTyrano');
             enemy.setCollideWorldBounds(true);
             enemy.setScale(0.24, 0.24);
+            // custom physics size (the internal size or the pink box you see in the debug mode)
+            enemy.setSize(200, 350);
             enemy.tiledID = enemyObj.id
             this.physics.add.collider(enemy, grasslayer);
             this.physics.add.collider(enemy, platformslayer);
@@ -426,53 +436,75 @@ export class Game extends Scene
         });
 
         // Add a collider between playerDino and enemies group 
-        this.physics.add.collider(this.playerDino, this.enemies, collisionCallback, null, this);
+        this.physics.add.overlap(this.playerDino, this.enemies, collisionCallback, null, this);
 
         // Collision callback function (this will handle the event in which player collides with the enemy t-rex robot)
+        // when small player char collides with enemy then player should fall through the bottom of the screen similar to classic mario
+
         function collisionCallback(playerDino, enemy) {
+            /* 12-27-24 clean up this code next time...
+
+             12-25-24 at 4:35PM I moved this block of code above the setvelocity and .play code lines
+             it seems to have resolved the problem where the death animation wasnt playing correctly when
+             the player was running and collided with the enemy.
+
+             I still have to work on fixing the issue where the player  goes up in velocity but when they
+            touch the enemy again, they bounce up AGAIN which shouldn't happen.
+            */
             console.log('Player collided with T-REX ROBOT!'); // Add collision handling logic here
-            // if player is in their small green form then player should die and level should restart
-            // when player char dies, they should fall through the bottom of the screen similar to classic mario
+            console.log(`The x position of the player is ${this.playerDino.x}`);
+            console.log(`The y position of the player is ${this.playerDino.y}`);
 
-            // set whole enemy to be immovable
-            enemy.setImmovable(true);
-
-            // make player rise up a little bit  then drop by using velocity during their death animation
-            playerDino.setVelocityY(-400);
-            playerDino.setVelocityX(0);
-            
-            // player shouldnt be able to move the character back up if they die, keyboard will not work during this time until game restarts
-            this.input.keyboard.enabled = false;
+            // make sure to check that the players death animation isnt already playing
+            if (playerDino.anims.currentAnim.key !== 'die'){
+                // if player is in their small green form then do the following below
 
 
-            // play custom death fall animation for the player char 
-            playerDino.play('die', true);
+                // player shouldnt be able to move the character back up if they die, keyboard will not work during this time until game restarts
+                this.input.keyboard.enabled = false;
 
-            // Disable collision on every side of the players collision box within the world bounds 
-            playerDino.setCollideWorldBounds(false);
-            playerDino.body.checkCollision.up = false;
-            playerDino.body.checkCollision.down = false;
-            playerDino.body.checkCollision.left = false;
-            playerDino.body.checkCollision.right = false;
+                // Disable collision on every side of the players collision box within the world bounds 
+                playerDino.setCollideWorldBounds(false);
+                playerDino.body.checkCollision.up = false;
+                playerDino.body.checkCollision.down = false;
+                playerDino.body.checkCollision.left = false;
+                playerDino.body.checkCollision.right = false;
 
-            // prevent bouncing of the player sprite by disabling its physics body  (maybe remove this? or keep it? 12/21)
-            playerDino.body.enable = false;
+                // make player rise up a little bit  then drop by using velocity during their death animation
+                playerDino.setVelocityY(-375);
 
-            // reenable the players physics body
-            this.time.delayedCall(100, () => {
-                playerDino.body.enable = true; // (maybe remove this? or keep it? 12/21)
-                playerDino.body.setGravityY(1000);
+                // play custom death fall animation for the player char 
+                playerDino.play('die');
 
-            }, [], this);
-            // make the game level restart at this point
-            this.time.delayedCall(1800,()=>{
-                this.scene.restart();
-                this.input.keyboard.enabled = true
-                // Tip: let player move around  when level restarts and enable their physics body  again
 
-            },[],this);
+                //playerDino.stop(); possible solution which will let the player go through the enemy and fall 
+                // but then the player wont rise up anymore..
 
-            // else if they're in their bigger blue form then revert them back to green form first
+
+
+                // prevent bouncing of the player sprite by disabling its physics body  (maybe remove this? or keep it? 12/21)
+                //playerDino.body.enable = false;
+
+
+                // set whole enemy to be immovable
+                enemy.setImmovable(true); //maybe delete this later?
+
+
+
+                // make the game level restart at this point
+                this.time.delayedCall(1300, () => {
+
+
+                    playerDino.body.enable = false;
+                    enemy.body.enable = false;
+                    this.scene.restart();
+                    this.input.keyboard.enabled = true
+                    // Tip: let player move around  when level restarts and enable their physics body  again
+
+                }, [], this);
+
+                // else if they're in their bigger blue form then revert them back to green form first
+            }
 
 
 
@@ -620,8 +652,9 @@ export class Game extends Scene
     }
 
     update(){
-        console.log(`The x position of the player is ${this.playerDino.x}`);
-        
+        //console.log(`The x position of the player is ${this.playerDino.x}`);
+        //console.log(`The y position of the player is ${this.playerDino.y}`);
+
         /**
          * Continuously calculates the holdDuration while the spacebar is held down and 
          * adjusts the additionalForce accordingly. 
