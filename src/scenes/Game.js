@@ -1,4 +1,8 @@
 /*
+12/28/24
+Redoing collision code because its not working as expected so I am restarting from an empty function at this point.
+
+
 12/27/24 I set the event handler to overlap instead of collider between the player character and the robo t-rex. I rearranged
 the code inside the event handler method and also deleted some lines of code in there.  Now the player dino will fall through
 the bottom when it touches the robo trex from the left side, top side, but I must check right side next.   I also have to clean
@@ -436,80 +440,80 @@ export class Game extends Scene
         });
 
         // Add a collider between playerDino and enemies group 
-        this.physics.add.overlap(this.playerDino, this.enemies, collisionCallback, null, this);
+        this.physics.add.collider(this.playerDino, this.enemies, collisionCallback, null, this);
+
+        // Collision callback function (this will handle the event in which player collides with the enemy t-rex robot)
+        // when small player char collides with enemy then player should fall through the bottom of the screen similar to classic mario
+        function collisionCallback(playerDino, enemy) {
+            /* 12-31-24 clean up this code next time...*/
+            console.log('Player collided with T-REX ROBOT!'); // Add collision handling logic here
+
+            // positions of the collision boxes
+            console.log(`Playerdino Y:${playerDino.body.y} and Enemy Y: ${enemy.body.y}`);
+           
+            playerDino.body.checkCollision.up = false;
+            playerDino.body.checkCollision.down = false;
+
+            
+            playerDino.anims.stop();
+            playerDino.anims.play('die', true);
+            // make sure collision callback is executed properly
+            console.log(`Collision detected at Y position: ${playerDino.body.y}`);
+
+
+        };
+
+        /*
+        OLD COLLISION CODE ALGORITHM - KEEP THIS JUST IN CASE YOU NEED IT AGAIN LATER, BUT FOR NOW I WILL REMAKE THE FUNCTION ABOVE
 
         // Collision callback function (this will handle the event in which player collides with the enemy t-rex robot)
         // when small player char collides with enemy then player should fall through the bottom of the screen similar to classic mario
 
         function collisionCallback(playerDino, enemy) {
-            /* 12-27-24 clean up this code next time...
+            // 12-27-24 clean up this code next time...
+        console.log('Player collided with T-REX ROBOT!'); // Add collision handling logic here
 
-             12-25-24 at 4:35PM I moved this block of code above the setvelocity and .play code lines
-             it seems to have resolved the problem where the death animation wasnt playing correctly when
-             the player was running and collided with the enemy.
+        // make sure to check that the players death animation isnt already playing
+        // if player is in their small green form then do the following below
+        playerDino.anims.stop();
+        // play custom death fall animation for the player char 
+        playerDino.play('die');
 
-             I still have to work on fixing the issue where the player  goes up in velocity but when they
-            touch the enemy again, they bounce up AGAIN which shouldn't happen.
-            */
-            console.log('Player collided with T-REX ROBOT!'); // Add collision handling logic here
-            console.log(`The x position of the player is ${this.playerDino.x}`);
-            console.log(`The y position of the player is ${this.playerDino.y}`);
+        // player shouldnt be able to move the character back up if they die, keyboard will not work during this time until game restarts
+        this.input.keyboard.enabled = false;
 
-            // make sure to check that the players death animation isnt already playing
-            if (playerDino.anims.currentAnim.key !== 'die'){
-                // if player is in their small green form then do the following below
+        // Disable collision on every side of the players collision box within the world bounds 
+        playerDino.setCollideWorldBounds(false);
+        playerDino.body.checkCollision.up = false;
+        playerDino.body.checkCollision.down = false;
+        playerDino.body.checkCollision.left = false;
+        playerDino.body.checkCollision.right = false;
 
-
-                // player shouldnt be able to move the character back up if they die, keyboard will not work during this time until game restarts
-                this.input.keyboard.enabled = false;
-
-                // Disable collision on every side of the players collision box within the world bounds 
-                playerDino.setCollideWorldBounds(false);
-                playerDino.body.checkCollision.up = false;
-                playerDino.body.checkCollision.down = false;
-                playerDino.body.checkCollision.left = false;
-                playerDino.body.checkCollision.right = false;
-
-                // make player rise up a little bit  then drop by using velocity during their death animation
-                playerDino.setVelocityY(-375);
-
-                // play custom death fall animation for the player char 
-                playerDino.play('die');
+        // make player rise up a little bit  then drop by using velocity during their death animation
+        playerDino.setVelocityY(-375);
 
 
-                //playerDino.stop(); possible solution which will let the player go through the enemy and fall 
-                // but then the player wont rise up anymore..
+        //playerDino.stop(); possible solution which will let the player go through the enemy and fall 
+        // but then the player wont rise up anymore..
 
+        // prevent bouncing of the player sprite by disabling its physics body  (maybe remove this? or keep it? 12/21)
+        //playerDino.body.enable = false;
 
+        // make the game level restart at this point
+        this.time.delayedCall(1300, () => {
 
-                // prevent bouncing of the player sprite by disabling its physics body  (maybe remove this? or keep it? 12/21)
-                //playerDino.body.enable = false;
+            enemy.body.enable = false;
+            this.scene.restart();
+            this.input.keyboard.enabled = true
+            // Tip: let player move around  when level restarts and enable their physics body  again
 
+        }, [], this);
 
-                // set whole enemy to be immovable
-                enemy.setImmovable(true); //maybe delete this later?
-
-
-
-                // make the game level restart at this point
-                this.time.delayedCall(1300, () => {
-
-
-                    playerDino.body.enable = false;
-                    enemy.body.enable = false;
-                    this.scene.restart();
-                    this.input.keyboard.enabled = true
-                    // Tip: let player move around  when level restarts and enable their physics body  again
-
-                }, [], this);
-
-                // else if they're in their bigger blue form then revert them back to green form first
-            }
-
-
-
+        // else if they're in their bigger blue form then revert them back to green form first
         };
 
+
+        */
         // robot dino tyrano animations
         // please note: the key should NOT be the same as the key for the main character animations, otherwise they will overlap and cause issues
         this.anims.create({
