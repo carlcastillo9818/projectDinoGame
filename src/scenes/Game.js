@@ -1,12 +1,22 @@
 /*
-12/28/24
-Redoing collision code because its not working as expected so I am restarting from an empty function at this point.
+1/2/25 Happy new year 2025! Good news, I reworked the collision overlap function and added
+a subfunction called stopAllMovement.  I also found out the underlying problem with
+the enemy still moving was because the UPDATE function has enemy movement code that
+would keep running no matter what so I had to add a new case within the code that 
+allowed the enemy to STOP once its body.moves had been disabled (it would get disabled when
+stopAllMovement function was called).  The player dino can now collide with the enemy,
+then their death animation will play, the player will jump up briefly like mario does
+when hitting a goomba, and then the player will fall through the bottom of the level
+and the enemy will stay still and not move anymore. the level will then restart
+and the player will be able to move once again and the enemies will be moving again.
+I only built this to handle the robo T-REX enemies so I will have to implement
+more code to handle the other robo enemies as well (similar behavior).  The only
+ thing that I still have to test is when the player is walking or running through
+ the enemy, their death animation doesnt play but they DO fall through the bottom of the level
+ so I must investigate how to fix this last issue then I will be able to apply
+ the logic from this onto the other robo enemies and then finally I can work on something
+ else besides collision code.  
 
-
-12/27/24 I set the event handler to overlap instead of collider between the player character and the robo t-rex. I rearranged
-the code inside the event handler method and also deleted some lines of code in there.  Now the player dino will fall through
-the bottom when it touches the robo trex from the left side, top side, but I must check right side next.   I also have to clean
-the code layout in the overlap method because its messy.
 
 Added list of tasks for rania to do (Resizing several image png files)
 after she finishes those then make sure to assign her these next tasks:
@@ -16,6 +26,16 @@ draw attack animations for the robot enemies,
 draw death animation for the robot enemies.
 draw attack animation sprites for the main char,
 draw death animation for the main char.
+
+12/28/24
+Redoing collision code because its not working as expected so I am restarting from an empty function at this point.
+
+
+12/27/24 I set the event handler to overlap instead of collider between the player character and the robo t-rex. I rearranged
+the code inside the event handler method and also deleted some lines of code in there.  Now the player dino will fall through
+the bottom when it touches the robo trex from the left side, top side, but I must check right side next.   I also have to clean
+the code layout in the overlap method because its messy.
+
 
 12/25/24
 I still have to work on fixing the issue where the player  goes up in velocity but when they
@@ -319,6 +339,14 @@ export class Game extends Scene
         // 4100 (x pos) puts you at end of level
         // 2000 (x pos) right before the first set of spikes
         this.playerDino = this.physics.add.sprite(130, 515, 'dino1');
+
+        /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions.
+        As we set the game to be 1000 x 600 then the player won't be able to run outside of this area. 
+        It will stop the player from being able to run off the edges of the screen or jump through the top.*/
+        this.playerDino.setCollideWorldBounds(true);
+
+        this.playerDino.body.moves = true; // Ensure player movement is enabled when level starts
+
         //Set World Bounds: Define the boundaries of the game world (using the tilemap's width and height).
         this.physics.world.setBounds(0, 0, map.widthInPixels,map.heightInPixels);
         //set the bounds of the main camera to the size of the tilemap's  width and height.
@@ -331,16 +359,11 @@ export class Game extends Scene
         console.log(`The x position of the player is ${this.playerDino.x}`);
 
         // setSize - Sets the internal size of this Game Object, as used for frame or physics body creation. (not the sprite image size)
-        this.playerDino.setSize(150, 220); // original was 263,420 (width and height)
+        this.playerDino.setSize(200, 300); // original was 263,420 (width and height)
         //setScale - Sets the scale of this Game Object (Vertical and horizontal) 
         // -- this is like changing the actual sprite size!
         this.playerDino.setScale(0.26, 0.26);
 
-        /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions.
-        As we set the game to be 1000 x 600 then the player won't be able to run outside of this area. 
-        It will stop the player from being able to run off the edges of the screen or jump through the top.*/
-        this.playerDino.setCollideWorldBounds(true);
- 
         // add collision between the player and the specific layers that were defined above
         this.physics.add.collider(this.playerDino, grasslayer);
         this.physics.add.collider(this.playerDino, platformslayer);
@@ -355,7 +378,7 @@ export class Game extends Scene
         this.anims.create({
             key: 'idle',
             frames: this.anims.generateFrameNumbers('dino1', { start: 0,end:0}),
-            frameRate: 10,
+            frameRate: 7,
             repeat: -1
         });
 
@@ -403,14 +426,6 @@ export class Game extends Scene
             repeat: -1
         });
 
-
-        // old code delete later
-        // Create the tyrano enemy at a specific location
-        //this.enemy = this.physics.add.sprite(700, 700, 'enemy');
-        //this.enemy.play('walk');
-        //this.enemy.setCollideWorldBounds(true);
-
-
         // this object layer handles all the ROBOT TYRANOUSAURUS sprites instead.
         const objectLayer3 = map.getObjectLayer('RobotTyranoNPCs');
         // this enemyobjects var holds an array of all objects in the object layer
@@ -440,80 +455,8 @@ export class Game extends Scene
         });
 
         // Add a collider between playerDino and enemies group 
-        this.physics.add.collider(this.playerDino, this.enemies, collisionCallback, null, this);
+        this.physics.add.overlap(this.playerDino, this.enemies, this.hitEnemy, null, this);
 
-        // Collision callback function (this will handle the event in which player collides with the enemy t-rex robot)
-        // when small player char collides with enemy then player should fall through the bottom of the screen similar to classic mario
-        function collisionCallback(playerDino, enemy) {
-            /* 12-31-24 clean up this code next time...*/
-            console.log('Player collided with T-REX ROBOT!'); // Add collision handling logic here
-
-            // positions of the collision boxes
-            console.log(`Playerdino Y:${playerDino.body.y} and Enemy Y: ${enemy.body.y}`);
-           
-            playerDino.body.checkCollision.up = false;
-            playerDino.body.checkCollision.down = false;
-
-            
-            playerDino.anims.stop();
-            playerDino.anims.play('die', true);
-            // make sure collision callback is executed properly
-            console.log(`Collision detected at Y position: ${playerDino.body.y}`);
-
-
-        };
-
-        /*
-        OLD COLLISION CODE ALGORITHM - KEEP THIS JUST IN CASE YOU NEED IT AGAIN LATER, BUT FOR NOW I WILL REMAKE THE FUNCTION ABOVE
-
-        // Collision callback function (this will handle the event in which player collides with the enemy t-rex robot)
-        // when small player char collides with enemy then player should fall through the bottom of the screen similar to classic mario
-
-        function collisionCallback(playerDino, enemy) {
-            // 12-27-24 clean up this code next time...
-        console.log('Player collided with T-REX ROBOT!'); // Add collision handling logic here
-
-        // make sure to check that the players death animation isnt already playing
-        // if player is in their small green form then do the following below
-        playerDino.anims.stop();
-        // play custom death fall animation for the player char 
-        playerDino.play('die');
-
-        // player shouldnt be able to move the character back up if they die, keyboard will not work during this time until game restarts
-        this.input.keyboard.enabled = false;
-
-        // Disable collision on every side of the players collision box within the world bounds 
-        playerDino.setCollideWorldBounds(false);
-        playerDino.body.checkCollision.up = false;
-        playerDino.body.checkCollision.down = false;
-        playerDino.body.checkCollision.left = false;
-        playerDino.body.checkCollision.right = false;
-
-        // make player rise up a little bit  then drop by using velocity during their death animation
-        playerDino.setVelocityY(-375);
-
-
-        //playerDino.stop(); possible solution which will let the player go through the enemy and fall 
-        // but then the player wont rise up anymore..
-
-        // prevent bouncing of the player sprite by disabling its physics body  (maybe remove this? or keep it? 12/21)
-        //playerDino.body.enable = false;
-
-        // make the game level restart at this point
-        this.time.delayedCall(1300, () => {
-
-            enemy.body.enable = false;
-            this.scene.restart();
-            this.input.keyboard.enabled = true
-            // Tip: let player move around  when level restarts and enable their physics body  again
-
-        }, [], this);
-
-        // else if they're in their bigger blue form then revert them back to green form first
-        };
-
-
-        */
         // robot dino tyrano animations
         // please note: the key should NOT be the same as the key for the main character animations, otherwise they will overlap and cause issues
         this.anims.create({
@@ -639,6 +582,83 @@ export class Game extends Scene
     }
 
 
+    // function (this will handle the event in which player collides with the enemy t-rex robot)
+    // when small player char collides with enemy then player should fall through the bottom of the screen similar to classic mario
+    hitEnemy(playerDino, enemy) {
+        /* 12-31-24 clean up this code next time...*/
+        console.log('Player collided with T-REX ROBOT!'); // Add collision handling logic here
+
+        // positions of the collision boxes
+        console.log(`Playerdino Y:${playerDino.body.y} and Enemy Y: ${enemy.body.y}`);
+
+        // check if the current animation key isnt the death animation ( walking, standing still, or something else)
+        if (playerDino.anims.currentAnim && playerDino.anims.currentAnim.key !== 'die'){
+            console.log("HAPPY THURSDAYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY");
+            this.stopAllMovement(); // shut down all movements between player and enemy
+
+            // Disable collision on every side of the players collision box within the world bounds 
+            playerDino.setCollideWorldBounds(false);
+            playerDino.body.checkCollision.up = false;
+            playerDino.body.checkCollision.down = false;
+            playerDino.body.checkCollision.left = false;
+            playerDino.body.checkCollision.right = false;
+
+            playerDino.anims.stop(); // stop the current animation
+            playerDino.anims.play('die', true); // play death animation
+
+            // make player rise up a little bit  then drop by using velocity and gravity during their death animation
+            playerDino.setVelocityY(-375);
+
+            //keyboard will not work during this time until game restarts
+            this.input.keyboard.enabled = false;     
+
+            // Add a delay before stopping the player's movement 
+            this.time.delayedCall(2000, () => { 
+                // during delay the players body wont be able to move anymore, the scene restarts, 
+                // and then the player can be moved once again with keyboard controls
+                playerDino.body.moves = false; 
+                this.scene.restart();
+                this.input.keyboard.enabled = true
+            }, [], this);
+
+            // Add event listener to check if animation is playing 
+            playerDino.on('animationstart-die', () => {
+                console.log('Die animation started.');
+            });
+
+            playerDino.on('animationcomplete-die', () => {
+                console.log('Die animation completed.');
+            });
+
+
+            // delete later : for testing purposes make sure collision callback is executed properly
+            //console.log(`Collision detected at Y position: ${playerDino.body.y}`);
+
+        }
+    }
+
+
+
+    // Shut down all player and enemy movements (to be used with hitEnemy overlap collision function)
+    stopAllMovement() { 
+        // Stop player movement 
+        this.playerDino.setVelocity(0); 
+
+        // Stop all enemies movement 
+        this.enemies.children.iterate(function(enemy) { 
+            if (enemy){
+                console.log("STOPPING ENEMY MOVEMENT NOW!!!");
+                enemy.setVelocity(0);
+                enemy.body.moves = false; 
+                enemy.anims.stop();
+            }
+            else{
+                console.log("current enemy child does not exists");
+            }
+        }, this); 
+    }
+
+
     // these two custom functions handle the player jump event
     // when the player presses down on the spacebar, records the start time and sets the jump state to be active
     handleSpaceDown() {
@@ -716,6 +736,13 @@ export class Game extends Scene
 
         // update the enemy robot tyranos position (constantly)
         this.enemies.children.iterate(function (enemy) {
+            // added this check to ensure that the enemy will stop moving when necessary
+            // such as during collision with player
+            if (!enemy.body.moves){
+                enemy.setVelocity(0); // bring velocity to 0, ensuring no more movement 
+                return; // exit early
+            }
+            
             // initially each robo tyrano enemy will move in the right direction
             let numberOfSteps = 5; // could be set to 10,20,etc. to make the dinosaur move faster
 
