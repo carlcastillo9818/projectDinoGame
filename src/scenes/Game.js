@@ -1,4 +1,10 @@
 /*
+1/3/25
+succesfully implemented a working collision between the player and enemy that works when
+player is standing still, walking through, or running at the enemy t-rex.  I ran several tests
+and can confirm its working.  Next time I will implement the collision logic for the triceratops
+and the flying robot enemy as well.
+
 1/2/25 Happy new year 2025! Good news, I reworked the collision overlap function and added
 a subfunction called stopAllMovement.  I also found out the underlying problem with
 the enemy still moving was because the UPDATE function has enemy movement code that
@@ -230,46 +236,65 @@ export class Game extends Scene
         console.log('Game.create');
         // create tilemap and add tileset imgs to it
         const map = this.make.tilemap({ key: 'map' });
-        //  args for tilesets will be tileset's name in TILED app, and key of the image used for the tileset
-        // OLD CODE - DELETE IT LATER
-        //const tileset = map.addTilesetImage('daylightbackground', 'skytiles');
 
         // Add the image layer from Tiled to the scene 
         let blueskyBG = this.add.image(0, 0, 'skybg'); 
         // Adjust the position and size of the background img layer if needed 
         blueskyBG.setPosition(2560, 320); 
 
-        const tileset2 = map.addTilesetImage('Grass', 'grasstiles');
-        const tileset3 = map.addTilesetImage('America Flag', 'flagtiles');
-        const tileset4 = map.addTilesetImage('house1', 'house1tiles');
-        const tileset5 = map.addTilesetImage('Tree', 'treetiles');
-        const tileset6 = map.addTilesetImage('house2','house2tiles');
-        const tileset7 = map.addTilesetImage('Square Platform Lower', 'lowerblocktiles');
-        const tileset8 = map.addTilesetImage('Square Platform Upper', 'upperblocktiles');
-        const tileset9 = map.addTilesetImage('roof 2', 'roof2');
-        const tileset10 = map.addTilesetImage('Pole 1', 'pole1');
-        const tileset11 = map.addTilesetImage('pole 2', 'pole2');
-        const tileset12 = map.addTilesetImage('Pole 3', 'pole3');
-        const tileset13 = map.addTilesetImage('Pole Platform', 'brownpoletiles');
-        const tileset14 = map.addTilesetImage('Rectangle Vertical', 'rectvert');
-        const tileset15 = map.addTilesetImage('roof 3','roof3');
-        const tileset16 = map.addTilesetImage('building 3', 'building3tiles');
-        const tileset17 = map.addTilesetImage('house 4', 'house4tiles');
-        const tileset18 = map.addTilesetImage('roof 4', 'roof4');
-        const tileset19 = map.addTilesetImage('Horizontal Rectangle', 'horizontalRect');
-        const tileset20 = map.addTilesetImage('Square Spike', 'spikes1');
-        const tileset21 = map.addTilesetImage('Spike', 'spikes2');
-        const tileset22 = map.addTilesetImage('UpsideDownSpike', 'spikes3');
+        // in JS, objects are more like dictionaries/hash maps. 
+        // in python and c++ they'd be instances of classes but here that is not the case
 
-        // args for create layer will be the layers name in TILED app, the tileset var name, x position, y position
-        //const skylayer = map.createLayer('sky-layer', tileset, 0, 0); OLD CODE DELETE LATER
+        // array of objects (tilesets in this case) used in the level
+        const tilesets = [
+            { name: 'Grass', img: 'grasstiles' },
+            { name: 'America Flag', img: 'flagtiles' },
+            { name: 'house1', img: 'house1tiles' },
+            { name: 'Tree', img: 'treetiles' },
+            { name: 'house2', img: 'house2tiles' },
+            { name: 'Square Platform Lower', img: 'lowerblocktiles' },
+            { name: 'Square Platform Upper', img: 'upperblocktiles' },
+            { name: 'roof 2', img: 'roof2' },
+            { name: 'Pole 1', img: 'pole1' },
+            { name: 'pole 2', img: 'pole2' },
+            { name: 'Pole 3', img: 'pole3' },
+            { name: 'Pole Platform', img: 'brownpoletiles' },
+            { name: 'Rectangle Vertical', img: 'rectvert' },
+            { name: 'roof 3', img: 'roof3' },
+            { name: 'building 3', img: 'building3tiles' },
+            { name: 'house 4', img: 'house4tiles' },
+            { name: 'roof 4', img: 'roof4' },
+            { name: 'Horizontal Rectangle', img: 'horizontalRect' },
+            { name: 'Square Spike', img: 'spikes1' },
+            { name: 'Spike', img: 'spikes2' },
+            { name: 'UpsideDownSpike', img: 'spikes3' },
 
-        const grasslayer = map.createLayer('grass-layer', tileset2, 0, 0);
+        ];
+        
+        // add each tileset image of the array to the tilemap (which makes up the entirety of the level)
+        tilesets.forEach(tileset => {
+            map.addTilesetImage(tileset.name,tileset.img);
+        }
+        );
+
+        // args for create layer will be the layers name in TILED app, 
+        // the tileset var name, x position, y position
+        const grasslayer = map.createLayer('grass-layer', map.getTileset('Grass'), 0, 0);
+    
         //htpf means house,tree,power pole, flag
-        const htpflayer = map.createLayer('housetreepoleflag-layer',[tileset3,tileset4,tileset5,tileset6,tileset13,tileset16,tileset17],0,0);
-        const platformslayer = map.createLayer('platforms-layer', [tileset7, tileset8, tileset9, tileset10, tileset11, tileset12, 
-            tileset14, tileset15,tileset18,tileset19],0,0);
-        const spikeslayer = map.createLayer('spikes-layer',[tileset20, tileset21,tileset22]);
+        const htpflayer = map.createLayer('housetreepoleflag-layer',[map.getTileset('America Flag'),
+            map.getTileset('house1'), map.getTileset('Tree'),
+            map.getTileset('house2'), map.getTileset('Pole Platform'),
+            map.getTileset('building 3'), map.getTileset('house 4')],0,0);
+
+        const platformslayer = map.createLayer('platforms-layer', [map.getTileset('Square Platform Lower'), 
+            map.getTileset('Square Platform Upper'), map.getTileset('roof 2'), 
+            map.getTileset('Pole 1'), map.getTileset('pole 2'), 
+            map.getTileset('Pole 3'), map.getTileset('Rectangle Vertical'), 
+            map.getTileset('roof 3'), map.getTileset('roof 4'), map.getTileset('Horizontal Rectangle')],0,0);
+        
+        const spikeslayer = map.createLayer('spikes-layer', [map.getTileset('Square Spike'), 
+            map.getTileset('Spike'), map.getTileset('UpsideDownSpike')]);
 
         grasslayer.setCollisionByProperty({ collides: true });
         platformslayer.setCollisionByProperty({collides:true});
@@ -338,6 +363,7 @@ export class Game extends Scene
         // 130 (x pos) puts you at beginning of level
         // 4100 (x pos) puts you at end of level
         // 2000 (x pos) right before the first set of spikes
+        // when creating a sprite that will be used in create() and other methods then use 'this' to attach it to scene instance
         this.playerDino = this.physics.add.sprite(130, 515, 'dino1');
 
         /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions.
@@ -345,7 +371,7 @@ export class Game extends Scene
         It will stop the player from being able to run off the edges of the screen or jump through the top.*/
         this.playerDino.setCollideWorldBounds(true);
 
-        this.playerDino.body.moves = true; // Ensure player movement is enabled when level starts
+        this.playerDino.body.moves = true; // Ensure player movement is enabled when level starts or when level restarts
 
         //Set World Bounds: Define the boundaries of the game world (using the tilemap's width and height).
         this.physics.world.setBounds(0, 0, map.widthInPixels,map.heightInPixels);
@@ -365,10 +391,21 @@ export class Game extends Scene
         this.playerDino.setScale(0.26, 0.26);
 
         // add collision between the player and the specific layers that were defined above
-        this.physics.add.collider(this.playerDino, grasslayer);
-        this.physics.add.collider(this.playerDino, platformslayer);
-        this.physics.add.collider(this.playerDino, spikeslayer);
-        this.physics.add.collider(this.playerDino, htpflayer);
+        const layersCollidingToPlayer = [grasslayer,platformslayer,spikeslayer,htpflayer];
+        layersCollidingToPlayer.forEach(currentLayer => {
+            this.physics.add.collider(this.playerDino,currentLayer);
+        });
+
+        /**
+         * IMPORTANT: when using anonymous function, be careful with the 'this' keyword because it wont 
+         * refer to the phaser scene anymore, it will refer to 'this.physics' in the local function scope 
+         * which doesnt exist. use arrow function instead for this particular scenario.
+         * 
+           old code:     
+           layersCollidingToPlayer.forEach((currentLayer){
+            this.physics.add.collider(this.playerDino,currentLayer);
+        });
+         */
 
         // main character animations
         //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
@@ -588,12 +625,9 @@ export class Game extends Scene
         /* 12-31-24 clean up this code next time...*/
         console.log('Player collided with T-REX ROBOT!'); // Add collision handling logic here
 
-        // positions of the collision boxes
-        console.log(`Playerdino Y:${playerDino.body.y} and Enemy Y: ${enemy.body.y}`);
-
         // check if the current animation key isnt the death animation ( walking, standing still, or something else)
         if (playerDino.anims.currentAnim && playerDino.anims.currentAnim.key !== 'die'){
-            console.log("HAPPY THURSDAYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY");
+
             this.stopAllMovement(); // shut down all movements between player and enemy
 
             // Disable collision on every side of the players collision box within the world bounds 
@@ -612,6 +646,12 @@ export class Game extends Scene
             //keyboard will not work during this time until game restarts
             this.input.keyboard.enabled = false;     
 
+            // Reset left and right arrow key cursor inputs (to avoid any keys continuing to be registered during player collision / death)
+            this.cursors.left.isDown = false; 
+            this.cursors.right.isDown = false; 
+
+            // I'm not using the up or down arrow keys so I don't need to reset them (but i might do it if they become necessary later)
+
             // Add a delay before stopping the player's movement 
             this.time.delayedCall(2000, () => { 
                 // during delay the players body wont be able to move anymore, the scene restarts, 
@@ -629,11 +669,6 @@ export class Game extends Scene
             playerDino.on('animationcomplete-die', () => {
                 console.log('Die animation completed.');
             });
-
-
-            // delete later : for testing purposes make sure collision callback is executed properly
-            //console.log(`Collision detected at Y position: ${playerDino.body.y}`);
-
         }
     }
 
@@ -676,17 +711,20 @@ export class Game extends Scene
     }
 
     update(){
-        //console.log(`The x position of the player is ${this.playerDino.x}`);
-        //console.log(`The y position of the player is ${this.playerDino.y}`);
+        // Ensure the player will stop moving when necessary, such as during collision with enemies 
+        if (!this.playerDino.body.moves) { 
+            this.playerDino.setVelocity(0); // Bring velocity to 0, ensuring no more movement 
+            return; // Exit early
+        }
 
-        /**
-         * Continuously calculates the holdDuration while the spacebar is held down and 
-         * adjusts the additionalForce accordingly. 
-         * The Phaser.Math.Clamp function ensures the force doesn't exceed a certain maximum.
-         * 
-         */
         if (this.isJumping) {
             const holdDuration = this.time.now - this.spaceDownTime; 
+            /**
+             * Continuously calculates the holdDuration while the spacebar is held down and 
+             * adjusts additionalForce accordingly. 
+             * The Phaser.Math.Clamp function ensures the force doesn't exceed a certain maximum.
+             * 
+             */
             const additionalForce = Phaser.Math.Clamp(holdDuration * 2, 0, 134); // Adjust multiplier and max force as needed 
             
             // make sure the jump force doesnt keep increasing forever
@@ -722,6 +760,7 @@ export class Game extends Scene
                 this.playerDino.body.onFloor() && this.playerDino.play('right', true);
             }
             else{
+                console.log("walking right....right arrow key is being pressed");
                 // dino is walking right            
                 this.playerDino.setVelocityX(200).setFlipX(false);
                 this.playerDino.body.onFloor() && this.playerDino.play('right', true);
