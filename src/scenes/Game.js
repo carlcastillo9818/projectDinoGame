@@ -5,6 +5,17 @@ player is standing still, walking through, or running at the enemy t-rex.  I ran
 and can confirm its working.  Next time I will implement the collision logic for the triceratops
 and the flying robot enemy as well.
 
+
+Added list of tasks for rania to do (Resizing several image png files)
+after she finishes those then make sure to assign her these next tasks:
+
+draw new sprite frames to simulate a swirl effect on the time portal sprite,
+draw attack animations for the robot enemies,
+draw death animation for the robot enemies.
+draw attack animation sprites for the main char,
+draw death animation for the main char.
+
+
 1/2/25 Happy new year 2025! Good news, I reworked the collision overlap function and added
 a subfunction called stopAllMovement.  I also found out the underlying problem with
 the enemy still moving was because the UPDATE function has enemy movement code that
@@ -24,14 +35,6 @@ more code to handle the other robo enemies as well (similar behavior).  The only
  else besides collision code.  
 
 
-Added list of tasks for rania to do (Resizing several image png files)
-after she finishes those then make sure to assign her these next tasks:
-
-draw new sprite frames to simulate a swirl effect on the time portal sprite,
-draw attack animations for the robot enemies,
-draw death animation for the robot enemies.
-draw attack animation sprites for the main char,
-draw death animation for the main char.
 
 12/28/24
 Redoing collision code because its not working as expected so I am restarting from an empty function at this point.
