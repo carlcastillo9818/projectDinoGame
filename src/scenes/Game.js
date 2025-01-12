@@ -1,4 +1,8 @@
 /*
+1/12/25 started working on implementing collision logic for all spike objects that
+touch the player.
+
+
 1/11/25
 implemented the collision logic for the triceratops and the pterasaur enemies and resized several of the sprite images.
 
@@ -310,6 +314,13 @@ export class Game extends Scene
         spikeslayer.setCollisionByProperty({ collides: true });
         htpflayer.setCollisionByProperty({ collides: true });
 
+        // debuging tilemap layer to see which tiles are set to collide....
+        spikeslayer.renderDebug(this.add.graphics(), {
+            tileColor: null, // Non-colliding tiles won't be drawn 
+            collidingTileColor: new Phaser.Display.Color(243, 134, 48, 200), // Colliding tiles 
+            faceColor: new Phaser.Display.Color(40, 39, 37, 150) // Colliding face edges
+        });
+
 
         // Create sprites from objects in the object layer (all human based characters)
         // implemented object layer from tiled into phaser3.
@@ -373,7 +384,7 @@ export class Game extends Scene
         // 4100 (x pos) puts you at end of level
         // 2000 (x pos) right before the first set of spikes
         // when creating a sprite that will be used in create() and other methods then use 'this' to attach it to scene instance
-        this.playerDino = this.physics.add.sprite(130, 515, 'dino1');
+        this.playerDino = this.physics.add.sprite(1900, 515, 'dino1');
 
         /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions.
         As we set the game to be 1000 x 600 then the player won't be able to run outside of this area. 
@@ -610,11 +621,12 @@ export class Game extends Scene
 
         // Add a collider between playerDino and t-rex robots
         this.physics.add.overlap(this.playerDino, this.enemies, this.hitEnemy, null, this);
-        // Add a collider between playerDino and triceratops robots
+        // collider between playerDino and triceratops robots
         this.physics.add.overlap(this.playerDino, this.enemies2, this.hitEnemy, null, this);
-        // Add a collider between playerDino and pterasaur robots
+        // collider between playerDino and pterasaur robots
         this.physics.add.overlap(this.playerDino, this.enemies3, this.hitEnemy, null, this);
-
+        // collider between playerDino and spikes layer
+        this.physics.add.collider(this.playerDino, spikeslayer, this.hitSpikes, null, this);
 
         // this object layer handles time sprite object layer
         const objectLayer6 = map.getObjectLayer('timePortal');
@@ -660,6 +672,11 @@ export class Game extends Scene
     }
 
 
+    hitSpikes(playerDino, tile){
+        console.log(`Collision detected between ${playerDino} and ${tile}`);
+    }
+
+    
     // function (this will handle the event in which player collides with the enemy t-rex robot)
     // when small player char collides with enemy then player should fall through the bottom of the screen similar to classic mario
     hitEnemy(playerDino) {
