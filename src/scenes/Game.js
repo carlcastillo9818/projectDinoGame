@@ -1,10 +1,6 @@
 /*
-1/3/25
-succesfully implemented a working collision between the player and enemy that works when
-player is standing still, walking through, or running at the enemy t-rex.  I ran several tests
-and can confirm its working.  Next time I will implement the collision logic for the triceratops
-and the flying robot enemy as well.
-
+1/11/25
+implemented the collision logic for the triceratops and the pterasaur enemies and resized several of the sprite images.
 
 Added list of tasks for rania to do (Resizing several image png files)
 after she finishes those then make sure to assign her these next tasks:
@@ -14,6 +10,16 @@ draw attack animations for the robot enemies,
 draw death animation for the robot enemies.
 draw attack animation sprites for the main char,
 draw death animation for the main char.
+
+
+1/5/25 - 1/10/25 extremely busy at work so I took week off from this project. now back to the game dev project again.
+
+
+1/3/25
+succesfully implemented a working collision between the player and enemy that works when
+player is standing still, walking through, or running at the enemy t-rex.  I ran several tests
+and can confirm its working.  Next time I will implement the collision logic for the triceratops
+and the flying robot enemy as well.
 
 
 1/2/25 Happy new year 2025! Good news, I reworked the collision overlap function and added
@@ -398,73 +404,91 @@ export class Game extends Scene
         layersCollidingToPlayer.forEach(currentLayer => {
             this.physics.add.collider(this.playerDino,currentLayer);
         });
-
         /**
-         * IMPORTANT: when using anonymous function, be careful with the 'this' keyword because it wont 
-         * refer to the phaser scene anymore, it will refer to 'this.physics' in the local function scope 
+         * IMPORTANT: when using anonymous function, be careful with the 'this' keyword because 
+         * it wont refer to the phaser scene anymore, it will refer to 'this.physics' in the 
+         * local function scope 
          * which doesnt exist. use arrow function instead for this particular scenario.
          * 
            old code:     
            layersCollidingToPlayer.forEach((currentLayer){
-            this.physics.add.collider(this.playerDino,currentLayer);
-        });
+            this.physics.add.collider(this.playerDino,currentLayer);});
          */
 
-        // main character animations
-        //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
-        //repeat - The number of times to repeat playback of the current animation. -1 val means animation will repeat forever
-        // key - a custom name you set for the specific animation that will play (you can make this name up yourself)
-        // frames - use the texture key (ex: dino1) and then set the sprites from the spritesheet to play in the animation
-        this.anims.create({
-            key: 'idle',
-            frames: this.anims.generateFrameNumbers('dino1', { start: 0,end:0}),
-            frameRate: 7,
-            repeat: -1
-        });
 
-        this.anims.create({
-            key: 'right',
-            frames: this.anims.generateFrameNumbers('dino1', { start: 0,end:3}),
-            frameRate: 7,
-            repeat: -1
-        });
+        // ALL main character animations
+        if (!this.anims.exists('idle')){
+            this.anims.create({
+                //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
+                //repeat - The number of times to repeat playback of the current animation. -1 val means animation will repeat forever
+                // key - a custom name you set for the specific animation that will play (you can make this name up yourself)
+                // frames - use the texture key (ex: dino1) and then set the sprites from the spritesheet to play in the animation
+                key: 'idle',
+                frames: this.anims.generateFrameNumbers('dino1', { start: 0, end: 0 }),
+                frameRate: 7,
+                repeat: -1
+            });
+        }
+        
+        if (!this.anims.exists('right')){
+            this.anims.create({
+                key: 'right',
+                frames: this.anims.generateFrameNumbers('dino1', { start: 0, end: 3 }),
+                frameRate: 7,
+                repeat: -1
+            });
+        }
+       
+        if (!this.anims.exists('left')) {
+            this.anims.create({
+                key: 'left',
+                frames: this.anims.generateFrameNumbers('dino1', { start: 0, end: 3 }),
+                frameRate: 7,
+                repeat: -1
+            });
+        } 
 
-        this.anims.create({
-            key: 'left',
-            frames: this.anims.generateFrameNumbers('dino1', { start: 0,end:3}),
-            frameRate: 7,
-            repeat: -1
-        });
 
-        this.anims.create({
-            key: 'jump',
-            frames: this.anims.generateFrameNumbers('dino1',{start:4,end:7}),
-            frameRate: 7,
-            repeat: -1
-        });
+        if (!this.anims.exists('jump')) {
+            this.anims.create({
+                key: 'jump',
+                frames: this.anims.generateFrameNumbers('dino1', { start: 4, end: 7 }),
+                frameRate: 7,
+                repeat: -1
+            });
+        } 
 
-        this.anims.create({
-            key: 'die',
-            frames: this.anims.generateFrameNumbers('dinoDie', { start: 0,end:1}),
-            frameRate: 7,
-            repeat: -1
-        });
+        if (!this.anims.exists('die')) {
+            this.anims.create({
+                key: 'die',
+                frames: this.anims.generateFrameNumbers('dinoDie', { start: 0, end: 1 }),
+                frameRate: 7,
+                repeat: -1
+            });
+        } 
+
 
         // robot dino tyrano animations
-        // please note: the key should NOT be the same as the key for the main character animations, otherwise they will overlap and cause issues
-        this.anims.create({
-            key: 'robotrexright',
-            frames: this.anims.generateFrameNumbers('roboTyrano', { start: 0, end: 1 }),
-            frameRate: 5,
-            repeat: -1
-        });
+        // please note: the key should NOT be the same as the key for the main character animations, 
+        // otherwise they will overlap and cause issues
+        if (!this.anims.exists('robotrexright')) {
+            this.anims.create({
+                key: 'robotrexright',
+                frames: this.anims.generateFrameNumbers('roboTyrano', { start: 0, end: 1 }),
+                frameRate: 5,
+                repeat: -1
+            });
+        } 
+        
+        if (!this.anims.exists('robotrexleft')) {
+            this.anims.create({
+                key: 'robotrexleft',
+                frames: this.anims.generateFrameNumbers('roboTyrano', { start: 0, end: 1 }),
+                frameRate: 5,
+                repeat: -1
+            });
+        } 
 
-        this.anims.create({
-            key: 'robotrexleft',
-            frames: this.anims.generateFrameNumbers('roboTyrano', { start: 0, end: 1 }),
-            frameRate: 5,
-            repeat: -1
-        });
 
         // this object layer handles all the ROBOT TYRANOUSAURUS sprites instead.
         const objectLayer3 = map.getObjectLayer('RobotTyranoNPCs');
@@ -494,24 +518,26 @@ export class Game extends Scene
             enemy.play('robotrexright');
         });
 
-        // Add a collider between playerDino and enemies group 
-        this.physics.add.overlap(this.playerDino, this.enemies, this.hitEnemy, null, this);
-
-        // robot dino tyrano animations
+        // robot dino triceratops animations
         // please note: the key should NOT be the same as the key for the main character animations, otherwise they will overlap and cause issues
-        this.anims.create({
-            key: 'robotriceraright',
-            frames: this.anims.generateFrameNumbers('roboTricera', { start: 0, end: 1 }),
-            frameRate: 5,
-            repeat: -1
-        });
+        if (!this.anims.exists('robotriceraright')) {
+            this.anims.create({
+                key: 'robotriceraright',
+                frames: this.anims.generateFrameNumbers('roboTricera', { start: 0, end: 1 }),
+                frameRate: 5,
+                repeat: -1
+            });
+        } 
 
-        this.anims.create({
-            key: 'robotriceraleft',
-            frames: this.anims.generateFrameNumbers('roboTricera', { start: 0, end: 1 }),
-            frameRate: 5,
-            repeat: -1
-        });
+        if (!this.anims.exists('robotriceraleft')) {
+            this.anims.create({
+                key: 'robotriceraleft',
+                frames: this.anims.generateFrameNumbers('roboTricera', { start: 0, end: 1 }),
+                frameRate: 5,
+                repeat: -1
+            });
+        } 
+
 
         // this object layer handles all the ROBOT TRICERATOPS sprites instead.
         const objectLayer4 = map.getObjectLayer('RobotTriceraNPCs');
@@ -540,19 +566,24 @@ export class Game extends Scene
 
         // robot dino pterasaur animations
         // please note: the key should NOT be the same as the key for the main character animations, otherwise they will overlap and cause issues
-        this.anims.create({
-            key: 'robotpterasright',
-            frames: this.anims.generateFrameNumbers('roboPteras', { start: 0, end: 1 }),
-            frameRate: 5,
-            repeat: -1
-        });
+        if (!this.anims.exists('robotpterasright')) {
+            this.anims.create({
+                key: 'robotpterasright',
+                frames: this.anims.generateFrameNumbers('roboPteras', { start: 0, end: 1 }),
+                frameRate: 5,
+                repeat: -1
+            });
+        } 
 
-        this.anims.create({
-            key: 'robotpterasleft',
-            frames: this.anims.generateFrameNumbers('roboPteras', { start: 0, end: 1 }),
-            frameRate: 5,
-            repeat: -1
-        });
+        if (!this.anims.exists('robotpterasleft')) {
+            this.anims.create({
+                key: 'robotpterasleft',
+                frames: this.anims.generateFrameNumbers('roboPteras', { start: 0, end: 1 }),
+                frameRate: 5,
+                repeat: -1
+            });
+        } 
+
 
         // this object layer handles all the ROBOT TRICERATOPS sprites instead.
         const objectLayer5 = map.getObjectLayer('RobotPterasNPCs');
@@ -576,6 +607,13 @@ export class Game extends Scene
             enemy.body.allowGravity = false;
             enemy.play('robotpterasright');
         });
+
+        // Add a collider between playerDino and t-rex robots
+        this.physics.add.overlap(this.playerDino, this.enemies, this.hitEnemy, null, this);
+        // Add a collider between playerDino and triceratops robots
+        this.physics.add.overlap(this.playerDino, this.enemies2, this.hitEnemy, null, this);
+        // Add a collider between playerDino and pterasaur robots
+        this.physics.add.overlap(this.playerDino, this.enemies3, this.hitEnemy, null, this);
 
 
         // this object layer handles time sprite object layer
@@ -624,7 +662,7 @@ export class Game extends Scene
 
     // function (this will handle the event in which player collides with the enemy t-rex robot)
     // when small player char collides with enemy then player should fall through the bottom of the screen similar to classic mario
-    hitEnemy(playerDino, enemy) {
+    hitEnemy(playerDino) {
         /* 12-31-24 clean up this code next time...*/
         console.log('Player collided with T-REX ROBOT!'); // Add collision handling logic here
 
@@ -682,18 +720,24 @@ export class Game extends Scene
         // Stop player movement 
         this.playerDino.setVelocity(0); 
 
-        // Stop all enemies movement 
-        this.enemies.children.iterate(function(enemy) { 
-            if (enemy){
-                console.log("STOPPING ENEMY MOVEMENT NOW!!!");
-                enemy.setVelocity(0);
-                enemy.body.moves = false; 
-                enemy.anims.stop();
-            }
-            else{
-                console.log("current enemy child does not exists");
-            }
-        }, this); 
+        // Stop all enemies movement
+        let enemyGroups = [this.enemies,this.enemies2,this.enemies3];
+        
+        // cycle through all physics arcade enemy sprite groups and stop them from moving
+        enemyGroups.forEach(currentEnemy => {
+            currentEnemy.children.iterate(function (enemy) {
+                if (enemy) {
+                    console.log("STOPPING ENEMY MOVEMENT NOW!!!");
+                    enemy.setVelocity(0);
+                    enemy.body.moves = false;
+                    enemy.anims.stop();
+                }
+                else {
+                    console.log("current enemy child does not exists");
+                }
+            }, this);
+        })
+ 
     }
 
 
@@ -832,6 +876,10 @@ export class Game extends Scene
 
         // update the enemy robot triceratops position (constantly)
         this.enemies2.children.iterate(function (enemy) {
+            if (!enemy.body.moves) {
+                enemy.setVelocity(0); // bring velocity to 0, ensuring no more movement 
+                return; // exit early
+            }
             // initially each robo tricera enemy will move in the right direction
             let numberOfSteps = 3; // could be set to 10,20,etc. to make the dinosaur move faster
 
@@ -876,6 +924,11 @@ export class Game extends Scene
 
         // update the enemy robot pterosaur position (constantly)
         this.enemies3.children.iterate(function (enemy) {
+            if (!enemy.body.moves) {
+                enemy.setVelocity(0); // bring velocity to 0, ensuring no more movement 
+                return; // exit early
+            }
+            
             // initially each robo pterosaur enemy will move in the right direction
             let numberOfSteps = 3; // could be set to 10,20,etc. to make the dinosaur move faster
 
