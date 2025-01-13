@@ -1,6 +1,11 @@
 /*
+1/13/25 converted spikes into an object layer in tiled (with three different spike types)
+and tested out the level with the new code.  next thing I have to do is implement a collision
+between this object layer and the player character.  player should be defeated by the spikes
+if it touches the spikes.
+
 1/12/25 started working on implementing collision logic for all spike objects that
-touch the player.
+touch the player.  I think the spike layer needs to be an OBJECT LAYER in tiled, not a tile layer.
 
 
 1/11/25
@@ -278,10 +283,6 @@ export class Game extends Scene
             { name: 'house 4', img: 'house4tiles' },
             { name: 'roof 4', img: 'roof4' },
             { name: 'Horizontal Rectangle', img: 'horizontalRect' },
-            { name: 'Square Spike', img: 'spikes1' },
-            { name: 'Spike', img: 'spikes2' },
-            { name: 'UpsideDownSpike', img: 'spikes3' },
-
         ];
         
         // add each tileset image of the array to the tilemap (which makes up the entirety of the level)
@@ -306,22 +307,44 @@ export class Game extends Scene
             map.getTileset('Pole 3'), map.getTileset('Rectangle Vertical'), 
             map.getTileset('roof 3'), map.getTileset('roof 4'), map.getTileset('Horizontal Rectangle')],0,0);
         
-        const spikeslayer = map.createLayer('spikes-layer', [map.getTileset('Square Spike'), 
-            map.getTileset('Spike'), map.getTileset('UpsideDownSpike')]);
-
         grasslayer.setCollisionByProperty({ collides: true });
         platformslayer.setCollisionByProperty({collides:true});
-        spikeslayer.setCollisionByProperty({ collides: true });
         htpflayer.setCollisionByProperty({ collides: true });
 
         // debuging tilemap layer to see which tiles are set to collide....
-        spikeslayer.renderDebug(this.add.graphics(), {
-            tileColor: null, // Non-colliding tiles won't be drawn 
-            collidingTileColor: new Phaser.Display.Color(243, 134, 48, 200), // Colliding tiles 
-            faceColor: new Phaser.Display.Color(40, 39, 37, 150) // Colliding face edges
+        //spikeslayer.renderDebug(this.add.graphics(), {
+        //    tileColor: null, // Non-colliding tiles won't be drawn 
+        //    collidingTileColor: new Phaser.Display.Color(243, 134, 48, 200), // Colliding tiles 
+        //    faceColor: new Phaser.Display.Color(40, 39, 37, 150) // Colliding face edges
+        //});
+
+        // spike object layer from tiled
+        // import the three different type of spike platforms as objects in phaser3
+        const spikesLayer = map.getObjectLayer('spikeObstacles');
+        const spikeObjects = spikesLayer.objects.filter(obj => obj.properties.some(prop => prop.name === 'spritename' && prop.value === 'spikeBlock'));
+        this.spikes1 = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite
         });
 
+        spikesLayer.objects.forEach((obj) => {
+            let spikeObj;
+            if (obj.properties[0].value === 'spikeBlock'){
+                console.log("sprite picked was the spike block!");
+                spikeObj = this.add.sprite(obj.x,obj.y,'spikes1');
+            }
+            else if (obj.properties[0].value === 'spikeField'){
+                console.log("sprite picked was the spike field (multiple spikes in a single row) !");
+                spikeObj = this.add.sprite(obj.x, obj.y, 'spikes2');
+            }
+            else if (obj.properties[0].value === 'spikeCeiling'){
+                console.log("sprite picked was the spike ceiling (multiple spikes upside down) !");
+                spikeObj = this.add.sprite(obj.x, obj.y, 'spikes3');
+            }
 
+            // Adjust the sprite's origin to match the object's position 
+            spikeObj.setOrigin(0);
+        });
+        
         // Create sprites from objects in the object layer (all human based characters)
         // implemented object layer from tiled into phaser3.
         //Try to use the 'Insert Points' command to place the spot where the sprite should go in the object layer in the TILED app.
@@ -384,7 +407,7 @@ export class Game extends Scene
         // 4100 (x pos) puts you at end of level
         // 2000 (x pos) right before the first set of spikes
         // when creating a sprite that will be used in create() and other methods then use 'this' to attach it to scene instance
-        this.playerDino = this.physics.add.sprite(1900, 515, 'dino1');
+        this.playerDino = this.physics.add.sprite(4100, 515, 'dino1');
 
         /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions.
         As we set the game to be 1000 x 600 then the player won't be able to run outside of this area. 
@@ -411,7 +434,7 @@ export class Game extends Scene
         this.playerDino.setScale(0.26, 0.26);
 
         // add collision between the player and the specific layers that were defined above
-        const layersCollidingToPlayer = [grasslayer,platformslayer,spikeslayer,htpflayer];
+        const layersCollidingToPlayer = [grasslayer,platformslayer,htpflayer];
         layersCollidingToPlayer.forEach(currentLayer => {
             this.physics.add.collider(this.playerDino,currentLayer);
         });
@@ -565,7 +588,7 @@ export class Game extends Scene
             // custom scale (for the image)
             enemy.setScale(0.19, 0.19);
             // custom physics size (the internal size or the pink box you see in the debug mode)
-            enemy.setSize(220, 220);
+            enemy.setSize(450, 220);
             //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
             enemy.tiledID = enemyObj.id
             this.physics.add.collider(enemy, grasslayer);
@@ -609,6 +632,8 @@ export class Game extends Scene
             const enemy = this.enemies3.create(enemyObj.x, enemyObj.y, 'roboPteras');
             enemy.setCollideWorldBounds(true);
             enemy.setScale(0.24, 0.24);
+            // custom physics size (the internal size or the pink box you see in the debug mode)
+            enemy.setSize(500, 270);
             //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
             enemy.tiledID = enemyObj.id
             enemy.direction = -1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
@@ -626,7 +651,7 @@ export class Game extends Scene
         // collider between playerDino and pterasaur robots
         this.physics.add.overlap(this.playerDino, this.enemies3, this.hitEnemy, null, this);
         // collider between playerDino and spikes layer
-        this.physics.add.collider(this.playerDino, spikeslayer, this.hitSpikes, null, this);
+        // old code delete later -> this.physics.add.collider(this.playerDino, spikeslayer, this.hitSpikes, null, this);
 
         // this object layer handles time sprite object layer
         const objectLayer6 = map.getObjectLayer('timePortal');
@@ -672,9 +697,9 @@ export class Game extends Scene
     }
 
 
-    hitSpikes(playerDino, tile){
-        console.log(`Collision detected between ${playerDino} and ${tile}`);
-    }
+    //old code delete later -> hitSpikes(playerDino, tile){
+    //    console.log(`Collision detected between ${playerDino} and ${tile}`);
+    //}
 
     
     // function (this will handle the event in which player collides with the enemy t-rex robot)
