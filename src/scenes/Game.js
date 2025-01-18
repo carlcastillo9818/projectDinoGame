@@ -1,4 +1,9 @@
 /*
+1/18/25 worked on spikes collision with player, implemented a basic collider function
+that works great when player is touching spikes that are on the ceiling of the level.  however
+when the player is touching spikes that are on the bottom of the level, the collision behavior is not
+correct yet.
+
 1/13/25 converted spikes into an object layer in tiled (with three different spike types)
 and tested out the level with the new code.  next thing I have to do is implement a collision
 between this object layer and the player character.  player should be defeated by the spikes
@@ -321,11 +326,14 @@ export class Game extends Scene
         // spike object layer from tiled
         // import the three different type of spike platforms as objects in phaser3
         const spikesLayer = map.getObjectLayer('spikeObstacles');
-        const spikeObjects = spikesLayer.objects.filter(obj => obj.properties.some(prop => prop.name === 'spritename' && prop.value === 'spikeBlock'));
-        this.spikes1 = this.physics.add.group({
-            classType: Phaser.Physics.Arcade.Sprite
+        // the physics group that all spikes will be added into
+        this.spikesGroup = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false, // disable gravity for all STATIC spike objects in this group
+            immovable: true
         });
 
+        // define each spike object with different spike png sprite images
         spikesLayer.objects.forEach((obj) => {
             let spikeObj;
             if (obj.properties[0].value === 'spikeBlock'){
@@ -343,8 +351,19 @@ export class Game extends Scene
 
             // Adjust the sprite's origin to match the object's position 
             spikeObj.setOrigin(0);
+            
+            // enable physics for each spike obj
+            this.physics.add.existing(spikeObj);
+
+            // add each new spike obj to the physics group for collision purposes later!
+            this.spikesGroup.add(spikeObj);
+            
         });
         
+        this.spikesGroup.getChildren().forEach((currSpike) => {
+            currSpike.body.enable = true;
+        })
+
         // Create sprites from objects in the object layer (all human based characters)
         // implemented object layer from tiled into phaser3.
         //Try to use the 'Insert Points' command to place the spot where the sprite should go in the object layer in the TILED app.
@@ -407,7 +426,7 @@ export class Game extends Scene
         // 4100 (x pos) puts you at end of level
         // 2000 (x pos) right before the first set of spikes
         // when creating a sprite that will be used in create() and other methods then use 'this' to attach it to scene instance
-        this.playerDino = this.physics.add.sprite(4100, 515, 'dino1');
+        this.playerDino = this.physics.add.sprite(3700, 200, 'dino1');
 
         /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions.
         As we set the game to be 1000 x 600 then the player won't be able to run outside of this area. 
@@ -644,13 +663,17 @@ export class Game extends Scene
             enemy.play('robotpterasright');
         });
 
-        // Add a collider between playerDino and t-rex robots
+        // Add a collider function to handle playerDino and tyrano robot collision
         this.physics.add.overlap(this.playerDino, this.enemies, this.hitEnemy, null, this);
         // collider between playerDino and triceratops robots
         this.physics.add.overlap(this.playerDino, this.enemies2, this.hitEnemy, null, this);
         // collider between playerDino and pterasaur robots
         this.physics.add.overlap(this.playerDino, this.enemies3, this.hitEnemy, null, this);
-        // collider between playerDino and spikes layer
+
+        // collider between player and the spike objects group
+        this.physics.add.collider(this.playerDino,this.spikesGroup, this.touchSpikes, null,this);
+        
+
         // old code delete later -> this.physics.add.collider(this.playerDino, spikeslayer, this.hitSpikes, null, this);
 
         // this object layer handles time sprite object layer
@@ -668,8 +691,10 @@ export class Game extends Scene
             portal.setScale(0.35, 0.35);
             this.physics.add.collider(portal, grasslayer);
 
-            //enemy.play('robotpterasright');
         });
+
+
+
 
         /**
          * This populates the cursors object with four properties: up, down, left, right, 
@@ -702,6 +727,45 @@ export class Game extends Scene
     //}
 
     
+    touchSpikes(playerDino){
+        console.log("player collided with a set of spikes somewhere in the level");
+
+        if (playerDino.anims.currentAnim && playerDino.anims.currentAnim.key != 'die'){
+            // Disable collision on every side of the players collision box within the world bounds 
+            playerDino.setCollideWorldBounds(false);
+            playerDino.body.checkCollision.up = false;
+            playerDino.body.checkCollision.down = false;
+            
+            playerDino.anims.stop(); // stop the current animation
+            playerDino.anims.play('die', true); // play death animation
+
+            // make player rise up a little bit  then drop by using velocity and gravity during their death animation
+            playerDino.setVelocityY(-275);
+
+            // disable players physics body after its entering its death animation state (to stop it from interacting with spikes again)
+            //playerDino.body.enable = false;
+
+
+            // make spikes non physical so the player can pass through them and not bounce on them a second time (for any spikes that the player falls on top of)
+            this.passThroughSpikes();
+
+            //keyboard will not work during this time until game restarts   
+            this.input.keyboard.enabled = false;
+
+            // Reset left and right arrow key cursor inputs (to avoid any keys continuing to be registered during player collision / death)
+            this.cursors.left.isDown = false;
+            this.cursors.right.isDown = false;
+
+            this.time.delayedCall(2000, () => {
+                // during delay...the scene restarts, 
+                // and then the player can be moved once again with keyboard controls
+                this.scene.restart();
+                this.input.keyboard.enabled = true
+            }, [], this);
+            
+        }
+    }
+
     // function (this will handle the event in which player collides with the enemy t-rex robot)
     // when small player char collides with enemy then player should fall through the bottom of the screen similar to classic mario
     hitEnemy(playerDino) {
@@ -733,8 +797,6 @@ export class Game extends Scene
             this.cursors.left.isDown = false; 
             this.cursors.right.isDown = false; 
 
-            // I'm not using the up or down arrow keys so I don't need to reset them (but i might do it if they become necessary later)
-
             // Add a delay before stopping the player's movement 
             this.time.delayedCall(2000, () => { 
                 // during delay the players body wont be able to move anymore, the scene restarts, 
@@ -743,15 +805,6 @@ export class Game extends Scene
                 this.scene.restart();
                 this.input.keyboard.enabled = true
             }, [], this);
-
-            // Add event listener to check if animation is playing 
-            playerDino.on('animationstart-die', () => {
-                console.log('Die animation started.');
-            });
-
-            playerDino.on('animationcomplete-die', () => {
-                console.log('Die animation completed.');
-            });
         }
     }
 
@@ -782,6 +835,23 @@ export class Game extends Scene
  
     }
 
+    // disable all sides of collision from spike objects (to be used with touchSpikes collision function)
+    passThroughSpikes(){
+        console.log("calling passThroughSpikes method");
+        this.spikesGroup.children.iterate(function (currentSpike){
+            if (currentSpike){
+                console.log("disabling spike physical body so player can go through it (if its a bottom spike obstacle)");
+                currentSpike.body.checkCollision.up = false;
+                currentSpike.body.checkCollision.down = false;
+                currentSpike.body.checkCollision.right = false;
+                currentSpike.body.checkCollision.left = false;
+
+            }
+            else{
+                console.log("current spike obj does not exist");
+            }
+        },this);
+    }
 
     // these two custom functions handle the player jump event
     // when the player presses down on the spacebar, records the start time and sets the jump state to be active
