@@ -1,4 +1,27 @@
 /*
+Next thing to work on is the food powerups which will allow the player character to grow into a blue
+dinosaur that is stronger and can take an additional hit from all enemies before dying.  Work on
+placing the food powerup(s) somewhere in the level. It can be inside a block that has to be hit
+OR the food can be scattered throughout the level like the coins from mario games.  Work on the
+transformation from green to blue dino when the player touches the powerup.  Work on adding bg music.
+Work on adding tutorials in-game (explaining the controls in the first level).
+
+1/20/25 troubleshooted the spikes issue from January 18th and improve the collider function.
+I was able to change the collider function to overlap instead, which fixed all the issues from the past days.
+In addition I adjusted the size of the collision boxes for the ceiling spike obstacles and I did another test run
+which was successful.
+
+
+Added list of tasks for rania to do (Resizing several image png files)
+after she finishes those then make sure to assign her these next tasks:
+
+draw new sprite frames to simulate a swirl effect on the time portal sprite,
+draw attack animations for the robot enemies,
+draw death animation for the robot enemies.
+draw attack animation sprites for the main char,
+draw death animation for the main char.
+
+
 1/18/25 worked on spikes collision with player, implemented a basic collider function
 that works great when player is touching spikes that are on the ceiling of the level.  however
 when the player is touching spikes that are on the bottom of the level, the collision behavior is not
@@ -15,15 +38,6 @@ touch the player.  I think the spike layer needs to be an OBJECT LAYER in tiled,
 
 1/11/25
 implemented the collision logic for the triceratops and the pterasaur enemies and resized several of the sprite images.
-
-Added list of tasks for rania to do (Resizing several image png files)
-after she finishes those then make sure to assign her these next tasks:
-
-draw new sprite frames to simulate a swirl effect on the time portal sprite,
-draw attack animations for the robot enemies,
-draw death animation for the robot enemies.
-draw attack animation sprites for the main char,
-draw death animation for the main char.
 
 
 1/5/25 - 1/10/25 extremely busy at work so I took week off from this project. now back to the game dev project again.
@@ -347,6 +361,7 @@ export class Game extends Scene
             else if (obj.properties[0].value === 'spikeCeiling'){
                 console.log("sprite picked was the spike ceiling (multiple spikes upside down) !");
                 spikeObj = this.add.sprite(obj.x, obj.y, 'spikes3');
+                spikeObj.name = "ceilingSpikes"; // giving a custom name to the sprite object will make it easier to retrieve for operations later
             }
 
             // Adjust the sprite's origin to match the object's position 
@@ -362,7 +377,14 @@ export class Game extends Scene
         
         this.spikesGroup.getChildren().forEach((currSpike) => {
             currSpike.body.enable = true;
-        })
+
+            // check that the spikes on the ceiling have their collision boxes adjusted to a custom size
+            if (currSpike.name === 'ceilingSpikes'){
+                currSpike.body.setSize(432,93);
+
+            }
+        });
+
 
         // Create sprites from objects in the object layer (all human based characters)
         // implemented object layer from tiled into phaser3.
@@ -671,7 +693,7 @@ export class Game extends Scene
         this.physics.add.overlap(this.playerDino, this.enemies3, this.hitEnemy, null, this);
 
         // collider between player and the spike objects group
-        this.physics.add.collider(this.playerDino,this.spikesGroup, this.touchSpikes, null,this);
+        this.physics.add.overlap(this.playerDino,this.spikesGroup, this.touchSpikes, null,this);
         
 
         // old code delete later -> this.physics.add.collider(this.playerDino, spikeslayer, this.hitSpikes, null, this);
@@ -735,15 +757,14 @@ export class Game extends Scene
             playerDino.setCollideWorldBounds(false);
             playerDino.body.checkCollision.up = false;
             playerDino.body.checkCollision.down = false;
-            
+            playerDino.body.checkCollision.left = false;
+            playerDino.body.checkCollision.right = false;
+
             playerDino.anims.stop(); // stop the current animation
             playerDino.anims.play('die', true); // play death animation
 
             // make player rise up a little bit  then drop by using velocity and gravity during their death animation
             playerDino.setVelocityY(-275);
-
-            // disable players physics body after its entering its death animation state (to stop it from interacting with spikes again)
-            //playerDino.body.enable = false;
 
 
             // make spikes non physical so the player can pass through them and not bounce on them a second time (for any spikes that the player falls on top of)
