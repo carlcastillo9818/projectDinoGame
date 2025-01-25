@@ -750,6 +750,35 @@
         }, 
         {
          "draworder":"topdown",
+         "id":30,
+         "name":"FoodItems",
+         "objects":[
+                {
+                 "height":0,
+                 "id":110,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"bean"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":316.860086060764,
+                 "y":458.990741948103
+                }],
+         "opacity":1,
+         "type":"objectgroup",
+         "visible":true,
+         "x":0,
+         "y":0
+        }, 
+        {
+         "draworder":"topdown",
          "id":19,
          "name":"HorseNPCs",
          "objects":[
@@ -930,8 +959,8 @@
          "x":0,
          "y":0
         }],
- "nextlayerid":30,
- "nextobjectid":110,
+ "nextlayerid":31,
+ "nextobjectid":111,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.0",

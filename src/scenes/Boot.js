@@ -25,7 +25,7 @@ export class Boot extends Scene
         // load sprites images
 
         // original width height was 512 and 480
-        // dinosaur
+        // green dinosaur (smaller version)
         this.load.spritesheet('dino1', 'assets/sprites/Dino Art Sprite Jump and Walk.png', { frameWidth: 512, frameHeight: 480});
         this.load.spritesheet('dinoDie', 'assets/sprites/DinoDeath.png', { frameWidth: 512, frameHeight: 480 });
 
@@ -53,8 +53,11 @@ export class Boot extends Scene
         // TIME PORTAL that appears at the end of the level (it will have multiple frames of animation for the swirl effect)
         this.load.spritesheet('timePortal','assets/sprites/time machine 1.png', {frameWidth:640, frameHeight:480});
 
-        // load tileset images 
+        // food power ups 
+        this.load.spritesheet('foodPowerup','assets/sprites/bean.png',{frameWidth:640,frameHeight:640});
 
+
+        // load tileset images 
         // BACKGROUNDS layer -> dino can jump or walk through these
         this.load.image('skybg', 'assets/backgrounds/daylightbackground.png');
         this.load.image('grasstiles', 'assets/backgrounds/Grass.png');

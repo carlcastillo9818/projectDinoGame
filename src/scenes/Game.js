@@ -1,15 +1,13 @@
 /*
+1/25/25 playing around with food powerup and having it interact with player
+
+1/22/25 Starteed implementing food powerup item into the game
 Next thing to work on is the food powerups which will allow the player character to grow into a blue
 dinosaur that is stronger and can take an additional hit from all enemies before dying.  Work on
 placing the food powerup(s) somewhere in the level. It can be inside a block that has to be hit
 OR the food can be scattered throughout the level like the coins from mario games.  Work on the
 transformation from green to blue dino when the player touches the powerup.  Work on adding bg music.
 Work on adding tutorials in-game (explaining the controls in the first level).
-
-1/20/25 troubleshooted the spikes issue from January 18th and improve the collider function.
-I was able to change the collider function to overlap instead, which fixed all the issues from the past days.
-In addition I adjusted the size of the collision boxes for the ceiling spike obstacles and I did another test run
-which was successful.
 
 
 Added list of tasks for rania to do (Resizing several image png files)
@@ -20,6 +18,13 @@ draw attack animations for the robot enemies,
 draw death animation for the robot enemies.
 draw attack animation sprites for the main char,
 draw death animation for the main char.
+
+
+
+1/20/25 troubleshooted the spikes issue from January 18th and improve the collider function.
+I was able to change the collider function to overlap instead, which fixed all the issues from the past days.
+In addition I adjusted the size of the collision boxes for the ceiling spike obstacles and I did another test run
+which was successful.
 
 
 1/18/25 worked on spikes collision with player, implemented a basic collider function
@@ -331,11 +336,46 @@ export class Game extends Scene
         htpflayer.setCollisionByProperty({ collides: true });
 
         // debuging tilemap layer to see which tiles are set to collide....
-        //spikeslayer.renderDebug(this.add.graphics(), {
+        //place_variable_layer_name_here.renderDebug(this.add.graphics(), {
         //    tileColor: null, // Non-colliding tiles won't be drawn 
         //    collidingTileColor: new Phaser.Display.Color(243, 134, 48, 200), // Colliding tiles 
         //    faceColor: new Phaser.Display.Color(40, 39, 37, 150) // Colliding face edges
         //});
+
+        // food powerup object layer from tiled
+        const foodsLayer = map.getObjectLayer('FoodItems');
+        this.foodsGroup = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false, 
+            immovable:true
+        });
+
+        foodsLayer.objects.forEach((obj) => {
+            let foodObj;
+            if (obj.properties[0].value === 'bean'){
+                console.log("sprite picked was the bean food item");
+                foodObj = this.add.sprite(obj.x,obj.y,'foodPowerup');
+            }
+
+            // Adjust the sprite's origin to match the Tiled object's position 
+            // using 0 as arg will set the sprites position to its top left corner
+            // using 0.5 will set the sprites position to its center
+            foodObj.setOrigin(0.5);
+
+            // enable physics for each food item
+            this.physics.add.existing(foodObj);
+
+            // add each new food obj to the physics group for collision purposes later!
+            this.foodsGroup.add(foodObj);
+        });
+    
+
+        this.foodsGroup.getChildren().forEach((currFood) => {
+            // by enabling physics body for the spikes, they can be affected by collisions
+            currFood.body.enable = true;
+            currFood.setScale(0.15,0.15);
+        });
+
 
         // spike object layer from tiled
         // import the three different type of spike platforms as objects in phaser3
@@ -376,8 +416,8 @@ export class Game extends Scene
         });
         
         this.spikesGroup.getChildren().forEach((currSpike) => {
+            // by enabling physics body for the spikes, they can be affected by collisions
             currSpike.body.enable = true;
-
             // check that the spikes on the ceiling have their collision boxes adjusted to a custom size
             if (currSpike.name === 'ceilingSpikes'){
                 currSpike.body.setSize(432,93);
@@ -434,7 +474,6 @@ export class Game extends Scene
                 sprite = this.add.sprite(object.x, object.y, 'horseImg2');
                 console.log("sprite picked was the horse2 sprite");
             }
-            // keep adding horses here
 
             // Adjust the sprite's origin to match the object's position 
             sprite.setOrigin(0.5);
@@ -448,7 +487,7 @@ export class Game extends Scene
         // 4100 (x pos) puts you at end of level
         // 2000 (x pos) right before the first set of spikes
         // when creating a sprite that will be used in create() and other methods then use 'this' to attach it to scene instance
-        this.playerDino = this.physics.add.sprite(3700, 200, 'dino1');
+        this.playerDino = this.physics.add.sprite(130, 500, 'dino1');
 
         /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions.
         As we set the game to be 1000 x 600 then the player won't be able to run outside of this area. 
