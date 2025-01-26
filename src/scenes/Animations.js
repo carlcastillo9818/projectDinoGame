@@ -1,0 +1,123 @@
+/* This function holds all the animations for every character 
+in the game .*/
+export function createAnimations(anims){
+
+    // ALL main character animations
+    if (!anims.exists('idle')) {
+        anims.create({
+            //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
+            //repeat - The number of times to repeat playback of the current animation. -1 val means animation will repeat forever
+            // key - a custom name you set for the specific animation that will play (you can make this name up yourself)
+            // frames - use the texture key (ex: dino1) and then set the sprites from the spritesheet to play in the animation
+            key: 'idle',
+            frames: anims.generateFrameNumbers('dino1', { start: 0, end: 0 }),
+            frameRate: 7,
+            repeat: -1
+        });
+    }
+
+    if (!anims.exists('right')) {
+        anims.create({
+            key: 'right',
+            frames: anims.generateFrameNumbers('dino1', { start: 0, end: 3 }),
+            frameRate: 7,
+            repeat: -1
+        });
+    }
+
+    if (!anims.exists('left')) {
+        anims.create({
+            key: 'left',
+            frames: anims.generateFrameNumbers('dino1', { start: 0, end: 3 }),
+            frameRate: 7,
+            repeat: -1
+        });
+    }
+
+
+    if (!anims.exists('jump')) {
+        anims.create({
+            key: 'jump',
+            frames: anims.generateFrameNumbers('dino1', { start: 4, end: 7 }),
+            frameRate: 7,
+            repeat: -1
+        });
+    }
+
+    if (!anims.exists('die')) {
+        anims.create({
+            key: 'die',
+            frames: anims.generateFrameNumbers('dinoDie', { start: 0, end: 1 }),
+            frameRate: 7,
+            repeat: -1
+        });
+    } 
+
+
+    // robot dino tyrano animations
+    // please note: the key should NOT be the same as the key for the main character animations, 
+    // otherwise they will overlap and cause issues
+    if (!anims.exists('robotrexright')) {
+        anims.create({
+            key: 'robotrexright',
+            frames: anims.generateFrameNumbers('roboTyrano', { start: 0, end: 1 }),
+            frameRate: 5,
+            repeat: -1
+        });
+    }
+
+    if (!anims.exists('robotrexleft')) {
+        anims.create({
+            key: 'robotrexleft',
+            frames: anims.generateFrameNumbers('roboTyrano', { start: 0, end: 1 }),
+            frameRate: 5,
+            repeat: -1
+        });
+    } 
+
+
+    // robot dino triceratops animations
+    // please note: the key should NOT be the same as the key for the main character animations, otherwise they will overlap and cause issues
+    if (!anims.exists('robotriceraright')) {
+        anims.create({
+            key: 'robotriceraright',
+            frames: anims.generateFrameNumbers('roboTricera', { start: 0, end: 1 }),
+            frameRate: 5,
+            repeat: -1
+        });
+    }
+
+    if (!anims.exists('robotriceraleft')) {
+        anims.create({
+            key: 'robotriceraleft',
+            frames: anims.generateFrameNumbers('roboTricera', { start: 0, end: 1 }),
+            frameRate: 5,
+            repeat: -1
+        });
+    } 
+
+
+    // robot dino pterasaur animations
+    // please note: the key should NOT be the same as the key for the main character animations, otherwise they will overlap and cause issues
+    if (!anims.exists('robotpterasright')) {
+        anims.create({
+            key: 'robotpterasright',
+            frames: anims.generateFrameNumbers('roboPteras', { start: 0, end: 1 }),
+            frameRate: 5,
+            repeat: -1
+        });
+    }
+
+    if (!anims.exists('robotpterasleft')) {
+        anims.create({
+            key: 'robotpterasleft',
+            frames: anims.generateFrameNumbers('roboPteras', { start: 0, end: 1 }),
+            frameRate: 5,
+            repeat: -1
+        });
+    }
+
+
+
+
+}

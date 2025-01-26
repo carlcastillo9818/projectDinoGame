@@ -1,14 +1,7 @@
-/*
-1/25/25 playing around with food powerup and having it interact with player
-
-1/22/25 Starteed implementing food powerup item into the game
-Next thing to work on is the food powerups which will allow the player character to grow into a blue
-dinosaur that is stronger and can take an additional hit from all enemies before dying.  Work on
-placing the food powerup(s) somewhere in the level. It can be inside a block that has to be hit
-OR the food can be scattered throughout the level like the coins from mario games.  Work on the
-transformation from green to blue dino when the player touches the powerup.  Work on adding bg music.
-Work on adding tutorials in-game (explaining the controls in the first level).
-
+/**
+1/26/26 added 2 food powerups into the level, cleaned the game file by moving all characters' animations
+into a separate file called Animations.js, and added a collider function that destroys the food powerups
+when the player touches them.  
 
 Added list of tasks for rania to do (Resizing several image png files)
 after she finishes those then make sure to assign her these next tasks:
@@ -19,6 +12,19 @@ draw death animation for the robot enemies.
 draw attack animation sprites for the main char,
 draw death animation for the main char.
 
+
+Next thing to work on is the event trigger that allows the player character to grow into a blue
+dinosaur that is stronger and can take an additional hit from all enemies before dying.  Work on
+placing the food powerup(s) somewhere in the level. It can be inside a block that has to be hit
+OR the food can be scattered throughout the level like the coins from mario games.  Work on the
+transformation from green to blue dino when the player touches the powerup.  Work on adding bg music.
+Work on adding tutorials in-game (explaining the controls in the first level).
+
+
+
+1/25/25 playing around with food powerup and having it interact with player
+
+1/22/25 Started implementing food powerup static sprite into the game
 
 
 1/20/25 troubleshooted the spikes issue from January 18th and improve the collider function.
@@ -262,9 +268,14 @@ how to set the world bounds and removed the invisible wall problem that I was ha
 early september until 9/10/24 -> worked on implementing main character, first level, physics, some animations, and
 collision for tilemap layers.  CONTINUE WORKING ON ADDING SCENE OBJECTS INTO THE TILEMAP IN TILED APP.
 Also continue working on adding character animations via Phaser js file.
-*/
-import { Scene } from 'phaser';
 
+
+This function encompasses all the code that makes up every aspect of the game (the events, the characters, animations,
+physics, sounds, sprite graphics, and many custom functions).
+*/
+
+import { Scene } from 'phaser';
+import { createAnimations } from './Animations.js';
 export class Game extends Scene
 {
     constructor ()
@@ -359,7 +370,7 @@ export class Game extends Scene
 
             // Adjust the sprite's origin to match the Tiled object's position 
             // using 0 as arg will set the sprites position to its top left corner
-            // using 0.5 will set the sprites position to its center
+            // using 0.5 will set the sprites position to its center (more appropriate for the food bean but maybe change if using a different food)
             foodObj.setOrigin(0.5);
 
             // enable physics for each food item
@@ -480,6 +491,10 @@ export class Game extends Scene
         });
 
 
+        // load in all animations for all characters here
+        createAnimations(this.anims);
+
+
         //the creation of a Physics Sprite and the creation of some animations that it can use.
         /* The sprite was created via the Physics Game Object Factory (this.physics.add) 
         which means it has a Dynamic Physics body by default. */
@@ -530,80 +545,6 @@ export class Game extends Scene
          */
 
 
-        // ALL main character animations
-        if (!this.anims.exists('idle')){
-            this.anims.create({
-                //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
-                //repeat - The number of times to repeat playback of the current animation. -1 val means animation will repeat forever
-                // key - a custom name you set for the specific animation that will play (you can make this name up yourself)
-                // frames - use the texture key (ex: dino1) and then set the sprites from the spritesheet to play in the animation
-                key: 'idle',
-                frames: this.anims.generateFrameNumbers('dino1', { start: 0, end: 0 }),
-                frameRate: 7,
-                repeat: -1
-            });
-        }
-        
-        if (!this.anims.exists('right')){
-            this.anims.create({
-                key: 'right',
-                frames: this.anims.generateFrameNumbers('dino1', { start: 0, end: 3 }),
-                frameRate: 7,
-                repeat: -1
-            });
-        }
-       
-        if (!this.anims.exists('left')) {
-            this.anims.create({
-                key: 'left',
-                frames: this.anims.generateFrameNumbers('dino1', { start: 0, end: 3 }),
-                frameRate: 7,
-                repeat: -1
-            });
-        } 
-
-
-        if (!this.anims.exists('jump')) {
-            this.anims.create({
-                key: 'jump',
-                frames: this.anims.generateFrameNumbers('dino1', { start: 4, end: 7 }),
-                frameRate: 7,
-                repeat: -1
-            });
-        } 
-
-        if (!this.anims.exists('die')) {
-            this.anims.create({
-                key: 'die',
-                frames: this.anims.generateFrameNumbers('dinoDie', { start: 0, end: 1 }),
-                frameRate: 7,
-                repeat: -1
-            });
-        } 
-
-
-        // robot dino tyrano animations
-        // please note: the key should NOT be the same as the key for the main character animations, 
-        // otherwise they will overlap and cause issues
-        if (!this.anims.exists('robotrexright')) {
-            this.anims.create({
-                key: 'robotrexright',
-                frames: this.anims.generateFrameNumbers('roboTyrano', { start: 0, end: 1 }),
-                frameRate: 5,
-                repeat: -1
-            });
-        } 
-        
-        if (!this.anims.exists('robotrexleft')) {
-            this.anims.create({
-                key: 'robotrexleft',
-                frames: this.anims.generateFrameNumbers('roboTyrano', { start: 0, end: 1 }),
-                frameRate: 5,
-                repeat: -1
-            });
-        } 
-
-
         // this object layer handles all the ROBOT TYRANOUSAURUS sprites instead.
         const objectLayer3 = map.getObjectLayer('RobotTyranoNPCs');
         // this enemyobjects var holds an array of all objects in the object layer
@@ -632,26 +573,6 @@ export class Game extends Scene
             enemy.play('robotrexright');
         });
 
-        // robot dino triceratops animations
-        // please note: the key should NOT be the same as the key for the main character animations, otherwise they will overlap and cause issues
-        if (!this.anims.exists('robotriceraright')) {
-            this.anims.create({
-                key: 'robotriceraright',
-                frames: this.anims.generateFrameNumbers('roboTricera', { start: 0, end: 1 }),
-                frameRate: 5,
-                repeat: -1
-            });
-        } 
-
-        if (!this.anims.exists('robotriceraleft')) {
-            this.anims.create({
-                key: 'robotriceraleft',
-                frames: this.anims.generateFrameNumbers('roboTricera', { start: 0, end: 1 }),
-                frameRate: 5,
-                repeat: -1
-            });
-        } 
-
 
         // this object layer handles all the ROBOT TRICERATOPS sprites instead.
         const objectLayer4 = map.getObjectLayer('RobotTriceraNPCs');
@@ -676,27 +597,6 @@ export class Game extends Scene
             enemy.direction = -1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
             enemy.play('robotriceraleft');
         });
-
-
-        // robot dino pterasaur animations
-        // please note: the key should NOT be the same as the key for the main character animations, otherwise they will overlap and cause issues
-        if (!this.anims.exists('robotpterasright')) {
-            this.anims.create({
-                key: 'robotpterasright',
-                frames: this.anims.generateFrameNumbers('roboPteras', { start: 0, end: 1 }),
-                frameRate: 5,
-                repeat: -1
-            });
-        } 
-
-        if (!this.anims.exists('robotpterasleft')) {
-            this.anims.create({
-                key: 'robotpterasleft',
-                frames: this.anims.generateFrameNumbers('roboPteras', { start: 0, end: 1 }),
-                frameRate: 5,
-                repeat: -1
-            });
-        } 
 
 
         // this object layer handles all the ROBOT TRICERATOPS sprites instead.
@@ -734,8 +634,8 @@ export class Game extends Scene
         // collider between player and the spike objects group
         this.physics.add.overlap(this.playerDino,this.spikesGroup, this.touchSpikes, null,this);
         
-
-        // old code delete later -> this.physics.add.collider(this.playerDino, spikeslayer, this.hitSpikes, null, this);
+        // collider between player and food powerups
+        this.physics.add.overlap(this.playerDino, this.foodsGroup,this.touchPowerup,null,this);
 
         // this object layer handles time sprite object layer
         const objectLayer6 = map.getObjectLayer('timePortal');
@@ -753,8 +653,6 @@ export class Game extends Scene
             this.physics.add.collider(portal, grasslayer);
 
         });
-
-
 
 
         /**
@@ -779,15 +677,20 @@ export class Game extends Scene
             align: 'center'
         }).setOrigin(0.5);
 
-
     }
 
+    /* this function will cause a POWER-UP item to disappear when player interacts with that
+    specific powerup item (the other ones will still exist in the level until player touches them too).
 
-    //old code delete later -> hitSpikes(playerDino, tile){
-    //    console.log(`Collision detected between ${playerDino} and ${tile}`);
-    //}
+    Be careful how you use the food parameter vs using this.foodsGroup.  The parameter will let you
+    do operations on a SINGLE food powerup but bringing the entire arcade group will let you do operations
+    on all the food powerups at the same time...*/
+    touchPowerup(player,food){
+        console.log("PLAYER TOUCHED A POWERUP....POWERUP NOW BEING DELETED");
+        food.destroy();
+    }
 
-    
+    // this function handles the event in which the player collides with spikes obstacles
     touchSpikes(playerDino){
         console.log("player collided with a set of spikes somewhere in the level");
 
@@ -826,8 +729,7 @@ export class Game extends Scene
         }
     }
 
-    // function (this will handle the event in which player collides with the enemy t-rex robot)
-    // when small player char collides with enemy then player should fall through the bottom of the screen similar to classic mario
+    // this function handles the event in which player collides with any robot enemies (3 different enemies)
     hitEnemy(playerDino) {
         /* 12-31-24 clean up this code next time...*/
         console.log('Player collided with T-REX ROBOT!'); // Add collision handling logic here
@@ -869,8 +771,7 @@ export class Game extends Scene
     }
 
 
-
-    // Shut down all player and enemy movements (to be used with hitEnemy overlap collision function)
+    // this function shuts down all player and enemy movements (to be used with hitEnemy overlap function)
     stopAllMovement() { 
         // Stop player movement 
         this.playerDino.setVelocity(0); 
@@ -895,7 +796,7 @@ export class Game extends Scene
  
     }
 
-    // disable all sides of collision from spike objects (to be used with touchSpikes collision function)
+    // this function disables all sides of collision from spike objects (to be used with touchSpikes collision function)
     passThroughSpikes(){
         console.log("calling passThroughSpikes method");
         this.spikesGroup.children.iterate(function (currentSpike){

@@ -770,6 +770,24 @@
                  "width":0,
                  "x":316.860086060764,
                  "y":458.990741948103
+                }, 
+                {
+                 "height":0,
+                 "id":111,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"bean"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":1436,
+                 "y":133.333333333333
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -960,7 +978,7 @@
          "y":0
         }],
  "nextlayerid":31,
- "nextobjectid":111,
+ "nextobjectid":112,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.0",
