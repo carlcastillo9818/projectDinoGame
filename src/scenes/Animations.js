@@ -2,7 +2,7 @@
 in the game .*/
 export function createAnimations(anims){
 
-    // ALL main character animations
+    // ALL green dino main character animations
     if (!anims.exists('idle')) {
         anims.create({
             //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
@@ -52,6 +52,29 @@ export function createAnimations(anims){
             repeat: -1
         });
     } 
+
+    // green dino transforming into blue dino animation
+    if (!anims.exists('evolveDino')) {
+        anims.create({
+            key: 'evolveDino',
+            frames: anims.generateFrameNumbers('dinoTransform', { start: 0, end: 3}),
+            frameRate: 7,
+            repeat: -1
+        });
+    } 
+
+    if (!anims.exists('blueIdle')) {
+        anims.create({
+            //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
+            //repeat - The number of times to repeat playback of the current animation. -1 val means animation will repeat forever
+            // key - a custom name you set for the specific animation that will play (you can make this name up yourself)
+            // frames - use the texture key (ex: dino1) and then set the sprites from the spritesheet to play in the animation
+            key: 'blueIdle',
+            frames: anims.generateFrameNumbers('dinoBlue', { start: 0, end: 0 }),
+            frameRate: 7,
+            repeat: -1
+        });
+    }
 
 
     // robot dino tyrano animations

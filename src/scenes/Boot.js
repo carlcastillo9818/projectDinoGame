@@ -28,7 +28,9 @@ export class Boot extends Scene
         // green dinosaur (smaller version)
         this.load.spritesheet('dino1', 'assets/sprites/Dino Art Sprite Jump and Walk.png', { frameWidth: 512, frameHeight: 480});
         this.load.spritesheet('dinoDie', 'assets/sprites/DinoDeath.png', { frameWidth: 512, frameHeight: 480 });
-
+        this.load.spritesheet('dinoTransform','assets/sprites/DinoTransformation.png',{frameWidth:512,frameHeight:480});
+        this.load.spritesheet('dinoBlue', 'assets/sprites/Dino Large form.png',{frameWidth:512, frameHeight:480});
+        
         // human npcs
         this.load.image('carlImg','assets/sprites/Carls.png');
         this.load.image('farmerImg1', 'assets/sprites/Farmer 1.png');

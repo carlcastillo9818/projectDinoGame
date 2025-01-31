@@ -1,4 +1,9 @@
 /**
+ * 1/31/25 Continued to place food powerups into the level, making sure dinosaur can collect each of them.
+ * Implemented a transformation animation so the green dinosaur can transform into blue dinosaur sprite upon
+ * touching the powerups.
+ * 
+ * 
 1/26/26 added 2 food powerups into the level, cleaned the game file by moving all characters' animations
 into a separate file called Animations.js, and added a collider function that destroys the food powerups
 when the player touches them.  
@@ -685,10 +690,40 @@ export class Game extends Scene
     Be careful how you use the food parameter vs using this.foodsGroup.  The parameter will let you
     do operations on a SINGLE food powerup but bringing the entire arcade group will let you do operations
     on all the food powerups at the same time...*/
-    touchPowerup(player,food){
+    touchPowerup(playerDino,food){
         console.log("PLAYER TOUCHED A POWERUP....POWERUP NOW BEING DELETED");
-        food.destroy();
+
+
+        // my pseudocode (steps)
+        // if player is in its green form then transform it into its blue dino form (like mario turning into SUPER mario),
+        // then collect food powerup (add a certain number of score points to score counter)
+        // , then food gets destroyed(disappears) after being collected,
+        // and finally player transformation animation plays
+        // players idle animation and movement animations will now be based on the blue dinosaur spritesheet
+
+        // check that a current animation playing is the evolution animation
+        if (playerDino.anims.currentAnim && playerDino.anims.currentAnim.key != 'evolveDino') {
+            food.destroy();
+            playerDino.anims.stop();
+
+            // put a time delay to see the evolution play out slowly
+            this.time.delayedCall(2500, () => {
+                playerDino.anims.play('evolveDino', true);
+                playerDino.anims.currentAnim
+                console.log("hey bud");
+            }, [], this);
+
+            // find a way to set the players animations to now be based on the blue dinosaur spritesheet
+            // start with idle animation
+        }
+        
+
+
+        // if player is already in its blue form then collect the powerup, add score points to score counter
+        // food gets destroyed after being collected
+        // nothing about the players appearance changes
     }
+
 
     // this function handles the event in which the player collides with spikes obstacles
     touchSpikes(playerDino){
@@ -890,6 +925,9 @@ export class Game extends Scene
             // dino standing still
             this.playerDino.setVelocityX(0);
             this.playerDino.body.onFloor() && this.playerDino.play('idle', true);
+
+            /* consider adding a branch here (if-else) with some flag variable that detects when the player
+             is in their green or blue form */
         }
 
 
