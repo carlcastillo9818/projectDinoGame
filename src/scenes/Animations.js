@@ -59,7 +59,7 @@ export function createAnimations(anims){
             key: 'evolveDino',
             frames: anims.generateFrameNumbers('dinoTransform', { start: 0, end: 3}),
             frameRate: 7,
-            repeat: -1
+            repeat: 1,
         });
     } 
 

@@ -1,4 +1,15 @@
 /**
+ * Added list of tasks for rania to do (Resizing several image png files)
+ * after she finishes those then make sure to assign her these next tasks:
+ *  draw new sprite frames to simulate a swirl effect on the time portal sprite,
+ *  draw attack animations for the robot enemies,
+ *  draw death animation for the robot enemies.
+ *   draw attack animation sprites for the main char,
+ *    draw death animation for the main char.
+
+ * 2/1/25 Implemented a better transformation animation than yesterday.  Blue dinosaur appears when dino appears idle but
+ * I still have to import a blue dino sprite sheet for when the player moves left/right/and jumps.
+ * 
  * 1/31/25 Continued to place food powerups into the level, making sure dinosaur can collect each of them.
  * Implemented a transformation animation so the green dinosaur can transform into blue dinosaur sprite upon
  * touching the powerups.
@@ -8,14 +19,6 @@
 into a separate file called Animations.js, and added a collider function that destroys the food powerups
 when the player touches them.  
 
-Added list of tasks for rania to do (Resizing several image png files)
-after she finishes those then make sure to assign her these next tasks:
-
-draw new sprite frames to simulate a swirl effect on the time portal sprite,
-draw attack animations for the robot enemies,
-draw death animation for the robot enemies.
-draw attack animation sprites for the main char,
-draw death animation for the main char.
 
 
 Next thing to work on is the event trigger that allows the player character to grow into a blue
@@ -674,6 +677,7 @@ export class Game extends Scene
         this.spaceDownTime = 0; // To track spacebar press duration 
         this.isJumping = false; // To check if the player is currently jumping
         this.maxJumpDuration = 500; // Maximum jump duration in milliseconds
+        this.isTransformed = false; // check if the player dino has grown into its blue form (transformed form)
 
         // on screen text (TEMPLATE CODE, DELETE LATER)
         this.add.text(512, 50, 'project dino work in progress\nmade by Cranatis', {
@@ -695,28 +699,26 @@ export class Game extends Scene
 
 
         // my pseudocode (steps)
-        // if player is in its green form then transform it into its blue dino form (like mario turning into SUPER mario),
-        // then collect food powerup (add a certain number of score points to score counter)
-        // , then food gets destroyed(disappears) after being collected,
+        // if player is in its green form then collect food powerup (and add a certain number of score points to score counter)
+        // then food gets destroyed(disappears) after being collected,
         // and finally player transformation animation plays
+        // transform it into its blue dino form (like mario turning into SUPER mario).
         // players idle animation and movement animations will now be based on the blue dinosaur spritesheet
 
-        // check that a current animation playing is the evolution animation
-        if (playerDino.anims.currentAnim && playerDino.anims.currentAnim.key != 'evolveDino') {
-            food.destroy();
-            playerDino.anims.stop();
+        food.destroy();
+        console.log("stop playing current animation and switch to evolving animation");
+        playerDino.anims.stop();
+        this.isTransformed = true; // check if the player is evolving into its next form
+        playerDino.setVelocityX(0);
+        playerDino.body.moves = false;
+        playerDino.anims.play('evolveDino'); // play the evolving animation here
 
-            // put a time delay to see the evolution play out slowly
-            this.time.delayedCall(2500, () => {
-                playerDino.anims.play('evolveDino', true);
-                playerDino.anims.currentAnim
-                console.log("hey bud");
-            }, [], this);
+        // delay player movement until animation is finished then resume the movement (and player dino should now be in their blue form)
+        this.time.delayedCall(2000, () => {
+            console.log("evolve animation finished playing, re-enabling movement..");
+            playerDino.body.moves = true;
+        },[],this);
 
-            // find a way to set the players animations to now be based on the blue dinosaur spritesheet
-            // start with idle animation
-        }
-        
 
 
         // if player is already in its blue form then collect the powerup, add score points to score counter
@@ -924,10 +926,21 @@ export class Game extends Scene
         else {
             // dino standing still
             this.playerDino.setVelocityX(0);
-            this.playerDino.body.onFloor() && this.playerDino.play('idle', true);
+            
+            /* When the player dino is in their blue transformed form then change idle animation to blue idle animation*/
+             if (this.isTransformed){
+                 // players animations will now be based on the blue dinosaur spritesheet
+                 // start with idle animation here
+                this.playerDino.body.onFloor() && this.playerDino.play('blueIdle', true);    
+             }
+             else{
+                 // else it hasnt transformed yet so keep playing the green dino idle animation instead
+                 this.playerDino.body.onFloor() && this.playerDino.play('idle', true);    
+             }
 
-            /* consider adding a branch here (if-else) with some flag variable that detects when the player
-             is in their green or blue form */
+
+    
+
         }
 
 
