@@ -76,7 +76,32 @@ export function createAnimations(anims){
         });
     }
 
+    if (!anims.exists('blueRight')){
+        anims.create({
+            key: 'blueRight',
+            frames: anims.generateFrameNumbers('dinoBlue', {start:0,end:3}),
+            frameRate: 7,
+            repeat: -1
+        });
+    }
 
+    if (!anims.exists('blueLeft')) {
+        anims.create({
+            key: 'blueLeft',
+            frames: anims.generateFrameNumbers('dinoBlue', { start: 0, end: 3 }),
+            frameRate: 7,
+            repeat: -1
+        });
+    }
+
+    if (!anims.exists('blueJump')) {
+        anims.create({
+            key: 'blueJump',
+            frames: anims.generateFrameNumbers('dinoBlue', { start: 0, end: 1}),
+            frameRate: 7,
+            repeat: -1
+        });
+    }
     // robot dino tyrano animations
     // please note: the key should NOT be the same as the key for the main character animations, 
     // otherwise they will overlap and cause issues

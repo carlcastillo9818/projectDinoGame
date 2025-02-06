@@ -784,10 +784,46 @@
                         }],
                  "rotation":0,
                  "type":"",
-                 "visible":false,
+                 "visible":true,
                  "width":0,
                  "x":1436,
                  "y":133.333333333333
+                }, 
+                {
+                 "height":0,
+                 "id":112,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"bean"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":790.194288694745,
+                 "y":447.255183205111
+                }, 
+                {
+                 "height":0,
+                 "id":113,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"bean"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":861.911592124136,
+                 "y":371.62602686139
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -978,7 +1014,7 @@
          "y":0
         }],
  "nextlayerid":31,
- "nextobjectid":112,
+ "nextobjectid":114,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.0",

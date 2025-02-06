@@ -6,7 +6,22 @@
  *  draw death animation for the robot enemies.
  *   draw attack animation sprites for the main char,
  *    draw death animation for the main char.
+ * 
+ * 
+Work on adding score counter that increases each time player collects food powerup.
+Work on adding mechanic so player dino (blue form) can take an additional hit from all enemies,
+revert to its green form, then if it touches the enemies again then it will die. 
+Work on adding bg music.
+Work on adding tutorials in-game (explaining the controls in the first level).
+Work on adding speech bubble for george washington to talk to player at the end of the level,
+player will press a button when near george washing to start conversation.
 
+
+ * 
+ * 2/5/25 tested blue dino transformation, jump movement, and left/right movements with blue dino sprite sheet.
+ * can confirm all of them work but Rania needs to add new sprites for the jump, at the moment I'm just using
+ * the left/right sprite sheet for the jump animation. 
+ * 
  * 2/1/25 Implemented a better transformation animation than yesterday.  Blue dinosaur appears when dino appears idle but
  * I still have to import a blue dino sprite sheet for when the player moves left/right/and jumps.
  * 
@@ -18,16 +33,6 @@
 1/26/26 added 2 food powerups into the level, cleaned the game file by moving all characters' animations
 into a separate file called Animations.js, and added a collider function that destroys the food powerups
 when the player touches them.  
-
-
-
-Next thing to work on is the event trigger that allows the player character to grow into a blue
-dinosaur that is stronger and can take an additional hit from all enemies before dying.  Work on
-placing the food powerup(s) somewhere in the level. It can be inside a block that has to be hit
-OR the food can be scattered throughout the level like the coins from mario games.  Work on the
-transformation from green to blue dino when the player touches the powerup.  Work on adding bg music.
-Work on adding tutorials in-game (explaining the controls in the first level).
-
 
 
 1/25/25 playing around with food powerup and having it interact with player
@@ -701,29 +706,37 @@ export class Game extends Scene
         // my pseudocode (steps)
         // if player is in its green form then collect food powerup (and add a certain number of score points to score counter)
         // then food gets destroyed(disappears) after being collected,
-        // and finally player transformation animation plays
-        // transform it into its blue dino form (like mario turning into SUPER mario).
-        // players idle animation and movement animations will now be based on the blue dinosaur spritesheet
+        // then it starts a new animation (the transformation) turning into its blue dino form (like mario turning into SUPER mario).
+        // player can move again after its in blue form
+        if (!this.isTransformed){
+            console.log("dino is in its green form...turning to blue dino now...");
+            food.destroy();
+            console.log("stop playing current animation and switch to evolving animation");
+            playerDino.anims.stop();
+            this.isTransformed = true; // check if the player is evolving into its next form
+            playerDino.setVelocityX(0);
+            playerDino.body.moves = false;
+            playerDino.anims.play('evolveDino'); // play the evolving animation here
 
-        food.destroy();
-        console.log("stop playing current animation and switch to evolving animation");
-        playerDino.anims.stop();
-        this.isTransformed = true; // check if the player is evolving into its next form
-        playerDino.setVelocityX(0);
-        playerDino.body.moves = false;
-        playerDino.anims.play('evolveDino'); // play the evolving animation here
+            // players idle animation and movement animations should now be based on the blue dinosaur spritesheet
+            // check in update method for new dino blue form animations to take priority 
 
-        // delay player movement until animation is finished then resume the movement (and player dino should now be in their blue form)
-        this.time.delayedCall(2000, () => {
-            console.log("evolve animation finished playing, re-enabling movement..");
-            playerDino.body.moves = true;
-        },[],this);
+            // delay player movement until animation is finished then resume the movement (and player dino should now be in their blue form)
+            this.time.delayedCall(800, () => {
+                console.log("evolve animation finished playing, re-enabling movement..");
+                playerDino.body.moves = true;
+            }, [], this);
+        }
+        else{
+            // if player is already in its blue form then collect the powerup, add score points to score counter
+            // food gets destroyed after being collected
+            // nothing about the players appearance changes
+            console.log("dino is already in blue form so no transformation will occur!");
+            food.destroy();
 
+            
+        }
 
-
-        // if player is already in its blue form then collect the powerup, add score points to score counter
-        // food gets destroyed after being collected
-        // nothing about the players appearance changes
     }
 
 
@@ -858,7 +871,13 @@ export class Game extends Scene
             this.spaceDownTime = this.time.now; // Record the time the spacebar is pressed 
             this.isJumping = true; // Player has started jumping
             this.playerDino.setVelocityY(-130); // Initial jump force 
-            this.playerDino.play('jump', true); // play jump animation
+            if(this.isTransformed){
+                // play jump animation for blue dino form
+                this.playerDino.play('blueJump',true);
+            }
+            else{
+                this.playerDino.play('jump', true); // play jump animation for green dino form
+            }
         }
     } 
     
@@ -894,34 +913,69 @@ export class Game extends Scene
 
         }
 
-        // dino moving to the left
         if (this.cursors.left.isDown) {
-            // dino is running left
-            if (this.cursors.shift.isDown) {
-                this.playerDino.setVelocityX(-300).setFlipX(true);
-                // the code line below allows for proper animations to play when dino is moving to the left AND touching a floor
-                this.playerDino.body.onFloor() && this.playerDino.play('left', true);
+            // dino moving to the left (blue form)
+            if(this.isTransformed){
+                // dino is running left
+                if (this.cursors.shift.isDown) {
+                    this.playerDino.setVelocityX(-300).setFlipX(true);
+                    // the code line below allows for proper animations to play when dino is moving to the left AND touching a floor
+                    this.playerDino.body.onFloor() && this.playerDino.play('blueLeft', true);
+                }
+                else {
+                    // dino is walking left
+                    this.playerDino.setVelocityX(-200).setFlipX(true);
+                    this.playerDino.body.onFloor() && this.playerDino.play('blueLeft', true);
+                }
             }
             else{
-                // dino is walking left
-                this.playerDino.setVelocityX(-200).setFlipX(true);
-                this.playerDino.body.onFloor() && this.playerDino.play('left', true);
+                // dino moving to the left (green form)
+                // dino is running left
+                if (this.cursors.shift.isDown) {
+                    this.playerDino.setVelocityX(-300).setFlipX(true);
+                    // the code line below allows for proper animations to play when dino is moving to the left AND touching a floor
+                    this.playerDino.body.onFloor() && this.playerDino.play('left', true);
+                }
+                else {
+                    // dino is walking left
+                    this.playerDino.setVelocityX(-200).setFlipX(true);
+                    this.playerDino.body.onFloor() && this.playerDino.play('left', true);
+                }
             }
         } else if (this.cursors.right.isDown) {
-            // dino moving to the right
-
-            // dino is running right
-            if (this.cursors.shift.isDown) {
-                this.playerDino.setVelocityX(300).setFlipX(false);
-                // the code line below allows for proper animations to play when dino is moving to the right AND touching a floor
-                this.playerDino.body.onFloor() && this.playerDino.play('right', true);
+            // dino moving to the right (blue form)
+            if (this.isTransformed){
+                // dino is running right
+                if (this.cursors.shift.isDown) {
+                    console.log("walking right in blue form....right arrow key is being pressed");
+                    this.playerDino.setVelocityX(300).setFlipX(false);
+                    // the code line below allows for proper animations to play when dino is moving to the right AND touching a floor
+                    this.playerDino.body.onFloor() && this.playerDino.play('blueRight', true);
+                }
+                else {
+                    console.log("walking right in blue form....right arrow key is being pressed");
+                    // dino is walking right            
+                    this.playerDino.setVelocityX(200).setFlipX(false);
+                    this.playerDino.body.onFloor() && this.playerDino.play('blueRight', true);
+                }
             }
             else{
-                console.log("walking right....right arrow key is being pressed");
-                // dino is walking right            
-                this.playerDino.setVelocityX(200).setFlipX(false);
-                this.playerDino.body.onFloor() && this.playerDino.play('right', true);
+                // dino moving to the right (green form)
+                // dino is running right
+                if (this.cursors.shift.isDown) {
+                    console.log("running right in green form....right arrow key is being pressed");
+                    this.playerDino.setVelocityX(300).setFlipX(false);
+                    // the code line below allows for proper animations to play when dino is moving to the right AND touching a floor
+                    this.playerDino.body.onFloor() && this.playerDino.play('right', true);
+                }
+                else {
+                    console.log("walking right in green form....right arrow key is being pressed");
+                    // dino is walking right            
+                    this.playerDino.setVelocityX(200).setFlipX(false);
+                    this.playerDino.body.onFloor() && this.playerDino.play('right', true);
+                }
             }
+
         } 
         else {
             // dino standing still
@@ -937,10 +991,6 @@ export class Game extends Scene
                  // else it hasnt transformed yet so keep playing the green dino idle animation instead
                  this.playerDino.body.onFloor() && this.playerDino.play('idle', true);    
              }
-
-
-    
-
         }
 
 
