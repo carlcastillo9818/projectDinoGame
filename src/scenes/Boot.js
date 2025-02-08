@@ -56,8 +56,10 @@ export class Boot extends Scene
         this.load.spritesheet('timePortal','assets/sprites/time machine 1.png', {frameWidth:640, frameHeight:480});
 
         // food power ups 
-        this.load.spritesheet('foodPowerup','assets/sprites/bean.png',{frameWidth:640,frameHeight:640});
+        this.load.spritesheet('foodPowerup','assets/sprites/Pepperoni Pizza.png',{frameWidth:480,frameHeight:288});
 
+        // blue fire projectile (that the player shoots out)
+        this.load.spritesheet('blueFireBall','assets/sprites/Blue flame projectile.png',{frameWidth:512,frameHeight:480});
 
         // load tileset images 
         // BACKGROUNDS layer -> dino can jump or walk through these

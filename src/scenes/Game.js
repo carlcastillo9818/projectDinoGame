@@ -6,17 +6,21 @@
  *  draw death animation for the robot enemies.
  *   draw attack animation sprites for the main char,
  *    draw death animation for the main char.
- * 
- * 
+
 Work on adding score counter that increases each time player collects food powerup.
 Work on adding mechanic so player dino (blue form) can take an additional hit from all enemies,
 revert to its green form, then if it touches the enemies again then it will die. 
 Work on adding bg music.
 Work on adding tutorials in-game (explaining the controls in the first level).
 Work on adding speech bubble for george washington to talk to player at the end of the level,
-player will press a button when near george washing to start conversation.
+player will press a button when near george washington to start conversation.
 
+* 
+ * 
 
+ * 2/8/25 added blue fireball projectile for the BLUE form of the player dino to launch and kill enemies with. Must continue testing this
+with all enemies before proceeding to the next TODO task above. Blue fireball goes in same direction that player is facing and it can eliminate
+the metal t-rex enemy (only one confirmed so far). Blue fireball onlly works when player is in blue evolved form (already coded this part).
  * 
  * 2/5/25 tested blue dino transformation, jump movement, and left/right movements with blue dino sprite sheet.
  * can confirm all of them work but Rania needs to add new sprites for the jump, at the moment I'm just using
@@ -366,6 +370,13 @@ export class Game extends Scene
         //    faceColor: new Phaser.Display.Color(40, 39, 37, 150) // Colliding face edges
         //});
 
+        // player dino fire breath (obj group) makes up each fire breath that emerges from the blue dino
+        this.fireBreathGroup = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity:false,
+            immovable:true
+        });
+
         // food powerup object layer from tiled
         const foodsLayer = map.getObjectLayer('FoodItems');
         this.foodsGroup = this.physics.add.group({
@@ -650,6 +661,9 @@ export class Game extends Scene
         // collider between player and food powerups
         this.physics.add.overlap(this.playerDino, this.foodsGroup,this.touchPowerup,null,this);
 
+        // collider between players FIRE BREATH and enemies
+        this.physics.add.overlap(this.fireBreathGroup,this.enemies, this.fireHitsEnemy, null, this);
+
         // this object layer handles time sprite object layer
         const objectLayer6 = map.getObjectLayer('timePortal');
         const timePortalObjs = objectLayer6.objects.filter(obj => obj.properties.some(prop => prop.name === 'spritename' && prop.value === 'portal'));
@@ -674,6 +688,12 @@ export class Game extends Scene
          * our update loop.
          */
         this.cursors = this.input.keyboard.createCursorKeys();
+        // check for custom keyboard keys (that arent arrow or shift or space by using the code below)
+        // for the fireball projectile
+        this.keyE = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.E);
+
+        // for fireball projectile too (flag var)
+        this.fireBallIsFiring = false;
 
         //Detect spacebar press and release. Handle events with two custom methods.
         this.input.keyboard.on('keydown-SPACE', this.handleSpaceDown, this); 
@@ -701,8 +721,6 @@ export class Game extends Scene
     on all the food powerups at the same time...*/
     touchPowerup(playerDino,food){
         console.log("PLAYER TOUCHED A POWERUP....POWERUP NOW BEING DELETED");
-
-
         // my pseudocode (steps)
         // if player is in its green form then collect food powerup (and add a certain number of score points to score counter)
         // then food gets destroyed(disappears) after being collected,
@@ -719,7 +737,7 @@ export class Game extends Scene
             playerDino.anims.play('evolveDino'); // play the evolving animation here
 
             // players idle animation and movement animations should now be based on the blue dinosaur spritesheet
-            // check in update method for new dino blue form animations to take priority 
+            // I went in the update method and added the new dino blue form movement animations to take priority after player collects powerup 
 
             // delay player movement until animation is finished then resume the movement (and player dino should now be in their blue form)
             this.time.delayedCall(800, () => {
@@ -886,6 +904,32 @@ export class Game extends Scene
             this.isJumping = false; // Reset the jumping state 
     }
 
+    // this function handles when the fireball projectiles emerge from the player and move in a certain direction
+    shootFireBalls(){
+        console.log("firing fireballs from blue dino now!");
+        const fire = this.fireBreathGroup.create(this.playerDino.x, this.playerDino.y, 'blueFireBall');
+        // adjust properties of the projectile below..
+        fire.setScale(0.1,0.1);
+
+        // a check to ensure the fireball goes in the same direction the player last moved
+        if (this.playerDino.facing === 'left'){
+            fire.setFlipX(true);
+            fire.setVelocityX(-200);
+        }
+        else{
+            fire.setFlipX(false);
+            fire.setVelocityX(200);
+        }
+
+    }
+
+    // this function handles when fireballs collide with the enemies
+    fireHitsEnemy(fireBall,enemy){
+        fireBall.destroy();
+        enemy.destroy();
+        console.log("fireball HIT an enemy");
+    }
+
     update(){
         // Ensure the player will stop moving when necessary, such as during collision with enemies 
         if (!this.playerDino.body.moves) { 
@@ -893,6 +937,22 @@ export class Game extends Scene
             return; // Exit early
         }
 
+        // make sure player is transformed before checking their ability to use the fireball
+        if (this.isTransformed){
+            // when player presses down on a specific key, activate fireballs (only works when they are in their blue form though)
+            if (this.keyE.isDown && !this.fireBallIsFiring) {
+                console.log("pressing E key on the keyboard");
+                this.shootFireBalls();
+                this.fireBallIsFiring = true;
+            }
+
+            // when the player lets go of the key above, then reset the flag that allows it to fire fireballs
+            if (this.keyE.isUp) {
+                this.fireBallIsFiring = false;
+            }
+        }
+
+        // when the player is jumping, apply the correct jump physics
         if (this.isJumping) {
             const holdDuration = this.time.now - this.spaceDownTime; 
             /**
@@ -913,7 +973,10 @@ export class Game extends Scene
 
         }
 
+        // player pressing left ARROW key
         if (this.cursors.left.isDown) {
+            // a check to ensure the game knows which direction the player is facing
+            this.playerDino.facing = 'left';
             // dino moving to the left (blue form)
             if(this.isTransformed){
                 // dino is running left
@@ -942,7 +1005,11 @@ export class Game extends Scene
                     this.playerDino.body.onFloor() && this.playerDino.play('left', true);
                 }
             }
+            // player pressing right ARROW key
         } else if (this.cursors.right.isDown) {
+            // a check to ensure the game knows which direction the player is facing
+            this.playerDino.facing = 'right';
+
             // dino moving to the right (blue form)
             if (this.isTransformed){
                 // dino is running right
