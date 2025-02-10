@@ -16,7 +16,9 @@ Work on adding speech bubble for george washington to talk to player at the end 
 player will press a button when near george washington to start conversation.
 
 * 
- * 
+* 2/10/25 added the remaining enemies that can be destroyed by the blue ball from the player dino.  tested out the speed of the blue fireball and 
+made adjustments to the velocity values.  now the metal enemies (t-rex, triceratops, and pterasaur) 
+will all be destroyed by projectile blue fireball. 
 
  * 2/8/25 added blue fireball projectile for the BLUE form of the player dino to launch and kill enemies with. Must continue testing this
 with all enemies before proceeding to the next TODO task above. Blue fireball goes in same direction that player is facing and it can eliminate
@@ -663,6 +665,8 @@ export class Game extends Scene
 
         // collider between players FIRE BREATH and enemies
         this.physics.add.overlap(this.fireBreathGroup,this.enemies, this.fireHitsEnemy, null, this);
+        this.physics.add.overlap(this.fireBreathGroup, this.enemies2, this.fireHitsEnemy, null, this);
+        this.physics.add.overlap(this.fireBreathGroup, this.enemies3, this.fireHitsEnemy, null, this);
 
         // this object layer handles time sprite object layer
         const objectLayer6 = map.getObjectLayer('timePortal');
@@ -904,21 +908,36 @@ export class Game extends Scene
             this.isJumping = false; // Reset the jumping state 
     }
 
-    // this function handles when the fireball projectiles emerge from the player and move in a certain direction
+    // this function handles when the fireball projectiles emerge from the player and moves in a certain direction
     shootFireBalls(){
         console.log("firing fireballs from blue dino now!");
         const fire = this.fireBreathGroup.create(this.playerDino.x, this.playerDino.y, 'blueFireBall');
         // adjust properties of the projectile below..
-        fire.setScale(0.1,0.1);
+        fire.setScale(0.2,0.2);
 
         // a check to ensure the fireball goes in the same direction the player last moved
         if (this.playerDino.facing === 'left'){
             fire.setFlipX(true);
-            fire.setVelocityX(-200);
+            // if the player is holding shift down then make the fireball shoot out faster than the player is running.
+            if(this.cursors.shift.isDown){
+                fire.setVelocityX(-500);
+            }
+            else{
+                // player isnt holding shift down (so they must be walking instead..)
+                fire.setVelocityX(-300);
+            }
         }
         else{
+            // player is facing right (or some other direction that isnt 'left')
             fire.setFlipX(false);
-            fire.setVelocityX(200);
+            // if the player is holding shift down then make the fireball shoot out faster than the player is running.
+            if (this.cursors.shift.isDown) {
+                fire.setVelocityX(500);
+            }
+            else {
+                // player isnt holding shift down (so they must be walking instead..)
+                fire.setVelocityX(300);
+            }
         }
 
     }
@@ -939,7 +958,7 @@ export class Game extends Scene
 
         // make sure player is transformed before checking their ability to use the fireball
         if (this.isTransformed){
-            // when player presses down on a specific key, activate fireballs (only works when they are in their blue form though)
+            // when player presses down on a specific key, activate fireballs (only works when they are in their blue form)
             if (this.keyE.isDown && !this.fireBallIsFiring) {
                 console.log("pressing E key on the keyboard");
                 this.shootFireBalls();
@@ -981,12 +1000,15 @@ export class Game extends Scene
             if(this.isTransformed){
                 // dino is running left
                 if (this.cursors.shift.isDown) {
+                    console.log("running left in blue form....shift and left arrow key is being pressed");
+
                     this.playerDino.setVelocityX(-300).setFlipX(true);
                     // the code line below allows for proper animations to play when dino is moving to the left AND touching a floor
                     this.playerDino.body.onFloor() && this.playerDino.play('blueLeft', true);
                 }
                 else {
                     // dino is walking left
+                    console.log("walking left in blue form....left arrow key is being pressed");
                     this.playerDino.setVelocityX(-200).setFlipX(true);
                     this.playerDino.body.onFloor() && this.playerDino.play('blueLeft', true);
                 }
@@ -995,12 +1017,14 @@ export class Game extends Scene
                 // dino moving to the left (green form)
                 // dino is running left
                 if (this.cursors.shift.isDown) {
+                    console.log("running left in green form....shift and left arrow key is being pressed");
                     this.playerDino.setVelocityX(-300).setFlipX(true);
                     // the code line below allows for proper animations to play when dino is moving to the left AND touching a floor
                     this.playerDino.body.onFloor() && this.playerDino.play('left', true);
                 }
                 else {
                     // dino is walking left
+                    console.log("walking left in blue form....left arrow key is being pressed");
                     this.playerDino.setVelocityX(-200).setFlipX(true);
                     this.playerDino.body.onFloor() && this.playerDino.play('left', true);
                 }
@@ -1014,7 +1038,7 @@ export class Game extends Scene
             if (this.isTransformed){
                 // dino is running right
                 if (this.cursors.shift.isDown) {
-                    console.log("walking right in blue form....right arrow key is being pressed");
+                    console.log("running right in blue form....shift and right arrow key is being pressed");
                     this.playerDino.setVelocityX(300).setFlipX(false);
                     // the code line below allows for proper animations to play when dino is moving to the right AND touching a floor
                     this.playerDino.body.onFloor() && this.playerDino.play('blueRight', true);

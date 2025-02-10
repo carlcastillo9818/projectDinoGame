@@ -600,35 +600,6 @@
          "y":0
         }, 
         {
-         "draworder":"topdown",
-         "id":28,
-         "name":"timePortal",
-         "objects":[
-                {
-                 "height":0,
-                 "id":59,
-                 "name":"",
-                 "point":true,
-                 "properties":[
-                        {
-                         "name":"spritename",
-                         "type":"string",
-                         "value":"portal"
-                        }],
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":0,
-                 "x":5025.89948201036,
-                 "y":353.191236175277
-                }],
-         "opacity":1,
-         "type":"objectgroup",
-         "visible":true,
-         "x":0,
-         "y":0
-        }, 
-        {
          "color":"#ff0a64",
          "draworder":"topdown",
          "id":14,
@@ -741,6 +712,35 @@
                  "width":0,
                  "x":4830.73260534789,
                  "y":433.20075598488
+                }],
+         "opacity":1,
+         "type":"objectgroup",
+         "visible":true,
+         "x":0,
+         "y":0
+        }, 
+        {
+         "draworder":"topdown",
+         "id":28,
+         "name":"timePortal",
+         "objects":[
+                {
+                 "height":0,
+                 "id":59,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"portal"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":5025.89948201036,
+                 "y":353.191236175277
                 }],
          "opacity":1,
          "type":"objectgroup",
