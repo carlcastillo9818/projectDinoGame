@@ -7,15 +7,19 @@
  *   draw attack animation sprites for the main char,
  *    draw death animation for the main char.
 
-Work on adding score counter that increases each time player collects food powerup.
+Work on adding score counter that increases each time player collects food powerups.
 Work on adding mechanic so player dino (blue form) can take an additional hit from all enemies,
 revert to its green form, then if it touches the enemies again then it will die. 
-Work on adding bg music.
 Work on adding tutorials in-game (explaining the controls in the first level).
+Work on adding gameplay mechanic so that player can press a button when standing near george washington to start conversation.
 Work on adding speech bubble for george washington to talk to player at the end of the level,
-player will press a button when near george washington to start conversation.
+Work on adding bg music.
+Work on moving the position of the time portal, see if it should be in front of or behind the player in order of layers in the Tiled app. 
 
-* 
+* 2/11/25 and 2/12/25 -  did more test runs of my game build to see how the fireball acts as the dino moves through the level and reaches the end.
+Also implemented high score text displayed on top of screen that starts at 0 and increases as player collects more foods scattered throughout the 
+level, the text follows the player but stays in the top left corner.   
+
 * 2/10/25 added the remaining enemies that can be destroyed by the blue ball from the player dino.  tested out the speed of the blue fireball and 
 made adjustments to the velocity values.  now the metal enemies (t-rex, triceratops, and pterasaur) 
 will all be destroyed by projectile blue fireball. 
@@ -528,7 +532,7 @@ export class Game extends Scene
         // 4100 (x pos) puts you at end of level
         // 2000 (x pos) right before the first set of spikes
         // when creating a sprite that will be used in create() and other methods then use 'this' to attach it to scene instance
-        this.playerDino = this.physics.add.sprite(130, 500, 'dino1');
+        this.playerDino = this.physics.add.sprite(4847, 300, 'dino1');
 
         /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions.
         As we set the game to be 1000 x 600 then the player won't be able to run outside of this area. 
@@ -539,8 +543,10 @@ export class Game extends Scene
 
         //Set World Bounds: Define the boundaries of the game world (using the tilemap's width and height).
         this.physics.world.setBounds(0, 0, map.widthInPixels,map.heightInPixels);
+
         //set the bounds of the main camera to the size of the tilemap's  width and height.
         this.cameras.main.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
+
         // make camera follow player
         this.cameras.main.startFollow(this.playerDino);
 
@@ -708,13 +714,24 @@ export class Game extends Scene
         this.maxJumpDuration = 500; // Maximum jump duration in milliseconds
         this.isTransformed = false; // check if the player dino has grown into its blue form (transformed form)
 
-        // on screen text (TEMPLATE CODE, DELETE LATER)
-        this.add.text(512, 50, 'project dino work in progress\nmade by Cranatis', {
+        // game project title being displayed on screen (TEMPLATE CODE, DELETE LATER)
+        this.add.text(0, 580, 'project dino work in progress made by Cranatis', {
             fontFamily: 'Arial Black', fontSize: 38, color: '#ffffff',
             stroke: '#000000', strokeThickness: 8,
             align: 'center'
-        }).setOrigin(0.5);
+        });
 
+
+        // the high score integer counter (starts at zero then goes up when player collects foods)
+        this.HighScore = 0;
+
+        // high score text being displayed on screen
+        this.HighScoreText = this.add.text(0, 0, `High Score \n ${this.HighScore}`, { fontFamily: 'Arial Black', fontSize: 25, color: '#ffffff', 
+            stroke: '#000000', strokeThickness: 8});
+
+        // keep score text fixed on the screen (ignoring camera movement), this means as the player moves through the level, 
+        //the high score text will stay on the top right corner or wherever it was initially placed
+        this.HighScoreText.setScrollFactor(0);
     }
 
     /* this function will cause a POWER-UP item to disappear when player interacts with that
@@ -733,6 +750,9 @@ export class Game extends Scene
         if (!this.isTransformed){
             console.log("dino is in its green form...turning to blue dino now...");
             food.destroy();
+            this.HighScore += 100;
+            this.HighScoreText.setText(`High Score\n${this.HighScore}`);
+
             console.log("stop playing current animation and switch to evolving animation");
             playerDino.anims.stop();
             this.isTransformed = true; // check if the player is evolving into its next form
@@ -750,12 +770,14 @@ export class Game extends Scene
             }, [], this);
         }
         else{
-            // if player is already in its blue form then collect the powerup, add score points to score counter
+            // if player is already in its blue form then 
             // food gets destroyed after being collected
+            // and collect the powerup, add score points to score counter
             // nothing about the players appearance changes
             console.log("dino is already in blue form so no transformation will occur!");
             food.destroy();
-
+            this.HighScore += 100;
+            this.HighScoreText.setText(`High Score\n${this.HighScore}`);
             
         }
 
@@ -942,14 +964,18 @@ export class Game extends Scene
 
     }
 
-    // this function handles when fireballs collide with the enemies
+    // this function handles when fireballs collide with the enemies and score will increase
     fireHitsEnemy(fireBall,enemy){
         fireBall.destroy();
         enemy.destroy();
+        this.HighScore += 100;
+        this.HighScoreText.setText(`High Score\n${this.HighScore}`);
         console.log("fireball HIT an enemy");
     }
 
     update(){
+        console.log(`The x position of the player is ${this.playerDino.x}`);
+
         // Ensure the player will stop moving when necessary, such as during collision with enemies 
         if (!this.playerDino.body.moves) { 
             this.playerDino.setVelocity(0); // Bring velocity to 0, ensuring no more movement 
