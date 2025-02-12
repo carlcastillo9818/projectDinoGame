@@ -18,7 +18,7 @@ Work on moving the position of the time portal, see if it should be in front of 
 
 * 2/11/25 and 2/12/25 -  did more test runs of my game build to see how the fireball acts as the dino moves through the level and reaches the end.
 Also implemented high score text displayed on top of screen that starts at 0 and increases as player collects more foods scattered throughout the 
-level, the text follows the player but stays in the top left corner.   
+level and defeats enemies in blue form, the text follows the player but stays in the top left corner.   
 
 * 2/10/25 added the remaining enemies that can be destroyed by the blue ball from the player dino.  tested out the speed of the blue fireball and 
 made adjustments to the velocity values.  now the metal enemies (t-rex, triceratops, and pterasaur) 
