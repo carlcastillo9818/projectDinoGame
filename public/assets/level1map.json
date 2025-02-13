@@ -113,6 +113,36 @@
          "y":0
         }, 
         {
+         "color":"#29a165",
+         "draworder":"topdown",
+         "id":28,
+         "name":"timePortal",
+         "objects":[
+                {
+                 "height":0,
+                 "id":59,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"portal"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":5025.89948201036,
+                 "y":353.191236175277
+                }],
+         "opacity":1,
+         "type":"objectgroup",
+         "visible":true,
+         "x":0,
+         "y":0
+        }, 
+        {
          "draworder":"topdown",
          "id":29,
          "name":"spikeObstacles",
@@ -720,35 +750,7 @@
          "y":0
         }, 
         {
-         "draworder":"topdown",
-         "id":28,
-         "name":"timePortal",
-         "objects":[
-                {
-                 "height":0,
-                 "id":59,
-                 "name":"",
-                 "point":true,
-                 "properties":[
-                        {
-                         "name":"spritename",
-                         "type":"string",
-                         "value":"portal"
-                        }],
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":0,
-                 "x":5025.89948201036,
-                 "y":353.191236175277
-                }],
-         "opacity":1,
-         "type":"objectgroup",
-         "visible":true,
-         "x":0,
-         "y":0
-        }, 
-        {
+         "color":"#4fb6bc",
          "draworder":"topdown",
          "id":30,
          "name":"FoodItems",
