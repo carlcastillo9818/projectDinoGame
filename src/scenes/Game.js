@@ -1,20 +1,25 @@
 /**
- * Added list of tasks for rania to do (Resizing several image png files)
- * after she finishes those then make sure to assign her these next tasks:
- *  draw new sprite frames to simulate a swirl effect on the time portal sprite,
- *  draw attack animations for the robot enemies,
- *  draw death animation for the robot enemies.
- *   draw attack animation sprites for the main char,
- *    draw death animation for the main char.
+* Added list of tasks for rania to do (Resizing several image png files)
+* after she finishes those then make sure to assign her these next tasks:
+* draw new sprite frames to simulate a swirl effect on the time portal sprite,
+* draw attack animation sprites for the main char,
+* draw death animation for the main char.
+* 
+* Work on adding mechanic so player dino (blue form) can take a hit from enemies if the blue dino is hit from left side or right side which will cause it to 
+revert to its green form.  However if blue dino lands on top of the enemy then the enemy should be destroyed. There are no enemies that can fall
+on top of the blue dino so don't worry about that.
 
-Work on adding score counter that increases each time player collects food powerups.
-Work on adding mechanic so player dino (blue form) can take an additional hit from all enemies,
-revert to its green form, then if it touches the enemies again then it will die. 
-Work on adding tutorials in-game (explaining the controls in the first level).
-Work on adding gameplay mechanic so that player can press a button when standing near george washington to start conversation.
-Work on adding speech bubble for george washington to talk to player at the end of the level,
-Work on adding bg music.
-Work on moving the position of the time portal, see if it should be in front of or behind the player in order of layers in the Tiled app. 
+* Work on adding gameplay mechanic so that player can press a button when standing near george washington to start conversation.
+* Work on showing speech bubble for george washington to talk to player at the end of the level.
+
+* Work on adding tutorials in-game (explaining the controls in the first level).
+
+* Work on moving the position of the time portal, see if it should be in front of or behind the player in order of layers in the Tiled app. 
+* Work on adding bg music.
+* Work on adding custom death sprites  for enemies
+
+* 2/15/25 - trying to figure out what to do when dino gets hit and reverts to green form, 
+the player should be given some time to be "invisible" so the enemy cant hurt it again for a short amount of time and player can move.
 
 * 2/11/25 and 2/12/25 -  did more test runs of my game build to see how the fireball acts as the dino moves through the level and reaches the end.
 Also implemented high score text displayed on top of screen that starts at 0 and increases as player collects more foods scattered throughout the 
@@ -524,15 +529,14 @@ export class Game extends Scene
         // load in all animations for all characters here
         createAnimations(this.anims);
 
-
         //the creation of a Physics Sprite and the creation of some animations that it can use.
         /* The sprite was created via the Physics Game Object Factory (this.physics.add) 
         which means it has a Dynamic Physics body by default. */
         // 130 (x pos) puts you at beginning of level
-        // 4100 (x pos) puts you at end of level
+        // 4847 or 4100 (x pos) puts you at end of level
         // 2000 (x pos) right before the first set of spikes
         // when creating a sprite that will be used in create() and other methods then use 'this' to attach it to scene instance
-        this.playerDino = this.physics.add.sprite(4847, 300, 'dino1');
+        this.playerDino = this.physics.add.sprite(130, 300, 'dino1');
 
         /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions.
         As we set the game to be 1000 x 600 then the player won't be able to run outside of this area. 
@@ -823,44 +827,80 @@ export class Game extends Scene
         }
     }
 
-    // this function handles the event in which player collides with any robot enemies (3 different enemies)
+    // this function handles the event in which player (blue or green form) collides with any robot enemies (3 different enemies)
     hitEnemy(playerDino) {
-        /* 12-31-24 clean up this code next time...*/
         console.log('Player collided with T-REX ROBOT!'); // Add collision handling logic here
 
-        // check if the current animation key isnt the death animation ( walking, standing still, or something else)
-        if (playerDino.anims.currentAnim && playerDino.anims.currentAnim.key !== 'die'){
+        // blue dino logic
+        /*
+        Work on adding mechanic so player dino (blue form) can take a hit from enemies if the blue dino 
+        is hit from left side or right side which will cause it to 
+        revert to its green form.  However if blue dino lands on top of the enemy then 
+        the enemy should be destroyed. There are no enemies that can fall
+        on top of the blue dino so don't worry about that.
+        */
 
-            this.stopAllMovement(); // shut down all movements between player and enemy
+        if (this.isTransformed){
+            console.log("dino is in BLUE FORM and colliding with the enemy!!!!");
+            // test check for collisions - delete later
+            if (playerDino.body.checkCollision.right || playerDino.body.checkCollision.left){
+                console.log("dino is colliding with some object from either the right or left side");
 
-            // Disable collision on every side of the players collision box within the world bounds 
-            playerDino.setCollideWorldBounds(false);
-            playerDino.body.checkCollision.up = false;
-            playerDino.body.checkCollision.down = false;
-            playerDino.body.checkCollision.left = false;
-            playerDino.body.checkCollision.right = false;
 
-            playerDino.anims.stop(); // stop the current animation
-            playerDino.anims.play('die', true); // play death animation
+                // left off at this point trying to figure out what to do when dino gets hit, reverts to green form,
+                // player should be given some time to be "invisible" so the enemy cant hurt it again for a short amount of time and player can move 
+                console.log("stop playing current animation and switch to evolving animation");
+                playerDino.anims.stop();
+                this.isTransformed = false; // check if the player is evolving into its next form
+                playerDino.setVelocityX(0);
+                playerDino.body.moves = false;
+                playerDino.anims.play('evolveDino'); // play the evolving animation here
 
-            // make player rise up a little bit  then drop by using velocity and gravity during their death animation
-            playerDino.setVelocityY(-375);
+                // players idle animation and movement animations should now be based on the green dinosaur spritesheet
+                // delay player movement until animation is finished then resume the movement (and player dino should now be in their green form)
+                this.time.delayedCall(5000, () => {
+                    console.log("de evolve animation finished playing, re-enabling movement..");
+                    playerDino.body.moves = true;
 
-            //keyboard will not work during this time until game restarts
-            this.input.keyboard.enabled = false;     
+                }, [], this);
+            }
+        }
+        else{
+            // Green dino logic
+            // check if the current animation key isnt the death animation ( walking, standing still, or something else)
+            if (playerDino.anims.currentAnim && playerDino.anims.currentAnim.key !== 'die') {
 
-            // Reset left and right arrow key cursor inputs (to avoid any keys continuing to be registered during player collision / death)
-            this.cursors.left.isDown = false; 
-            this.cursors.right.isDown = false; 
+                this.stopAllMovement(); // shut down all movements between player and enemy
 
-            // Add a delay before stopping the player's movement 
-            this.time.delayedCall(2000, () => { 
-                // during delay the players body wont be able to move anymore, the scene restarts, 
-                // and then the player can be moved once again with keyboard controls
-                playerDino.body.moves = false; 
-                this.scene.restart();
-                this.input.keyboard.enabled = true
-            }, [], this);
+                // Disable collision on every side of the players collision box (within world bounds)
+                playerDino.setCollideWorldBounds(false);
+                playerDino.body.checkCollision.up = false;
+                playerDino.body.checkCollision.down = false;
+                playerDino.body.checkCollision.left = false;
+                playerDino.body.checkCollision.right = false;
+
+                playerDino.anims.stop(); // stop the current animation
+                playerDino.anims.play('die', true); // play death animation
+
+                // make player rise up a little bit  then drop by using velocity and gravity during their death animation
+                playerDino.setVelocityY(-375);
+
+                //keyboard will not work during this time until game restarts
+                this.input.keyboard.enabled = false;
+
+                // Reset left and right arrow key cursor inputs (to avoid any keys continuing to be registered during player collision / death)
+                this.cursors.left.isDown = false;
+                this.cursors.right.isDown = false;
+
+                // Add a delay before stopping the player's movement 
+                this.time.delayedCall(2000, () => {
+                    // during delay the players body wont be able to move anymore, the scene restarts, 
+                    // and then the player can be moved once again with keyboard controls
+                    playerDino.body.moves = false;
+                    this.scene.restart();
+                    this.input.keyboard.enabled = true
+                }, [], this);
+            }
         }
     }
 
@@ -1100,11 +1140,13 @@ export class Game extends Scene
             
             /* When the player dino is in their blue transformed form then change idle animation to blue idle animation*/
              if (this.isTransformed){
+                 console.log("standing idle in blue form.");
                  // players animations will now be based on the blue dinosaur spritesheet
                  // start with idle animation here
                 this.playerDino.body.onFloor() && this.playerDino.play('blueIdle', true);    
              }
              else{
+                console.log("standing idle in green form.");
                  // else it hasnt transformed yet so keep playing the green dino idle animation instead
                  this.playerDino.body.onFloor() && this.playerDino.play('idle', true);    
              }
