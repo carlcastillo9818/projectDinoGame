@@ -18,6 +18,11 @@ on top of the blue dino so don't worry about that.
 * Work on adding bg music.
 * Work on adding custom death sprites  for enemies
 
+* 2/23/25 - started brainstorming and drawing an algorithm for when player will temp. go "invisible/invincible" when hit in its blue form
+before switching to its green form. Requires a flag variable. Also requires a time delay to ensure the player can move out of the enemy path
+or else the player will end up dying if they stay still after the invincible frames are done running.
+
+* 2/17-2/18 - I uploaded January progress videos to linkedin page of the game project.
 * 2/15/25 - trying to figure out what to do when dino gets hit and reverts to green form, 
 the player should be given some time to be "invisible" so the enemy cant hurt it again for a short amount of time and player can move.
 
