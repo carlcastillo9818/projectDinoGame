@@ -18,9 +18,13 @@ on top of the blue dino so don't worry about that.
 * Work on adding bg music.
 * Work on adding custom death sprites  for enemies
 
+* 2/24 and 2/25 - started trying to implement my drawn algorithm into the game for invincible state of player dino when they change 
+from blue form to green form after being hit by enemies, will continue testing this for the next week or so because I am very busy with my RL jobs.
+
 * 2/23/25 - started brainstorming and drawing an algorithm for when player will temp. go "invisible/invincible" when hit in its blue form
-before switching to its green form. Requires a flag variable. Also requires a time delay to ensure the player can move out of the enemy path
-or else the player will end up dying if they stay still after the invincible frames are done running.
+before switching to its green form. Requires a flag variable. Also requires the invincible frame to run for a certain amount of time before ending,
+this will ensure the player can move out of the enemy path or else the player will end up dying if they stay still after 
+the invincible frames are done running.
 
 * 2/17-2/18 - I uploaded January progress videos to linkedin page of the game project.
 * 2/15/25 - trying to figure out what to do when dino gets hit and reverts to green form, 
@@ -541,7 +545,7 @@ export class Game extends Scene
         // 4847 or 4100 (x pos) puts you at end of level
         // 2000 (x pos) right before the first set of spikes
         // when creating a sprite that will be used in create() and other methods then use 'this' to attach it to scene instance
-        this.playerDino = this.physics.add.sprite(130, 300, 'dino1');
+        this.playerDino = this.physics.add.sprite(912, 100, 'dino1');
 
         /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions.
         As we set the game to be 1000 x 600 then the player won't be able to run outside of this area. 
@@ -697,9 +701,7 @@ export class Game extends Scene
             portal.setCollideWorldBounds(true);
             portal.setScale(0.35, 0.35);
             this.physics.add.collider(portal, grasslayer);
-
         });
-
 
         /**
          * This populates the cursors object with four properties: up, down, left, right, 
@@ -718,10 +720,21 @@ export class Game extends Scene
         this.input.keyboard.on('keydown-SPACE', this.handleSpaceDown, this); 
         this.input.keyboard.on('keyup-SPACE', this.handleSpaceUp, this);
 
+        // essential flag vars that handle different conditions relating to jumping, transformation of the player dino, and key input duration
         this.spaceDownTime = 0; // To track spacebar press duration 
         this.isJumping = false; // To check if the player is currently jumping
         this.maxJumpDuration = 500; // Maximum jump duration in milliseconds
         this.isTransformed = false; // check if the player dino has grown into its blue form (transformed form)
+
+        this.invincibleDinoState = false; // becomes true (active) when player dino gets hit by an enemy while the player dino is in their blue form,
+        // it will allow for the player to be invincible against any sort of damage from enemies (for a limited amount of time then resets to false). 
+
+
+        /* 2/23/25 - started brainstorming and drawing an algorithm for when player will temp. go "invincible" when hit in its blue form
+        before switching to its green form.  Requires a flag variable.  Also requires the invincible frames to be active for a certain amount of time 
+        before ending, this ensures player will have time to move out of the enemy path or else the player will end up dying if they stay still after 
+        the invincible frames finish.*/
+
 
         // game project title being displayed on screen (TEMPLATE CODE, DELETE LATER)
         this.add.text(0, 580, 'project dino work in progress made by Cranatis', {
@@ -846,28 +859,37 @@ export class Game extends Scene
         */
 
         if (this.isTransformed){
-            console.log("dino is in BLUE FORM and colliding with the enemy!!!!");
             // test check for collisions - delete later
+            //console.log("dino is in BLUE FORM");
             if (playerDino.body.checkCollision.right || playerDino.body.checkCollision.left){
                 console.log("dino is colliding with some object from either the right or left side");
+            
+                // Players invincible state is active so allow them to revert from blue form to their green form
+                if (this.invincibleDinoState){
+                    console.log(`The player is in their INVINCIBLE state!!`);
+                    console.log("now starting time delay.........");
 
+                    // players idle animation and movement animations should now be based on the green dinosaur spritesheet
+                    // delay player movement until animation is finished then resume the movement (and player dino should now be in their green form)
+                    this.time.delayedCall(2000, () => {
+                        //console.log("stop playing current animation and switch to evolving animation");
+                        //playerDino.anims.stop();
+                        //this.isTransformed = false; // player is no longer in its transformed state
+                        //playerDino.setVelocityX(0);
+                        //playerDino.body.moves = false;
+                        //playerDino.anims.play('evolveDino'); // play the evolving animation here
+                        //console.log("de evolve animation finished playing, re-enabling movement..");
+                        //playerDino.body.moves = true;
+                        //this.invincibleDinoState = false; // end invincible state so now after the time delay, the player dino ( in its green form) can be killed.
+                        }, [], this);
+                    console.log(`The player has now EXITED their invincible state.`);
+                    console.log("time delay IS FINISHED!!!!!!");
+                }
+                else{
+                    this.invincibleDinoState = true; // player is now temporarily invincible for a limited period of time (use time delay below)
 
-                // left off at this point trying to figure out what to do when dino gets hit, reverts to green form,
-                // player should be given some time to be "invisible" so the enemy cant hurt it again for a short amount of time and player can move 
-                console.log("stop playing current animation and switch to evolving animation");
-                playerDino.anims.stop();
-                this.isTransformed = false; // check if the player is evolving into its next form
-                playerDino.setVelocityX(0);
-                playerDino.body.moves = false;
-                playerDino.anims.play('evolveDino'); // play the evolving animation here
-
-                // players idle animation and movement animations should now be based on the green dinosaur spritesheet
-                // delay player movement until animation is finished then resume the movement (and player dino should now be in their green form)
-                this.time.delayedCall(5000, () => {
-                    console.log("de evolve animation finished playing, re-enabling movement..");
-                    playerDino.body.moves = true;
-
-                }, [], this);
+                }
+                
             }
         }
         else{
