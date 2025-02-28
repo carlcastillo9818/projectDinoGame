@@ -18,6 +18,8 @@ on top of the blue dino so don't worry about that.
 * Work on adding bg music.
 * Work on adding custom death sprites  for enemies
 
+* 2/28 Continue to test the revert transformation algorithm
+
 * 2/24 and 2/25 - started trying to implement my drawn algorithm into the game for invincible state of player dino when they change 
 from blue form to green form after being hit by enemies, will continue testing this for the next week or so because I am very busy with my RL jobs.
 
@@ -861,36 +863,38 @@ export class Game extends Scene
         if (this.isTransformed){
             // test check for collisions - delete later
             //console.log("dino is in BLUE FORM");
+            this.invincibleDinoState = true; // set dino's invincible state to be active
+
             if (playerDino.body.checkCollision.right || playerDino.body.checkCollision.left){
-                console.log("dino is colliding with some object from either the right or left side");
-            
-                // Players invincible state is active so allow them to revert from blue form to their green form
-                if (this.invincibleDinoState){
-                    console.log(`The player is in their INVINCIBLE state!!`);
-                    console.log("now starting time delay.........");
+                console.log("dino is colliding with some enemy from either the right or left side");
+                playerDino.anims.stop(); // end current animation
+                playerDino.anims.play('evolveDino'); // play the evolving animation here
 
-                    // players idle animation and movement animations should now be based on the green dinosaur spritesheet
-                    // delay player movement until animation is finished then resume the movement (and player dino should now be in their green form)
-                    this.time.delayedCall(2000, () => {
-                        //console.log("stop playing current animation and switch to evolving animation");
-                        //playerDino.anims.stop();
-                        //this.isTransformed = false; // player is no longer in its transformed state
-                        //playerDino.setVelocityX(0);
-                        //playerDino.body.moves = false;
-                        //playerDino.anims.play('evolveDino'); // play the evolving animation here
-                        //console.log("de evolve animation finished playing, re-enabling movement..");
-                        //playerDino.body.moves = true;
-                        //this.invincibleDinoState = false; // end invincible state so now after the time delay, the player dino ( in its green form) can be killed.
-                        }, [], this);
-                    console.log(`The player has now EXITED their invincible state.`);
-                    console.log("time delay IS FINISHED!!!!!!");
-                }
-                else{
-                    this.invincibleDinoState = true; // player is now temporarily invincible for a limited period of time (use time delay below)
-
-                }
+                // wait 5 seconds then turn off the flags 
+                this.time.delayedCall(5000,() => {
+                    console.log("5 seconds have passed, dino invinciblity is FINISHED");
+                    this.isTransformed = false; // player is no longer in its transformed state
+                    this.invincibleDinoState = false; // turn off invincibility state
+                },[],this);
                 
+
+                /**
+                 *      console.log("stop playing current animation and switch to evolving animation");
+                        playerDino.anims.stop();
+                        playerDino.setVelocityX(0);
+                        playerDino.body.moves = false;
+                        playerDino.anims.play('evolveDino'); // play the evolving animation here
+                        console.log("de evolve animation finished playing, re-enabling movement..");
+                        playerDino.body.moves = true;
+                        this.invincibleDinoState = false; // end invincible state so now after the time delay, the player dino ( in its green form) can be killed.
+                        this.isTransformed = false; // player is no longer in its transformed state
+
+                 */
             }
+
+            // only runs when the player dino's invincible state is active
+            //if (this.invincibleDinoState){
+            //}
         }
         else{
             // Green dino logic
@@ -1041,7 +1045,7 @@ export class Game extends Scene
     }
 
     update(){
-        console.log(`The x position of the player is ${this.playerDino.x}`);
+        //console.log(`The x position of the player is ${this.playerDino.x}`);
 
         // Ensure the player will stop moving when necessary, such as during collision with enemies 
         if (!this.playerDino.body.moves) { 
