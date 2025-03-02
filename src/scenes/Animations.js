@@ -63,6 +63,15 @@ export function createAnimations(anims){
         });
     } 
 
+    if (!anims.exists('dinoRevertAnim')) {
+        anims.create({
+            key: 'dinoRevertAnim',
+            frames: anims.generateFrameNumbers('dinoRevert', { start: 0, end: 3 }),
+            frameRate: 7,
+            repeat: 1
+        })
+    }
+
     if (!anims.exists('blueIdle')) {
         anims.create({
             //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
@@ -102,6 +111,10 @@ export function createAnimations(anims){
             repeat: -1
         });
     }
+
+
+
+
     // robot dino tyrano animations
     // please note: the key should NOT be the same as the key for the main character animations, 
     // otherwise they will overlap and cause issues

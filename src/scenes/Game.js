@@ -2,23 +2,23 @@
 * Added list of tasks for rania to do (Resizing several image png files)
 * after she finishes those then make sure to assign her these next tasks:
 * draw new sprite frames to simulate a swirl effect on the time portal sprite,
-* draw attack animation sprites for the main char,
-* draw death animation for the main char.
+* draw attack sprite for the main char,
+* draw death sprite for the main char.
 * 
-* Work on adding mechanic so player dino (blue form) can take a hit from enemies if the blue dino is hit from left side or right side which will cause it to 
-revert to its green form.  However if blue dino lands on top of the enemy then the enemy should be destroyed. There are no enemies that can fall
-on top of the blue dino so don't worry about that.
-
+* List of tasks for me to do:
+* Work on adding mechanic so if blue dino lands on top of the enemy then the enemy should be destroyed. There are no enemies that can fall
+on top of the blue dino.
 * Work on adding gameplay mechanic so that player can press a button when standing near george washington to start conversation.
 * Work on showing speech bubble for george washington to talk to player at the end of the level.
-
 * Work on adding tutorials in-game (explaining the controls in the first level).
-
 * Work on moving the position of the time portal, see if it should be in front of or behind the player in order of layers in the Tiled app. 
 * Work on adding bg music.
 * Work on adding custom death sprites  for enemies
+* Work on building a main menu screen (background, but you could add the text with code later)
+* EXTRA: Add other foods for the dino to collect (suggested by one of my game demo testers)
 
-* 2/28 Continue to test the revert transformation algorithm
+* 3/2 for next time, check the tasks above to see what you should implement next
+* 2/28 and 3/2 Continued to implement and test the revert transformation algorithm, finally finished implementing it on March 2nd, 2025.
 
 * 2/24 and 2/25 - started trying to implement my drawn algorithm into the game for invincible state of player dino when they change 
 from blue form to green form after being hit by enemies, will continue testing this for the next week or so because I am very busy with my RL jobs.
@@ -40,22 +40,21 @@ level and defeats enemies in blue form, the text follows the player but stays in
 made adjustments to the velocity values.  now the metal enemies (t-rex, triceratops, and pterasaur) 
 will all be destroyed by projectile blue fireball. 
 
- * 2/8/25 added blue fireball projectile for the BLUE form of the player dino to launch and kill enemies with. Must continue testing this
+* 2/8/25 added blue fireball projectile for the BLUE form of the player dino to launch and kill enemies with. Must continue testing this
 with all enemies before proceeding to the next TODO task above. Blue fireball goes in same direction that player is facing and it can eliminate
 the metal t-rex enemy (only one confirmed so far). Blue fireball onlly works when player is in blue evolved form (already coded this part).
- * 
- * 2/5/25 tested blue dino transformation, jump movement, and left/right movements with blue dino sprite sheet.
- * can confirm all of them work but Rania needs to add new sprites for the jump, at the moment I'm just using
- * the left/right sprite sheet for the jump animation. 
- * 
- * 2/1/25 Implemented a better transformation animation than yesterday.  Blue dinosaur appears when dino appears idle but
- * I still have to import a blue dino sprite sheet for when the player moves left/right/and jumps.
- * 
- * 1/31/25 Continued to place food powerups into the level, making sure dinosaur can collect each of them.
- * Implemented a transformation animation so the green dinosaur can transform into blue dinosaur sprite upon
- * touching the powerups.
- * 
- * 
+* 
+* 2/5/25 tested blue dino transformation, jump movement, and left/right movements with blue dino sprite sheet.
+* can confirm all of them work but Rania needs to add new sprites for the jump, at the moment I'm just using
+* the left/right sprite sheet for the jump animation. 
+* 
+* 2/1/25 Implemented a better transformation animation than yesterday.  Blue dinosaur appears when dino appears idle but
+* I still have to import a blue dino sprite sheet for when the player moves left/right/and jumps.
+* 
+* 1/31/25 Continued to place food powerups into the level, making sure dinosaur can collect each of them.
+* Implemented a transformation animation so the green dinosaur can transform into blue dinosaur sprite upon
+* touching the powerups.
+ 
 1/26/26 added 2 food powerups into the level, cleaned the game file by moving all characters' animations
 into a separate file called Animations.js, and added a collider function that destroys the food powerups
 when the player touches them.  
@@ -787,7 +786,8 @@ export class Game extends Scene
             // players idle animation and movement animations should now be based on the blue dinosaur spritesheet
             // I went in the update method and added the new dino blue form movement animations to take priority after player collects powerup 
 
-            // delay player movement until animation is finished then resume the movement (and player dino should now be in their blue form)
+            // delay player movement until animation is finished then resume the movement 
+            // (and player dino should now be in their blue form)
             this.time.delayedCall(800, () => {
                 console.log("evolve animation finished playing, re-enabling movement..");
                 playerDino.body.moves = true;
@@ -855,46 +855,34 @@ export class Game extends Scene
         /*
         Work on adding mechanic so player dino (blue form) can take a hit from enemies if the blue dino 
         is hit from left side or right side which will cause it to 
-        revert to its green form.  However if blue dino lands on top of the enemy then 
+        revert to its green form.  if blue dino lands on top of the enemy then 
         the enemy should be destroyed. There are no enemies that can fall
         on top of the blue dino so don't worry about that.
         */
 
         if (this.isTransformed){
             // test check for collisions - delete later
-            //console.log("dino is in BLUE FORM");
-            this.invincibleDinoState = true; // set dino's invincible state to be active
+            console.log("dino is in BLUE FORM");
+            console.log("dino has collided with some enemy from either the right or left side");
+            
+            this.invincibleDinoState = true; // set player dino's invincible state to be active (to take a free hit from enemies)
 
-            if (playerDino.body.checkCollision.right || playerDino.body.checkCollision.left){
-                console.log("dino is colliding with some enemy from either the right or left side");
-                playerDino.anims.stop(); // end current animation
-                playerDino.anims.play('evolveDino'); // play the evolving animation here
+            playerDino.body.checkCollision.left = false; // allows the player dino to move through the enemy while they're reverting to green form (temporarily) 
+            playerDino.body.checkCollision.right = false;
 
-                // wait 5 seconds then turn off the flags 
-                this.time.delayedCall(5000,() => {
-                    console.log("5 seconds have passed, dino invinciblity is FINISHED");
-                    this.isTransformed = false; // player is no longer in its transformed state
-                    this.invincibleDinoState = false; // turn off invincibility state
-                },[],this);
-                
+            // delay player movement until animation is finished then resume the movement 
+            // (and player dino should now be in their green form)
+            this.time.delayedCall(2000, () => {
+                console.log("revert form animation finished playing, re-enabling movement..");
+                this.isTransformed = false; // player is no longer be in its transformed state
+                this.invincibleDinoState = false; // players invincible state has finished
+                playerDino.body.checkCollision.left = true;
+                playerDino.body.checkCollision.right = true;
+            }, [], this);
 
-                /**
-                 *      console.log("stop playing current animation and switch to evolving animation");
-                        playerDino.anims.stop();
-                        playerDino.setVelocityX(0);
-                        playerDino.body.moves = false;
-                        playerDino.anims.play('evolveDino'); // play the evolving animation here
-                        console.log("de evolve animation finished playing, re-enabling movement..");
-                        playerDino.body.moves = true;
-                        this.invincibleDinoState = false; // end invincible state so now after the time delay, the player dino ( in its green form) can be killed.
-                        this.isTransformed = false; // player is no longer in its transformed state
+            // at this point, the players idle animation and movement animations should now be
+            // based on the green dinosaur spritesheet (until they collect another food item)
 
-                 */
-            }
-
-            // only runs when the player dino's invincible state is active
-            //if (this.invincibleDinoState){
-            //}
         }
         else{
             // Green dino logic
@@ -1141,10 +1129,22 @@ export class Game extends Scene
                     this.playerDino.body.onFloor() && this.playerDino.play('blueRight', true);
                 }
                 else {
-                    console.log("walking right in blue form....right arrow key is being pressed");
-                    // dino is walking right            
-                    this.playerDino.setVelocityX(200).setFlipX(false);
-                    this.playerDino.body.onFloor() && this.playerDino.play('blueRight', true);
+
+                    // check if blue dino's invincible dino state is active, if so then during this temporary phase,
+                    // play the revert animation while the dino is moving
+                    if (this.invincibleDinoState){
+                        console.log("walking right and hit by enemy...reverting to green form..")
+                        // dino is walking right (but play the revert animation as they move)           
+                        this.playerDino.setVelocityX(200).setFlipX(false);
+                        this.playerDino.body.onFloor() && this.playerDino.play('dinoRevertAnim', true);
+                    }
+                    else{
+                        console.log("walking right in blue form....right arrow key is being pressed");
+                        // dino is walking right            
+                        this.playerDino.setVelocityX(200).setFlipX(false);
+                        this.playerDino.body.onFloor() && this.playerDino.play('blueRight', true);
+                    }
+
                 }
             }
             else{
@@ -1183,24 +1183,23 @@ export class Game extends Scene
              }
         }
 
-
         // update the enemy robot tyranos position (constantly)
         this.enemies.children.iterate(function (enemy) {
             // added this check to ensure that the enemy will stop moving when necessary
             // such as during collision with player
-            if (!enemy.body.moves){
+            if (!enemy.body.moves) {
                 enemy.setVelocity(0); // bring velocity to 0, ensuring no more movement 
                 return; // exit early
             }
-            
+
             // initially each robo tyrano enemy will move in the right direction
             let numberOfSteps = 5; // could be set to 10,20,etc. to make the dinosaur move faster
 
             // x position will get updated in the correct direction each time
             enemy.x += numberOfSteps * enemy.direction;
-            
-            
-            if(enemy.tiledID == 50){
+
+
+            if (enemy.tiledID == 50) {
                 // this block will handle the FIRST robot tyrano that appears near the beginning of the level.
 
                 // when the robo reaches the right boundary then reverse its direction to the left
@@ -1218,7 +1217,7 @@ export class Game extends Scene
                 }
                 // put Example movement logic here });
             }
-            else if(enemy.tiledID == 42){
+            else if (enemy.tiledID == 42) {
                 // this block will handle the SECOND robot tyrano that appears in the second half of the level.
 
                 // when the robo reaches the right boundary then reverse its direction to the left
@@ -1237,6 +1236,7 @@ export class Game extends Scene
             }
 
         });
+
 
         // update the enemy robot triceratops position (constantly)
         this.enemies2.children.iterate(function (enemy) {
