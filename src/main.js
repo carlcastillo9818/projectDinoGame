@@ -12,6 +12,11 @@ const config = {
     height: 640,
     parent: 'game-container',
     backgroundColor: '#028af8',
+    // render: {
+    //     pixelArt: false,
+    //     antialias: true,
+    //     roundPixels: false
+    // },
     scale: {
         // Fit to window
         mode: Phaser.Scale.FIT,
@@ -22,7 +27,7 @@ const config = {
         default: 'arcade',
         arcade: {
             gravity: { y: 1000 },
-            debug: false
+            debug: true
         }
     },
     scene: [

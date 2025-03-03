@@ -764,7 +764,7 @@
                         {
                          "name":"spritename",
                          "type":"string",
-                         "value":"bean"
+                         "value":"pizza"
                         }],
                  "rotation":0,
                  "type":"",
@@ -782,7 +782,7 @@
                         {
                          "name":"spritename",
                          "type":"string",
-                         "value":"bean"
+                         "value":"pizza"
                         }],
                  "rotation":0,
                  "type":"",
@@ -800,7 +800,7 @@
                         {
                          "name":"spritename",
                          "type":"string",
-                         "value":"bean"
+                         "value":"pizza"
                         }],
                  "rotation":0,
                  "type":"",
@@ -818,7 +818,7 @@
                         {
                          "name":"spritename",
                          "type":"string",
-                         "value":"bean"
+                         "value":"pizza"
                         }],
                  "rotation":0,
                  "type":"",
@@ -826,6 +826,24 @@
                  "width":0,
                  "x":861.911592124136,
                  "y":371.62602686139
+                }, 
+                {
+                 "height":0,
+                 "id":114,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"bean"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":537.333333333333,
+                 "y":461.333333333333
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -942,7 +960,7 @@
                         }],
                  "rotation":0,
                  "type":"",
-                 "visible":false,
+                 "visible":true,
                  "width":92.4475086179879,
                  "x":3367.3163265033,
                  "y":494.018122551995
@@ -1016,7 +1034,7 @@
          "y":0
         }],
  "nextlayerid":31,
- "nextobjectid":114,
+ "nextobjectid":115,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.0",

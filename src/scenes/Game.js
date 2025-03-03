@@ -6,16 +6,19 @@
 * draw death sprite for the main char.
 * 
 * List of tasks for me to do:
-* Work on adding mechanic so if blue dino lands on top of the enemy then the enemy should be destroyed. There are no enemies that can fall
-on top of the blue dino.
-* Work on adding gameplay mechanic so that player can press a button when standing near george washington to start conversation.
 * Work on showing speech bubble for george washington to talk to player at the end of the level.
+* Work on adding mechanic so that player can press a button when standing near george washington to progress through the speech bubble conversation.
 * Work on adding tutorials in-game (explaining the controls in the first level).
 * Work on moving the position of the time portal, see if it should be in front of or behind the player in order of layers in the Tiled app. 
 * Work on adding bg music.
 * Work on adding custom death sprites  for enemies
 * Work on building a main menu screen (background, but you could add the text with code later)
 * EXTRA: Add other foods for the dino to collect (suggested by one of my game demo testers)
+
+
+* 3/3 started to implement the following mechanic: blue dino can jump and land on top of the ground enemies which will crush them. 
+There are no enemies that can fall on top of the blue dino. At 12:19pm today, I have managed to implement a simple algorithm to accomplish this task,
+although it might need some tweaking and optimization but the core functionality works.
 
 * 3/2 for next time, check the tasks above to see what you should implement next
 * 2/28 and 3/2 Continued to implement and test the revert transformation algorithm, finally finished implementing it on March 2nd, 2025.
@@ -408,9 +411,13 @@ export class Game extends Scene
 
         foodsLayer.objects.forEach((obj) => {
             let foodObj;
-            if (obj.properties[0].value === 'bean'){
-                console.log("sprite picked was the bean food item");
+            if (obj.properties[0].value === 'pizza'){
+                console.log("sprite picked was the pizza food item");
                 foodObj = this.add.sprite(obj.x,obj.y,'foodPowerup');
+            }
+            else if (obj.properties[0].value === 'bean'){
+                console.log("sprite picked was the bean food item");
+                foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup2');
             }
 
             // Adjust the sprite's origin to match the Tiled object's position 
@@ -418,6 +425,9 @@ export class Game extends Scene
             // using 0.5 will set the sprites position to its center (more appropriate for the food bean but maybe change if using a different food)
             foodObj.setOrigin(0.5);
 
+            // assign custom property to the sprite object (useful for identifying which foods can power up the player dinosaur later)
+            foodObj.tiledID = obj.id
+            
             // enable physics for each food item
             this.physics.add.existing(foodObj);
 
@@ -429,7 +439,7 @@ export class Game extends Scene
         this.foodsGroup.getChildren().forEach((currFood) => {
             // by enabling physics body for the spikes, they can be affected by collisions
             currFood.body.enable = true;
-            currFood.setScale(0.15,0.15);
+            currFood.setScale(0.17,0.17);
         });
 
 
@@ -771,27 +781,35 @@ export class Game extends Scene
         // then it starts a new animation (the transformation) turning into its blue dino form (like mario turning into SUPER mario).
         // player can move again after its in blue form
         if (!this.isTransformed){
-            console.log("dino is in its green form...turning to blue dino now...");
             food.destroy();
             this.HighScore += 100;
             this.HighScoreText.setText(`High Score\n${this.HighScore}`);
 
-            console.log("stop playing current animation and switch to evolving animation");
-            playerDino.anims.stop();
-            this.isTransformed = true; // check if the player is evolving into its next form
-            playerDino.setVelocityX(0);
-            playerDino.body.moves = false;
-            playerDino.anims.play('evolveDino'); // play the evolving animation here
+            // only allow the player to transform if they collect the greatest food item (pizza)
+            // for other food items, simply increase the high score and ignore transformation (beans, ice cream, etc).
+            if(food.tiledID === 114){
+                console.log("you collected a BEAN!");
+            }
+            else{
+                console.log("you collected a PIZZA, THE BEST FOOD!");
+                console.log("dino is in its green form...turning to blue dino now...");
+                console.log("stop playing current animation and switch to evolving animation");
+                playerDino.anims.stop();
+                this.isTransformed = true; // check if the player is evolving into its next form
+                playerDino.setVelocityX(0);
+                playerDino.body.moves = false;
+                playerDino.anims.play('evolveDino'); // play the evolving animation here
 
-            // players idle animation and movement animations should now be based on the blue dinosaur spritesheet
-            // I went in the update method and added the new dino blue form movement animations to take priority after player collects powerup 
+                // players idle animation and movement animations should now be based on the blue dinosaur spritesheet
+                // I went in the update method and added the new dino blue form movement animations to take priority after player collects powerup 
 
-            // delay player movement until animation is finished then resume the movement 
-            // (and player dino should now be in their blue form)
-            this.time.delayedCall(800, () => {
-                console.log("evolve animation finished playing, re-enabling movement..");
-                playerDino.body.moves = true;
-            }, [], this);
+                // delay player movement until animation is finished then resume the movement 
+                // (and player dino should now be in their blue form)
+                this.time.delayedCall(800, () => {
+                    console.log("evolve animation finished playing, re-enabling movement..");
+                    playerDino.body.moves = true;
+                }, [], this);
+            }
         }
         else{
             // if player is already in its blue form then 
@@ -848,8 +866,12 @@ export class Game extends Scene
     }
 
     // this function handles the event in which player (blue or green form) collides with any robot enemies (3 different enemies)
-    hitEnemy(playerDino) {
-        console.log('Player collided with T-REX ROBOT!'); // Add collision handling logic here
+    hitEnemy(playerDino, enemy) {
+        // enemy tiled ID property is linked to the object ID property in the Tiled app
+        // for example, if it says enemy 49 then it really means the first triceratops in the level
+        // which has ID number 49 assigned to it in the properties page on the Tiled application.
+
+        console.log(`Player collided with enemy #${enemy.tiledID}!`); // Add collision handling logic here
 
         // blue dino logic
         /*
@@ -863,23 +885,40 @@ export class Game extends Scene
         if (this.isTransformed){
             // test check for collisions - delete later
             console.log("dino is in BLUE FORM");
-            console.log("dino has collided with some enemy from either the right or left side");
             
-            this.invincibleDinoState = true; // set player dino's invincible state to be active (to take a free hit from enemies)
+            // body.checkCollision.(someDirection) is meant to be used for enabling and disabling collision borders, thats it.
+            // Solution 1: use body.blocked.(someDirection) to check if there's a collision occurring in some specific border of the collision box of a game object,
+            // Solution 2: check that the player is above the enemy on the Y Axis (a smaller y value) so the jump smash works as intended.
+            // upon a special collision case -> when players bottom collide border touches enemy in blue form, then destroy enemy
+            
+            if (playerDino.y < enemy.y){
+                console.log("player has landed on top of the enemy");
+                console.log(`players y height value was ${playerDino.y} and enemy y height value was ${enemy.y}`)
+                enemy.destroy();
+                this.HighScore += 300;
+                this.HighScoreText.setText(`High Score\n${this.HighScore}`);
+            }
+            else{
+                console.log("dino has collided with some enemy from either the right or left side");
 
-            playerDino.body.checkCollision.left = false; // allows the player dino to move through the enemy while they're reverting to green form (temporarily) 
-            playerDino.body.checkCollision.right = false;
+                this.invincibleDinoState = true; // set player dino's invincible state to be active (to take a free hit from enemies)
 
-            // delay player movement until animation is finished then resume the movement 
-            // (and player dino should now be in their green form)
-            this.time.delayedCall(2000, () => {
-                console.log("revert form animation finished playing, re-enabling movement..");
-                this.isTransformed = false; // player is no longer be in its transformed state
-                this.invincibleDinoState = false; // players invincible state has finished
-                playerDino.body.checkCollision.left = true;
-                playerDino.body.checkCollision.right = true;
-            }, [], this);
+                // allows the player dino to move left and right through the enemy while they're reverting to green form (temporarily) 
+                playerDino.body.checkCollision.left = false;
+                playerDino.body.checkCollision.right = false;
 
+                // delay player movement until animation is finished then resume the movement 
+                // (and player dino should now be in their green form)
+                this.time.delayedCall(2000, () => {
+                    console.log("revert form animation finished playing, re-enabling movement..");
+                    this.isTransformed = false; // player is no longer be in its transformed state
+                    this.invincibleDinoState = false; // players invincible state has finished
+                    playerDino.body.checkCollision.left = true;
+                    playerDino.body.checkCollision.right = true;
+                }, [], this);
+
+            }
+            
             // at this point, the players idle animation and movement animations should now be
             // based on the green dinosaur spritesheet (until they collect another food item)
 
