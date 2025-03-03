@@ -3345,21 +3345,21 @@
          "tilewidth":32
         }, 
         {
-         "columns":2,
+         "columns":8,
          "firstgid":4953,
          "image":"sprites\/Carls.png",
-         "imageheight":160,
-         "imagewidth":64,
+         "imageheight":669,
+         "imagewidth":271,
          "margin":0,
          "name":"Carls",
          "spacing":0,
-         "tilecount":10,
+         "tilecount":160,
          "tileheight":32,
          "tilewidth":32
         }, 
         {
          "columns":2,
-         "firstgid":4963,
+         "firstgid":5113,
          "image":"sprites\/Farmer 1.png",
          "imageheight":160,
          "imagewidth":64,
@@ -3372,7 +3372,7 @@
         }, 
         {
          "columns":5,
-         "firstgid":4973,
+         "firstgid":5123,
          "image":"sprites\/Horse 1.png",
          "imageheight":128,
          "imagewidth":160,
@@ -3385,7 +3385,7 @@
         }, 
         {
          "columns":5,
-         "firstgid":4993,
+         "firstgid":5143,
          "image":"sprites\/Horse 2.png",
          "imageheight":128,
          "imagewidth":160,
@@ -3398,7 +3398,7 @@
         }, 
         {
          "columns":6,
-         "firstgid":5013,
+         "firstgid":5163,
          "image":"platforms and obstacles\/Pole 1.png",
          "imageheight":64,
          "imagewidth":192,
