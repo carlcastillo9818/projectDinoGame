@@ -13,12 +13,15 @@
 * Work on adding bg music.
 * Work on adding custom death sprites  for enemies
 * Work on building a main menu screen (background, but you could add the text with code later)
-* EXTRA: Add other foods for the dino to collect (suggested by one of my game demo testers)
 
 
 * 3/3 started to implement the following mechanic: blue dino can jump and land on top of the ground enemies which will crush them. 
 There are no enemies that can fall on top of the blue dino. At 12:19pm today, I have managed to implement a simple algorithm to accomplish this task,
-although it might need some tweaking and optimization but the core functionality works.
+although it might need some tweaking and optimization but the core functionality works. Imported a blue dino death sprite when the blue dino touches
+the spikes in the level.   Imported a mint ice cream sprite collectible as a little request from
+my game demo tester Emily.  I placed several ice cream, a bean, and pizza items into the first level for the player to collect. 
+Also Emily identified a glitch while she was demo testing the game (check your phone notes to read more about the glitch,
+it involves the blue dino and triceratops enemy colliding but the tricera disappears instead of making the blue dino revert to its green form).
 
 * 3/2 for next time, check the tasks above to see what you should implement next
 * 2/28 and 3/2 Continued to implement and test the revert transformation algorithm, finally finished implementing it on March 2nd, 2025.
