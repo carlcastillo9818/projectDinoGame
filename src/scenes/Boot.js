@@ -31,6 +31,7 @@ export class Boot extends Scene
         this.load.spritesheet('dinoTransform','assets/sprites/DinoTransformation.png',{frameWidth:512,frameHeight:480});
         this.load.spritesheet('dinoBlue', 'assets/sprites/Dino Large form.png',{frameWidth:512, frameHeight:480});
         this.load.spritesheet('dinoRevert', 'assets/sprites/DinoReverted.png', { frameWidth: 512, frameHeight: 480 });
+        this.load.spritesheet('dinoDieBlue', 'assets/sprites/DinoDeath2.png', { frameWidth: 512, frameHeight: 480});
 
         // human npcs
         this.load.image('carlImg','assets/sprites/Carls_1_optimized.png');
@@ -59,6 +60,7 @@ export class Boot extends Scene
         // food power ups 
         this.load.spritesheet('foodPowerup','assets/sprites/Pepperoni Pizza.png',{frameWidth:480,frameHeight:288});
         this.load.spritesheet('foodPowerup2', 'assets/sprites/bean.png', { frameWidth: 640, frameHeight: 640 });
+        this.load.spritesheet('foodPowerup3', 'assets/sprites/MintIceCream.png', { frameWidth: 640, frameHeight: 640});
 
         // blue fire projectile (that the player shoots out)
         this.load.spritesheet('blueFireBall','assets/sprites/Blue flame projectile.png',{frameWidth:512,frameHeight:480});

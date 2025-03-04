@@ -770,62 +770,8 @@
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":316.860086060764,
-                 "y":458.990741948103
-                }, 
-                {
-                 "height":0,
-                 "id":111,
-                 "name":"",
-                 "point":true,
-                 "properties":[
-                        {
-                         "name":"spritename",
-                         "type":"string",
-                         "value":"pizza"
-                        }],
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":0,
-                 "x":1436,
-                 "y":133.333333333333
-                }, 
-                {
-                 "height":0,
-                 "id":112,
-                 "name":"",
-                 "point":true,
-                 "properties":[
-                        {
-                         "name":"spritename",
-                         "type":"string",
-                         "value":"pizza"
-                        }],
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":0,
-                 "x":790.194288694745,
-                 "y":447.255183205111
-                }, 
-                {
-                 "height":0,
-                 "id":113,
-                 "name":"",
-                 "point":true,
-                 "properties":[
-                        {
-                         "name":"spritename",
-                         "type":"string",
-                         "value":"pizza"
-                        }],
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":0,
-                 "x":861.911592124136,
-                 "y":371.62602686139
+                 "x":3112.53096883557,
+                 "y":181.249185030643
                 }, 
                 {
                  "height":0,
@@ -842,8 +788,134 @@
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":537.333333333333,
-                 "y":461.333333333333
+                 "x":202.21793367236,
+                 "y":179.679923501543
+                }, 
+                {
+                 "height":0,
+                 "id":115,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"mintIceCream"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":620.680662407093,
+                 "y":121.267440344243
+                }, 
+                {
+                 "height":0,
+                 "id":116,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"mintIceCream"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":1459.12113704525,
+                 "y":372.929977832833
+                }, 
+                {
+                 "height":0,
+                 "id":117,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"mintIceCream"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":1911.59212413613,
+                 "y":305.124527317773
+                }, 
+                {
+                 "height":0,
+                 "id":118,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"mintIceCream"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":1811.18789933498,
+                 "y":92.5805189724866
+                }, 
+                {
+                 "height":0,
+                 "id":119,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"mintIceCream"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":2463.16338505672,
+                 "y":199.504498630851
+                }, 
+                {
+                 "height":0,
+                 "id":120,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"mintIceCream"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":3236.4063111227,
+                 "y":479.853957491198
+                }, 
+                {
+                 "height":0,
+                 "id":122,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"pizza"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":352.066762289738,
+                 "y":488.981614291303
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -1034,7 +1106,7 @@
          "y":0
         }],
  "nextlayerid":31,
- "nextobjectid":115,
+ "nextobjectid":123,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.0",

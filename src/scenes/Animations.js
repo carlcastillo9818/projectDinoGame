@@ -34,7 +34,6 @@ export function createAnimations(anims){
         });
     }
 
-
     if (!anims.exists('jump')) {
         anims.create({
             key: 'jump',
@@ -44,6 +43,7 @@ export function createAnimations(anims){
         });
     }
 
+    // green dino forms death animation
     if (!anims.exists('die')) {
         anims.create({
             key: 'die',
@@ -52,6 +52,16 @@ export function createAnimations(anims){
             repeat: -1
         });
     } 
+
+    // blue dino forms death animation
+    if (!anims.exists('blueDie')){
+        anims.create({
+            key: 'blueDie',
+            frames: anims.generateFrameNumbers('dinoDieBlue', {start:0,end:1}),
+            frameRate:7,
+            repeat:-1
+        });
+    }
 
     // green dino transforming into blue dino animation
     if (!anims.exists('evolveDino')) {

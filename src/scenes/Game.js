@@ -419,6 +419,10 @@ export class Game extends Scene
                 console.log("sprite picked was the bean food item");
                 foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup2');
             }
+            else if (obj.properties[0].value === 'mintIceCream') {
+                console.log("sprite picked was the mint ice cream food item");
+                foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup3');
+            }
 
             // Adjust the sprite's origin to match the Tiled object's position 
             // using 0 as arg will set the sprites position to its top left corner
@@ -439,7 +443,7 @@ export class Game extends Scene
         this.foodsGroup.getChildren().forEach((currFood) => {
             // by enabling physics body for the spikes, they can be affected by collisions
             currFood.body.enable = true;
-            currFood.setScale(0.17,0.17);
+            currFood.setScale(0.20,0.20);
         });
 
 
@@ -830,39 +834,80 @@ export class Game extends Scene
     touchSpikes(playerDino){
         console.log("player collided with a set of spikes somewhere in the level");
 
-        if (playerDino.anims.currentAnim && playerDino.anims.currentAnim.key != 'die'){
-            // Disable collision on every side of the players collision box within the world bounds 
-            playerDino.setCollideWorldBounds(false);
-            playerDino.body.checkCollision.up = false;
-            playerDino.body.checkCollision.down = false;
-            playerDino.body.checkCollision.left = false;
-            playerDino.body.checkCollision.right = false;
+        // for the blue dino, initiate the blue death animation, otherwise just play the green dino animation as normal
+        if (this.isTransformed){
+            // green dino death anim plays below
+            if (playerDino.anims.currentAnim && playerDino.anims.currentAnim.key != 'blueDie') {
+                // Disable collision on every side of the players collision box within the world bounds 
+                playerDino.setCollideWorldBounds(false);
+                playerDino.body.checkCollision.up = false;
+                playerDino.body.checkCollision.down = false;
+                playerDino.body.checkCollision.left = false;
+                playerDino.body.checkCollision.right = false;
 
-            playerDino.anims.stop(); // stop the current animation
-            playerDino.anims.play('die', true); // play death animation
+                playerDino.anims.stop(); // stop the current animation
+                playerDino.anims.play('blueDie', true); // play death animation
 
-            // make player rise up a little bit  then drop by using velocity and gravity during their death animation
-            playerDino.setVelocityY(-275);
+                // make player rise up a little bit  then drop by using velocity and gravity during their death animation
+                playerDino.setVelocityY(-275);
 
+                // make spikes non physical so the player can pass through them and not bounce on them a second time (for any spikes that the player falls on top of)
+                this.passThroughSpikes();
 
-            // make spikes non physical so the player can pass through them and not bounce on them a second time (for any spikes that the player falls on top of)
-            this.passThroughSpikes();
+                //keyboard will not work during this time until game restarts   
+                this.input.keyboard.enabled = false;
 
-            //keyboard will not work during this time until game restarts   
-            this.input.keyboard.enabled = false;
+                // Reset left and right arrow key cursor inputs (to avoid any keys continuing to be registered during player collision / death)
+                this.cursors.left.isDown = false;
+                this.cursors.right.isDown = false;
 
-            // Reset left and right arrow key cursor inputs (to avoid any keys continuing to be registered during player collision / death)
-            this.cursors.left.isDown = false;
-            this.cursors.right.isDown = false;
+                this.time.delayedCall(2000, () => {
+                    // during delay...the scene restarts, 
+                    // and then the player can be moved once again with keyboard controls
+                    this.scene.restart();
+                    this.input.keyboard.enabled = true
+                }, [], this);
 
-            this.time.delayedCall(2000, () => {
-                // during delay...the scene restarts, 
-                // and then the player can be moved once again with keyboard controls
-                this.scene.restart();
-                this.input.keyboard.enabled = true
-            }, [], this);
-            
+            }
         }
+        else{
+            // green dino death anim plays below
+            if (playerDino.anims.currentAnim && playerDino.anims.currentAnim.key != 'die'){
+                // Disable collision on every side of the players collision box within the world bounds 
+                playerDino.setCollideWorldBounds(false);
+                playerDino.body.checkCollision.up = false;
+                playerDino.body.checkCollision.down = false;
+                playerDino.body.checkCollision.left = false;
+                playerDino.body.checkCollision.right = false;
+
+                playerDino.anims.stop(); // stop the current animation
+                playerDino.anims.play('die', true); // play death animation
+
+                // make player rise up a little bit  then drop by using velocity and gravity during their death animation
+                playerDino.setVelocityY(-275);
+
+
+                // make spikes non physical so the player can pass through them and not bounce on them a second time (for any spikes that the player falls on top of)
+                this.passThroughSpikes();
+
+                //keyboard will not work during this time until game restarts   
+                this.input.keyboard.enabled = false;
+
+                // Reset left and right arrow key cursor inputs (to avoid any keys continuing to be registered during player collision / death)
+                this.cursors.left.isDown = false;
+                this.cursors.right.isDown = false;
+
+                this.time.delayedCall(2000, () => {
+                    // during delay...the scene restarts, 
+                    // and then the player can be moved once again with keyboard controls
+                    this.scene.restart();
+                    this.input.keyboard.enabled = true
+                }, [], this);
+                
+            }
+        }
+
+        
     }
 
     // this function handles the event in which player (blue or green form) collides with any robot enemies (3 different enemies)
@@ -891,7 +936,8 @@ export class Game extends Scene
             // Solution 2: check that the player is above the enemy on the Y Axis (a smaller y value) so the jump smash works as intended.
             // upon a special collision case -> when players bottom collide border touches enemy in blue form, then destroy enemy
             
-            if (playerDino.y < enemy.y){
+            // quick update 3/3/25 at 5:57pm, I added a second condition here to make sure that the player doesnt KILL an enemy while its in the middle of dying and falling down the level
+            if (playerDino.y < enemy.y && (playerDino.anims.currentAnim.key != 'blueDie')){
                 console.log("player has landed on top of the enemy");
                 console.log(`players y height value was ${playerDino.y} and enemy y height value was ${enemy.y}`)
                 enemy.destroy();
