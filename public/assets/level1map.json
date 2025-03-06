@@ -788,8 +788,8 @@
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":202.21793367236,
-                 "y":179.679923501543
+                 "x":4446.57834572087,
+                 "y":294.427608988569
                 }, 
                 {
                  "height":0,
@@ -916,6 +916,114 @@
                  "width":0,
                  "x":352.066762289738,
                  "y":488.981614291303
+                }, 
+                {
+                 "height":0,
+                 "id":123,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"mintIceCream"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":3649.75876907028,
+                 "y":246.446733602816
+                }, 
+                {
+                 "height":0,
+                 "id":124,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"mintIceCream"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":3520.66762289738,
+                 "y":247.75068457426
+                }, 
+                {
+                 "height":0,
+                 "id":125,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"mintIceCream"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":3776.2420133003,
+                 "y":247.75068457426
+                }, 
+                {
+                 "height":0,
+                 "id":127,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"bean"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":202.112400573738,
+                 "y":178.641283087756
+                }, 
+                {
+                 "height":0,
+                 "id":128,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"bean"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":4450.38466553658,
+                 "y":203.416351545182
+                }, 
+                {
+                 "height":0,
+                 "id":129,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"bean"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":4703.35115399661,
+                 "y":447.255183205111
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -1106,7 +1214,7 @@
          "y":0
         }],
  "nextlayerid":31,
- "nextobjectid":123,
+ "nextobjectid":130,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.0",

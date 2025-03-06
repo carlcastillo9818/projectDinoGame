@@ -60,7 +60,7 @@ export class Boot extends Scene
         // food power ups 
         this.load.spritesheet('foodPowerup','assets/sprites/Pepperoni Pizza.png',{frameWidth:480,frameHeight:288});
         this.load.spritesheet('foodPowerup2', 'assets/sprites/bean.png', { frameWidth: 640, frameHeight: 640 });
-        this.load.spritesheet('foodPowerup3', 'assets/sprites/MintIceCream.png', { frameWidth: 640, frameHeight: 640});
+        this.load.spritesheet('foodPowerup3', 'assets/sprites/MintIceCream.png', { frameWidth: 480, frameHeight: 480});
 
         // blue fire projectile (that the player shoots out)
         this.load.spritesheet('blueFireBall','assets/sprites/Blue flame projectile.png',{frameWidth:512,frameHeight:480});

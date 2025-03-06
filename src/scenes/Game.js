@@ -15,13 +15,17 @@
 * Work on building a main menu screen (background, but you could add the text with code later)
 
 
+* 3/5  working on fixing the following glitch identified by game tester Emily : 
+it involves the blue dino and triceratops enemy colliding but the tricera disappears instead of making the blue dino revert to its green form).
+At 5:36PM I FIXED THE GLITCH!
+I also implemented a custom property for the game sprite object to quickly access their spriteName property val from the Tiled app. 
+I rearranged and added some game objects in the tiled app which now appear in the first level (more food items and the time portal now appears in the correct layer order).
+
 * 3/3 started to implement the following mechanic: blue dino can jump and land on top of the ground enemies which will crush them. 
 There are no enemies that can fall on top of the blue dino. At 12:19pm today, I have managed to implement a simple algorithm to accomplish this task,
 although it might need some tweaking and optimization but the core functionality works. Imported a blue dino death sprite when the blue dino touches
 the spikes in the level.   Imported a mint ice cream sprite collectible as a little request from
 my game demo tester Emily.  I placed several ice cream, a bean, and pizza items into the first level for the player to collect. 
-Also Emily identified a glitch while she was demo testing the game (check your phone notes to read more about the glitch,
-it involves the blue dino and triceratops enemy colliding but the tricera disappears instead of making the blue dino revert to its green form).
 
 * 3/2 for next time, check the tasks above to see what you should implement next
 * 2/28 and 3/2 Continued to implement and test the revert transformation algorithm, finally finished implementing it on March 2nd, 2025.
@@ -397,6 +401,22 @@ export class Game extends Scene
         //    faceColor: new Phaser.Display.Color(40, 39, 37, 150) // Colliding face edges
         //});
 
+        // this object layer handles time sprite object layer
+        const objectLayer6 = map.getObjectLayer('timePortal');
+        const timePortalObjs = objectLayer6.objects.filter(obj => obj.properties.some(prop => prop.name === 'spritename' && prop.value === 'portal'));
+        this.timePortals = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite
+        });
+
+        // create time portal obj array (although there will only be one time portal in this level)
+        // adjust parameters such as collision and scale for the time portal until its just right 
+        timePortalObjs.forEach(timePortalObj => {
+            const portal = this.timePortals.create(timePortalObj.x, timePortalObj.y, 'timePortal');
+            portal.setCollideWorldBounds(true);
+            portal.setScale(0.35, 0.35);
+            this.physics.add.collider(portal, grasslayer);
+        });
+
         // player dino fire breath (obj group) makes up each fire breath that emerges from the blue dino
         this.fireBreathGroup = this.physics.add.group({
             classType: Phaser.Physics.Arcade.Sprite,
@@ -432,9 +452,13 @@ export class Game extends Scene
             // using 0.5 will set the sprites position to its center (more appropriate for the food bean but maybe change if using a different food)
             foodObj.setOrigin(0.5);
 
-            // assign custom property to the sprite object (useful for identifying which foods can power up the player dinosaur later)
-            foodObj.tiledID = obj.id
-            
+            // first custom property to the sprite object (useful for identifying id number, maybe delete this property later)
+            foodObj.tiledID = obj.id;
+            // second custom property (identifying which specific food that the current object is acting as)
+            foodObj.spriteName = obj.properties[0].value;
+
+            //console.log(`Sprite name is : ${foodObj.spriteName}`);
+
             // enable physics for each food item
             this.physics.add.existing(foodObj);
 
@@ -705,21 +729,6 @@ export class Game extends Scene
         this.physics.add.overlap(this.fireBreathGroup, this.enemies2, this.fireHitsEnemy, null, this);
         this.physics.add.overlap(this.fireBreathGroup, this.enemies3, this.fireHitsEnemy, null, this);
 
-        // this object layer handles time sprite object layer
-        const objectLayer6 = map.getObjectLayer('timePortal');
-        const timePortalObjs = objectLayer6.objects.filter(obj => obj.properties.some(prop => prop.name === 'spritename' && prop.value === 'portal'));
-        this.timePortals = this.physics.add.group({
-            classType: Phaser.Physics.Arcade.Sprite
-        });
-
-        // create time portal obj array (although there will only be one time portal in this level)
-        // adjust parameters such as collision and scale for the time portal until its just right 
-        timePortalObjs.forEach(timePortalObj => {
-            const portal = this.timePortals.create(timePortalObj.x, timePortalObj.y, 'timePortal');
-            portal.setCollideWorldBounds(true);
-            portal.setScale(0.35, 0.35);
-            this.physics.add.collider(portal, grasslayer);
-        });
 
         /**
          * This populates the cursors object with four properties: up, down, left, right, 
@@ -794,8 +803,11 @@ export class Game extends Scene
 
             // only allow the player to transform if they collect the greatest food item (pizza)
             // for other food items, simply increase the high score and ignore transformation (beans, ice cream, etc).
-            if(food.tiledID === 114){
-                console.log("you collected a BEAN!");
+            if(food.spriteName === "bean"){
+                console.log("you collected a bean!");
+            }
+            else if(food.spriteName === "mintIceCream"){
+                console.log("you collected the mint ice cream!");
             }
             else{
                 console.log("you collected a PIZZA, THE BEST FOOD!");
@@ -936,11 +948,13 @@ export class Game extends Scene
             
             // body.checkCollision.(someDirection) is meant to be used for enabling and disabling collision borders, thats it.
             // Solution 1: use body.blocked.(someDirection) to check if there's a collision occurring in some specific border of the collision box of a game object,
-            // Solution 2: check that the player is above the enemy on the Y Axis (a smaller y value) so the jump smash works as intended.
+            // Solution 2: check that the player is above the enemy on the Y Axis (a smaller y value) so the jump smash works as intended. (compare y values)
+            // for solution 2, also make sure that the players jump height (y) is less than the enemys height (y) as well as 100 extra pixels so that way the
+            // player doesnt kill the enemy while they're both standing on the same platform (this is possible because technically the dinosaur is taller so its y value is bigger than some enemies' y value)
             // upon a special collision case -> when players bottom collide border touches enemy in blue form, then destroy enemy
             
             // quick update 3/3/25 at 5:57pm, I added a second condition here to make sure that the player doesnt KILL an enemy while its in the middle of dying and falling down the level
-            if (playerDino.y < enemy.y && (playerDino.anims.currentAnim.key != 'blueDie')){
+            if ((playerDino.y < enemy.y - 50) && (playerDino.anims.currentAnim.key != 'blueDie')){
                 console.log("player has landed on top of the enemy");
                 console.log(`players y height value was ${playerDino.y} and enemy y height value was ${enemy.y}`)
                 enemy.destroy();
