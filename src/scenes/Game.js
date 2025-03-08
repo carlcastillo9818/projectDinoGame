@@ -16,9 +16,8 @@ escape its gravity pull and then the portal animation will play (a swirling moti
 * Work on building a main menu screen (background, but you could add the text with code later)
 
 * 3/8 after a few days of taking a break, I returned to work on the game.  I started working on the dinosaur interacting with the famous character NPC 'george washington' at the
-end of the first level and initiating a conversation through console log statements, later I'll implement a dialog box. 
-
-I also continued to work on the demo title screen for the game on my procreate drawing app on ipad.  
+end of the first level and initiating a conversation through console log statements, later I'll implement a dialog box.  I also continued to work on the demo title screen for 
+the game on my procreate drawing app on ipad.  
 
 * 3/5  working on fixing the following glitch identified by game tester Emily : 
 it involves the blue dino and triceratops enemy colliding but the tricera disappears instead of making the blue dino revert to its green form).
