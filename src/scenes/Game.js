@@ -9,11 +9,16 @@
 * Work on showing speech bubble for george washington to talk to player at the end of the level.
 * Work on adding mechanic so that player can press a button when standing near george washington to progress through the speech bubble conversation.
 * Work on adding tutorials in-game (explaining the controls in the first level).
-* Work on moving the position of the time portal, see if it should be in front of or behind the player in order of layers in the Tiled app. 
+* Work on a functioning time portal that will respond when the player steps in front of it, by pulling the player into the center of the portal, player will be unable to
+escape its gravity pull and then the portal animation will play (a swirling motion) and the player will enter the second level.   
 * Work on adding bg music.
 * Work on adding custom death sprites  for enemies
 * Work on building a main menu screen (background, but you could add the text with code later)
 
+* 3/8 after a few days of taking a break, I returned to work on the game.  I started working on the dinosaur interacting with the famous character NPC 'george washington' at the
+end of the first level and initiating a conversation through console log statements, later I'll implement a dialog box. 
+
+I also continued to work on the demo title screen for the game on my procreate drawing app on ipad.  
 
 * 3/5  working on fixing the following glitch identified by game tester Emily : 
 it involves the blue dino and triceratops enemy colliding but the tricera disappears instead of making the blue dino revert to its green form).
@@ -452,6 +457,7 @@ export class Game extends Scene
             // using 0.5 will set the sprites position to its center (more appropriate for the food bean but maybe change if using a different food)
             foodObj.setOrigin(0.5);
 
+            // created two custom properties for the game object
             // first custom property to the sprite object (useful for identifying id number, maybe delete this property later)
             foodObj.tiledID = obj.id;
             // second custom property (identifying which specific food that the current object is acting as)
@@ -468,7 +474,7 @@ export class Game extends Scene
     
 
         this.foodsGroup.getChildren().forEach((currFood) => {
-            // by enabling physics body for the spikes, they can be affected by collisions
+            // by enabling physics body for the foods, they can be affected by collisions
             currFood.body.enable = true;
             currFood.setScale(0.20,0.20);
         });
@@ -524,40 +530,63 @@ export class Game extends Scene
 
 
         // Create sprites from objects in the object layer (all human based characters)
-        // implemented object layer from tiled into phaser3.
+        // implemented object layer from tiled into phaser3 (this object layer is also known as the Human NPCs layer).
         //Try to use the 'Insert Points' command to place the spot where the sprite should go in the object layer in the TILED app.
         // the getObjectLayer arg will be the name of your object layer in the tiled app (I set my first object layer to be called HumanNPCs).
-        const objectLayer = map.getObjectLayer('HumanNPCs');
-        objectLayer.objects.forEach((object) => { 
-            let sprite; 
+        // human NPCs object layer from tiled.
+        const humanNpcObjLayer = map.getObjectLayer('HumanNPCs');
+        this.humanNPCGroup = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false,
+            immovable: true
+        });
+
+        humanNpcObjLayer.objects.forEach((object) => { 
+            let humanObj; 
 
             // 11-10-24 Managed to troubleshoot this section
             // the object.properties.sprite should be object.properties[0].value instead, this will work correctly
             // here the game is deciding which sprite image to assign to the sprite var within the object layer that I created in the tiled app.
-            // example: carl will be picked if the objects' custom property 'spritename' has the value of 'carl' in the tiled app (separate from this window)
+            // example: carlImg will be picked if the objects' custom property 'spritename' has the value of 'carl' in the tiled app (separate from this window)
             
             if (object.properties[0].value === 'carl') { 
-                sprite = this.add.sprite(object.x, object.y, 'carlImg'); 
-                console.log("sprite picked was the carl sprite");
+                humanObj = this.add.sprite(object.x, object.y, 'carlImg'); 
             } else if (object.properties[0].value === 'farmer1') { 
-                sprite = this.add.sprite(object.x, object.y, 'farmerImg1'); 
-                console.log("sprite picked was the farmer sprite1");
+                humanObj = this.add.sprite(object.x, object.y, 'farmerImg1'); 
             } else if (object.properties[0].value === 'farmer2') {
-                sprite = this.add.sprite(object.x, object.y, 'farmerImg2');
-                console.log("sprite picked was the farmer sprite2");
+                humanObj = this.add.sprite(object.x, object.y, 'farmerImg2');
             } else if (object.properties[0].value === 'soldier1') {
-                sprite = this.add.sprite(object.x, object.y, 'soldierImg1');
-                console.log("sprite picked was the soldier1 sprite");
+                humanObj = this.add.sprite(object.x, object.y, 'soldierImg1');
             } else if (object.properties[0].value === 'soldier2') {
-                sprite = this.add.sprite(object.x, object.y, 'soldierImg2');
-                console.log("sprite picked was the soldier2 sprite");
+                humanObj = this.add.sprite(object.x, object.y, 'soldierImg2');
             } else if (object.properties[0].value === 'gwashington') {
-                sprite = this.add.sprite(object.x, object.y, 'gwashingtonImg');
-                console.log("sprite picked was the george washington sprite");
+                humanObj = this.add.sprite(object.x, object.y, 'gwashingtonImg');
             }
 
-            // Adjust the sprite's origin to match the object's position 
-            sprite.setOrigin(0.5);
+            // Adjust the object's origin point to match the object's position 
+            humanObj.setOrigin(0.5);
+
+            // created two custom properties for the game object
+            // custom property (identifying which specific human npc that the current object is)
+            humanObj.spriteName = object.properties[0].value;
+
+            console.log(`current sprite loading in is ${humanObj.spriteName}`); // delete these console log debug statements later
+
+            // enable physics for each human item
+            this.physics.add.existing(humanObj);
+
+            // add each new human obj to the physics group for collision purposes later!
+            this.humanNPCGroup.add(humanObj);
+        });
+
+        this.humanNPCGroup.getChildren().forEach((currHuman) => {
+            // by enabling physics body for the human npcs, they can be affected by collisions
+            if (currHuman.spriteName === "gwashington"){
+                console.log("enabling physics for the george washington human obj sprite.");
+                currHuman.body.enable = true;
+                //currHuman.setScale(0.20, 0.20); delete this later if you arent gonna change the size of the humans..
+
+            }
         });
 
         // this object layer handles all the HORSE sprites instead.
@@ -587,7 +616,7 @@ export class Game extends Scene
         // 4847 or 4100 (x pos) puts you at end of level
         // 2000 (x pos) right before the first set of spikes
         // when creating a sprite that will be used in create() and other methods then use 'this' to attach it to scene instance
-        this.playerDino = this.physics.add.sprite(912, 100, 'dino1');
+        this.playerDino = this.physics.add.sprite(4847, 100, 'dino1');
 
         /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions.
         As we set the game to be 1000 x 600 then the player won't be able to run outside of this area. 
@@ -694,7 +723,7 @@ export class Game extends Scene
         });
 
 
-        // triceratops robot npc loop code
+        // pterasaur robot npc loop code that sets physics properties for each ptera.  
         enemyObjects3.forEach(enemyObj => {
             const enemy = this.enemies3.create(enemyObj.x, enemyObj.y, 'roboPteras');
             enemy.setCollideWorldBounds(true);
@@ -728,7 +757,9 @@ export class Game extends Scene
         this.physics.add.overlap(this.fireBreathGroup,this.enemies, this.fireHitsEnemy, null, this);
         this.physics.add.overlap(this.fireBreathGroup, this.enemies2, this.fireHitsEnemy, null, this);
         this.physics.add.overlap(this.fireBreathGroup, this.enemies3, this.fireHitsEnemy, null, this);
-
+        
+        // collider between player and celebrity famous human NPC character (there is only one special NPC for this level)
+        this.physics.add.overlap(this.playerDino, this.humanNPCGroup, this.talkToFriendNPC, null, this);
 
         /**
          * This populates the cursors object with four properties: up, down, left, right, 
@@ -781,6 +812,32 @@ export class Game extends Scene
         // keep score text fixed on the screen (ignoring camera movement), this means as the player moves through the level, 
         //the high score text will stay on the top right corner or wherever it was initially placed
         this.HighScoreText.setScrollFactor(0);
+    }
+
+    /* this function will trigger a conversation to occur between the player character and famous NPC character (first level has George Washington),
+    the conversation will eventually end after button interactions with the speech bubble and then the player can proceed to finish the level afterwards.*/
+    talkToFriendNPC(playerDino, friendNPC){
+        console.log("player is interacting with friend npc overlap colliding!!!!!");
+        /* PSEUDOCODE - delete this later if you want
+        what SHOULD HAPPEN?
+        1) Player needs to get close to the NPC in one of two ways : 
+           a) When they are a certain amount of pixels nearby (to the left or to the right of the NPC) 
+           b) When the player is overlapping with the NPC character,
+       
+        
+        2)  The NPC conversation will begin if the player clicks a certain button (you can decide which button).
+            Conversation will occur within a speech cloud/bubble and to proceed reading the next message, the player will click the button from earlier.
+            The NPC will give useful info about coordinate values that will help the player character find their dino family. The NPC will also
+            talk like the real life person they're based on, maybe saying some quotes or talking in a similar vocabulary.
+            
+        3) After the conversation ends, the speech bubble will close or go back to just saying '...' and then the player can proceed to the end of the level.
+        The time portal collision code will be handled separately in a different function/method.  
+        
+        */
+
+        // 1b scenario
+        console.log("Hello, my name is George Washington.....\nI see you have managed to reach the end of the level.......\nCongratulations you brave patriot.....\n");
+
     }
 
     /* this function will cause a POWER-UP item to disappear when player interacts with that
