@@ -6,7 +6,6 @@
 * draw death sprite for the main char.
 * 
 * List of tasks for me to do:
-* Work on showing speech bubble for george washington to talk to player at the end of the level.
 * Work on adding mechanic so that player can press a button when standing near george washington to progress through the speech bubble conversation.
 * Work on adding tutorials in-game (explaining the controls in the first level).
 * Work on a functioning time portal that will respond when the player steps in front of it, by pulling the player into the center of the portal, player will be unable to
@@ -14,6 +13,17 @@ escape its gravity pull and then the portal animation will play (a swirling moti
 * Work on adding bg music.
 * Work on adding custom death sprites  for enemies
 * Work on building a main menu screen (background, but you could add the text with code later)
+
+* 3/15 took a few days off due to changing jobs and now had the weekend to work on this game again. I have implemented a very basic algorithm
+* that allows george washington to say a message upon collision with the player dino. I also created a basic speech cloud sprite in the level using a tool called piskel. 
+* I must expand on this algorithm by allowing the text to wipe after a certain time, then having him say the next sentence in his long message, 
+* and repeating this until he's exhausted his dialogue.  I must also implement a button trigger mechanic that will roll out the next message when the player
+* is done reading the NPCs current message and is ready to read the next message. 
+* I also have to still work on the demo title screen on my ipads.
+
+
+* 3/10 and 3/11 continued working on implementing the algorithm for the dialog box between the dinosaur and george washington (text conversation). 
+* 3/9 worked on the demo title screen on my ipad.
 
 * 3/8 after a few days of taking a break, I returned to work on the game.  I started working on the dinosaur interacting with the famous character NPC 'george washington' at the
 end of the first level and initiating a conversation through console log statements, later I'll implement a dialog box.  I also continued to work on the demo title screen for 
@@ -320,8 +330,7 @@ how to set the world bounds and removed the invisible wall problem that I was ha
 early september until 9/10/24 -> worked on implementing main character, first level, physics, some animations, and
 collision for tilemap layers.  CONTINUE WORKING ON ADDING SCENE OBJECTS INTO THE TILEMAP IN TILED APP.
 Also continue working on adding character animations via Phaser js file.
-
-
+-
 This function encompasses all the code that makes up every aspect of the game (the events, the characters, animations,
 physics, sounds, sprite graphics, and many custom functions).
 */
@@ -583,10 +592,17 @@ export class Game extends Scene
             if (currHuman.spriteName === "gwashington"){
                 console.log("enabling physics for the george washington human obj sprite.");
                 currHuman.body.enable = true;
-                //currHuman.setScale(0.20, 0.20); delete this later if you arent gonna change the size of the humans..
-
             }
+            //currHuman.setScale(0.20, 0.20); delete this later if you arent gonna change the size of the humans..
+
         });
+
+        // delete these debug statements, i just put them here originally to figure out where in the array the george washington obj was located.
+        // console.log("Hey you out there in the cold getting lonely getting old!!!!");
+        // console.log(this.humanNPCGroup.getChildren().at(5).spriteName);
+        // console.log(`x position: ${this.humanNPCGroup.getChildren().at(5).x}`);
+        // console.log(`y position: ${this.humanNPCGroup.getChildren().at(5).y}`);
+        // console.log("HEY JUDE! DONT MAKE IT BAD, TAKE A SAD SONG AND MAKE IT BETTER");
 
         // this object layer handles all the HORSE sprites instead.
         const objectLayer2 = map.getObjectLayer('HorseNPCs');
@@ -605,6 +621,52 @@ export class Game extends Scene
         });
 
 
+        // speech bubble for george washington sprite has its own object layer here (in case there's a need for multiple bubbles or just one)
+        const dialogueLayer = map.getObjectLayer('DialogueClouds');
+        // the dialogue speech bubble physics group exists too
+        this.dialogueGroup = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false,
+            immovable: true
+        });
+
+        // add the speech cloud object layer from tiled into phaser3 and activate physics properties for it
+        dialogueLayer.objects.forEach((tiledCloudObj) => {
+            let cloudSprite;
+            if (tiledCloudObj.properties[0].value === 'cloud1'){
+                cloudSprite = this.add.sprite(tiledCloudObj.x,tiledCloudObj.y, 'speechBubble');
+                console.log("sprite picked was the cloud1 sprite");
+            }
+
+            // Adjust the sprite's origin to match the Tiled object's position 
+            // using 0 as arg will set the sprites position to its top left corner
+            // using 0.5 will set the sprites position to its center (decide based on which one looks better to you)
+            cloudSprite.setOrigin(0.5);
+
+
+            // created two custom properties for the game object
+            // custom property (identifying which specific cloud bubble that the current object is)
+            cloudSprite.spriteName = tiledCloudObj.properties[0].value;
+
+            console.log(`current sprite loading in is ${cloudSprite.spriteName}`); // delete these console log debug statements later
+
+            // enable physics for each human item
+            this.physics.add.existing(cloudSprite);
+
+            // add each new dialogue cloud obj to the physics group
+            this.dialogueGroup.add(cloudSprite);
+        })
+
+
+        this.dialogueGroup.getChildren().forEach((currSpeechCloud) => {
+            // by enabling physics body for the speech cloud npcs, they can be affected by collisions (if needed, otherwise delete this later)
+            if (currSpeechCloud.spriteName === "cloud1") {
+                console.log("enabling physics for the cloud1 object.");
+                currSpeechCloud.body.enable = true;
+            }
+            //currSpeechCloud.setScale(0.20, 0.20); delete this later if you arent gonna change the size of the speech text bubbles..
+        });
+
         // load in all animations for all characters here
         createAnimations(this.anims);
 
@@ -615,7 +677,7 @@ export class Game extends Scene
         // 4847 or 4100 (x pos) puts you at end of level
         // 2000 (x pos) right before the first set of spikes
         // when creating a sprite that will be used in create() and other methods then use 'this' to attach it to scene instance
-        this.playerDino = this.physics.add.sprite(4847, 100, 'dino1');
+        this.playerDino = this.physics.add.sprite(4900, 100, 'dino1');
 
         /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions.
         As we set the game to be 1000 x 600 then the player won't be able to run outside of this area. 
@@ -777,21 +839,13 @@ export class Game extends Scene
         this.input.keyboard.on('keydown-SPACE', this.handleSpaceDown, this); 
         this.input.keyboard.on('keyup-SPACE', this.handleSpaceUp, this);
 
-        // essential flag vars that handle different conditions relating to jumping, transformation of the player dino, and key input duration
+        // essential flag vars that handle different conditions relating to jumping, transformation of the player dino,  key input duration, text dialogue
         this.spaceDownTime = 0; // To track spacebar press duration 
         this.isJumping = false; // To check if the player is currently jumping
         this.maxJumpDuration = 500; // Maximum jump duration in milliseconds
         this.isTransformed = false; // check if the player dino has grown into its blue form (transformed form)
-
         this.invincibleDinoState = false; // becomes true (active) when player dino gets hit by an enemy while the player dino is in their blue form,
         // it will allow for the player to be invincible against any sort of damage from enemies (for a limited amount of time then resets to false). 
-
-
-        /* 2/23/25 - started brainstorming and drawing an algorithm for when player will temp. go "invincible" when hit in its blue form
-        before switching to its green form.  Requires a flag variable.  Also requires the invincible frames to be active for a certain amount of time 
-        before ending, this ensures player will have time to move out of the enemy path or else the player will end up dying if they stay still after 
-        the invincible frames finish.*/
-
 
         // game project title being displayed on screen (TEMPLATE CODE, DELETE LATER)
         this.add.text(0, 580, 'project dino work in progress made by Cranatis', {
@@ -811,32 +865,80 @@ export class Game extends Scene
         // keep score text fixed on the screen (ignoring camera movement), this means as the player moves through the level, 
         //the high score text will stay on the top right corner or wherever it was initially placed
         this.HighScoreText.setScrollFactor(0);
+
+        // flag var that activates when the player and george washington engage in a dialogue but if not talking then it will be set to inactive.
+        this.activeConversation = false;
+
+        // conversation text being displayed on screen (continue working on this, i started working on it 3/10/25)
+        this.georgeWashingtonDialog = this.add.text(4750, 240, `...`, {
+            fontFamily: 'Arial Black', fontSize: 20, color: '#ffffff',
+            stroke: '#000000', strokeThickness: 8
+        });
+        this.georgeWashingtonDialog.setShadow(2, 1, '#000', 0, true, true);
+
     }
 
     /* this function will trigger a conversation to occur between the player character and famous NPC character (first level has George Washington),
     the conversation will eventually end after button interactions with the speech bubble and then the player can proceed to finish the level afterwards.*/
     talkToFriendNPC(playerDino, friendNPC){
         console.log("player is interacting with friend npc overlap colliding!!!!!");
+        this.activeConversation = true; // player and washington have collided so they're going to be talking together now
+
         /* PSEUDOCODE - delete this later if you want
         what SHOULD HAPPEN?
         1) Player needs to get close to the NPC in one of two ways : 
            a) When they are a certain amount of pixels nearby (to the left or to the right of the NPC) 
            b) When the player is overlapping with the NPC character,
        
-        
-        2)  The NPC conversation will begin if the player clicks a certain button (you can decide which button).
-            Conversation will occur within a speech cloud/bubble and to proceed reading the next message, the player will click the button from earlier.
-            The NPC will give useful info about coordinate values that will help the player character find their dino family. The NPC will also
-            talk like the real life person they're based on, maybe saying some quotes or talking in a similar vocabulary.
-            
+             ---->  The NPC conversation will begin if the player clicks a certain button (you can decide which button).
+                    Conversation will occur within a speech cloud/bubble and to proceed reading the next message, the player will click the button from earlier.
+                    The NPC will give useful info about coordinate values that will help the player character find their dino family. The NPC will also
+                    talk like the real life person they're based on, maybe saying some quotes or talking in a similar vocabulary.
+                    
         3) After the conversation ends, the speech bubble will close or go back to just saying '...' and then the player can proceed to the end of the level.
-        The time portal collision code will be handled separately in a different function/method.  
         
-        */
+        
+        The time portal collision code will be handled separately in a different function.  */
+        if (this.activeConversation){
+            // First, make sure the only NPC that reacts to the collisions is George Washington (the other ones can be ignored)
+            if (friendNPC.spriteName === "gwashington") {
+                // string that will display in the speech dialogue bubble (aka box)
+                //const message = "Hello Rex, my name is George Washington. I was told of your arrival by the man who kidnapped your family, he wanted me to fight you but frankly I'm not much of a fighter these days.  My country has requested that I serve as their first president and so I will do my first good act as president by providing you with what I believe is one of coordinate numbers left behind by that weird scientist.  I couldn't get the other numbers because after he showed me where he was heading on his map, he destroyed the map with the coordinates that were written then teleported away like something I've never seen before.  I could only remember the first coordinate number, my apologies.  The number I have for you is '3', make sure to write it down, you'll have to obtain 8 more numbers to reach his hidden location.";
+                const message = "Hello Rex";
+                // use array (list) to store all the characters in the string (and spread operator ... can be used to spread characters into the array)
+                const characterArray = [...message];
+                
+                // this var represents the timing for the first letter of the message to print at (in seconds)
+                let timingInSeconds = 1000;
 
-        // 1b scenario
-        console.log("Hello, my name is George Washington.....\nI see you have managed to reach the end of the level.......\nCongratulations you brave patriot.....\n");
+                // local string var that will hold the string that contains every character thats being printed over various timings
+                let fullMessageBuilt = "";
 
+                // 1B scenario 
+                // go through the array of characters that make up the message, printing each letter one by one so the dialogue looks like its slowly being
+                // spoken by the character NPC in their dialog cloud bubble box
+                for (let i = 0; i < characterArray.length; i++){
+                    // during each iteration, concatenate the current element from the array into the string var that will end up containing the entire message after the loop is completed
+                    fullMessageBuilt += characterArray[i];
+                    // conversation text being displayed on screen via Phaser text object
+                    this.setTimedDialogueText(fullMessageBuilt,timingInSeconds);
+                    // update the timing for the next char that will be printed (so that each character is being typed out one by one)
+                    timingInSeconds += 290;
+                }
+                // this delay will allow some time before the flag var gets reset and george washingtons conversation with player resets too.
+                this.time.delayedCall(1000000, () => {
+                    this.activeConversation = false;
+                }, [], this);
+            }
+        }
+    }
+
+    // this function will be called in a loop and each call will gradually display the full message from the friendly NPC that talks to the player.
+    setTimedDialogueText(msg,timing){
+        // wait for a time delay before printing out the work in progress message
+        this.time.delayedCall(timing, () => {
+            this.georgeWashingtonDialog.setText(msg);
+        }, [], this);
     }
 
     /* this function will cause a POWER-UP item to disappear when player interacts with that
@@ -1191,7 +1293,13 @@ export class Game extends Scene
     }
 
     update(){
-        //console.log(`The x position of the player is ${this.playerDino.x}`);
+        //debug statement delete later
+        //console.log(`The x position of the player is ${this.playerDino.x}`); 
+
+        if(!this.activeConversation){
+            this.georgeWashingtonDialog.setText("...");
+        }
+
 
         // Ensure the player will stop moving when necessary, such as during collision with enemies 
         if (!this.playerDino.body.moves) { 

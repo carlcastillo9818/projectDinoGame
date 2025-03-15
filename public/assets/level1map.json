@@ -775,24 +775,6 @@
                 }, 
                 {
                  "height":0,
-                 "id":114,
-                 "name":"",
-                 "point":true,
-                 "properties":[
-                        {
-                         "name":"spritename",
-                         "type":"string",
-                         "value":"bean"
-                        }],
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":0,
-                 "x":4446.57834572087,
-                 "y":294.427608988569
-                }, 
-                {
-                 "height":0,
                  "id":115,
                  "name":"",
                  "point":true,
@@ -973,57 +955,75 @@
                 }, 
                 {
                  "height":0,
-                 "id":127,
+                 "id":130,
                  "name":"",
                  "point":true,
                  "properties":[
                         {
                          "name":"spritename",
                          "type":"string",
-                         "value":"bean"
+                         "value":"mintIceCream"
                         }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":202.112400573738,
-                 "y":178.641283087756
+                 "x":4515.58221410875,
+                 "y":289.781066631895
                 }, 
                 {
                  "height":0,
-                 "id":128,
+                 "id":131,
                  "name":"",
                  "point":true,
                  "properties":[
                         {
                          "name":"spritename",
                          "type":"string",
-                         "value":"bean"
+                         "value":"mintIceCream"
                         }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":4450.38466553658,
-                 "y":203.416351545182
+                 "x":4643.06545833877,
+                 "y":291.477115660451
                 }, 
                 {
                  "height":0,
-                 "id":129,
+                 "id":133,
                  "name":"",
                  "point":true,
                  "properties":[
                         {
                          "name":"spritename",
                          "type":"string",
-                         "value":"bean"
+                         "value":"mintIceCream"
                         }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":4703.35115399661,
-                 "y":447.255183205111
+                 "x":4223.49719650541,
+                 "y":225.583518059721
+                }, 
+                {
+                 "height":0,
+                 "id":134,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"mintIceCream"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":4361.71599947842,
+                 "y":228.191420002608
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -1212,9 +1212,38 @@
          "visible":true,
          "x":0,
          "y":0
+        }, 
+        {
+         "draworder":"topdown",
+         "id":31,
+         "name":"DialogueClouds",
+         "objects":[
+                {
+                 "height":0,
+                 "id":137,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"cloud1"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":4795.9316729691,
+                 "y":301.212674403442
+                }],
+         "opacity":1,
+         "type":"objectgroup",
+         "visible":true,
+         "x":0,
+         "y":0
         }],
- "nextlayerid":31,
- "nextobjectid":130,
+ "nextlayerid":32,
+ "nextobjectid":138,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.0",

@@ -23,7 +23,6 @@ export class Boot extends Scene
         
 
         // load sprites images
-
         // original width height was 512 and 480
         // green dinosaur (smaller version)
         this.load.spritesheet('dino1', 'assets/sprites/Dino Art Sprite Jump and Walk.png', { frameWidth: 512, frameHeight: 480});
@@ -41,6 +40,10 @@ export class Boot extends Scene
         this.load.image('soldierImg2', 'assets/sprites/Gun guy 2.png');
         this.load.image('gwashingtonImg', 'assets/sprites/George Washington.png');
 
+        // speech bubble (aka box,cloud) for george washington sprite
+        this.load.image('speechBubble','assets/sprites/cloudDemoDrawing.png');
+
+        
         // horse npcs
         this.load.image('horseImg1', 'assets/sprites/Horse 1.png');
         this.load.image('horseImg2', 'assets/sprites/Horse 2.png');
