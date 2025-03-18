@@ -14,6 +14,14 @@ escape its gravity pull and then the portal animation will play (a swirling moti
 * Work on adding custom death sprites  for enemies
 * Work on building a main menu screen (background, but you could add the text with code later)
 
+*I still must  implement a button trigger mechanic that will roll out the next message when the player
+* I also have to still work on the demo title screen on my ipads.
+
+
+* 3/17 continued with what I was doing on March 15th, still working on NPC dialog box (cloud/bubble) appearing during important messages.  
+* is done reading the NPCs current message and is ready to read the next message. Emily helped test the game level and suggested better positioning for some of
+the platform and spike blocks so I moved them around in the Tiled app and the result was a better playing experience.
+
 * 3/15 took a few days off due to changing jobs and now had the weekend to work on this game again. I have implemented a very basic algorithm
 * that allows george washington to say a message upon collision with the player dino. I also created a basic speech cloud sprite in the level using a tool called piskel. 
 * I must expand on this algorithm by allowing the text to wipe after a certain time, then having him say the next sentence in his long message, 
@@ -677,7 +685,7 @@ export class Game extends Scene
         // 4847 or 4100 (x pos) puts you at end of level
         // 2000 (x pos) right before the first set of spikes
         // when creating a sprite that will be used in create() and other methods then use 'this' to attach it to scene instance
-        this.playerDino = this.physics.add.sprite(4900, 100, 'dino1');
+        this.playerDino = this.physics.add.sprite(130, 505, 'dino1');
 
         /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions.
         As we set the game to be 1000 x 600 then the player won't be able to run outside of this area. 
