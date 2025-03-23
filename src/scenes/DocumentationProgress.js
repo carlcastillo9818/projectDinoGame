@@ -15,8 +15,10 @@ escape its gravity pull and then the portal animation will play (a swirling moti
 * Work on building a main menu screen (background, but you could add the text with code later)
 
 
-*I still must  implement a button trigger mechanic that will roll out the next message when the player is near george washington.
+* I still must  implement a button trigger mechanic that will roll out the next message when the player is near george washington.
 * I also have to still work on the demo title screen on my ipad(s).
+
+* 3/23 I rebuilt the speech dialog cloud sprite into an entire spritesheet to make it play an animation.  
 
 * 3/22 added new food sprites into the game, and I decided to rebuild my npc dialog box algorithm from scratch (and button trigger).  
 I need to test it out later sessions, continue from the update() method

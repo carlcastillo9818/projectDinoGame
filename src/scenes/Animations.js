@@ -1,6 +1,19 @@
 /* This function holds all the animations for every character 
 in the game .*/
 export function createAnimations(anims){
+    // speech bubble spritesheet animation
+    if (!anims.exists('speechLoading')) {
+        anims.create({
+            //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
+            //repeat - The number of times to repeat playback of the current animation. -1 val means animation will repeat forever
+            // key - a custom name you set for the specific animation that will play (you can make this name up yourself)
+            // frames - use the texture key (ex: dino1) and then set the sprites from the spritesheet to play in the animation
+            key: 'speechLoading',
+            frames: anims.generateFrameNumbers('speechBubble', { start: 0,end:4}),
+            frameRate: 4,
+            repeat: -1
+        });
+    }
 
     // ALL green dino main character animations
     if (!anims.exists('idle')) {

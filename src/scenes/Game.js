@@ -297,7 +297,8 @@ export class Game extends Scene
         this.dialogueGroup = this.physics.add.group({
             classType: Phaser.Physics.Arcade.Sprite,
             allowGravity: false,
-            immovable: true
+            immovable: true,
+            
         });
 
         // add the speech cloud object layer from tiled into phaser3 and activate physics properties for it
@@ -328,16 +329,20 @@ export class Game extends Scene
         })
 
 
+
         this.dialogueGroup.getChildren().forEach((currSpeechCloud) => {
             // by enabling physics body for the speech cloud npcs, they can be affected by collisions (if needed, otherwise delete this later)
             if (currSpeechCloud.spriteName === "cloud1") {
                 console.log("enabling physics for the cloud1 object.");
                 currSpeechCloud.body.enable = true;
+                // play the sprite animation
+                currSpeechCloud.play('speechLoading', true);
             }
-            //currSpeechCloud.setScale(0.20, 0.20); delete this later if you arent gonna change the size of the speech text bubbles..
+
+            
         });
 
-        // load in all animations for all characters here
+        // load in all animations for all characters here (its important to place  these line before all the characters are created and loaded in)
         createAnimations(this.anims);
 
         //the creation of a Physics Sprite and the creation of some animations that it can use.
@@ -347,7 +352,7 @@ export class Game extends Scene
         // 4847 or 4100 (x pos) puts you at end of level
         // 2000 (x pos) right before the first set of spikes
         // when creating a sprite that will be used in create() and other methods then use 'this' to attach it to scene instance
-        this.playerDino = this.physics.add.sprite(4900, 400, 'dino1');
+        this.playerDino = this.physics.add.sprite(4650, 250, 'dino1');
 
         /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions.
         As we set the game to be 1000 x 600 then the player won't be able to run outside of this area. 
@@ -540,86 +545,7 @@ export class Game extends Scene
         // flag var that activates when the player and george washington engage in a dialogue but if not talking then it will be set to inactive.
         this.activeConversation = false;
 
-        // conversation text being displayed on screen (continue working on this, i started working on it 3/10/25)
-        this.georgeWashingtonDialog = this.add.text(4750, 240, `...`, {
-            fontFamily: 'PressStart2P', fontSize: 15, color: '#ffffff',
-            stroke: '#000000', strokeThickness: 4
-        });
-
     }
-
-    /* this function will trigger a conversation to occur between the player character and famous NPC character (first level has George Washington),
-    the conversation will eventually end after button interactions with the speech bubble and then the player can proceed to finish the level afterwards.*/
-    talkToFriendNPC(playerDino, friendNPC){
-        console.log("player is interacting with friend npc overlap colliding!!!!!");
-
-        /* PSEUDOCODE - delete this later if you want
-        what SHOULD HAPPEN?
-        1) Player needs to get close to the NPC in one of two ways : 
-           a) When they are a certain amount of pixels nearby (to the left or to the right of the NPC) 
-           b) When the player is overlapping with the NPC character,
-       
-        3) After the conversation ends, the speech bubble will close or go back to just saying '...' and then the player can proceed to the end of the level.
-        
-        
-        The time portal collision code will be handled separately in a different function.  */
-        if (this.activeConversation){
-            // First, make sure the only NPC that reacts to the collisions is George Washington (the other ones can be ignored)
-            if (friendNPC.spriteName === "gwashington") {
-
-                /*
-                The NPC conversation will begin if the player clicks a certain button (you can decide which button).
-                Conversation will occur within a speech cloud/bubble and to proceed reading the next message, the player will click the button from earlier.
-                The NPC will give useful info about coordinate values that will help the player character find their dino family. The NPC will also
-                talk like the real life person they're based on, maybe saying some quotes or talking in a similar vocabulary.
-                    
-                */
-
-
-                // string that will display in the speech dialogue bubble (aka box)
-                //const message = "Hello Rex, my name is George Washington. I was told of your arrival by the man who kidnapped your family, he wanted me to fight you but frankly I'm not much of a fighter these days.  My country has requested that I serve as their first president and so I will do my first good act as president by providing you with what I believe is one of coordinate numbers left behind by that weird scientist.  I couldn't get the other numbers because after he showed me where he was heading on his map, he destroyed the map with the coordinates that were written then teleported away like something I've never seen before.  I could only remember the first coordinate number, my apologies.  The number I have for you is '3', make sure to write it down, you'll have to obtain 8 more numbers to reach his hidden location.";
-                const message = "Hello Rex";
-
-                // use array (list) to store all the characters in the string (and spread operator ... can be used to spread characters into the array)
-                // 3/20/25 -> ignore the spread operator, instead use split method to store each word from the string into the array.
-                const characterArray = message.split(' ');
-
-                // this var represents the timing for the first part of the message to print at (in seconds)
-                let timingInSeconds = 1000;
-
-                // local string var that will hold the string that contains every substring thats being printed over various timings
-                let fullMessageBuilt = "";
-
-                // 1B scenario 
-                // go through the array of characters that make up the message, printing each substring one by one so the dialogue looks like its slowly being
-                // spoken by the character NPC in their dialog cloud bubble box
-                for (let i = 0; i < characterArray.length; i++){
-                    // during each iteration, concatenate the current element from the array into the string var that will end up containing the entire message after the loop is completed
-                    fullMessageBuilt += characterArray[i];
-                    fullMessageBuilt += " ";
-                    // conversation text being displayed on screen via Phaser text object
-                    this.setTimedDialogueText(fullMessageBuilt,timingInSeconds);
-                    // update the timing for the next char that will be printed (so that each character is being typed out one by one)
-                    timingInSeconds += 500;
-                }
-
-                // this delay will allow some time before the flag var gets reset and george washingtons conversation with player resets too.
-                this.time.delayedCall(10000, () => {
-                    console.log("waited 10 seconds, now claling time delayed call and setting activeConversation to false");
-                    this.activeConversation = false;
-                }, [], this);
-            }
-        }
-    }
-
-    // this function will be called in a loop and each call will gradually display the full message from the friendly NPC that talks to the player.
-    setTimedDialogueText(msg,timing){
-        // wait for a time delay before printing out the work in progress message
-        this.time.delayedCall(timing, () => {
-            this.georgeWashingtonDialog.setText(msg);
-        }, [], this);
-    }
-
 
     /* this function will cause a POWER-UP item to disappear when player interacts with that
     specific powerup item (the other ones will still exist in the level until player touches them too).
@@ -649,6 +575,9 @@ export class Game extends Scene
             }
             else if (food.spriteName === "strwbIceCream"){
                 console.log("you collected the strawberry ice cream!");
+            }
+            else if (food.spriteName === "ChVanillaIceCream"){
+                console.log("you collected the vanilla ice cream!");
             }
             else{
                 console.log("you collected a PIZZA, THE BEST FOOD!");
@@ -977,15 +906,21 @@ export class Game extends Scene
 
     update(){
 
+        // go through all the speech clouds and play the default animation
+        this.dialogueGroup.children.iterate(function (speechCloud) {
+            speechCloud.play('speechLoading', true);
+        });
+        
+
         /* detect if player has gotten within a certain distance of the george washington npc,
             when they're close enough then a button prompt will appear that will allow the player to trigger
             a conversation with the NPC. */
         let xPositionNPC = this.humanNPCGroup.getChildren().at(5).x;
 
-        if ((this.playerDino.x > xPositionNPC - 50) && (this.playerDino.x < xPositionNPC + 50)){
+        if ((this.playerDino.x > xPositionNPC - 100) && (this.playerDino.x < xPositionNPC + 100)){
             console.log(`${this.playerDino.x}`);
             console.log(`${this.humanNPCGroup.getChildren().at(5).x}`);
-            console.log("player has passed george washington");
+            console.log("player is within close distance of george washington, time for talking!");
         }
         else{
             console.log(`${this.playerDino.x}`);
@@ -993,9 +928,6 @@ export class Game extends Scene
             console.log("player has not passed george washington yet");
         }
 
-        if(!this.activeConversation){
-            this.georgeWashingtonDialog.setText("...");
-        }
 
 
         // Ensure the player will stop moving when necessary, such as during collision with enemies 
@@ -1199,7 +1131,6 @@ export class Game extends Scene
             }
 
         });
-
 
         // update the enemy robot triceratops position (constantly)
         this.enemies2.children.iterate(function (enemy) {
