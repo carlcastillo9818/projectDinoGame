@@ -541,7 +541,7 @@ export class Game extends Scene
         this.activeConversation = false;
 
         // conversation text being displayed on screen (continue working on this, i started working on it 3/10/25)
-        this.georgeWashingtonDialog = this.add.text(4750, 240, ``, {
+        this.georgeWashingtonDialog = this.add.text(4750, 240, `...`, {
             fontFamily: 'PressStart2P', fontSize: 15, color: '#ffffff',
             stroke: '#000000', strokeThickness: 4
         });
@@ -986,9 +986,6 @@ export class Game extends Scene
             console.log(`${this.playerDino.x}`);
             console.log(`${this.humanNPCGroup.getChildren().at(5).x}`);
             console.log("player has passed george washington");
-            
-            
-
         }
         else{
             console.log(`${this.playerDino.x}`);
