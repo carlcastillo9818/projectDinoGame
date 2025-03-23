@@ -800,7 +800,7 @@
                         {
                          "name":"spritename",
                          "type":"string",
-                         "value":"mintIceCream"
+                         "value":"strwbIceCream"
                         }],
                  "rotation":0,
                  "type":"",
@@ -896,8 +896,8 @@
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":352.066762289738,
-                 "y":488.981614291303
+                 "x":203.416351545182,
+                 "y":182.553136002087
                 }, 
                 {
                  "height":0,
@@ -926,7 +926,7 @@
                         {
                          "name":"spritename",
                          "type":"string",
-                         "value":"mintIceCream"
+                         "value":"strwbIceCream"
                         }],
                  "rotation":0,
                  "type":"",
@@ -962,7 +962,7 @@
                         {
                          "name":"spritename",
                          "type":"string",
-                         "value":"mintIceCream"
+                         "value":"strwbIceCream"
                         }],
                  "rotation":0,
                  "type":"",
@@ -980,7 +980,7 @@
                         {
                          "name":"spritename",
                          "type":"string",
-                         "value":"mintIceCream"
+                         "value":"bean"
                         }],
                  "rotation":0,
                  "type":"",
@@ -1016,7 +1016,7 @@
                         {
                          "name":"spritename",
                          "type":"string",
-                         "value":"mintIceCream"
+                         "value":"ChVanillaIceCream"
                         }],
                  "rotation":0,
                  "type":"",

@@ -62,9 +62,11 @@ export class Boot extends Scene
 
         // food power ups 
         this.load.spritesheet('foodPowerup','assets/sprites/Pepperoni Pizza.png',{frameWidth:480,frameHeight:288});
-        this.load.spritesheet('foodPowerup2', 'assets/sprites/bean.png', { frameWidth: 640, frameHeight: 640 });
+        this.load.spritesheet('foodPowerup2', 'assets/sprites/bean.png', { frameWidth: 480, frameHeight: 480 });
         this.load.spritesheet('foodPowerup3', 'assets/sprites/MintIceCream.png', { frameWidth: 480, frameHeight: 480});
-
+        this.load.spritesheet('foodPowerup4', 'assets/sprites/StrwbIceCream.png', { frameWidth: 480, frameHeight: 480 });
+        this.load.spritesheet('foodPowerup5', 'assets/sprites/ChVanillaIceCream.png', {frameWidth: 480, frameHeight: 480});
+        
         // blue fire projectile (that the player shoots out)
         this.load.spritesheet('blueFireBall','assets/sprites/Blue flame projectile.png',{frameWidth:512,frameHeight:480});
 
@@ -101,7 +103,9 @@ export class Boot extends Scene
         //load tilemap json file (which contains objects from ALL the tilesets above, can be viewed in Tiled app)
         this.load.tilemapTiledJSON('map', 'assets/level1map.json');
 
-        
+        // load custom font to be used in the levels
+        this.load.font('PressStart2P', 'assets/fonts/press_start_2p/PressStart2P.ttf')
+
     }
 
     create ()
