@@ -349,7 +349,7 @@ export class Game extends Scene
         // 4847 or 4100 (x pos) puts you at end of level
         // 2000 (x pos) right before the first set of spikes
         // when creating a sprite that will be used in create() and other methods then use 'this' to attach it to scene instance
-        this.playerDino = this.physics.add.sprite(4890, 300, 'dino1');
+        this.playerDino = this.physics.add.sprite(130, 300, 'dino1');
 
         /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions.
         As we set the game to be 1000 x 600 then the player won't be able to run outside of this area. 
@@ -502,6 +502,10 @@ export class Game extends Scene
          */
         this.cursors = this.input.keyboard.createCursorKeys();
         // check for custom keyboard keys (that arent arrow or shift or space by using the code below)
+
+        // for starting conversation with george washington npc
+        this.keyT = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.T);
+
         // for the fireball projectile
         this.keyE = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.E);
 
@@ -542,6 +546,14 @@ export class Game extends Scene
         // flag var that activates when the player and george washington engage in a dialogue but if not talking then it will be set to inactive.
         this.activeConversation = false;
 
+        // speech text (initially blank) that will start to appear when the player talks to GW npc
+        this.washingtonSpeech = this.add.text(4765, 200, ``, {
+            fontFamily: 'PressStart2P', fontSize: 10, color: '#ffffff',
+            stroke: '#000000', strokeThickness: 6
+        });
+
+        // check for how many times the key is pressed down (this will be used to determine which message to show from the NPC that is talking)
+        this.keyPressedCounter = 0;
     }
 
     /* this function will cause a POWER-UP item to disappear when player interacts with that
@@ -874,7 +886,7 @@ export class Game extends Scene
             }
             else{
                 // player isnt holding shift down (so they must be walking instead..)
-                fire.setVelocityX(-300);
+                fire.setVelocityX(-500);
             }
         }
         else{
@@ -886,7 +898,7 @@ export class Game extends Scene
             }
             else {
                 // player isnt holding shift down (so they must be walking instead..)
-                fire.setVelocityX(300);
+                fire.setVelocityX(500);
             }
         }
 
@@ -904,24 +916,64 @@ export class Game extends Scene
     update(){
 
         // go through all the speech clouds and play the default animation
-        this.dialogueGroup.children.iterate(function (speechCloud) {
-            speechCloud.play('speechLoading', true);
-        });
+            if (!(this.activeConversation)){
+                this.dialogueGroup.children.iterate(function (speechCloud) {
+                speechCloud.play('speechLoading', true);
+                });
+            }
         
-
         /* detect if player has gotten within a certain distance of the george washington npc,
             when they're close enough then a button prompt will appear that will allow the player to trigger
             a conversation with the NPC. */
+            
         let xPositionNPC = this.humanNPCGroup.getChildren().at(5).x;
         if ((this.playerDino.x > xPositionNPC - 100) && (this.playerDino.x < xPositionNPC + 100)){
-            console.log(`${this.playerDino.x}`);
-            console.log(`${this.humanNPCGroup.getChildren().at(5).x}`);
-            console.log("player is within close distance of george washington, time for talking!");
+            //console.log(`${this.playerDino.x}`); delete these console log statements later if you dont need them anymore.
+            //console.log(`${this.humanNPCGroup.getChildren().at(5).x}`);
+            //console.log("player is within close distance of george washington, time for talking!");
+            
+            // detect the T key is being pressed down so the conversation between player and GW can begin
+            if (this.keyT.isDown){
+                // setting this flag to be active means the speech cloud won't show the small dots on screen anymore
+                this.activeConversation = true;
+
+                // increase the key (T key) counter that tracks number of presses 
+                this.keyPressedCounter++;
+
+                // a conversation has started so now lock the player (prevent them from moving and only allow for key T to be pressed to advance through the conversation)
+                if (this.activeConversation){
+                    console.log("user is pressing the T key down right now ");
+
+                    // I made a group (array) of dialogue speech clouds but in reality only one NPC will be talking (so only one speech cloud exists in the group)
+                    // if I decide to add more speech clouds throughout the game then I can simply modify the group code to accomodate each dialogue cloud
+                    this.dialogueGroup.children.iterate(function (speechCloud) {
+                        /* Here, the play function will change the cloud to not play the speechLoading animation anymore,
+                         instead the Phaser3 text object (see below) will appear on top of the cloud, simulating the effect of text appearing inside the cloud.
+                         The reason I didn't add pixel text through Piskel spritesheet is because
+                         Phaser3 has support for text objects already so I thought it would be better to implement directly through Phaser */
+                        speechCloud.play('speechPlaying', true);
+                    });
+
+                    // george washington will begin talking (the Phaser3 text that was initialized in the create method will now appear in the game)
+                    this.washingtonSpeech.setText("Hello there\nI am George Washington\nI see you have reached the end");
+
+                    // detect the T key being pressed again after the first press, this will update the existing text in the speech cloud
+                    if (this.keyPressedCounter > 0){
+                        this.time.delayedCall(200,() => {
+                            this.washingtonSpeech.setText("ok goodbye");
+                        });
+                    }
+
+
+                }
+
+            }
+
         }
         else{
-            console.log(`${this.playerDino.x}`);
-            console.log(`${this.humanNPCGroup.getChildren().at(5).x}`);
-            console.log("player has not passed george washington yet");
+            //console.log(`${this.playerDino.x}`);
+            //console.log(`${this.humanNPCGroup.getChildren().at(5).x}`);
+            //console.log("player has not passed george washington yet");
         }
 
         // Ensure the player will stop moving when necessary, such as during collision with enemies 
