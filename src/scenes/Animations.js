@@ -10,7 +10,7 @@ export function createAnimations(anims){
             // frames - use the texture key (ex: dino1) and then set the sprites from the spritesheet to play in the animation
             key: 'speechLoading',
             frames: anims.generateFrameNumbers('speechBubble', { start: 0,end:4}),
-            frameRate: 4,
+            frameRate: 1,
             repeat: -1
         });
     }

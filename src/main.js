@@ -12,11 +12,11 @@ const config = {
     height: 640,
     parent: 'game-container',
     backgroundColor: '#028af8',
-    // render: {
-    //      pixelArt: false,
-    // //     antialias: true,
-    // //     roundPixels: false
-    //  },
+    //  render: {
+    //     pixelArt: true,
+    //      antialias: true,
+    //     roundPixels: true
+    // },
     scale: {
         // Fit to window
         mode: Phaser.Scale.FIT,

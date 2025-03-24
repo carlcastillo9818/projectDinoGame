@@ -41,7 +41,7 @@ export class Boot extends Scene
         this.load.image('gwashingtonImg', 'assets/sprites/George Washington.png');
 
         // speech bubble sprite sheet (aka box,cloud) for george washington sprite
-        this.load.spritesheet('speechBubble','assets/sprites/cloudDemoDrawing2.png', {frameWidth:256, frameHeight:256});
+        this.load.spritesheet('speechBubble','assets/sprites/speechCloudSpriteSheet.png', {frameWidth:256, frameHeight:256});
 
         
         // horse npcs

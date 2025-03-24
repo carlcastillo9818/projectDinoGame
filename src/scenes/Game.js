@@ -329,17 +329,14 @@ export class Game extends Scene
         })
 
 
-
         this.dialogueGroup.getChildren().forEach((currSpeechCloud) => {
             // by enabling physics body for the speech cloud npcs, they can be affected by collisions (if needed, otherwise delete this later)
             if (currSpeechCloud.spriteName === "cloud1") {
                 console.log("enabling physics for the cloud1 object.");
                 currSpeechCloud.body.enable = true;
                 // play the sprite animation
-                currSpeechCloud.play('speechLoading', true);
+                //currSpeechCloud.play('speechLoading', true);
             }
-
-            
         });
 
         // load in all animations for all characters here (its important to place  these line before all the characters are created and loaded in)
@@ -352,7 +349,7 @@ export class Game extends Scene
         // 4847 or 4100 (x pos) puts you at end of level
         // 2000 (x pos) right before the first set of spikes
         // when creating a sprite that will be used in create() and other methods then use 'this' to attach it to scene instance
-        this.playerDino = this.physics.add.sprite(4650, 250, 'dino1');
+        this.playerDino = this.physics.add.sprite(4890, 300, 'dino1');
 
         /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions.
         As we set the game to be 1000 x 600 then the player won't be able to run outside of this area. 
@@ -916,7 +913,6 @@ export class Game extends Scene
             when they're close enough then a button prompt will appear that will allow the player to trigger
             a conversation with the NPC. */
         let xPositionNPC = this.humanNPCGroup.getChildren().at(5).x;
-
         if ((this.playerDino.x > xPositionNPC - 100) && (this.playerDino.x < xPositionNPC + 100)){
             console.log(`${this.playerDino.x}`);
             console.log(`${this.humanNPCGroup.getChildren().at(5).x}`);
@@ -927,8 +923,6 @@ export class Game extends Scene
             console.log(`${this.humanNPCGroup.getChildren().at(5).x}`);
             console.log("player has not passed george washington yet");
         }
-
-
 
         // Ensure the player will stop moving when necessary, such as during collision with enemies 
         if (!this.playerDino.body.moves) { 
