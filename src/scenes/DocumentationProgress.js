@@ -6,15 +6,15 @@
 * draw death sprite for the main char.
 * 
 * List of tasks for me to do:
-* Work on adding tutorials in-game (explaining the controls in the first level).
 * Work on a functioning time portal that will respond when the player steps in front of it, by pulling the player into the center of the portal, player will be unable to
 escape its gravity pull and then the portal animation will play (a swirling motion) and the player will enter the second level.   
+* Work on adding tutorials in-game (explaining the controls in the first level).
 * Work on adding bg music.
 * Work on adding custom death sprites  for enemies
 * Work on building a main menu screen (title background, but you could add the menu options  later)
 
 
-* I still must  implement a button trigger mechanic that will roll out the next message when the player is near george washington.
+* 3/25 Continue working on conversation algorithm code in UPDATE() method
 * I also have to still work on the demo title screen on my ipad(s).
 
 * 3/24 reconfigure cloud sprite size, continue building speech text npc algorithm
