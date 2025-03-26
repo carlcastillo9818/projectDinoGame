@@ -71,6 +71,8 @@ export class Game extends Scene
         htpflayer.setCollisionByProperty({ collides: true });
 
         // debuging tilemap layer to see which tiles are set to collide....
+        // for example, you may want to check which GRASS tiles in the Tiled app have collision
+        // enabled, and this will let you see that.
         //place_variable_layer_name_here.renderDebug(this.add.graphics(), {
         //    tileColor: null, // Non-colliding tiles won't be drawn 
         //    collidingTileColor: new Phaser.Display.Color(243, 134, 48, 200), // Colliding tiles 
@@ -78,8 +80,8 @@ export class Game extends Scene
         //});
 
         // this object layer handles time sprite object layer
-        const objectLayer6 = map.getObjectLayer('timePortal');
-        const timePortalObjs = objectLayer6.objects.filter(obj => obj.properties.some(prop => prop.name === 'spritename' && prop.value === 'portal'));
+        const timePortalLayer = map.getObjectLayer('timePortal');
+        const timePortalObjs = timePortalLayer.objects.filter(obj => obj.properties.some(prop => prop.name === 'spritename' && prop.value === 'portal'));
         this.timePortals = this.physics.add.group({
             classType: Phaser.Physics.Arcade.Sprite
         });
@@ -89,7 +91,6 @@ export class Game extends Scene
         timePortalObjs.forEach(timePortalObj => {
             const portal = this.timePortals.create(timePortalObj.x, timePortalObj.y, 'timePortal');
             portal.setCollideWorldBounds(true);
-            portal.setScale(0.35, 0.35);
             this.physics.add.collider(portal, grasslayer);
         });
 
@@ -314,7 +315,6 @@ export class Game extends Scene
             // using 0.5 will set the sprites position to its center (decide based on which one looks better to you)
             cloudSprite.setOrigin(0.5);
 
-
             // created two custom properties for the game object
             // custom property (identifying which specific cloud bubble that the current object is)
             cloudSprite.spriteName = tiledCloudObj.properties[0].value;
@@ -328,13 +328,12 @@ export class Game extends Scene
             this.dialogueGroup.add(cloudSprite);
         })
 
-
         this.dialogueGroup.getChildren().forEach((currSpeechCloud) => {
             // by enabling physics body for the speech cloud npcs, they can be affected by collisions (if needed, otherwise delete this later)
             if (currSpeechCloud.spriteName === "cloud1") {
                 console.log("enabling physics for the cloud1 object.");
                 currSpeechCloud.body.enable = true;
-                // play the sprite animation
+                // play the sprite animation - do this in the update method, not here in create method
                 //currSpeechCloud.play('speechLoading', true);
             }
         });
@@ -916,6 +915,12 @@ export class Game extends Scene
     update(){
         // CONTINUE WORKING ON THE CONVERSATION ALGORITHM CODE BELOW AFTER 3-25-25!
         
+        // active time portal swirl animation
+        this.timePortals.children.iterate(function (portal) {
+            // time portal animation will simulate a swirling motion for the player to view
+            portal.play('portalSwirl', true);
+        });
+
         // go through all the speech clouds and play the default animation
             if (!(this.activeConversation)){
                 //  disable keyboard presses until conversation finishes
@@ -991,7 +996,7 @@ export class Game extends Scene
         else{
             //console.log(`${this.playerDino.x}`);
             //console.log(`${this.humanNPCGroup.getChildren().at(5).x}`);
-            //console.log("player has not passed george washington yet");
+            console.log("player has not passed george washington yet");
         }
 
         // Ensure the player will stop moving when necessary, such as during collision with enemies 

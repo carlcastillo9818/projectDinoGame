@@ -60,7 +60,8 @@ export class Boot extends Scene
         this.load.spritesheet('roboPteras', 'assets/sprites/Flying Dino Ptesaurus.png', { frameWidth: 672, frameHeight: 480 });
 
         // TIME PORTAL that appears at the end of the level (it will have multiple frames of animation for the swirl effect)
-        this.load.spritesheet('timePortal','assets/sprites/time machine 1.png', {frameWidth:640, frameHeight:480});
+        this.load.spritesheet('timePortal','assets/sprites/TimePortalPixelsPurple2.png', {frameWidth:256, frameHeight:256});
+        // or use the multi-colored one -> this.load.spritesheet('timePortal', 'assets/sprites/TimePortalPixelsColor2.png', { frameWidth: 256, frameHeight: 256 });
 
         // food power ups 
         this.load.spritesheet('foodPowerup','assets/sprites/Pepperoni Pizza.png',{frameWidth:480,frameHeight:288});

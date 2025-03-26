@@ -133,8 +133,8 @@
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":5025.89948201036,
-                 "y":353.191236175277
+                 "x":5007.89948201036,
+                 "y":333.191236175277
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -1217,25 +1217,7 @@
          "draworder":"topdown",
          "id":31,
          "name":"DialogueClouds",
-         "objects":[
-                {
-                 "height":0,
-                 "id":137,
-                 "name":"",
-                 "point":true,
-                 "properties":[
-                        {
-                         "name":"spritename",
-                         "type":"string",
-                         "value":"cloud1"
-                        }],
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":0,
-                 "x":4871.9316729691,
-                 "y":251.212674403442
-                }],
+         "objects":[],
          "opacity":1,
          "type":"objectgroup",
          "visible":true,
@@ -1315,15 +1297,6 @@
                      "x":0,
                      "y":0
                     },
-                 "properties":[
-                        {
-                         "name":"collides",
-                         "type":"bool",
-                         "value":true
-                        }]
-                }, 
-                {
-                 "id":1,
                  "properties":[
                         {
                          "name":"collides",
