@@ -25,6 +25,7 @@ export class Game extends Scene
         // array of objects (tilesets in this case) used in the level
         const tilesets = [
             { name: 'Grass', img: 'grasstiles' },
+            { name: 'Grass2', img: 'grasstiles2'},
             { name: 'America Flag', img: 'flagtiles' },
             { name: 'house1', img: 'house1tiles' },
             { name: 'Tree', img: 'treetiles' },
@@ -52,8 +53,8 @@ export class Game extends Scene
 
         // args for create layer will be the layers name in TILED app, 
         // the tileset var name, x position, y position
-        const grasslayer = map.createLayer('grass-layer', map.getTileset('Grass'), 0, 0);
-    
+        const grasslayer = map.createLayer('grass-layer', [map.getTileset('Grass'), map.getTileset('Grass2')], 0, 0);
+
         //htpf means house,tree,power pole, flag
         const htpflayer = map.createLayer('housetreepoleflag-layer',[map.getTileset('America Flag'),
             map.getTileset('house1'), map.getTileset('Tree'),
@@ -348,7 +349,7 @@ export class Game extends Scene
         // 4847 or 4100 (x pos) puts you at end of level
         // 2000 (x pos) right before the first set of spikes
         // when creating a sprite that will be used in create() and other methods then use 'this' to attach it to scene instance
-        this.playerDino = this.physics.add.sprite(4890, 300, 'dino1');
+        this.playerDino = this.physics.add.sprite(140, 300, 'dino1');
 
         /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions.
         As we set the game to be 1000 x 600 then the player won't be able to run outside of this area. 

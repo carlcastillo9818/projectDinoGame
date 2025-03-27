@@ -25,58 +25,59 @@ export class Boot extends Scene
         // load sprites images
         // original width height was 512 and 480
         // green dinosaur (smaller version)
-        this.load.spritesheet('dino1', 'assets/sprites/Dino Art Sprite Jump and Walk.png', { frameWidth: 512, frameHeight: 480});
-        this.load.spritesheet('dinoDie', 'assets/sprites/DinoDeath.png', { frameWidth: 512, frameHeight: 480 });
-        this.load.spritesheet('dinoTransform','assets/sprites/DinoTransformation.png',{frameWidth:512,frameHeight:480});
-        this.load.spritesheet('dinoBlue', 'assets/sprites/Dino Large form.png',{frameWidth:512, frameHeight:480});
-        this.load.spritesheet('dinoRevert', 'assets/sprites/DinoReverted.png', { frameWidth: 512, frameHeight: 480 });
-        this.load.spritesheet('dinoDieBlue', 'assets/sprites/DinoDeath2.png', { frameWidth: 512, frameHeight: 480});
+        this.load.spritesheet('dino1', 'assets/sprites/Characters/Dino Art Sprite Jump and Walk.png', { frameWidth: 512, frameHeight: 480});
+        this.load.spritesheet('dinoDie', 'assets/sprites/Characters/DinoDeath.png', { frameWidth: 512, frameHeight: 480 });
+        this.load.spritesheet('dinoTransform','assets/sprites/Characters/DinoTransformation.png',{frameWidth:512,frameHeight:480});
+        this.load.spritesheet('dinoBlue', 'assets/sprites/Characters/Dino Large form.png',{frameWidth:512, frameHeight:480});
+        this.load.spritesheet('dinoRevert', 'assets/sprites/Characters/DinoReverted.png', { frameWidth: 512, frameHeight: 480 });
+        this.load.spritesheet('dinoDieBlue', 'assets/sprites/Characters/DinoDeath2.png', { frameWidth: 512, frameHeight: 480});
 
         // human npcs
-        this.load.image('carlImg','assets/sprites/Carls_1_optimized.png');
-        this.load.image('farmerImg1', 'assets/sprites/Farmer 1.png');
-        this.load.image('farmerImg2', 'assets/sprites/Farmer 2.png');
-        this.load.image('soldierImg1', 'assets/sprites/Gun guy 1.png');
-        this.load.image('soldierImg2', 'assets/sprites/Gun guy 2.png');
-        this.load.image('gwashingtonImg', 'assets/sprites/George Washington.png');
+        this.load.image('carlImg','assets/sprites/Characters/Carls_1_optimized.png');
+        this.load.image('farmerImg1', 'assets/sprites/Characters/Farmer 1.png');
+        this.load.image('farmerImg2', 'assets/sprites/Characters/Farmer 2.png');
+        this.load.image('soldierImg1', 'assets/sprites/Characters/Gun guy 1.png');
+        this.load.image('soldierImg2', 'assets/sprites/Characters/Gun guy 2.png');
+        this.load.image('gwashingtonImg', 'assets/sprites/Characters/George Washington.png');
 
         // speech bubble sprite sheet (aka box,cloud) for george washington sprite (when he's not talking)
-        this.load.spritesheet('speechBubble','assets/sprites/speechCloudSpriteSheet.png', {frameWidth:256, frameHeight:256});
+        this.load.spritesheet('speechBubble','assets/sprites/Misc/speechCloudSpriteSheet.png', {frameWidth:256, frameHeight:256});
         // speech bubble sprite (when he is talking, overwrite the dots with text object from Phaser3)
-        this.load.spritesheet('speechBubble2', 'assets/sprites/singleCloud1.png', { frameWidth: 256, frameHeight: 256 });
+        this.load.spritesheet('speechBubble2', 'assets/sprites/Misc/singleCloud1.png', { frameWidth: 256, frameHeight: 256 });
 
         
         // horse npcs
-        this.load.image('horseImg1', 'assets/sprites/Horse 1.png');
-        this.load.image('horseImg2', 'assets/sprites/Horse 2.png');
+        this.load.image('horseImg1', 'assets/sprites/Characters/Horse 1.png');
+        this.load.image('horseImg2', 'assets/sprites/Characters/Horse 2.png');
 
         // robot t-rex npcs
-        this.load.spritesheet('roboTyrano', 'assets/sprites/Trex Robot.png', {frameWidth: 512,frameHeight:480});
+        this.load.spritesheet('roboTyrano', 'assets/sprites/Characters/Trex Robot.png', {frameWidth: 512,frameHeight:480});
 
         // robot triceratops npc
-        this.load.spritesheet('roboTricera', 'assets/sprites/Triceratops Robot.png', { frameWidth: 864, frameHeight: 480 });
+        this.load.spritesheet('roboTricera', 'assets/sprites/Characters/Triceratops Robot.png', { frameWidth: 864, frameHeight: 480 });
 
         // robot terasaur npc (flying)
-        this.load.spritesheet('roboPteras', 'assets/sprites/Flying Dino Ptesaurus.png', { frameWidth: 672, frameHeight: 480 });
+        this.load.spritesheet('roboPteras', 'assets/sprites/Characters/Flying Dino Ptesaurus.png', { frameWidth: 672, frameHeight: 480 });
 
         // TIME PORTAL that appears at the end of the level (it will have multiple frames of animation for the swirl effect)
-        this.load.spritesheet('timePortal','assets/sprites/TimePortalPixelsPurple2.png', {frameWidth:256, frameHeight:256});
+        this.load.spritesheet('timePortal','assets/sprites/Misc/TimePortalPixelsPurple2.png', {frameWidth:256, frameHeight:256});
         // or use the multi-colored one -> this.load.spritesheet('timePortal', 'assets/sprites/TimePortalPixelsColor2.png', { frameWidth: 256, frameHeight: 256 });
 
         // food power ups 
-        this.load.spritesheet('foodPowerup','assets/sprites/Pepperoni Pizza.png',{frameWidth:480,frameHeight:288});
-        this.load.spritesheet('foodPowerup2', 'assets/sprites/bean.png', { frameWidth: 480, frameHeight: 480 });
-        this.load.spritesheet('foodPowerup3', 'assets/sprites/MintIceCream.png', { frameWidth: 480, frameHeight: 480});
-        this.load.spritesheet('foodPowerup4', 'assets/sprites/StrwbIceCream.png', { frameWidth: 480, frameHeight: 480 });
-        this.load.spritesheet('foodPowerup5', 'assets/sprites/ChVanillaIceCream.png', {frameWidth: 480, frameHeight: 480});
+        this.load.spritesheet('foodPowerup','assets/sprites/Foods/Pepperoni Pizza.png',{frameWidth:480,frameHeight:288});
+        this.load.spritesheet('foodPowerup2', 'assets/sprites/Foods/bean.png', { frameWidth: 480, frameHeight: 480 });
+        this.load.spritesheet('foodPowerup3', 'assets/sprites/Foods/MintIceCream.png', { frameWidth: 480, frameHeight: 480});
+        this.load.spritesheet('foodPowerup4', 'assets/sprites/Foods/StrwbIceCream.png', { frameWidth: 480, frameHeight: 480 });
+        this.load.spritesheet('foodPowerup5', 'assets/sprites/Foods/ChVanillaIceCream.png', {frameWidth: 480, frameHeight: 480});
         
         // blue fire projectile (that the player shoots out)
-        this.load.spritesheet('blueFireBall','assets/sprites/Blue flame projectile.png',{frameWidth:512,frameHeight:480});
+        this.load.spritesheet('blueFireBall','assets/sprites/Misc/Blue flame projectile.png',{frameWidth:512,frameHeight:480});
 
         // load tileset images 
         // BACKGROUNDS layer -> dino can jump or walk through these
         this.load.image('skybg', 'assets/backgrounds/daylightbackground.png');
         this.load.image('grasstiles', 'assets/backgrounds/Grass.png');
+        this.load.image('grasstiles2', 'assets/backgrounds/Grass2.png');
         this.load.image('flagtiles', 'assets/backgrounds/America Flag.png');
         this.load.image('house1tiles', 'assets/backgrounds/house1.png');
         this.load.image('treetiles', 'assets/backgrounds/Tree.png');
