@@ -51,7 +51,7 @@ export function createAnimations(anims){
             // key - a custom name you set for the specific animation that will play (you can make this name up yourself)
             // frames - use the texture key (ex: dino1) and then set the sprites from the spritesheet to play in the animation
             key: 'idle',
-            frames: anims.generateFrameNumbers('dino1', { start: 0, end: 0 }),
+            frames: anims.generateFrameNumbers('dinoStandStill', { start: 0, end: 6 }),
             frameRate: 7,
             repeat: -1
         });
@@ -78,7 +78,7 @@ export function createAnimations(anims){
     if (!anims.exists('jump')) {
         anims.create({
             key: 'jump',
-            frames: anims.generateFrameNumbers('dino1', { start: 4, end: 7 }),
+            frames: anims.generateFrameNumbers('dinoJump', { start: 0}),
             frameRate: 7,
             repeat: -1
         });
