@@ -25,9 +25,9 @@ export class Boot extends Scene
         // load sprites images
         // original width height was 512 and 480
         // green dinosaur (smaller version)
-        this.load.spritesheet('dinoStandStill', 'assets/sprites/Characters/DinoIdle.png',{frameWidth:476,frameHeight:476});
-        this.load.spritesheet('dinoJump', 'assets/sprites/Characters/DinoJump.png', { frameWidth: 476, frameHeight: 476 });
-        this.load.spritesheet('dino1', 'assets/sprites/Characters/Dino Art Sprite Jump and Walk.png', { frameWidth: 512, frameHeight: 480});
+        this.load.spritesheet('dinoStandStill', 'assets/sprites/Characters/DinoIdle.png',{frameWidth:102,frameHeight:102});
+        this.load.spritesheet('dinoJump', 'assets/sprites/Characters/DinoJump.png', { frameWidth: 102, frameHeight: 102 });
+        this.load.spritesheet('dinoWalk', 'assets/sprites/Characters/DinoWalk.png', { frameWidth: 102, frameHeight: 102});
         this.load.spritesheet('dinoDie', 'assets/sprites/Characters/DinoDeath.png', { frameWidth: 512, frameHeight: 480 });
         this.load.spritesheet('dinoTransform','assets/sprites/Characters/DinoTransformation.png',{frameWidth:512,frameHeight:480});
         this.load.spritesheet('dinoBlue', 'assets/sprites/Characters/Dino Large form.png',{frameWidth:512, frameHeight:480});

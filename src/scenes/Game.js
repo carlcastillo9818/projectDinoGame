@@ -349,7 +349,7 @@ export class Game extends Scene
         // 4847 or 4100 (x pos) puts you at end of level
         // 2000 (x pos) right before the first set of spikes
         // when creating a sprite that will be used in create() and other methods then use 'this' to attach it to scene instance
-        this.playerDino = this.physics.add.sprite(140, 300, 'dino1');
+        this.playerDino = this.physics.add.sprite(140, 100, 'dinoWalk');
 
         /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions.
         As we set the game to be 1000 x 600 then the player won't be able to run outside of this area. 
@@ -372,10 +372,12 @@ export class Game extends Scene
         console.log(`The x position of the player is ${this.playerDino.x}`);
 
         // setSize - Sets the internal size of this Game Object, as used for frame or physics body creation. (not the sprite image size)
-        this.playerDino.setSize(200, 300); // original was 263,420 (width and height)
+        this.playerDino.setSize(50, 50); // original was 263,420 (width and height)
+        
+        
         //setScale - Sets the scale of this Game Object (Vertical and horizontal) 
         // -- this is like changing the actual sprite size!
-        this.playerDino.setScale(0.26, 0.26);
+        //this.playerDino.setScale(0.5, 0.5);
 
         // add collision between the player and the specific layers that were defined above
         const layersCollidingToPlayer = [grasslayer,platformslayer,htpflayer];
@@ -1070,20 +1072,19 @@ export class Game extends Scene
                     console.log("running left in green form....shift and left arrow key is being pressed");
                     this.playerDino.setVelocityX(-300).setFlipX(true);
                     // the code line below allows for proper animations to play when dino is moving to the left AND touching a floor
-                    this.playerDino.body.onFloor() && this.playerDino.play('left', true);
+                    this.playerDino.body.onFloor() && this.playerDino.play('runLeftGreen', true);
                 }
                 else {
                     // dino is walking left
                     console.log("walking left in blue form....left arrow key is being pressed");
                     this.playerDino.setVelocityX(-200).setFlipX(true);
-                    this.playerDino.body.onFloor() && this.playerDino.play('left', true);
+                    this.playerDino.body.onFloor() && this.playerDino.play('walkLeftGreen', true);
                 }
             }
             // player pressing right ARROW key
         } else if (this.cursors.right.isDown) {
             // a check to ensure the game knows which direction the player is facing
             this.playerDino.facing = 'right';
-
             // dino moving to the right (blue form)
             if (this.isTransformed){
                 // dino is running right
@@ -1094,7 +1095,6 @@ export class Game extends Scene
                     this.playerDino.body.onFloor() && this.playerDino.play('blueRight', true);
                 }
                 else {
-
                     // check if blue dino's invincible dino state is active, if so then during this temporary phase,
                     // play the revert animation while the dino is moving
                     if (this.invincibleDinoState){
@@ -1119,13 +1119,13 @@ export class Game extends Scene
                     console.log("running right in green form....right arrow key is being pressed");
                     this.playerDino.setVelocityX(300).setFlipX(false);
                     // the code line below allows for proper animations to play when dino is moving to the right AND touching a floor
-                    this.playerDino.body.onFloor() && this.playerDino.play('right', true);
+                    this.playerDino.body.onFloor() && this.playerDino.play('runRightGreen', true);
                 }
                 else {
                     console.log("walking right in green form....right arrow key is being pressed");
                     // dino is walking right            
                     this.playerDino.setVelocityX(200).setFlipX(false);
-                    this.playerDino.body.onFloor() && this.playerDino.play('right', true);
+                    this.playerDino.body.onFloor() && this.playerDino.play('walkRightGreen', true);
                 }
             }
 

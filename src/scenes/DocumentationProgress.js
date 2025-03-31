@@ -14,8 +14,11 @@ escape its gravity pull and then the portal animation will play (a swirling moti
 * Work on building main menu screen (title screen) 
 * I also have to still work on the demo title screen on my ipad(s).
 
-* 3/28 added new dinosaur idle and jump animation spritesheets (in pixel style).will return to finish the npc conversation code at a later time.
-for now continue with the process of converting all adobe illustrator images into pixel style sprite images!!!
+* 3/31 added new dinosaur walk and run animation spritesheets (in pixel art style!).
+will return to finish the npc conversation code at a later time and continue with the process of converting all concept art images into pixel style sprites!!!
+
+* 3/29 uploaded progress videos to youtube and linkedin
+* 3/28 added new dinosaur idle and jump animation spritesheets (in pixel style).
 
 * 3/27 added new grass sprite texture for the ground in the first level (in pixel style). 
 
