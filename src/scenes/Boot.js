@@ -66,7 +66,7 @@ export class Boot extends Scene
         // or use the multi-colored one -> this.load.spritesheet('timePortal', 'assets/sprites/TimePortalPixelsColor2.png', { frameWidth: 256, frameHeight: 256 });
 
         // food power ups 
-        this.load.spritesheet('foodPowerup','assets/sprites/Foods/Pepperoni Pizza.png',{frameWidth:480,frameHeight:288});
+        this.load.spritesheet('foodPowerup','assets/sprites/Foods/PizzaPixels1.png',{frameWidth:480,frameHeight:480});
         this.load.spritesheet('foodPowerup2', 'assets/sprites/Foods/bean.png', { frameWidth: 480, frameHeight: 480 });
         this.load.spritesheet('foodPowerup3', 'assets/sprites/Foods/MintIceCream.png', { frameWidth: 480, frameHeight: 480});
         this.load.spritesheet('foodPowerup4', 'assets/sprites/Foods/StrwbIceCream.png', { frameWidth: 480, frameHeight: 480 });
