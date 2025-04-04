@@ -14,6 +14,8 @@ escape its gravity pull and then the portal animation will play (a swirling moti
 * Work on building main menu screen (title screen) 
 * I also have to still work on the demo title screen on my ipad(s).
 
+* 4/1 and 4/2 added new house and flag sprites in pixel graphics style to replace the old ones.
+
 * 3/31 added new dinosaur walk and run animation spritesheets (in pixel art style!).
 will return to finish the npc conversation code at a later time and continue with the process of converting all concept art images into pixel style sprites!!!
 

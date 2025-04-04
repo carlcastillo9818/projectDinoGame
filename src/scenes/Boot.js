@@ -81,7 +81,7 @@ export class Boot extends Scene
         this.load.image('grasstiles', 'assets/backgrounds/Grass.png');
         this.load.image('grasstiles2', 'assets/backgrounds/Grass2.png');
         this.load.image('flagtiles', 'assets/backgrounds/America Flag.png');
-        this.load.image('house1tiles', 'assets/backgrounds/house1.png');
+        this.load.image('house1tiles', 'assets/backgrounds/house1black.png');
         this.load.image('treetiles', 'assets/backgrounds/Tree.png');
         this.load.image('brownpoletiles', 'assets/backgrounds/Pole Platform.png');
         this.load.image('house2tiles', 'assets/backgrounds/house2.png');

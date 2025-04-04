@@ -23,11 +23,12 @@ export class Game extends Scene
         // in python and c++ they'd be instances of classes but here that is not the case
 
         // array of objects (tilesets in this case) used in the level
+        // args are the name of the tileset in Tiled and then the img name provided in the Boot.js file
         const tilesets = [
             { name: 'Grass', img: 'grasstiles' },
             { name: 'Grass2', img: 'grasstiles2'},
             { name: 'America Flag', img: 'flagtiles' },
-            { name: 'house1', img: 'house1tiles' },
+            { name: 'house1black', img: 'house1tiles' },
             { name: 'Tree', img: 'treetiles' },
             { name: 'house2', img: 'house2tiles' },
             { name: 'Square Platform Lower', img: 'lowerblocktiles' },
@@ -57,7 +58,7 @@ export class Game extends Scene
 
         //htpf means house,tree,power pole, flag
         const htpflayer = map.createLayer('housetreepoleflag-layer',[map.getTileset('America Flag'),
-            map.getTileset('house1'), map.getTileset('Tree'),
+            map.getTileset('house1black'), map.getTileset('Tree'),
             map.getTileset('house2'), map.getTileset('Pole Platform'),
             map.getTileset('building 3'), map.getTileset('house 4')],0,0);
 
