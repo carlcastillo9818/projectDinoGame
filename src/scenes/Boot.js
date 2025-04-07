@@ -35,7 +35,7 @@ export class Boot extends Scene
         this.load.spritesheet('dinoDieBlue', 'assets/sprites/Characters/DinoDeath2.png', { frameWidth: 512, frameHeight: 480});
 
         // human npcs
-        this.load.image('carlImg','assets/sprites/Characters/Carls_1_optimized.png');
+        this.load.image('carlImg','assets/sprites/Characters/Carls.png');
         this.load.image('farmerImg1', 'assets/sprites/Characters/Farmer 1.png');
         this.load.image('farmerImg2', 'assets/sprites/Characters/Farmer 2.png');
         this.load.image('soldierImg1', 'assets/sprites/Characters/Gun guy 1.png');
@@ -81,7 +81,7 @@ export class Boot extends Scene
         this.load.image('grasstiles', 'assets/backgrounds/Grass.png');
         this.load.image('grasstiles2', 'assets/backgrounds/Grass2.png');
         this.load.image('flagtiles', 'assets/backgrounds/America Flag.png');
-        this.load.image('house1tiles', 'assets/backgrounds/house1black.png');
+        this.load.image('house1tiles', 'assets/backgrounds/house1.png');
         this.load.image('treetiles', 'assets/backgrounds/Tree.png');
         this.load.image('brownpoletiles', 'assets/backgrounds/Pole Platform.png');
         this.load.image('house2tiles', 'assets/backgrounds/house2.png');
