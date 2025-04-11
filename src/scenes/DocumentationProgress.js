@@ -14,6 +14,9 @@ escape its gravity pull and then the portal animation will play (a swirling moti
 * Work on building main menu screen (title screen) 
 * I also have to still work on the demo title screen on my ipad(s).
 
+* Between 4/2 and 4/11 I redid several sprites in pixel graphics including (Farmers, soldiers, george washington) and green dino.
+I will continue this  conversion with the background objects and enemies and blue dino.
+
 * 4/1 and 4/2 added new house and flag sprites in pixel graphics style to replace the old ones.
 
 * 3/31 added new dinosaur walk and run animation spritesheets (in pixel art style!).
