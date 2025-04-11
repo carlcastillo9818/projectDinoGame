@@ -651,7 +651,7 @@
                  "visible":true,
                  "width":0,
                  "x":455.593146822815,
-                 "y":496.659943613099
+                 "y":487.659943613099
                 }, 
                 {
                  "height":0,
@@ -669,7 +669,7 @@
                  "visible":true,
                  "width":0,
                  "x":1695.97533000682,
-                 "y":496
+                 "y":487
                 }, 
                 {
                  "height":0,
@@ -687,7 +687,7 @@
                  "visible":true,
                  "width":0,
                  "x":1885,
-                 "y":496
+                 "y":487
                 }, 
                 {
                  "height":0,
@@ -705,7 +705,7 @@
                  "visible":true,
                  "width":0,
                  "x":3134,
-                 "y":496
+                 "y":487
                 }, 
                 {
                  "height":0,
@@ -723,7 +723,7 @@
                  "visible":true,
                  "width":0,
                  "x":3364,
-                 "y":496
+                 "y":487
                 }, 
                 {
                  "height":0,
@@ -788,8 +788,8 @@
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":426.391967662015,
-                 "y":182.553136002086
+                 "x":375.53787977572,
+                 "y":96.4923718868168
                 }, 
                 {
                  "height":0,
@@ -3473,6 +3473,15 @@
          "tileheight":32,
          "tiles":[
                 {
+                 "id":15,
+                 "properties":[
+                        {
+                         "name":"collides",
+                         "type":"bool",
+                         "value":true
+                        }]
+                }, 
+                {
                  "id":16,
                  "properties":[
                         {
@@ -3501,6 +3510,15 @@
                 }, 
                 {
                  "id":19,
+                 "properties":[
+                        {
+                         "name":"collides",
+                         "type":"bool",
+                         "value":true
+                        }]
+                }, 
+                {
+                 "id":20,
                  "properties":[
                         {
                          "name":"collides",
