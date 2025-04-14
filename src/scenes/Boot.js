@@ -29,9 +29,11 @@ export class Boot extends Scene
         this.load.spritesheet('dinoJump', 'assets/sprites/Characters/DinoJump.png', { frameWidth: 102, frameHeight: 102 });
         this.load.spritesheet('dinoWalk', 'assets/sprites/Characters/DinoWalk.png', { frameWidth: 102, frameHeight: 102});
         this.load.spritesheet('dinoDie', 'assets/sprites/Characters/DinoDeath.png', { frameWidth: 512, frameHeight: 480 });
-        this.load.spritesheet('dinoTransform','assets/sprites/Characters/DinoTransformation.png',{frameWidth:512,frameHeight:480});
-        this.load.spritesheet('dinoBlue', 'assets/sprites/Characters/Dino Large form.png',{frameWidth:512, frameHeight:480});
-        this.load.spritesheet('dinoRevert', 'assets/sprites/Characters/DinoReverted.png', { frameWidth: 512, frameHeight: 480 });
+        this.load.spritesheet('dinoTransform','assets/sprites/Characters/DinoTransformation.png',{frameWidth:120,frameHeight:120});
+        this.load.spritesheet('dinoBlueStandStill', 'assets/sprites/Characters/BlueDinoIdle.png',{frameWidth:120, frameHeight:120});
+        this.load.spritesheet('dinoBlueJump', 'assets/sprites/Characters/DinoBlueJump.png', { frameWidth: 102, frameHeight: 102 });
+        this.load.spritesheet('dinoBlueWalk', 'assets/sprites/Characters/BlueDinoWalk.png', { frameWidth: 120, frameHeight: 120 });
+        this.load.spritesheet('dinoRevert', 'assets/sprites/Characters/DinoReverted.png', { frameWidth: 120, frameHeight: 120 });
         this.load.spritesheet('dinoDieBlue', 'assets/sprites/Characters/DinoDeath2.png', { frameWidth: 512, frameHeight: 480});
 
         // human npcs

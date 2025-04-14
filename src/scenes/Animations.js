@@ -148,7 +148,7 @@ export function createAnimations(anims){
             // key - a custom name you set for the specific animation that will play (you can make this name up yourself)
             // frames - use the texture key (ex: dinoWalk) and then set the sprites from the spritesheet to play in the animation
             key: 'blueIdle',
-            frames: anims.generateFrameNumbers('dinoBlue', { start: 0, end: 0 }),
+            frames: anims.generateFrameNumbers('dinoBlueStandStill', { start: 0, end: 8 }),
             frameRate: 7,
             repeat: -1
         });
@@ -157,7 +157,7 @@ export function createAnimations(anims){
     if (!anims.exists('blueRight')){
         anims.create({
             key: 'blueRight',
-            frames: anims.generateFrameNumbers('dinoBlue', {start:0,end:3}),
+            frames: anims.generateFrameNumbers('dinoBlueWalk', {start:0,end:6}),
             frameRate: 7,
             repeat: -1
         });
@@ -166,7 +166,7 @@ export function createAnimations(anims){
     if (!anims.exists('blueLeft')) {
         anims.create({
             key: 'blueLeft',
-            frames: anims.generateFrameNumbers('dinoBlue', { start: 0, end: 3 }),
+            frames: anims.generateFrameNumbers('dinoBlueWalk', { start: 0, end: 6 }),
             frameRate: 7,
             repeat: -1
         });
@@ -175,7 +175,7 @@ export function createAnimations(anims){
     if (!anims.exists('blueJump')) {
         anims.create({
             key: 'blueJump',
-            frames: anims.generateFrameNumbers('dinoBlue', { start: 0, end: 1}),
+            frames: anims.generateFrameNumbers('dinoBlueJump', { start: 0, end: 3}),
             frameRate: 7,
             repeat: -1
         });

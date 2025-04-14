@@ -350,7 +350,7 @@ export class Game extends Scene
         // 4847 or 4100 (x pos) puts you at end of level
         // 2000 (x pos) right before the first set of spikes
         // when creating a sprite that will be used in create() and other methods then use 'this' to attach it to scene instance
-        this.playerDino = this.physics.add.sprite(4847, 100, 'dinoWalk');
+        this.playerDino = this.physics.add.sprite(130, 100, 'dinoWalk');
 
         /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions.
         As we set the game to be 1000 x 600 then the player won't be able to run outside of this area. 
@@ -600,6 +600,7 @@ export class Game extends Scene
                 playerDino.setVelocityX(0);
                 playerDino.body.moves = false;
                 playerDino.anims.play('evolveDino'); // play the evolving animation here
+                this.playerDino.setSize(50, 70); // original was 263,420 (width and height), I adjusted the physics size to account for the bigger dino size
 
                 // players idle animation and movement animations should now be based on the blue dinosaur spritesheet
                 // I went in the update method and added the new dino blue form movement animations to take priority after player collects powerup 
