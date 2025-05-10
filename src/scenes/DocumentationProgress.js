@@ -5,14 +5,19 @@
 * draw attack sprite for the main char,
 * draw death sprite for the main char.
 * 
-* List of tasks for me to do:
+* List of tasks for me to do after i complete other stuff dated:
+* Work on adding custom death sprites  for enemies
 * Work on time portal mechanic that will pull the player into the center of the portal, player will be unable to
 escape its gravity pull and then the portal animation will play (a swirling motion) and the player will enter the second level.   
 * Work on adding tutorials in-game (explaining the controls in the first level).
 * Work on adding bg music.
-* Work on adding custom death sprites  for enemies
 * Work on building main menu screen (title screen) 
-* I also have to still work on the demo title screen on my ipad(s).
+* Work on the demo title screen on my ipad(s).
+
+* 4/16 to 5/10 I worked on the following during these past weeks: blue dino, and all THREE robot enemies sprite sheets (this took a lot of time and I also started a new job
+during these weeks so that's why I didn't update this project file in a while but I was working on the sprite art on a website called piskel which is amazing.)
+I added the new enemy PIXEL style sprites into the game today on 5/10/25. I also added new platforming blocks and the pole sprite remade too.
+Next things to work on are converting the remaining house sprites and platform sprites and spike sprites into pixel style.
 
 * 4/12-4/14 I worked on all blue dino sprite sheets (walk, idle, jump) as well as transformation between green and blue dinos.
 I have to finish the blue jump sprite sheet then I can move on to enemies and background objects.

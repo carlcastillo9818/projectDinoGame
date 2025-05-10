@@ -175,7 +175,7 @@ export function createAnimations(anims){
     if (!anims.exists('blueJump')) {
         anims.create({
             key: 'blueJump',
-            frames: anims.generateFrameNumbers('dinoBlueJump', { start: 0, end: 3}),
+            frames: anims.generateFrameNumbers('dinoBlueJump', { start: 0}),
             frameRate: 7,
             repeat: -1
         });
@@ -190,7 +190,7 @@ export function createAnimations(anims){
     if (!anims.exists('robotrexright')) {
         anims.create({
             key: 'robotrexright',
-            frames: anims.generateFrameNumbers('roboTyrano', { start: 0, end: 1 }),
+            frames: anims.generateFrameNumbers('roboTyrano', { start: 0, end: 5 }),
             frameRate: 5,
             repeat: -1
         });
@@ -199,7 +199,7 @@ export function createAnimations(anims){
     if (!anims.exists('robotrexleft')) {
         anims.create({
             key: 'robotrexleft',
-            frames: anims.generateFrameNumbers('roboTyrano', { start: 0, end: 1 }),
+            frames: anims.generateFrameNumbers('roboTyrano', { start: 0, end: 5 }),
             frameRate: 5,
             repeat: -1
         });
@@ -211,7 +211,7 @@ export function createAnimations(anims){
     if (!anims.exists('robotriceraright')) {
         anims.create({
             key: 'robotriceraright',
-            frames: anims.generateFrameNumbers('roboTricera', { start: 0, end: 1 }),
+            frames: anims.generateFrameNumbers('roboTricera', { start: 0, end: 2 }),
             frameRate: 5,
             repeat: -1
         });
@@ -220,7 +220,7 @@ export function createAnimations(anims){
     if (!anims.exists('robotriceraleft')) {
         anims.create({
             key: 'robotriceraleft',
-            frames: anims.generateFrameNumbers('roboTricera', { start: 0, end: 1 }),
+            frames: anims.generateFrameNumbers('roboTricera', { start: 0, end: 2 }),
             frameRate: 5,
             repeat: -1
         });

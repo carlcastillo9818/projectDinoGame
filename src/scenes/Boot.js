@@ -28,13 +28,13 @@ export class Boot extends Scene
         this.load.spritesheet('dinoStandStill', 'assets/sprites/Characters/DinoIdle.png',{frameWidth:102,frameHeight:102});
         this.load.spritesheet('dinoJump', 'assets/sprites/Characters/DinoJump.png', { frameWidth: 102, frameHeight: 102 });
         this.load.spritesheet('dinoWalk', 'assets/sprites/Characters/DinoWalk.png', { frameWidth: 102, frameHeight: 102});
-        this.load.spritesheet('dinoDie', 'assets/sprites/Characters/DinoDeath.png', { frameWidth: 512, frameHeight: 480 });
+        this.load.spritesheet('dinoDie', 'assets/sprites/Characters/DinoDeath.png', { frameWidth: 102, frameHeight: 102 });
         this.load.spritesheet('dinoTransform','assets/sprites/Characters/DinoTransformation.png',{frameWidth:120,frameHeight:120});
         this.load.spritesheet('dinoBlueStandStill', 'assets/sprites/Characters/BlueDinoIdle.png',{frameWidth:120, frameHeight:120});
-        this.load.spritesheet('dinoBlueJump', 'assets/sprites/Characters/DinoBlueJump.png', { frameWidth: 102, frameHeight: 102 });
+        this.load.spritesheet('dinoBlueJump', 'assets/sprites/Characters/DinoBlueJump.png', { frameWidth: 120, frameHeight: 120 });
         this.load.spritesheet('dinoBlueWalk', 'assets/sprites/Characters/BlueDinoWalk.png', { frameWidth: 120, frameHeight: 120 });
         this.load.spritesheet('dinoRevert', 'assets/sprites/Characters/DinoReverted.png', { frameWidth: 120, frameHeight: 120 });
-        this.load.spritesheet('dinoDieBlue', 'assets/sprites/Characters/DinoDeath2.png', { frameWidth: 512, frameHeight: 480});
+        this.load.spritesheet('dinoDieBlue', 'assets/sprites/Characters/DinoDeath2.png', { frameWidth: 120, frameHeight: 120});
 
         // human npcs
         this.load.image('carlImg','assets/sprites/Characters/Carls.png');
@@ -55,13 +55,13 @@ export class Boot extends Scene
         this.load.image('horseImg2', 'assets/sprites/Characters/Horse 2.png');
 
         // robot t-rex npcs
-        this.load.spritesheet('roboTyrano', 'assets/sprites/Characters/Trex Robot.png', {frameWidth: 512,frameHeight:480});
+        this.load.spritesheet('roboTyrano', 'assets/sprites/Characters/Trex Robot.png', {frameWidth: 120,frameHeight:120});
 
         // robot triceratops npc
-        this.load.spritesheet('roboTricera', 'assets/sprites/Characters/Triceratops Robot.png', { frameWidth: 864, frameHeight: 480 });
+        this.load.spritesheet('roboTricera', 'assets/sprites/Characters/TriceraRobotFinal3.png', { frameWidth: 120, frameHeight: 96 });
 
         // robot terasaur npc (flying)
-        this.load.spritesheet('roboPteras', 'assets/sprites/Characters/Flying Dino Ptesaurus.png', { frameWidth: 672, frameHeight: 480 });
+        this.load.spritesheet('roboPteras', 'assets/sprites/Characters/PterosaurRobotFinal3.png', { frameWidth: 120, frameHeight: 120 });
 
         // TIME PORTAL that appears at the end of the level (it will have multiple frames of animation for the swirl effect)
         this.load.spritesheet('timePortal','assets/sprites/Misc/TimePortalPixelsPurple2.png', {frameWidth:256, frameHeight:256});

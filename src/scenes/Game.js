@@ -413,9 +413,11 @@ export class Game extends Scene
         enemyObjects.forEach(enemyObj => {
             const enemy = this.enemies.create(enemyObj.x, enemyObj.y, 'roboTyrano');
             enemy.setCollideWorldBounds(true);
-            enemy.setScale(0.24, 0.24);
+
+            //enemy.setScale(0.24, 0.24);
             // custom physics size (the internal size or the pink box you see in the debug mode)
-            enemy.setSize(200, 350);
+            //enemy.setSize(200, 350);
+
             enemy.tiledID = enemyObj.id
             this.physics.add.collider(enemy, grasslayer);
             this.physics.add.collider(enemy, platformslayer);
@@ -439,9 +441,10 @@ export class Game extends Scene
             const enemy = this.enemies2.create(enemyObj.x, enemyObj.y, 'roboTricera');
             enemy.setCollideWorldBounds(true);
             // custom scale (for the image)
-            enemy.setScale(0.19, 0.19);
+            //enemy.setScale(0.19, 0.19);
             // custom physics size (the internal size or the pink box you see in the debug mode)
-            enemy.setSize(450, 220);
+            //enemy.setSize(450, 220);
+
             //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
             enemy.tiledID = enemyObj.id
             this.physics.add.collider(enemy, grasslayer);
@@ -463,9 +466,11 @@ export class Game extends Scene
         enemyObjects3.forEach(enemyObj => {
             const enemy = this.enemies3.create(enemyObj.x, enemyObj.y, 'roboPteras');
             enemy.setCollideWorldBounds(true);
-            enemy.setScale(0.24, 0.24);
+            
+            //enemy.setScale(0.24, 0.24);
             // custom physics size (the internal size or the pink box you see in the debug mode)
-            enemy.setSize(500, 270);
+            //enemy.setSize(500, 270);
+
             //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
             enemy.tiledID = enemyObj.id
             enemy.direction = -1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
