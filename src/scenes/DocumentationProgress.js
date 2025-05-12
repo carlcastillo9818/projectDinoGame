@@ -5,14 +5,13 @@
 * draw attack sprite for the main char,
 * draw death sprite for the main char.
 * 
-* List of tasks for me to do after i complete other stuff dated:
+* List of tasks to complete:
 * Work on adding custom death sprites  for enemies
 * Work on time portal mechanic that will pull the player into the center of the portal, player will be unable to
 escape its gravity pull and then the portal animation will play (a swirling motion) and the player will enter the second level.   
 * Work on adding tutorials in-game (explaining the controls in the first level).
-* Work on adding bg music.
-* Work on building main menu screen (title screen) 
-* Work on the demo title screen on my ipad(s).
+* Work on finding and adding music for the title screen and each level (different music for each level).
+* Work on building main menu screen (title screen), build an early design first then create final design in piskel app or illustrator 
 
 * 4/16 to 5/10 I worked on the following during these past weeks: blue dino, and all THREE robot enemies sprite sheets (this took a lot of time and I also started a new job
 during these weeks so that's why I didn't update this project file in a while but I was working on the sprite art on a website called piskel which is amazing.)
