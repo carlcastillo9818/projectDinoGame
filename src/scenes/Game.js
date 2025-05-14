@@ -39,8 +39,7 @@ export class Game extends Scene
             { name: 'Pole 3', img: 'pole3' },
             { name: 'Pole Platform', img: 'brownpoletiles' },
             { name: 'Rectangle Vertical', img: 'rectvert' },
-            { name: 'roof 3', img: 'roof3' },
-            { name: 'building 3', img: 'building3tiles' },
+            { name: 'Building 3', img: 'building3tiles' },
             { name: 'house 4', img: 'house4tiles' },
             { name: 'roof 4', img: 'roof4' },
             { name: 'Horizontal Rectangle', img: 'horizontalRect' },
@@ -60,13 +59,13 @@ export class Game extends Scene
         const htpflayer = map.createLayer('housetreepoleflag-layer',[map.getTileset('America Flag'),
             map.getTileset('house1'), map.getTileset('Tree'),
             map.getTileset('house2'), map.getTileset('Pole Platform'),
-            map.getTileset('building 3'), map.getTileset('house 4')],0,0);
+            map.getTileset('Building 3'), map.getTileset('house 4')],0,0);
 
         const platformslayer = map.createLayer('platforms-layer', [map.getTileset('Square Platform Lower'), 
             map.getTileset('Square Platform Upper'), map.getTileset('roof 2'), 
             map.getTileset('Pole 1'), map.getTileset('pole 2'), 
             map.getTileset('Pole 3'), map.getTileset('Rectangle Vertical'), 
-            map.getTileset('roof 3'), map.getTileset('roof 4'), map.getTileset('Horizontal Rectangle')],0,0);
+            map.getTileset('roof 4'), map.getTileset('Horizontal Rectangle')],0,0);
         
         grasslayer.setCollisionByProperty({ collides: true });
         platformslayer.setCollisionByProperty({collides:true});

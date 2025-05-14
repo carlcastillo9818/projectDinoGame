@@ -87,7 +87,7 @@ export class Boot extends Scene
         this.load.image('treetiles', 'assets/backgrounds/Tree.png');
         this.load.image('brownpoletiles', 'assets/backgrounds/Pole Platform.png');
         this.load.image('house2tiles', 'assets/backgrounds/house2.png');
-        this.load.image('building3tiles', 'assets/backgrounds/building 3.png');
+        this.load.image('building3tiles', 'assets/backgrounds/Building 3.png');
         this.load.image('house4tiles', 'assets/backgrounds/house 4.png');
 
         // OBSTACLES PLATFORMS layer -> dino can collide with these  
@@ -99,7 +99,6 @@ export class Boot extends Scene
         this.load.image('pole2', 'assets/platforms and obstacles/pole 2.png');
         this.load.image('pole3', 'assets/platforms and obstacles/Pole 3.png');
         this.load.image('rectvert', 'assets/platforms and obstacles/Rectangle Vertical.png');
-        this.load.image('roof3', 'assets/platforms and obstacles/roof 3.png');
         this.load.image('roof4', 'assets/platforms and obstacles/roof 4.png');
         this.load.image('horizontalRect','assets/platforms and obstacles/Horizontal Rectangle.png');
         
