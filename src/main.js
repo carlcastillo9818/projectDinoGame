@@ -1,4 +1,5 @@
 import { Boot } from './scenes/Boot';
+import { EasterEgg } from './scenes/EasterEgg';
 import { Game } from './scenes/Game';
 import { GameOver } from './scenes/GameOver';
 import { MainMenu } from './scenes/MainMenu';
@@ -27,7 +28,7 @@ const config = {
         default: 'arcade',
         arcade: {
             gravity: { y: 1000 },
-            debug: true
+            debug: false
         }
     },
     plugins: {
@@ -43,6 +44,7 @@ const config = {
         Boot,
         Preloader,
         MainMenu,
+        EasterEgg,
         Game,
         GameOver
     ]

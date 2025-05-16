@@ -77,10 +77,14 @@ export class Boot extends Scene
         // blue fire projectile (that the player shoots out)
         this.load.spritesheet('blueFireBall','assets/sprites/Misc/Blue flame projectile.png',{frameWidth:512,frameHeight:480});
 
+        // easter egg animation for a special girl in my heart
+        this.load.spritesheet('easterEgg1', 'assets/sprites/Misc/ForMyRania.png', { frameWidth: 600, frameHeight: 320 });
+        this.load.spritesheet('easterEggBG', 'assets/sprites/Misc/SecretBG.png', { frameWidth: 1000, frameHeight: 600});
+
+        
         // load tileset images 
         // BACKGROUNDS layer -> dino can jump or walk through these
         this.load.image('skybg', 'assets/backgrounds/daylightbackground.png');
-        this.load.image('grasstiles', 'assets/backgrounds/Grass.png');
         this.load.image('grasstiles2', 'assets/backgrounds/Grass2.png');
         this.load.image('flagtiles', 'assets/backgrounds/America Flag.png');
         this.load.image('house1tiles', 'assets/backgrounds/house1.png');

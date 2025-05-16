@@ -921,9 +921,15 @@ export class Game extends Scene
         console.log("fireball HIT an enemy");
     }
 
-    update(){
-        // CONTINUE WORKING ON THE CONVERSATION ALGORITHM CODE BELOW AFTER 3-25-25!
-        
+    update(){        
+        console.log(`The x position of the player is ${this.playerDino.x}`);
+
+        // to activate easter egg, a new scene will appear (starry black sky with an I love you message to my girlfriend)
+        if (this.cursors.up.isDown && ( 200 < this.playerDino.x < 205)){
+            //console.log("Currently at an x position between 200 and 205.transitioning to easter egg scene now..");
+            this.scene.start('EasterEgg');
+        }
+
         // active time portal swirl animation
         this.timePortals.children.iterate(function (portal) {
             // time portal animation will simulate a swirling motion for the player to view
