@@ -5,16 +5,22 @@
 * draw attack sprite for the main char,
 * draw death sprite for the main char.
 * 
-* List of tasks to complete:
-* Work on adding custom death sprites  for enemies
+* List of essential tasks to complete:
 * Work on time portal mechanic that will pull the player into the center of the portal, player will be unable to
 escape its gravity pull and then the portal animation will play (a swirling motion) and the player will enter the second level.   
 * Work on adding tutorials in-game (explaining the controls in the first level).
-* Work on finding and adding music for the title screen and each level (different music for each level).
-* Work on building main menu screen (title screen), build an early design first then create final design in piskel app or illustrator 
+* Work on building and adding a main menu screen (title screen).
+* Work on finding and adding music for the title screen and each level (different music for each level). Also find and add SOUND EFFECTS for various sounds in the game.
+
+* List of extras (non essential) that I can later on:
+* Work on adding custom death sprites for enemies
+
+
+* 5/19 to 5/24 worked on remaining platforming blocks and spike blocks, finally completed them , added them into the game, and tested them in the game
 
 * 5/18 Added revised new pixel style blocks for VERTICAL and HORIZONTAL platforming blocks. Next thing to do is the spike blocks.
-* 5/16 Added easter egg for my Rania
+
+* 5/16 Added secret easter egg for my Rania
 
 * 4/16 to 5/10 I worked on the following during these past weeks: blue dino, and all THREE robot enemies sprite sheets (this took a lot of time and I also started a new job
 during these weeks so that's why I didn't update this project file in a while but I was working on the sprite art on a website called piskel which is amazing.)

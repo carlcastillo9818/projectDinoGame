@@ -25,7 +25,6 @@ export class Game extends Scene
         // array of objects (tilesets in this case) used in the level
         // args are the name of the tileset in Tiled and then the img name provided in the Boot.js file
         const tilesets = [
-            { name: 'Grass', img: 'grasstiles' },
             { name: 'Grass2', img: 'grasstiles2'},
             { name: 'America Flag', img: 'flagtiles' },
             { name: 'house1', img: 'house1tiles' },
@@ -334,8 +333,6 @@ export class Game extends Scene
             if (currSpeechCloud.spriteName === "cloud1") {
                 console.log("enabling physics for the cloud1 object.");
                 currSpeechCloud.body.enable = true;
-                // play the sprite animation - do this in the update method, not here in create method
-                //currSpeechCloud.play('speechLoading', true);
             }
         });
 
@@ -349,7 +346,7 @@ export class Game extends Scene
         // 4847 or 4100 (x pos) puts you at end of level
         // 2000 (x pos) right before the first set of spikes
         // when creating a sprite that will be used in create() and other methods then use 'this' to attach it to scene instance
-        this.playerDino = this.physics.add.sprite(130, 100, 'dinoWalk');
+        this.playerDino = this.physics.add.sprite(4847, 100, 'dinoWalk');
 
         /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions.
         As we set the game to be 1000 x 600 then the player won't be able to run outside of this area. 
@@ -554,9 +551,9 @@ export class Game extends Scene
         this.activeConversation = false;
 
         // speech text (initially blank) that will start to appear when the player talks to GW npc
-        this.washingtonSpeech = this.add.text(4765, 170, ``, {
-            fontFamily: 'PressStart2P', fontSize: 12, color: '#ffffff',
-            stroke: '#000000', strokeThickness: 5
+        this.washingtonSpeech = this.add.text(4625, 190, ``, {
+            fontFamily: 'PressStart2P', fontSize: 11, color: '#ffffff',
+            stroke: '#000000', strokeThickness: 6
         });
 
         // check for how many times the key is pressed down (this will be used to determine which message to show from the NPC that is talking)
@@ -925,7 +922,7 @@ export class Game extends Scene
         console.log(`The x position of the player is ${this.playerDino.x}`);
 
         // to activate easter egg, a new scene will appear (starry black sky with an I love you message to my girlfriend)
-        if (this.cursors.up.isDown && ( 200 < this.playerDino.x < 205)){
+        if (this.cursors.up.isDown && (this.playerDino.x < 205)){
             //console.log("Currently at an x position between 200 and 205.transitioning to easter egg scene now..");
             this.scene.start('EasterEgg');
         }
@@ -937,14 +934,14 @@ export class Game extends Scene
         });
 
         // go through all the speech clouds and play the default animation
-            if (!(this.activeConversation)){
-                //  disable keyboard presses until conversation finishes
-                this.input.keyboard.enabled = true;
+        if (!(this.activeConversation)){
+            //  disable keyboard presses until conversation finishes
+            this.input.keyboard.enabled = true;
 
-                this.dialogueGroup.children.iterate(function (speechCloud) {
-                speechCloud.play('speechLoading', true);
-                });
-            }
+            this.dialogueGroup.children.iterate(function (speechCloud) {
+            speechCloud.play('speechLoading', true);
+            });
+        }
         
         /* detect if player has gotten within a certain distance of the george washington npc,
             when they're close enough then a button prompt will appear that will allow the player to trigger
@@ -978,7 +975,7 @@ export class Game extends Scene
 
 
                     // george washingtons first message appears (the Phaser3 text that was initialized in the create() method)
-                    this.washingtonSpeech.setText("\tHello there\n\tI am George\n\tWashington, I see\n\tyou have reached\n\tthe end.");
+                    this.washingtonSpeech.setText("Hello I am\nGeorge Washington,\na patriot of this\nyoung free country\nknown as\nthe United States.");
 
                     // when the conversation key has been pressed at least once then trigger the next message to appear (using a counter var)
                     if (this.keyPressedCounter > 0){
@@ -987,7 +984,7 @@ export class Game extends Scene
                             console.log("turning off keyboard access");
                             //  disable keyboard presses until conversation finishes
                             this.input.keyboard.enabled = false;
-                            this.washingtonSpeech.setText("\tThe coordinates\n\tyou are looking\n\tfor are 1E3W20.");
+                            this.washingtonSpeech.setText("\tRemember these\n\timportant\n\tcoordinate\n\tnumbers: 1E3W20.");
                         },[],this);
 
                         // after another time delay, restart the speechLoading sprite animation, allow the player to move again, and reset the NPCs text. \
