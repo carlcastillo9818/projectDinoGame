@@ -15,6 +15,9 @@ escape its gravity pull and then the portal animation will play (a swirling moti
 * List of extras (non essential) that I can later on:
 * Work on adding custom death sprites for enemies
 
+* 5/25 to 5/27 finished up the new pixel art TEXT that will get printed in the little speech cloud above george washington sprite's head.
+I implemented the text spritesheet into the game and it does load properly. The new challenge is to properly implement the text to appear at the
+correct time and also revert back to the other text sprite sheet (go from speechPlaying to speechLoading and vice versa).
 
 * 5/19 to 5/24 worked on remaining platforming blocks and spike blocks, finally completed them , added them into the game, and tested them in the game
 

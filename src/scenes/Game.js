@@ -319,7 +319,7 @@ export class Game extends Scene
             // custom property (identifying which specific cloud bubble that the current object is)
             cloudSprite.spriteName = tiledCloudObj.properties[0].value;
 
-            console.log(`current sprite loading in is ${cloudSprite.spriteName}`); // delete these console log debug statements later
+            console.log(`CLOUD sprites: current sprite loading in is ${cloudSprite.spriteName}`); // delete these console log debug statements later
 
             // enable physics for each human item
             this.physics.add.existing(cloudSprite);
@@ -328,13 +328,7 @@ export class Game extends Scene
             this.dialogueGroup.add(cloudSprite);
         })
 
-        this.dialogueGroup.getChildren().forEach((currSpeechCloud) => {
-            // by enabling physics body for the speech cloud npcs, they can be affected by collisions (if needed, otherwise delete this later)
-            if (currSpeechCloud.spriteName === "cloud1") {
-                console.log("enabling physics for the cloud1 object.");
-                currSpeechCloud.body.enable = true;
-            }
-        });
+
 
         // load in all animations for all characters here (its important to place  these line before all the characters are created and loaded in)
         createAnimations(this.anims);
@@ -549,10 +543,6 @@ export class Game extends Scene
 
         // flag var that activates when the player and george washington engage in a dialogue but if not talking then it will be set to inactive.
         this.activeConversation = false;
-
-
-
-
     }
 
     /* this function will cause a POWER-UP item to disappear when player interacts with that
@@ -928,17 +918,23 @@ export class Game extends Scene
             portal.play('portalSwirl', true);
         });
 
+        
         /* detect if player has gotten within a certain distance of the george washington npc (using their x coordinate val),
         when they're close enough then a button prompt will appear that will allow the player to trigger
         a conversation with the NPC. */
         let xPositionNPC = this.humanNPCGroup.getChildren().at(5).x;
         if ((this.playerDino.x > xPositionNPC - 100) && (this.playerDino.x < xPositionNPC + 100)){
+            console.log("player is near george washington, ready to talk...");
             // detect the T key is being pressed down so the conversation between player and NPC can begin
             if (this.keyT.isDown){
+                console.log("player has pressed the T key, beginning conversation with washington...");
                 // setting this flag to be active means the speech cloud won't show the small dots on screen anymore 
                 this.activeConversation = true;
             }
-
+            else{
+                console.log("player is not pressing T key anymore...");
+                this.activeConversation = false;
+            }
 
         }
         else{
@@ -948,41 +944,37 @@ export class Game extends Scene
         }
 
 
-        // a conversation has started with the NPC and player
-        if (this.activeConversation) {
+        // no conversations currently occurring between player or any NPC
+        if (!this.activeConversation) {
+            console.log("not in active conversation right now.......");
+            //allow the player to move again, and enable full keyboard for player use again
+            // go through all the speech clouds and play their default animation when player isnt in active conversation with any npcs
+            this.playerDino.body.moves = true;
+            this.input.keyboard.enabled = true;
+
+        }
+        else{
+            //  a conversation has started with the NPC and player
+            
             // during the ongoing conversation, temporarily disable the players movement 
             this.playerDino.body.moves = false;
             // disable the keyboard so the player doesnt press the start dialog key again while its already playing
             this.input.keyboard.enabled = false;
 
+            // different code branches depending on which npc the user is talking to (go by closest distance)
 
             // I made a group (array) of dialogue speech clouds but in reality only one NPC will be talking (so only one speech cloud currently exists in dialogueGroup)
             // if I decide to add more speech clouds throughout the game then I will modify the group code to accomodate each dialogue cloud separately
             this.dialogueGroup.children.iterate(function (speechCloud) {
-                /* Here, the play function will change the cloud to play speechPlaying 
-                 The reason I didn't add pixel text via Piskel spritesheet is because
-                 Phaser3 already has support for text objects so I thought it would be better to implement directly through Phaser */
+                // Here, the play function will change the cloud to play speechPlaying
                 speechCloud.play('speechPlaying', true);
+                // after first animation completes then change the spritesheet of the speechCloud to not talk anymore
+                speechCloud.once('animationcomplete', () => {
+                    speechCloud.play('speechLoading', true);
+                });
+                
             });
 
-
-            // after a time delay, restart the speechLoading sprite animation, reset boolean flag
-
-            // The player can restart this entire interaction again by pressing the T key to talk to the NPC once again
-            this.time.delayedCall(3000, () => {
-                // setting this flag to be false means the speech cloud will  show the small dots on screen once again (speechLoading spritesheet) 
-                this.activeConversation = false;
-            }, [], this);
-
-        }
-        else {
-            //allow the player to move again, and enable full keyboard for player use again
-            // go through all the speech clouds and play their default animation when player isnt in active conversation with any npcs
-            this.playerDino.body.moves = true;
-            this.input.keyboard.enabled = true;
-            this.dialogueGroup.children.iterate(function (speechCloud) {
-                speechCloud.play('speechLoading', true);
-            });
         }
 
 
