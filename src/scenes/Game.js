@@ -550,14 +550,9 @@ export class Game extends Scene
         // flag var that activates when the player and george washington engage in a dialogue but if not talking then it will be set to inactive.
         this.activeConversation = false;
 
-        // speech text (initially blank) that will start to appear when the player talks to GW npc
-        this.washingtonSpeech = this.add.text(4625, 190, ``, {
-            fontFamily: 'PressStart2P', fontSize: 11, color: '#ffffff',
-            stroke: '#000000', strokeThickness: 6
-        });
 
-        // check for how many times the key is pressed down (this will be used to determine which message to show from the NPC that is talking)
-        this.keyPressedCounter = 0;
+
+
     }
 
     /* this function will cause a POWER-UP item to disappear when player interacts with that
@@ -933,74 +928,15 @@ export class Game extends Scene
             portal.play('portalSwirl', true);
         });
 
-        // go through all the speech clouds and play the default animation
-        if (!(this.activeConversation)){
-            //  disable keyboard presses until conversation finishes
-            this.input.keyboard.enabled = true;
-
-            this.dialogueGroup.children.iterate(function (speechCloud) {
-            speechCloud.play('speechLoading', true);
-            });
-        }
-        
-        /* detect if player has gotten within a certain distance of the george washington npc,
-            when they're close enough then a button prompt will appear that will allow the player to trigger
-            a conversation with the NPC. */
+        /* detect if player has gotten within a certain distance of the george washington npc (using their x coordinate val),
+        when they're close enough then a button prompt will appear that will allow the player to trigger
+        a conversation with the NPC. */
         let xPositionNPC = this.humanNPCGroup.getChildren().at(5).x;
         if ((this.playerDino.x > xPositionNPC - 100) && (this.playerDino.x < xPositionNPC + 100)){
             // detect the T key is being pressed down so the conversation between player and NPC can begin
             if (this.keyT.isDown){
                 // setting this flag to be active means the speech cloud won't show the small dots on screen anymore 
                 this.activeConversation = true;
-                
-
-                // increase the key (T key) counter that tracks number of presses 
-                this.keyPressedCounter++;
-
-                // a conversation has started with the NPC and player
-                if (this.activeConversation){
-                    // during the ongoing conversation, temporarily disable the players movement 
-                    this.playerDino.body.moves = false;
-
-
-                    // I made a group (array) of dialogue speech clouds but in reality only one NPC will be talking (so only one speech cloud exists in the group)
-                    // if I decide to add more speech clouds throughout the game then I can simply modify the group code to accomodate each dialogue cloud
-                    this.dialogueGroup.children.iterate(function (speechCloud) {
-                        /* Here, the play function will change the cloud to not play the speechLoading animation anymore,
-                         instead the Phaser3 text object called washingtonSpeech (see below) will appear on top of the cloud, simulating the effect of text appearing within the cloud.
-                         The reason I didn't add pixel text via Piskel spritesheet is because
-                         Phaser3 already has support for text objects so I thought it would be better to implement directly through Phaser */
-                        speechCloud.play('speechPlaying', true);
-                    });
-
-
-                    // george washingtons first message appears (the Phaser3 text that was initialized in the create() method)
-                    this.washingtonSpeech.setText("Hello I am\nGeorge Washington,\na patriot of this\nyoung free country\nknown as\nthe United States.");
-
-                    // when the conversation key has been pressed at least once then trigger the next message to appear (using a counter var)
-                    if (this.keyPressedCounter > 0){
-                        // after a small time delay, update the NPC text to the next message 
-                        this.time.delayedCall(3000,() => {
-                            console.log("turning off keyboard access");
-                            //  disable keyboard presses until conversation finishes
-                            this.input.keyboard.enabled = false;
-                            this.washingtonSpeech.setText("\tRemember these\n\timportant\n\tcoordinate\n\tnumbers: 1E3W20.");
-                        },[],this);
-
-                        // after another time delay, restart the speechLoading sprite animation, allow the player to move again, and reset the NPCs text. \
-                        // The player can restart this entire loop again by talking to the NPC.
-                        this.time.delayedCall(5000,() => {
-                            this.washingtonSpeech.setText("");
-                            this.playerDino.body.moves = true;
-                            this.activeConversation = false;
-                            // // re-enable keyboard again
-                            // this.input.keyboard.enabled = true;
-                        }, [], this);
-                    }
-
-
-                }
-
             }
 
 
@@ -1008,8 +944,47 @@ export class Game extends Scene
         else{
             //console.log(`${this.playerDino.x}`);
             //console.log(`${this.humanNPCGroup.getChildren().at(5).x}`);
-            console.log("player has not passed george washington yet");
+            console.log("player has not gotten near george washington yet");
         }
+
+
+        // a conversation has started with the NPC and player
+        if (this.activeConversation) {
+            // during the ongoing conversation, temporarily disable the players movement 
+            this.playerDino.body.moves = false;
+            // disable the keyboard so the player doesnt press the start dialog key again while its already playing
+            this.input.keyboard.enabled = false;
+
+
+            // I made a group (array) of dialogue speech clouds but in reality only one NPC will be talking (so only one speech cloud currently exists in dialogueGroup)
+            // if I decide to add more speech clouds throughout the game then I will modify the group code to accomodate each dialogue cloud separately
+            this.dialogueGroup.children.iterate(function (speechCloud) {
+                /* Here, the play function will change the cloud to play speechPlaying 
+                 The reason I didn't add pixel text via Piskel spritesheet is because
+                 Phaser3 already has support for text objects so I thought it would be better to implement directly through Phaser */
+                speechCloud.play('speechPlaying', true);
+            });
+
+
+            // after a time delay, restart the speechLoading sprite animation, reset boolean flag
+
+            // The player can restart this entire interaction again by pressing the T key to talk to the NPC once again
+            this.time.delayedCall(3000, () => {
+                // setting this flag to be false means the speech cloud will  show the small dots on screen once again (speechLoading spritesheet) 
+                this.activeConversation = false;
+            }, [], this);
+
+        }
+        else {
+            //allow the player to move again, and enable full keyboard for player use again
+            // go through all the speech clouds and play their default animation when player isnt in active conversation with any npcs
+            this.playerDino.body.moves = true;
+            this.input.keyboard.enabled = true;
+            this.dialogueGroup.children.iterate(function (speechCloud) {
+                speechCloud.play('speechLoading', true);
+            });
+        }
+
 
         // Ensure the player will stop moving when necessary, such as during collision with enemies 
         if (!this.playerDino.body.moves) { 
