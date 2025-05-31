@@ -228,6 +228,8 @@ export class Game extends Scene
             // here the game is deciding which sprite image to assign to the sprite var within the object layer that I created in the tiled app.
             // example: carlImg will be picked if the objects' custom property 'spritename' has the value of 'carl' in the tiled app (separate from this window)
             
+            // 5-31-25 IMPORTANT: When I added these npcs to the humanNPCGroup after this block of code, I have to remember that they're added in the same order that is shown below, 
+            // meaning that carl would be at index 0 and george washington would be at index 5
             if (object.properties[0].value === 'carl') { 
                 humanObj = this.add.sprite(object.x, object.y, 'carlImg'); 
             } else if (object.properties[0].value === 'farmer1') { 
@@ -258,15 +260,16 @@ export class Game extends Scene
             this.humanNPCGroup.add(humanObj);
         });
 
-        this.humanNPCGroup.getChildren().forEach((currHuman) => {
-            // by enabling physics body for the human npcs, they can be affected by collisions
-            if (currHuman.spriteName === "gwashington"){
-                console.log("enabling physics for the george washington human obj sprite.");
-                currHuman.body.enable = true;
-            }
-            //currHuman.setScale(0.20, 0.20); delete this later if you arent gonna change the size of the humans..
+        // dont need this so comment it out for now and DELETE LATER if necessary
+        // this.humanNPCGroup.getChildren().forEach((currHuman) => {
+        //     // by enabling physics body for the human npcs, they can be affected by collisions
+        //     if (currHuman.spriteName === "gwashington"){
+        //         console.log("enabling physics for the george washington human obj sprite.");
+        //         currHuman.body.enable = true;
+        //     }
+        //     //currHuman.setScale(0.20, 0.20); delete this later if you arent gonna change the size of the humans..
 
-        });
+        // });
 
         // delete these debug statements, i just put them here originally to figure out where in the array the george washington obj was located.
         // console.log("Hey you out there in the cold getting lonely getting old!!!!");
@@ -309,6 +312,10 @@ export class Game extends Scene
                 cloudSprite = this.add.sprite(tiledCloudObj.x,tiledCloudObj.y, 'speechBubble');
                 console.log("sprite picked was the cloud1 sprite");
             }
+            else if (tiledCloudObj.properties[0].value === 'cloud2') {
+                cloudSprite = this.add.sprite(tiledCloudObj.x, tiledCloudObj.y, 'speechBubble');
+                console.log("sprite picked was the cloud1 sprite");
+            }
 
             // Adjust the sprite's origin to match the Tiled object's position 
             // using 0 as arg will set the sprites position to its top left corner
@@ -340,7 +347,7 @@ export class Game extends Scene
         // 4847 or 4100 (x pos) puts you at end of level
         // 2000 (x pos) right before the first set of spikes
         // when creating a sprite that will be used in create() and other methods then use 'this' to attach it to scene instance
-        this.playerDino = this.physics.add.sprite(4847, 100, 'dinoWalk');
+        this.playerDino = this.physics.add.sprite(130, 100, 'dinoWalk');
 
         /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions.
         As we set the game to be 1000 x 600 then the player won't be able to run outside of this area. 
@@ -904,7 +911,7 @@ export class Game extends Scene
     }
 
     update(){        
-        console.log(`The x position of the player is ${this.playerDino.x}`);
+        //console.log(`The x position of the player is ${this.playerDino.x}`);
 
         // to activate easter egg, a new scene will appear (starry black sky with an I love you message to my girlfriend)
         if (this.cursors.up.isDown && (this.playerDino.x < 205)){
@@ -918,64 +925,100 @@ export class Game extends Scene
             portal.play('portalSwirl', true);
         });
 
-        
-        /* detect if player has gotten within a certain distance of the george washington npc (using their x coordinate val),
-        when they're close enough then a button prompt will appear that will allow the player to trigger
-        a conversation with the NPC. */
-        let xPositionNPC = this.humanNPCGroup.getChildren().at(5).x;
-        if ((this.playerDino.x > xPositionNPC - 100) && (this.playerDino.x < xPositionNPC + 100)){
-            console.log("player is near george washington, ready to talk...");
-            // detect the T key is being pressed down so the conversation between player and NPC can begin
-            if (this.keyT.isDown){
-                console.log("player has pressed the T key, beginning conversation with washington...");
-                // setting this flag to be active means the speech cloud won't show the small dots on screen anymore 
-                this.activeConversation = true;
-            }
-            else{
-                console.log("player is not pressing T key anymore...");
-                this.activeConversation = false;
-            }
-
-        }
-        else{
-            //console.log(`${this.playerDino.x}`);
-            //console.log(`${this.humanNPCGroup.getChildren().at(5).x}`);
-            console.log("player has not gotten near george washington yet");
-        }
 
 
-        // no conversations currently occurring between player or any NPC
+        //  no conversations currently occurring between player or any NPC
         if (!this.activeConversation) {
             console.log("not in active conversation right now.......");
-            //allow the player to move again, and enable full keyboard for player use again
-            // go through all the speech clouds and play their default animation when player isnt in active conversation with any npcs
-            this.playerDino.body.moves = true;
-            this.input.keyboard.enabled = true;
-
-        }
-        else{
-            //  a conversation has started with the NPC and player
-            
-            // during the ongoing conversation, temporarily disable the players movement 
-            this.playerDino.body.moves = false;
-            // disable the keyboard so the player doesnt press the start dialog key again while its already playing
-            this.input.keyboard.enabled = false;
-
-            // different code branches depending on which npc the user is talking to (go by closest distance)
-
             // I made a group (array) of dialogue speech clouds but in reality only one NPC will be talking (so only one speech cloud currently exists in dialogueGroup)
             // if I decide to add more speech clouds throughout the game then I will modify the group code to accomodate each dialogue cloud separately
             this.dialogueGroup.children.iterate(function (speechCloud) {
-                // Here, the play function will change the cloud to play speechPlaying
-                speechCloud.play('speechPlaying', true);
-                // after first animation completes then change the spritesheet of the speechCloud to not talk anymore
-                speechCloud.once('animationcomplete', () => {
-                    speechCloud.play('speechLoading', true);
-                });
-                
-            });
+                // Start the 'speechPlaying' animation
+                speechCloud.play('speechLoading', true);
 
+
+            });
         }
+
+
+
+        /* detect if player has gotten within a certain distance of certain npcs (using their x coordinate val),
+        when they're close enough then a button prompt will appear that will allow the player to trigger
+        a conversation with the NPC. */
+        // washington is at index 5 in the npc group and carl is at index 0 (Refer to the humanNPCGroup initalization code above in create method for more info)
+        let xPositionGWashington = this.humanNPCGroup.getChildren().at(5).x;
+        let xPositionCarl = this.humanNPCGroup.getChildren().at(0).x;
+
+        // different branches, the first one is for when player is in the vicinity of george washington
+        if ((this.playerDino.x > xPositionGWashington - 100) && (this.playerDino.x < xPositionGWashington + 100)){
+            console.log("player is near george washington, ready to talk...");
+           
+            // detect the T key is being pressed down so the conversation between player and NPC can begin
+            if (Phaser.Input.Keyboard.JustDown(this.keyT)){
+                console.log("player has pressed the T key, beginning conversation with washington...");
+                // setting this flag to be active means the speech cloud won't show the small dots on screen anymore 
+                this.activeConversation = true;
+
+                //  a conversation has started with the NPC and player
+                console.log("yes you are in active conversation right now.......");
+
+                // quick update: I WILL add more speech clouds so I will create separate code blocks to handle each dialogue cloud separately (depending which NPC the player is talking to)
+                // I directly access the dialogue cloud that I want to manipulate (for the corresponding NPC george washington) and trigger the conversation to play
+                // if player is talking to a different npc in the game then I willl check their x position and retrieve a different dialogue cloud to play its animation like I did below
+
+                // Start the 'speechPlaying' animation (when the current loading animation ends)
+                this.dialogueGroup.getChildren().at(0).play('speechPlaying', true);
+
+                // optional: disable player movement and keyboard access until the conversation is finished (to prevent the player from ditching the npc as they're talking)
+                this.playerDino.body.moves = false;
+                this.input.keyboard.enabled = false;
+
+                // put time delay before resetting conversation
+                this.time.delayedCall(17000, () => {
+                    // reset the bool flag so the conversation can be triggered again later
+                    this.activeConversation = false;
+                    //allow the player to move again, and enable full keyboard for player use again
+                    this.playerDino.body.moves = true;
+                    this.input.keyboard.enabled = true;
+                }, [], this);
+            }
+        }
+        else if ((this.playerDino.x > xPositionCarl - 100) && (this.playerDino.x < xPositionCarl + 100)){
+            console.log("player is near carl, ready to talk...");
+
+            // detect the T key is being pressed down so the conversation between player and NPC can begin
+            if (Phaser.Input.Keyboard.JustDown(this.keyT)) {
+                console.log("player has pressed the T key, beginning conversation with carl...");
+                // setting this flag to be active means the speech cloud won't show the small dots on screen anymore 
+                this.activeConversation = true;
+
+                //  a conversation has started with the NPC and player
+                console.log("yes you are in active conversation right now.......");
+
+                // quick update: I WILL add more speech clouds so I will create separate code blocks to handle each dialogue cloud separately (depending which NPC the player is talking to)
+                // I directly access the dialogue cloud that I want to manipulate (for the corresponding NPC george washington) and trigger the conversation to play
+                // if player is talking to a different npc in the game then I willl check their x position and retrieve a different dialogue cloud to play its animation like I did below
+
+                // Start the 'speechPlaying' animation (when the current loading animation ends)
+                this.dialogueGroup.getChildren().at(1).play('speechPlaying', true);
+
+                // optional: disable player movement and keyboard access until the conversation is finished (to prevent the player from ditching the npc as they're talking)
+                this.playerDino.body.moves = false;
+                this.input.keyboard.enabled = false;
+
+                // put time delay before resetting conversation
+                this.time.delayedCall(17000, () => {
+                    // reset the bool flag so the conversation can be triggered again later
+                    this.activeConversation = false;
+                    //allow the player to move again, and enable full keyboard for player use again
+                    this.playerDino.body.moves = true;
+                    this.input.keyboard.enabled = true;
+                }, [], this);
+            }
+        }
+
+
+        
 
 
         // Ensure the player will stop moving when necessary, such as during collision with enemies 
@@ -1052,7 +1095,7 @@ export class Game extends Scene
                 }
                 else {
                     // dino is walking left
-                    console.log("walking left in blue form....left arrow key is being pressed");
+                    console.log("walking left in green form....left arrow key is being pressed");
                     this.playerDino.setVelocityX(-200).setFlipX(true);
                     this.playerDino.body.onFloor() && this.playerDino.play('walkLeftGreen', true);
                 }
@@ -1112,13 +1155,13 @@ export class Game extends Scene
             
             /* When the player dino is in their blue transformed form then change idle animation to blue idle animation*/
              if (this.isTransformed){
-                 console.log("standing idle in blue form.");
+                 //console.log("standing idle in blue form.");
                  // players animations will now be based on the blue dinosaur spritesheet
                  // start with idle animation here
                 this.playerDino.body.onFloor() && this.playerDino.play('blueIdle', true);    
              }
              else{
-                console.log("standing idle in green form.");
+                //console.log("standing idle in green form.");
                  // else it hasnt transformed yet so keep playing the green dino idle animation instead
                  this.playerDino.body.onFloor() && this.playerDino.play('idle', true);    
              }

@@ -7,13 +7,15 @@
 * 
 * List of essential tasks to complete:
 * Work on time portal mechanic that will pull the player into the center of the portal, player will be unable to
-escape its gravity pull and then the portal animation will play (a swirling motion) and the player will enter the second level.   
-* Work on adding tutorials in-game (explaining the controls in the first level).
-* Work on building and adding a main menu screen (title screen).
-* Work on finding and adding music for the title screen and each level (different music for each level). Also find and add SOUND EFFECTS for various sounds in the game.
+escape its gravity pull and then the portal animation will play (a swirling motion) and the player will enter the second level. ( I might have to create two different versions of this
+spritesheet for the GREEN and BLUE dino).
+* Work on building and adding a basic title menu screen (play, options, credits like Azetude).
+* Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound.
 
 * List of extras (non essential) that I can later on:
 * Work on adding custom death sprites for enemies
+
+* 5/31 Finished implementing the speech dialogue cloud animation for washington and started adding a second one for the Carl character who will explain the controls how to play the game).
 
 * 5/25 to 5/27 finished up the new pixel art TEXT that will get printed in the little speech cloud above george washington sprite's head.
 I implemented the text spritesheet into the game and it does load properly. The new challenge is to properly implement the text to appear at the

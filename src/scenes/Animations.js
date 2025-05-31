@@ -39,7 +39,7 @@ export function createAnimations(anims){
             key: 'speechPlaying',
             frames: anims.generateFrameNumbers('speechBubble2', { start: 0, end:12}),
             frameRate: 1,
-            repeat: -1
+            repeat: 0
         });
     }
 

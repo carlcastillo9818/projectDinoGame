@@ -45,8 +45,11 @@ export class Boot extends Scene
         this.load.image('gwashingtonImg', 'assets/sprites/Characters/George Washington.png');
 
         // speech bubble sprite sheet (aka box,cloud) for george washington sprite (when he's not talking)
-        this.load.spritesheet('speechBubble','assets/sprites/Misc/speechCloudSpriteSheet.png', {frameWidth:256, frameHeight:256});
-        // speech bubble sprite (when he is talking, overwrite the dots with text object from Phaser3)
+        //this.load.spritesheet('speechBubble','assets/sprites/Misc/speechCloudSpriteSheet.png', {frameWidth:256, frameHeight:256});
+        this.load.spritesheet('speechBubble', 'assets/sprites/Misc/speechCloudSpriteSheet.png', { frameWidth: 256, frameHeight: 256 });
+
+        // speech bubble sprite (when he is talking, overwrite the dots with text from spritesheet)
+        //this.load.spritesheet('speechBubble2', 'assets/sprites/Misc/singleCloud1.png', { frameWidth: 256, frameHeight: 256 });
         this.load.spritesheet('speechBubble2', 'assets/sprites/Misc/singleCloud1.png', { frameWidth: 256, frameHeight: 256 });
 
         
