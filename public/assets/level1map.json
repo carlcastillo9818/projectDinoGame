@@ -698,7 +698,7 @@
          "y":0
         }, 
         {
-         "color":"#ff0a64",
+         "color":"#ffaa7f",
          "draworder":"topdown",
          "id":14,
          "name":"HumanNPCs",
@@ -818,7 +818,7 @@
          "y":0
         }, 
         {
-         "color":"#4fb6bc",
+         "color":"#30bc45",
          "draworder":"topdown",
          "id":30,
          "name":"FoodItems",
@@ -856,8 +856,8 @@
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":375.53787977572,
-                 "y":96.4923718868168
+                 "x":344.53787977572,
+                 "y":88.4923718868168
                 }, 
                 {
                  "height":0,
@@ -1064,6 +1064,7 @@
          "y":0
         }, 
         {
+         "color":"#aa00ff",
          "draworder":"topdown",
          "id":19,
          "name":"HorseNPCs",
@@ -1111,6 +1112,7 @@
          "y":0
         }, 
         {
+         "color":"#c70000",
          "draworder":"topdown",
          "id":21,
          "name":"RobotTyranoNPCs",
@@ -1156,6 +1158,7 @@
          "y":0
         }, 
         {
+         "color":"#ff1414",
          "draworder":"topdown",
          "id":24,
          "name":"RobotTriceraNPCs",
@@ -1201,6 +1204,7 @@
          "y":0
         }, 
         {
+         "color":"#ff0000",
          "draworder":"topdown",
          "id":25,
          "name":"RobotPterasNPCs",
@@ -1246,6 +1250,7 @@
          "y":0
         }, 
         {
+         "color":"#aaffff",
          "draworder":"topdown",
          "id":31,
          "name":"DialogueClouds",
@@ -1291,9 +1296,45 @@
          "visible":true,
          "x":0,
          "y":0
+        }, 
+        {
+         "color":"#08e6ff",
+         "draworder":"topdown",
+         "id":33,
+         "name":"foodBlock",
+         "objects":[
+                {
+                 "height":0,
+                 "id":147,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"collides",
+                         "type":"bool",
+                         "value":true
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":672,
+                 "y":393
+                }],
+         "opacity":1,
+         "properties":[
+                {
+                 "name":"collides",
+                 "type":"bool",
+                 "value":true
+                }],
+         "type":"objectgroup",
+         "visible":true,
+         "x":0,
+         "y":0
         }],
- "nextlayerid":33,
- "nextobjectid":147,
+ "nextlayerid":34,
+ "nextobjectid":148,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.0",
@@ -2883,6 +2924,25 @@
          "spacing":0,
          "tilecount":4,
          "tileheight":32,
+         "tiles":[
+                {
+                 "id":0,
+                 "properties":[
+                        {
+                         "name":"collides",
+                         "type":"bool",
+                         "value":true
+                        }]
+                }, 
+                {
+                 "id":1,
+                 "properties":[
+                        {
+                         "name":"collides",
+                         "type":"bool",
+                         "value":true
+                        }]
+                }],
          "tilewidth":97
         }, 
         {

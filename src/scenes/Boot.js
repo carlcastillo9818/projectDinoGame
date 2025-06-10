@@ -48,11 +48,13 @@ export class Boot extends Scene
         //this.load.spritesheet('speechBubble','assets/sprites/Misc/speechCloudSpriteSheet.png', {frameWidth:256, frameHeight:256});
         this.load.spritesheet('speechBubble', 'assets/sprites/Misc/speechCloudSpriteSheet.png', { frameWidth: 256, frameHeight: 256 });
 
-        // speech bubble sprite (when he is talking, overwrite the dots with text from spritesheet)
+        // speech bubble sprite (when George Washington is talking, this replaces the dots with actual text from spritesheet)
         //this.load.spritesheet('speechBubble2', 'assets/sprites/Misc/singleCloud1.png', { frameWidth: 256, frameHeight: 256 });
         this.load.spritesheet('speechBubble2', 'assets/sprites/Misc/singleCloud1.png', { frameWidth: 256, frameHeight: 256 });
 
-        
+        // speech bubble sprite sheet for the Carl character sprite (When he's talking)
+        this.load.spritesheet('carlSpeech', 'assets/sprites/Misc/carlSpeechCloud.png',{frameWidth:256, frameHeight:256});
+
         // horse npcs
         this.load.image('horseImg1', 'assets/sprites/Characters/Horse 1.png');
         this.load.image('horseImg2', 'assets/sprites/Characters/Horse 2.png');
@@ -84,7 +86,10 @@ export class Boot extends Scene
         this.load.spritesheet('easterEgg1', 'assets/sprites/Misc/ForMyRania.png', { frameWidth: 600, frameHeight: 320 });
         this.load.spritesheet('easterEggBG', 'assets/sprites/Misc/SecretBG.png', { frameWidth: 1000, frameHeight: 600});
 
-        
+        // active and inactive food blocks (that will hold the food which is a separate sprite)
+        this.load.spritesheet('FoodBlockActive','assets/sprites/Misc/FoodBlock1.png', {frameWidth:64, frameHeight:64});
+        this.load.spritesheet('FoodBlockInactive', 'assets/sprites/Misc/FoodBlock2.png', {frameWidth:64,frameHeight:64});
+
         // load tileset images 
         // BACKGROUNDS layer -> dino can jump or walk through these
         this.load.image('skybg', 'assets/backgrounds/daylightbackground.png');

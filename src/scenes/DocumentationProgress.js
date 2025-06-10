@@ -15,6 +15,16 @@ spritesheet for the GREEN and BLUE dino).
 * List of extras (non essential) that I can later on:
 * Work on adding custom death sprites for enemies
 
+* 6/10 I implemented a basic jump-hit block mechanic in the game so the player can collide with an item block sprite that will have food come out of it.
+For next time I will work on adding the food sprite inside the block and have it emerge after the block is hit.
+
+* 6/9 Rania created several new pixel art sprites that I will be putting into the game for LEVEL 2!
+
+* 6/7 - 6/8 worked on speech cloud dialogue for the carl character, he gives the player the guide on controls for the game. also started working on creating the blue block
+that the player can hit (like mario hitting the question block) to get a pizza power up (I did this in Piskel).
+
+* 6/1 to 6/6 took a break from working on the game 
+
 * 5/31 Finished implementing the speech dialogue cloud animation for washington and started adding a second one for the Carl character who will explain the controls how to play the game).
 
 * 5/25 to 5/27 finished up the new pixel art TEXT that will get printed in the little speech cloud above george washington sprite's head.

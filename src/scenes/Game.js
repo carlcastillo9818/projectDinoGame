@@ -260,23 +260,6 @@ export class Game extends Scene
             this.humanNPCGroup.add(humanObj);
         });
 
-        // dont need this so comment it out for now and DELETE LATER if necessary
-        // this.humanNPCGroup.getChildren().forEach((currHuman) => {
-        //     // by enabling physics body for the human npcs, they can be affected by collisions
-        //     if (currHuman.spriteName === "gwashington"){
-        //         console.log("enabling physics for the george washington human obj sprite.");
-        //         currHuman.body.enable = true;
-        //     }
-        //     //currHuman.setScale(0.20, 0.20); delete this later if you arent gonna change the size of the humans..
-
-        // });
-
-        // delete these debug statements, i just put them here originally to figure out where in the array the george washington obj was located.
-        // console.log("Hey you out there in the cold getting lonely getting old!!!!");
-        // console.log(this.humanNPCGroup.getChildren().at(5).spriteName);
-        // console.log(`x position: ${this.humanNPCGroup.getChildren().at(5).x}`);
-        // console.log(`y position: ${this.humanNPCGroup.getChildren().at(5).y}`);
-        // console.log("HEY JUDE! DONT MAKE IT BAD, TAKE A SAD SONG AND MAKE IT BETTER");
 
         // this object layer handles all the HORSE sprites instead.
         const objectLayer2 = map.getObjectLayer('HorseNPCs');
@@ -336,6 +319,37 @@ export class Game extends Scene
         })
 
 
+        // this object layer handles all the blocks that hide food inside them (really the food is in a separate layer though)
+        const foodBlocksLayer = map.getObjectLayer('foodBlock').objects;
+        this.blocksFoodGroup = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false,
+            immovable: false
+        });
+
+        // for each food block, enable physics for them, set origin position and add them into the physics group
+        foodBlocksLayer.forEach(blockObj => {
+            let block = this.physics.add.sprite(blockObj.x, blockObj.y, 'FoodBlockActive');
+            // by enabling physics body for the block, they can be affected by collisions
+
+            // Adjust the sprite's origin POSITION to match the Tiled object's position 
+            // using 0 as arg will set the sprites position to its top left corner
+            // using 0.5 will set the sprites position to its center
+            block.setOrigin(0.5);
+
+            // created custom properties for the game object
+            // first custom property to the sprite object (useful for identifying id number when there are many identical blocks)
+            block.tiledID = blockObj.id;
+
+            //block.setScale(0.25,0.25); // setting the scale of the object (its 64x64 originally so this can be adjusted to be bigger or smaller)
+
+            // original y -val position is useful for later when the food block needs to get reset to its original position
+            block.initialYPos = block.y;
+            console.log(`the blocks initial y position is at ${block.initialYPos}`);
+
+            // add each new food BLOCK obj to the physics group for collision purposes later!
+            this.blocksFoodGroup.add(block);
+        });
 
         // load in all animations for all characters here (its important to place  these line before all the characters are created and loaded in)
         createAnimations(this.anims);
@@ -478,6 +492,11 @@ export class Game extends Scene
             enemy.play('robotpterasright');
         });
 
+
+
+        // collider between the player dino and the FOOD block that will get hit to trigger an item to emerge
+        this.physics.add.overlap(this.playerDino, this.blocksFoodGroup, this.hitBlock, null, this);
+
         // Add a collider function to handle playerDino and tyrano robot collision
         this.physics.add.overlap(this.playerDino, this.enemies, this.hitEnemy, null, this);
         // collider between playerDino and triceratops robots
@@ -495,10 +514,6 @@ export class Game extends Scene
         this.physics.add.overlap(this.fireBreathGroup,this.enemies, this.fireHitsEnemy, null, this);
         this.physics.add.overlap(this.fireBreathGroup, this.enemies2, this.fireHitsEnemy, null, this);
         this.physics.add.overlap(this.fireBreathGroup, this.enemies3, this.fireHitsEnemy, null, this);
-        
-        // collider between player and celebrity famous human NPC character (there is only one special NPC for this level)
-        // 3/22/25 -> Maybe don't turn it into a collision, instead the function will be called when a button press is detected in update
-        //this.physics.add.overlap(this.playerDino, this.humanNPCGroup, this.talkToFriendNPC, null, this);
 
         /**
          * This populates the cursors object with four properties: up, down, left, right, 
@@ -552,6 +567,28 @@ export class Game extends Scene
         this.activeConversation = false;
     }
 
+    /* This function will control what happens when a player hits a block, specifically the FOOD block which contains
+    a food item inside of it that emerges after the block is hit. */
+    hitBlock(playerDino, foodBlock){
+        console.log("player is hitting block");
+        console.log("Player bottom:", playerDino.body.bottom);
+        console.log("Block top:", foodBlock.body.top);
+        console.log("Player velocity Y:", playerDino.body.velocity.y);
+
+        // detect when player moved upwards and the player is directly underneath the block (when the collision really happens)
+        if (playerDino.body.velocity.y < 0 && playerDino.body.bottom >= foodBlock.body.top) {
+            console.log("player velocity y is less than 0 and player is hitting block from below the block")
+            foodBlock.setVelocity(0, -50); // move the block upwards a little bit to simulate that it was hit from the bottom
+
+            // keep the block in place by waiting some time then stopping its movement and reseting its position
+            this.time.delayedCall(200, () => {
+                foodBlock.setVelocity(0, 0); // stop all block movement
+                foodBlock.setY(foodBlock.initialYPos); // resets the block to its original y position (Custom property that was set earlier)
+            });
+        }
+        
+    }
+    
     /* this function will cause a POWER-UP item to disappear when player interacts with that
     specific powerup item (the other ones will still exist in the level until player touches them too).
 
@@ -995,12 +1032,8 @@ export class Game extends Scene
                 //  a conversation has started with the NPC and player
                 console.log("yes you are in active conversation right now.......");
 
-                // quick update: I WILL add more speech clouds so I will create separate code blocks to handle each dialogue cloud separately (depending which NPC the player is talking to)
-                // I directly access the dialogue cloud that I want to manipulate (for the corresponding NPC george washington) and trigger the conversation to play
-                // if player is talking to a different npc in the game then I willl check their x position and retrieve a different dialogue cloud to play its animation like I did below
-
                 // Start the 'speechPlaying' animation (when the current loading animation ends)
-                this.dialogueGroup.getChildren().at(1).play('speechPlaying', true);
+                this.dialogueGroup.getChildren().at(1).play('carlSpeechPlaying', true);
 
                 // optional: disable player movement and keyboard access until the conversation is finished (to prevent the player from ditching the npc as they're talking)
                 this.playerDino.body.moves = false;
