@@ -718,8 +718,8 @@
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":455.593146822815,
-                 "y":487.659943613099
+                 "x":173.593146822815,
+                 "y":484.659943613099
                 }, 
                 {
                  "height":0,
@@ -856,8 +856,8 @@
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":344.53787977572,
-                 "y":88.4923718868168
+                 "x":535,
+                 "y":414.95
                 }, 
                 {
                  "height":0,
@@ -1054,8 +1054,62 @@
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":628.504368235754,
-                 "y":105.620028686921
+                 "x":638.837701569087,
+                 "y":414.953362020254
+                }, 
+                {
+                 "height":0,
+                 "id":148,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"bean"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":431.666666666667,
+                 "y":414.95
+                }, 
+                {
+                 "height":0,
+                 "id":149,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"strwbIceCream"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":761.333333333333,
+                 "y":414.95
+                }, 
+                {
+                 "height":0,
+                 "id":150,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"ChVanillaIceCream"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":877.333333333333,
+                 "y":414.95
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -1288,7 +1342,7 @@
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":524,
+                 "x":230,
                  "y":303
                 }],
          "opacity":1,
@@ -1318,8 +1372,8 @@
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":672,
-                 "y":393
+                 "x":535,
+                 "y":414.95
                 }],
          "opacity":1,
          "properties":[
@@ -1334,7 +1388,7 @@
          "y":0
         }],
  "nextlayerid":34,
- "nextobjectid":148,
+ "nextobjectid":151,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.0",

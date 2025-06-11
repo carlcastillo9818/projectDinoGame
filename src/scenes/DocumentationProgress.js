@@ -15,6 +15,9 @@ spritesheet for the GREEN and BLUE dino).
 * List of extras (non essential) that I can later on:
 * Work on adding custom death sprites for enemies
 
+* 6/11 continued working on the jump-hit block mechanic and also implemented the pizza to fit inside the block, tested it out, will continue
+making improvements later this week
+
 * 6/10 I implemented a basic jump-hit block mechanic in the game so the player can collide with an item block sprite that will have food come out of it.
 For next time I will work on adding the food sprite inside the block and have it emerge after the block is hit.
 

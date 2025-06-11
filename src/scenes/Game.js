@@ -153,9 +153,10 @@ export class Game extends Scene
     
 
         this.foodsGroup.getChildren().forEach((currFood) => {
+            console.log(`${currFood.tiledID}`);
             // by enabling physics body for the foods, they can be affected by collisions
             currFood.body.enable = true;
-            currFood.setScale(0.25,0.25); // change this value around, maybe 0.20 or 0.25, see which one works best for all foods
+            currFood.setScale(0.18,0.18); // change this value around, maybe 0.20 or 0.25, see which one works best for all foods
         });
 
 
@@ -570,6 +571,7 @@ export class Game extends Scene
     /* This function will control what happens when a player hits a block, specifically the FOOD block which contains
     a food item inside of it that emerges after the block is hit. */
     hitBlock(playerDino, foodBlock){
+        this.spawnSpecialPowerup();
         console.log("player is hitting block");
         console.log("Player bottom:", playerDino.body.bottom);
         console.log("Block top:", foodBlock.body.top);
@@ -584,11 +586,58 @@ export class Game extends Scene
             this.time.delayedCall(200, () => {
                 foodBlock.setVelocity(0, 0); // stop all block movement
                 foodBlock.setY(foodBlock.initialYPos); // resets the block to its original y position (Custom property that was set earlier)
+                
+                
+                // now play the animation of the block turning into a dark blue block (now its useless and cant be hit again to spawn a pizza item)
+                foodBlock.setTexture('FoodBlockInactive');
+                foodBlock.body.enable = false;
             });
         }
         
     }
     
+    // this function will create the illusion of a pizza item (the special powerup) coming out of the top of a food block 
+    // (think of a mushroom coming out of a question mark block in a mario game)
+    spawnSpecialPowerup(){
+        // target the pizza food only , disable its body so it doesnt work until it finishes emerging from food block
+        let pizzaItem = this.foodsGroup.getChildren().at(1);
+        console.log(`${pizzaItem.spriteName}`); // used to identify which pizza item this is
+        console.log(`${pizzaItem.tiledID}`); // used to identify which pizza item this is
+
+        // when physics body enabled then velocity can be adjusted, 
+        // when disabled it cant move and is like a ghost item so player cant collect it
+        console.log(`The pizzas physics enable condition is : ${pizzaItem.body.enable}`); 
+        pizzaItem.body.enable = false;
+
+        // animate the pizza moving upwards (instead of changing velocity because that doesnt work if I disabled the body)
+        this.tweens.add({
+            targets:pizzaItem,
+            y: pizzaItem.y - 40,
+            duration: 1000,
+            ease: "Power2",
+            onComplete:() => {
+                // enable physics AFTER the animation is done
+                pizzaItem.body.enable = true;
+            }
+        });
+
+
+
+
+
+
+
+
+
+        // // move the pizza upwards temporarily
+        // pizzaItem.body.setVelocityY(-50);
+
+        // // wait a few seconds then enable the pizza body so it can be consumed by the player
+        // this.time.delayedCall(1300, () => {
+        //     pizzaItem.body.enable = true;
+        // });
+    }
+
     /* this function will cause a POWER-UP item to disappear when player interacts with that
     specific powerup item (the other ones will still exist in the level until player touches them too).
 
