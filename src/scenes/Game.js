@@ -136,12 +136,12 @@ export class Game extends Scene
             // using 0.5 will set the sprites position to its center (more appropriate for the food bean but maybe change if using a different food)
             foodObj.setOrigin(0.5);
 
+
             // created two custom properties for the game object
             // first custom property to the sprite object (useful for identifying id number, maybe delete this property later)
             foodObj.tiledID = obj.id;
             // second custom property (identifying which specific food that the current object is acting as)
             foodObj.spriteName = obj.properties[0].value;
-
             //console.log(`Sprite name is : ${foodObj.spriteName}`);
 
             // enable physics for each food item
@@ -156,7 +156,11 @@ export class Game extends Scene
             console.log(`${currFood.tiledID}`);
             // by enabling physics body for the foods, they can be affected by collisions
             currFood.body.enable = true;
+
+            currFood.body.setSize(100, 100); // adjust collision area of each food
             currFood.setScale(0.18,0.18); // change this value around, maybe 0.20 or 0.25, see which one works best for all foods
+
+
         });
 
 
@@ -325,7 +329,7 @@ export class Game extends Scene
         this.blocksFoodGroup = this.physics.add.group({
             classType: Phaser.Physics.Arcade.Sprite,
             allowGravity: false,
-            immovable: false
+            immovable: true
         });
 
         // for each food block, enable physics for them, set origin position and add them into the physics group
@@ -342,7 +346,14 @@ export class Game extends Scene
             // first custom property to the sprite object (useful for identifying id number when there are many identical blocks)
             block.tiledID = blockObj.id;
 
+            console.log(`block width ${block.width}`);
+            console.log(`block height ${block.width}`);
+
             //block.setScale(0.25,0.25); // setting the scale of the object (its 64x64 originally so this can be adjusted to be bigger or smaller)
+            block.body.setSize(block.width, 10); // Reduce height of collision area
+            block.body.setOffset(0, block.height - 10); // Shift collision zone to the very bottom
+            //block.body.setSize(block.width - 32, 10); // Reduce height of collision area
+            //block.body.setOffset(20, block.height - 10); // Shift collision zone to the very bottom
 
             // original y -val position is useful for later when the food block needs to get reset to its original position
             block.initialYPos = block.y;
@@ -496,7 +507,7 @@ export class Game extends Scene
 
 
         // collider between the player dino and the FOOD block that will get hit to trigger an item to emerge
-        this.physics.add.overlap(this.playerDino, this.blocksFoodGroup, this.hitBlock, null, this);
+        this.physics.add.collider(this.playerDino, this.blocksFoodGroup, this.hitBlock, null, this);
 
         // Add a collider function to handle playerDino and tyrano robot collision
         this.physics.add.overlap(this.playerDino, this.enemies, this.hitEnemy, null, this);
@@ -566,43 +577,114 @@ export class Game extends Scene
 
         // flag var that activates when the player and george washington engage in a dialogue but if not talking then it will be set to inactive.
         this.activeConversation = false;
+
+        // flag var that activates when player has hit the first special block containing food powerup var 
+        this.firstBlockHit = false;
+        // flag var that activates when player has hit the second special block in the level
+        this.secondBlockHit = false;
+
     }
 
     /* This function will control what happens when a player hits a block, specifically the FOOD block which contains
     a food item inside of it that emerges after the block is hit. */
     hitBlock(playerDino, foodBlock){
-        this.spawnSpecialPowerup();
         console.log("player is hitting block");
-        console.log("Player bottom:", playerDino.body.bottom);
-        console.log("Block top:", foodBlock.body.top);
-        console.log("Player velocity Y:", playerDino.body.velocity.y);
+        console.log(`Player bottom: ${playerDino.body.bottom}`);
+        console.log(`Block top: ${foodBlock.body.top}`);
+        console.log(`Player velocity Y: ${playerDino.body.velocity.y}`);
+        console.log(`currently hitting block id: ${foodBlock.tiledID} which has type ${typeof foodBlock.tiledID}`);
 
-        // detect when player moved upwards and the player is directly underneath the block (when the collision really happens)
-        if (playerDino.body.velocity.y < 0 && playerDino.body.bottom >= foodBlock.body.top) {
-            console.log("player velocity y is less than 0 and player is hitting block from below the block")
-            foodBlock.setVelocity(0, -50); // move the block upwards a little bit to simulate that it was hit from the bottom
+        if (foodBlock.tiledID === 147) {
+            console.log("at the first block");
+            if (this.firstBlockHit === true){
+                console.log("this particular block was already hit so no effect.");
+            }
+            else{
+                console.log("this particular block has NOT been hit yet and now it will be.");
 
-            // keep the block in place by waiting some time then stopping its movement and reseting its position
-            this.time.delayedCall(200, () => {
-                foodBlock.setVelocity(0, 0); // stop all block movement
-                foodBlock.setY(foodBlock.initialYPos); // resets the block to its original y position (Custom property that was set earlier)
-                
-                
-                // now play the animation of the block turning into a dark blue block (now its useless and cant be hit again to spawn a pizza item)
-                foodBlock.setTexture('FoodBlockInactive');
-                foodBlock.body.enable = false;
-            });
+                // when checking if a block was hit (and the special powerup was spawned), use the block ID number from Tiled for each block scenario
+                this.spawnSpecialPowerup(foodBlock.tiledID);
+
+                // detect when player moved upwards and the player is directly underneath the block (when the collision really happens)
+                if (playerDino.body.bottom >= foodBlock.body.bottom) {
+                    console.log(`playerdino body.bottom value is ${playerDino.body.bottom} and foodblock body.bottom val is ${foodBlock.body.bottom}`);
+                    
+                    console.log("player velocity y is less than 0 and player is hitting block from below the block")
+                    foodBlock.setVelocity(0, -50); // move the block upwards a little bit to simulate that it was hit from the bottom
+
+                    // keep the block in place by waiting some time then stopping its movement and reseting its position
+                    this.time.delayedCall(400, () => {
+                        foodBlock.setVelocity(0, 0); // stop all block movement
+                        foodBlock.setY(foodBlock.initialYPos); // resets the block to its original y position (Custom property that was set earlier)
+                        // now play the animation of the block turning into a dark blue block (now its useless and cant be hit again to spawn a pizza item)
+                        foodBlock.setTexture('FoodBlockInactive');
+                        //foodBlock.body.enable = true;
+                    });
+
+                    // after another time delay, spawn the powerup 
+                    // this.time.delayedCall(1000, () => {
+                    // });
+                }
+                this.firstBlockHit = true;
+            }
         }
+        else{
+            console.log("at the second block");
+            if (this.secondBlockHit === true) {
+                console.log("this particular block was already hit so no effect.");
+            }
+            else {
+                console.log("this particular block has NOT been hit yet and now it will be.");
+
+                // to spawn the powerup at the correct block, use the block ID number from Tiled for each block scenario
+                this.spawnSpecialPowerup(foodBlock.tiledID);
+
+                // detect when player moved upwards and the player is directly underneath the block (when the collision really happens)
+                if (playerDino.body.velocity.y < 0) {
+                    console.log("player velocity y is less than 0 and player is hitting block from below the block")
+                    foodBlock.setVelocity(0, -50); // move the block upwards a little bit to simulate that it was hit from the bottom
+
+                    // keep the block in place by waiting some time then stopping its movement and reseting its position
+                    this.time.delayedCall(400, () => {
+                        foodBlock.setVelocity(0, 0); // stop all block movement
+                        foodBlock.setY(foodBlock.initialYPos); // resets the block to its original y position (Custom property that was set earlier)
+                        // now play the animation of the block turning into a dark blue block (now its useless and cant be hit again to spawn a pizza item)
+                        foodBlock.setTexture('FoodBlockInactive');
+                        //foodBlock.body.enable = false;
+                    });
+
+                    // after another time delay, spawn the powerup 
+                    // this.time.delayedCall(1000, () => {
+                    // });
+                }
+                this.secondBlockHit = true;
+            }
+        }
+
+        
         
     }
     
     // this function will create the illusion of a pizza item (the special powerup) coming out of the top of a food block 
     // (think of a mushroom coming out of a question mark block in a mario game)
-    spawnSpecialPowerup(){
+    spawnSpecialPowerup(blockID){
+        // var to hold the current pizza (using their position number in the foodsGroup array)
+        let currentPizzaNum = -1;
+
+        if (blockID === 147){
+            console.log("at the first block");
+            currentPizzaNum = 1;
+        }
+        else{
+            console.log("at the second block");
+            currentPizzaNum = 0;
+        }
+
+
         // target the pizza food only , disable its body so it doesnt work until it finishes emerging from food block
-        let pizzaItem = this.foodsGroup.getChildren().at(1);
-        console.log(`${pizzaItem.spriteName}`); // used to identify which pizza item this is
-        console.log(`${pizzaItem.tiledID}`); // used to identify which pizza item this is
+        let pizzaItem = this.foodsGroup.getChildren().at(currentPizzaNum);
+        console.log(`spriteName:${pizzaItem.spriteName}`); // used to identify which pizza item this is
+        console.log(`tiledID: ${pizzaItem.tiledID}`); // used to identify which pizza item this is
 
         // when physics body enabled then velocity can be adjusted, 
         // when disabled it cant move and is like a ghost item so player cant collect it
@@ -612,7 +694,7 @@ export class Game extends Scene
         // animate the pizza moving upwards (instead of changing velocity because that doesnt work if I disabled the body)
         this.tweens.add({
             targets:pizzaItem,
-            y: pizzaItem.y - 40,
+            y: pizzaItem.y - 63,
             duration: 1000,
             ease: "Power2",
             onComplete:() => {
@@ -621,21 +703,6 @@ export class Game extends Scene
             }
         });
 
-
-
-
-
-
-
-
-
-        // // move the pizza upwards temporarily
-        // pizzaItem.body.setVelocityY(-50);
-
-        // // wait a few seconds then enable the pizza body so it can be consumed by the player
-        // this.time.delayedCall(1300, () => {
-        //     pizzaItem.body.enable = true;
-        // });
     }
 
     /* this function will cause a POWER-UP item to disappear when player interacts with that

@@ -857,7 +857,7 @@
                  "visible":true,
                  "width":0,
                  "x":535,
-                 "y":414.95
+                 "y":350
                 }, 
                 {
                  "height":0,
@@ -1373,7 +1373,25 @@
                  "visible":true,
                  "width":0,
                  "x":535,
-                 "y":414.95
+                 "y":350
+                }, 
+                {
+                 "height":0,
+                 "id":152,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"collides",
+                         "type":"bool",
+                         "value":true
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":3066,
+                 "y":228
                 }],
          "opacity":1,
          "properties":[
@@ -1388,7 +1406,7 @@
          "y":0
         }],
  "nextlayerid":34,
- "nextobjectid":151,
+ "nextobjectid":153,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.0",
