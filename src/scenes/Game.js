@@ -350,8 +350,8 @@ export class Game extends Scene
             console.log(`block height ${block.width}`);
 
             //block.setScale(0.25,0.25); // setting the scale of the object (its 64x64 originally so this can be adjusted to be bigger or smaller)
-            block.body.setSize(block.width, 10); // Reduce height of collision area
-            block.body.setOffset(0, block.height - 10); // Shift collision zone to the very bottom
+            //block.body.setSize(block.width, 10); // Reduce height of collision area
+            //block.body.setOffset(0, block.height - 10); // Shift collision zone to the very bottom
             //block.body.setSize(block.width - 32, 10); // Reduce height of collision area
             //block.body.setOffset(20, block.height - 10); // Shift collision zone to the very bottom
 
@@ -396,7 +396,7 @@ export class Game extends Scene
         console.log(`The x position of the player is ${this.playerDino.x}`);
 
         // setSize - Sets the internal size of this Game Object, as used for frame or physics body creation. (not the sprite image size)
-        this.playerDino.setSize(50, 50); // original was 263,420 (width and height)
+        this.playerDino.setSize(25, 50); // original was 263,420 (width and height)
         
         
         //setScale - Sets the scale of this Game Object (Vertical and horizontal) 
@@ -593,6 +593,7 @@ export class Game extends Scene
         console.log(`Block top: ${foodBlock.body.top}`);
         console.log(`Player velocity Y: ${playerDino.body.velocity.y}`);
         console.log(`currently hitting block id: ${foodBlock.tiledID} which has type ${typeof foodBlock.tiledID}`);
+        console.log(`block x position (top left): ${foodBlock.x}`);
 
         if (foodBlock.tiledID === 147) {
             console.log("at the first block");
@@ -606,7 +607,7 @@ export class Game extends Scene
                 this.spawnSpecialPowerup(foodBlock.tiledID);
 
                 // detect when player moved upwards and the player is directly underneath the block (when the collision really happens)
-                if (playerDino.body.bottom >= foodBlock.body.bottom) {
+                if (playerDino.body.bottom >= foodBlock.body.bottom && playerDino.x + 30 > foodBlock.x && playerDino.x < foodBlock.x + 48) {
                     console.log(`playerdino body.bottom value is ${playerDino.body.bottom} and foodblock body.bottom val is ${foodBlock.body.bottom}`);
                     
                     console.log("player velocity y is less than 0 and player is hitting block from below the block")
@@ -624,8 +625,11 @@ export class Game extends Scene
                     // after another time delay, spawn the powerup 
                     // this.time.delayedCall(1000, () => {
                     // });
+                    this.firstBlockHit = true;
                 }
-                this.firstBlockHit = true;
+                else{
+                    console.log("\n\n\nYOU ARE NOT IN THE X and Y RANGE OF THE FOODBLOCK SO YOUR JUMP HIT DOESNT COUNT! TRY AGAIN!\n\n");
+                }
             }
         }
         else{
@@ -633,32 +637,7 @@ export class Game extends Scene
             if (this.secondBlockHit === true) {
                 console.log("this particular block was already hit so no effect.");
             }
-            else {
-                console.log("this particular block has NOT been hit yet and now it will be.");
 
-                // to spawn the powerup at the correct block, use the block ID number from Tiled for each block scenario
-                this.spawnSpecialPowerup(foodBlock.tiledID);
-
-                // detect when player moved upwards and the player is directly underneath the block (when the collision really happens)
-                if (playerDino.body.velocity.y < 0) {
-                    console.log("player velocity y is less than 0 and player is hitting block from below the block")
-                    foodBlock.setVelocity(0, -50); // move the block upwards a little bit to simulate that it was hit from the bottom
-
-                    // keep the block in place by waiting some time then stopping its movement and reseting its position
-                    this.time.delayedCall(400, () => {
-                        foodBlock.setVelocity(0, 0); // stop all block movement
-                        foodBlock.setY(foodBlock.initialYPos); // resets the block to its original y position (Custom property that was set earlier)
-                        // now play the animation of the block turning into a dark blue block (now its useless and cant be hit again to spawn a pizza item)
-                        foodBlock.setTexture('FoodBlockInactive');
-                        //foodBlock.body.enable = false;
-                    });
-
-                    // after another time delay, spawn the powerup 
-                    // this.time.delayedCall(1000, () => {
-                    // });
-                }
-                this.secondBlockHit = true;
-            }
         }
 
         
@@ -1064,7 +1043,7 @@ export class Game extends Scene
     }
 
     update(){        
-        //console.log(`The x position of the player is ${this.playerDino.x}`);
+        console.log(`The x position of the player is ${this.playerDino.x}`);
 
         // to activate easter egg, a new scene will appear (starry black sky with an I love you message to my girlfriend)
         if (this.cursors.up.isDown && (this.playerDino.x < 205)){

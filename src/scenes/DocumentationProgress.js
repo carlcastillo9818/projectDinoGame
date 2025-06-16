@@ -11,9 +11,9 @@ escape its gravity pull and then the portal animation will play (a swirling moti
 spritesheet for the GREEN and BLUE dino).
 * Work on building and adding a basic title menu screen (play, options, credits like Azetude).
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound.
-
-* List of extras (non essential) that I can later on:
 * Work on adding custom death sprites for enemies
+
+* 6/16 Continued testing and making small changes to the food block jump hit mechanic
 
 * 6/15 tested the dino hitting the food block to get a pizza out of the block, adjusted velocity, physics collision boxes, and body collision comparisons for block and player
 Continue testing this week
