@@ -373,7 +373,7 @@ export class Game extends Scene
         // 4847 or 4100 (x pos) puts you at end of level
         // 2000 (x pos) right before the first set of spikes
         // when creating a sprite that will be used in create() and other methods then use 'this' to attach it to scene instance
-        this.playerDino = this.physics.add.sprite(130, 100, 'dinoWalk');
+        this.playerDino = this.physics.add.sprite(800, 100, 'dinoWalk');
 
         /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions.
         As we set the game to be 1000 x 600 then the player won't be able to run outside of this area. 
@@ -396,7 +396,7 @@ export class Game extends Scene
         console.log(`The x position of the player is ${this.playerDino.x}`);
 
         // setSize - Sets the internal size of this Game Object, as used for frame or physics body creation. (not the sprite image size)
-        this.playerDino.setSize(25, 50); // original was 263,420 (width and height)
+        this.playerDino.setSize(28, 50); // original was 263,420 (width and height)
         
         
         //setScale - Sets the scale of this Game Object (Vertical and horizontal) 
@@ -463,8 +463,9 @@ export class Game extends Scene
         enemyObjects2.forEach(enemyObj => {
             const enemy = this.enemies2.create(enemyObj.x, enemyObj.y, 'roboTricera');
             enemy.setCollideWorldBounds(true);
+            
             // custom scale (for the image)
-            //enemy.setScale(0.19, 0.19);
+            enemy.setScale(0.5, 0.5);
             // custom physics size (the internal size or the pink box you see in the debug mode)
             //enemy.setSize(450, 220);
 
@@ -472,6 +473,7 @@ export class Game extends Scene
             enemy.tiledID = enemyObj.id
             this.physics.add.collider(enemy, grasslayer);
             this.physics.add.collider(enemy, platformslayer);
+            enemy.body.immovable = true
             enemy.direction = -1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
             enemy.play('robotriceraleft');
         });
@@ -603,14 +605,15 @@ export class Game extends Scene
             else{
                 console.log("this particular block has NOT been hit yet and now it will be.");
 
-                // when checking if a block was hit (and the special powerup was spawned), use the block ID number from Tiled for each block scenario
-                this.spawnSpecialPowerup(foodBlock.tiledID);
 
                 // detect when player moved upwards and the player is directly underneath the block (when the collision really happens)
-                if (playerDino.body.bottom >= foodBlock.body.bottom && playerDino.x + 30 > foodBlock.x && playerDino.x < foodBlock.x + 48) {
-                    console.log(`playerdino body.bottom value is ${playerDino.body.bottom} and foodblock body.bottom val is ${foodBlock.body.bottom}`);
+                if (playerDino.body.bottom >= foodBlock.body.bottom && (playerDino.x + 28 > foodBlock.x && playerDino.x + 10 < foodBlock.x + 50)) {
+                    // when checking if a block was hit (and the special powerup was spawned), use the block ID number from Tiled for each block scenario
+                    this.spawnSpecialPowerup(foodBlock.tiledID);
+
+                    console.log(`\n\n\nplayerdino body.bottom value is ${playerDino.body.bottom} and foodblock body.bottom val is ${foodBlock.body.bottom}`);
                     
-                    console.log("player velocity y is less than 0 and player is hitting block from below the block")
+                    console.log("player velocity y is less than 0 and player is hitting block from below the block\n\n\n\n")
                     foodBlock.setVelocity(0, -50); // move the block upwards a little bit to simulate that it was hit from the bottom
 
                     // keep the block in place by waiting some time then stopping its movement and reseting its position
@@ -1440,7 +1443,6 @@ export class Game extends Scene
                     enemy.play('robotpterasright');
                 }
             }
-            // Example movement logic });
         });
     }
 }

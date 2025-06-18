@@ -1248,8 +1248,8 @@
                  "type":"",
                  "visible":true,
                  "width":92.4475,
-                 "x":1251.49816673213,
-                 "y":159.547420974077
+                 "x":1269.49816673213,
+                 "y":105.547420974077
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -1406,7 +1406,7 @@
          "y":0
         }],
  "nextlayerid":34,
- "nextobjectid":153,
+ "nextobjectid":154,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.0",

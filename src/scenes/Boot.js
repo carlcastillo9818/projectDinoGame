@@ -63,7 +63,7 @@ export class Boot extends Scene
         this.load.spritesheet('roboTyrano', 'assets/sprites/Characters/Trex Robot.png', {frameWidth: 120,frameHeight:120});
 
         // robot triceratops npc
-        this.load.spritesheet('roboTricera', 'assets/sprites/Characters/TriceraRobotFinal3.png', { frameWidth: 120, frameHeight: 96 });
+        this.load.spritesheet('roboTricera', 'assets/sprites/Characters/TriceraRobotFinal.png', { frameWidth: 250, frameHeight: 200 });
 
         // robot terasaur npc (flying)
         this.load.spritesheet('roboPteras', 'assets/sprites/Characters/PterosaurRobotFinal3.png', { frameWidth: 120, frameHeight: 120 });

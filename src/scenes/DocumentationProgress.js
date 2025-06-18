@@ -7,8 +7,8 @@
 * 
 * List of essential tasks to complete:
 * Work on time portal mechanic that will pull the player into the center of the portal, player will be unable to
-escape its gravity pull and then the portal animation will play (a swirling motion) and the player will enter the second level. ( I might have to create two different versions of this
-spritesheet for the GREEN and BLUE dino).
+escape its gravity pull and then the portal animation will play (a swirling motion) and the player will enter the second level. 
+( I might have to create two different versions of this spritesheet for the GREEN and BLUE dino).
 * Work on building and adding a basic title menu screen (play, options, credits like Azetude).
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound.
 * Work on adding custom death sprites for enemies
