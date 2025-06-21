@@ -1,9 +1,4 @@
 /**
-* Added list of tasks for rania to do (Resizing several image png files)
-* after she finishes those then make sure to assign her these next tasks:
-* draw new sprite frames to simulate a swirl effect on the time portal sprite,
-* draw attack sprite for the main char,
-* draw death sprite for the main char.
 * 
 * List of essential tasks to complete:
 * Work on time portal mechanic that will pull the player into the center of the portal, player will be unable to
@@ -12,6 +7,9 @@ escape its gravity pull and then the portal animation will play (a swirling moti
 * Work on building and adding a basic title menu screen (play, options, credits like Azetude).
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound.
 * Work on adding custom death sprites for enemies
+
+* 6/18 to 6/21 Worked on death sprite animations for robot dinos and teleport animations for the green and blue dino characters when they reach the time portal
+at the end of the level. Next step is to implement them into the levels.
 
 * 6/16 Continued testing and making small changes to the food block jump hit mechanic
 
