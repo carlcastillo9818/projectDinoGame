@@ -15,15 +15,7 @@ export class Boot extends Scene
         this.load.image('background', 'assets/bg.png');
         this.load.image('lvl1bg','assets/backgrounds/daylightbackground.png');
 
-        
-        // width and height of the frame in pixels
-        // old code for loading in green dinosaur
-        // this.load.spritesheet('dino1', 'assets/sprites/Dino1stForm - Copy.png', { frameWidth: 32, frameHeight: 32});
-        //this.load.spritesheet('dino1', 'assets/sprites/Dino Walking Art Sprite.png', { frameWidth: 512, frameHeight: 470});
-        
-
         // load sprites images
-        // original width height was 512 and 480
         // green dinosaur (smaller version)
         this.load.spritesheet('dinoStandStill', 'assets/sprites/Characters/DinoIdle.png',{frameWidth:102,frameHeight:102});
         this.load.spritesheet('dinoJump', 'assets/sprites/Characters/DinoJump.png', { frameWidth: 102, frameHeight: 102 });
@@ -35,6 +27,9 @@ export class Boot extends Scene
         this.load.spritesheet('dinoBlueWalk', 'assets/sprites/Characters/BlueDinoWalk.png', { frameWidth: 120, frameHeight: 120 });
         this.load.spritesheet('dinoRevert', 'assets/sprites/Characters/DinoReverted.png', { frameWidth: 120, frameHeight: 120 });
         this.load.spritesheet('dinoDieBlue', 'assets/sprites/Characters/DinoDeath2.png', { frameWidth: 120, frameHeight: 120});
+        
+        // teleportation spritesheets when the green or blue dino get teleported at the end of a level
+        this.load.spritesheet('greenDinoTeleport1', 'assets/sprites/Characters/GreenDinoTeleport1.png', { frameWidth: 102, frameHeight: 102 });
 
         // human npcs
         this.load.image('carlImg','assets/sprites/Characters/Carls.png');
@@ -68,9 +63,14 @@ export class Boot extends Scene
         // robot terasaur npc (flying)
         this.load.spritesheet('roboPteras', 'assets/sprites/Characters/PterosaurRobotFinal3.png', { frameWidth: 120, frameHeight: 120 });
 
+        this.load.spritesheet('roboTyranoDeath', 'assets/sprites/Characters/DeadRoboTRex1.png', { frameWidth: 120, frameHeight: 120 });
+        this.load.spritesheet('roboTriceraDeath', 'assets/sprites/Characters/DeadRoboTricera1.png', { frameWidth: 250, frameHeight: 300 });
+        this.load.spritesheet('roboPterasDeath', 'assets/sprites/Characters/DeadRoboPtero1.png', { frameWidth: 120, frameHeight: 120 });
+
+
         // TIME PORTAL that appears at the end of the level (it will have multiple frames of animation for the swirl effect)
-        this.load.spritesheet('timePortal','assets/sprites/Misc/TimePortalPixelsPurple2.png', {frameWidth:256, frameHeight:256});
-        // or use the multi-colored one -> this.load.spritesheet('timePortal', 'assets/sprites/TimePortalPixelsColor2.png', { frameWidth: 256, frameHeight: 256 });
+        //this.load.spritesheet('timePortal','assets/sprites/Misc/TimePortalPixelsPurple2.png', {frameWidth:256, frameHeight:256});
+        this.load.spritesheet('timePortal', 'assets/sprites/Misc/TimePortalPixelsColor2.png', { frameWidth: 256, frameHeight: 256 });
 
         // food power ups 
         this.load.spritesheet('foodPowerup','assets/sprites/Foods/PizzaPixels1.png',{frameWidth:480,frameHeight:480});

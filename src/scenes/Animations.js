@@ -281,4 +281,28 @@ export function createAnimations(anims){
             repeat: -1
         });
         }
+
+    // robo dinosaurs death animations (for each robot)
+    if (!anims.exists('robotrexdeath')) {
+        anims.create({
+            key: 'robotrexdeath',
+            frames: anims.generateFrameNumbers('roboTyranoDeath', { start: 0, end: 6}),
+            frameRate: 5,
+            repeat: 0
+        });
+    }
+
+    // time portal player teleportation warp animation
+    if (!anims.exists('teleportDino1')) {
+        anims.create({
+            //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
+            //repeat - The number of times to repeat playback of the current animation. -1 val means animation will repeat forever
+            // key - a custom name you set for the specific animation that will play (you can make this name up yourself)
+            // frames - use the texture key (ex: dinoWalk) and then set the sprites from the spritesheet to play in the animation
+            key: 'teleportDino1',
+            frames: anims.generateFrameNumbers('greenDinoTeleport1', { start: 0, end: 8}),
+            frameRate: 5,
+            repeat: 0
+        });
+    }
 }

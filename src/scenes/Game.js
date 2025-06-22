@@ -373,7 +373,7 @@ export class Game extends Scene
         // 4847 or 4100 (x pos) puts you at end of level
         // 2000 (x pos) right before the first set of spikes
         // when creating a sprite that will be used in create() and other methods then use 'this' to attach it to scene instance
-        this.playerDino = this.physics.add.sprite(800, 100, 'dinoWalk');
+        this.playerDino = this.physics.add.sprite(4847, 100, 'dinoWalk');
 
         /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions.
         As we set the game to be 1000 x 600 then the player won't be able to run outside of this area. 
@@ -585,6 +585,8 @@ export class Game extends Scene
         // flag var that activates when player has hit the second special block in the level
         this.secondBlockHit = false;
 
+        // flag var that activates when the player reaches end portal (is in the vicinity of the portal)
+        this.playerReachedPortal = false;
     }
 
     /* This function will control what happens when a player hits a block, specifically the FOOD block which contains
@@ -1039,14 +1041,25 @@ export class Game extends Scene
     // this function handles when fireballs collide with the enemies and score will increase
     fireHitsEnemy(fireBall,enemy){
         fireBall.destroy();
-        enemy.destroy();
-        this.HighScore += 100;
-        this.HighScoreText.setText(`High Score\n${this.HighScore}`);
-        console.log("fireball HIT an enemy");
+
+        // stop all movement of the enemy
+        enemy.body.moves = false;
+
+        // this special animation plays only when the fireball makes contact with the enemy
+        enemy.play("robotrexdeath");
+
+        // after a time delay, completely destroy the enemy object and update the high score
+        this.time.delayedCall(2000, () => {
+            enemy.destroy();
+            this.HighScore += 100;
+            this.HighScoreText.setText(`High Score\n${this.HighScore}`);
+            console.log("fireball HIT an enemy");
+        }, [], this);
     }
 
     update(){        
         console.log(`The x position of the player is ${this.playerDino.x}`);
+        console.log(`The x position of the time portal is ${this.timePortals.getChildren().at(0).x}`);
 
         // to activate easter egg, a new scene will appear (starry black sky with an I love you message to my girlfriend)
         if (this.cursors.up.isDown && (this.playerDino.x < 205)){
@@ -1083,8 +1096,20 @@ export class Game extends Scene
         // washington is at index 5 in the npc group and carl is at index 0 (Refer to the humanNPCGroup initalization code above in create method for more info)
         let xPositionGWashington = this.humanNPCGroup.getChildren().at(5).x;
         let xPositionCarl = this.humanNPCGroup.getChildren().at(0).x;
+        let xPositionTimePortal = this.timePortals.getChildren().at(0).x;
 
-        // different branches, the first one is for when player is in the vicinity of george washington
+        // this branch is specifically for when the player is nearing the time portal at the end of the level (being careful because the portal is close to george washington NPC too)
+        if ((this.playerDino.x > xPositionTimePortal - 20) && (this.playerDino.x < xPositionTimePortal + 30)){
+            console.log("player is near the time portal...getting ready to trigger teleporation animation!");
+            this.playerReachedPortal = true;
+
+            this.time.delayedCall(10000, () => {
+                this.playerReachedPortal = false;
+                console.log("Player is done teleporting!");
+            }, [], this);
+        }
+
+        // different branches, the first one is for when player is in the vicinity of george washington and second one is for when player is near Carl NPC character
         if ((this.playerDino.x > xPositionGWashington - 100) && (this.playerDino.x < xPositionGWashington + 100)){
             console.log("player is near george washington, ready to talk...");
            
@@ -1284,18 +1309,32 @@ export class Game extends Scene
             // dino standing still
             this.playerDino.setVelocityX(0);
             
-            /* When the player dino is in their blue transformed form then change idle animation to blue idle animation*/
-             if (this.isTransformed){
-                 //console.log("standing idle in blue form.");
-                 // players animations will now be based on the blue dinosaur spritesheet
-                 // start with idle animation here
-                this.playerDino.body.onFloor() && this.playerDino.play('blueIdle', true);    
-             }
-             else{
-                //console.log("standing idle in green form.");
-                 // else it hasnt transformed yet so keep playing the green dino idle animation instead
-                 this.playerDino.body.onFloor() && this.playerDino.play('idle', true);    
-             }
+            console.log("\n\n\nHEY THE DINOSAUR IS STANDING IDLE, SO IM GONNA TRY TO PLAY THE IDLE ANIMATION (WHETHER ITS TRANSFORMED OR NOT)");
+
+            // when player dino is idle, if they are already at the end near the time portal then make sure their idle animation is the teleportation spritesheet anim
+            if (this.playerReachedPortal){
+                this.playerDino.body.moves = false;// disable player movement temporarily
+                this.playerDino.anims.stop();
+                this.playerDino.play('teleportDino1',true);
+            }
+            else{
+                // player hasnt reached end portal yet so play their normal idle anims
+
+                /* When the player dino is in their blue transformed form then change idle animation to blue idle animation*/
+                if (this.isTransformed) {
+                    //console.log("standing idle in blue form.");
+                    // players animations will now be based on the blue dinosaur spritesheet
+                    // start with idle animation here
+                    this.playerDino.body.onFloor() && this.playerDino.play('blueIdle', true);
+                }
+                else {
+                    //console.log("standing idle in green form.");
+                    // else it hasnt transformed yet so keep playing the green dino idle animation instead
+                    this.playerDino.body.onFloor() && this.playerDino.play('idle', true);
+                }
+            }
+
+            
         }
 
         // update the enemy robot tyranos position (constantly)
