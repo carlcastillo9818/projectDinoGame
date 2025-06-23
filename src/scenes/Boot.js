@@ -30,6 +30,7 @@ export class Boot extends Scene
         
         // teleportation spritesheets when the green or blue dino get teleported at the end of a level
         this.load.spritesheet('greenDinoTeleport1', 'assets/sprites/Characters/GreenDinoTeleport1.png', { frameWidth: 102, frameHeight: 102 });
+        this.load.spritesheet('blueDinoTeleport1', 'assets/sprites/Characters/BlueDinoTeleport1.png', { frameWidth: 120, frameHeight: 120 });
 
         // human npcs
         this.load.image('carlImg','assets/sprites/Characters/Carls.png');
@@ -61,11 +62,11 @@ export class Boot extends Scene
         this.load.spritesheet('roboTricera', 'assets/sprites/Characters/TriceraRobotFinal.png', { frameWidth: 250, frameHeight: 200 });
 
         // robot terasaur npc (flying)
-        this.load.spritesheet('roboPteras', 'assets/sprites/Characters/PterosaurRobotFinal3.png', { frameWidth: 120, frameHeight: 120 });
+        this.load.spritesheet('roboPteros', 'assets/sprites/Characters/PterosaurRobotFinal3.png', { frameWidth: 120, frameHeight: 120 });
 
         this.load.spritesheet('roboTyranoDeath', 'assets/sprites/Characters/DeadRoboTRex1.png', { frameWidth: 120, frameHeight: 120 });
-        this.load.spritesheet('roboTriceraDeath', 'assets/sprites/Characters/DeadRoboTricera1.png', { frameWidth: 250, frameHeight: 300 });
-        this.load.spritesheet('roboPterasDeath', 'assets/sprites/Characters/DeadRoboPtero1.png', { frameWidth: 120, frameHeight: 120 });
+        this.load.spritesheet('roboTriceraDeath', 'assets/sprites/Characters/DeadRoboTricera1.png', { frameWidth: 250, frameHeight: 200 });
+        this.load.spritesheet('roboPterosDeath', 'assets/sprites/Characters/DeadRoboPtero1.png', { frameWidth: 120, frameHeight: 120 });
 
 
         // TIME PORTAL that appears at the end of the level (it will have multiple frames of animation for the swirl effect)
@@ -73,11 +74,11 @@ export class Boot extends Scene
         this.load.spritesheet('timePortal', 'assets/sprites/Misc/TimePortalPixelsColor2.png', { frameWidth: 256, frameHeight: 256 });
 
         // food power ups 
-        this.load.spritesheet('foodPowerup','assets/sprites/Foods/PizzaPixels1.png',{frameWidth:480,frameHeight:480});
-        this.load.spritesheet('foodPowerup2', 'assets/sprites/Foods/bean.png', { frameWidth: 480, frameHeight: 480 });
-        this.load.spritesheet('foodPowerup3', 'assets/sprites/Foods/MintIceCream.png', { frameWidth: 480, frameHeight: 480});
-        this.load.spritesheet('foodPowerup4', 'assets/sprites/Foods/StrwbIceCream.png', { frameWidth: 480, frameHeight: 480 });
-        this.load.spritesheet('foodPowerup5', 'assets/sprites/Foods/ChVanillaIceCream.png', {frameWidth: 480, frameHeight: 480});
+        this.load.spritesheet('foodPowerup', 'assets/sprites/Foods/PizzaPixels1.png', { frameWidth: 320, frameHeight: 320 });
+        this.load.spritesheet('foodPowerup2', 'assets/sprites/Foods/bean.png', { frameWidth: 320, frameHeight: 320 });
+        this.load.spritesheet('foodPowerup3', 'assets/sprites/Foods/MintIceCream.png', { frameWidth: 320, frameHeight: 320 });
+        this.load.spritesheet('foodPowerup4', 'assets/sprites/Foods/StrwbIceCream.png', { frameWidth: 320, frameHeight: 320 });
+        this.load.spritesheet('foodPowerup5', 'assets/sprites/Foods/ChVanillaIceCream.png', { frameWidth: 320, frameHeight: 320 });
         
         // blue fire projectile (that the player shoots out)
         this.load.spritesheet('blueFireBall','assets/sprites/Misc/Blue flame projectile.png',{frameWidth:512,frameHeight:480});
@@ -123,7 +124,7 @@ export class Boot extends Scene
         this.load.tilemapTiledJSON('map', 'assets/level1map.json');
 
         // load custom font to be used in the levels
-        this.load.font('PressStart2P', 'assets/fonts/press_start_2p/PressStart2P.ttf')
+        this.load.font('PressStart2P-Regular', '../assets/fonts/press_start_2p/PressStart2P-Regular.ttf');
 
     }
 

@@ -9,7 +9,8 @@ export class MainMenu extends Scene
 
     create ()
     {
-        this.add.image(512, 384, 'background');
+        // background's x and y coordinates will be (width / 2) and ( height / 2 ) because phaser3 defaults all image positions to the top left corner 
+        this.add.image(500, 368, 'background');
 
         this.add.image(512, 300, 'logo');
 

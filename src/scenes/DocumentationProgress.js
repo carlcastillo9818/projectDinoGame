@@ -8,8 +8,11 @@ escape its gravity pull and then the portal animation will play (a swirling moti
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound.
 * Work on adding custom death sprites for enemies
 
+* 6/23 Implemeneted the robo triceratops and robo ptero death anims as well as the BLUE dino teleport animation. Fixed the long time font error that kept appearing in the console (
+it turns out that I had initialized the same font with the same line of code in the Boot.js file and Preloader.js so I deleted the line in the preloader file and kept the line
+in the boot file).  I also playtested the level but I will have to play test it again tomorrow.
+
 * 6/22 implemented the new blue flame projectile pixel art, the robo t-rex death animation, and the GREEN dino teleporation animation that plays when the player is directly under the time portal at the end of the level.
-must still implement the robo triceratops and robo ptero death anims as well as the BLUE dino teleport animation.
 
 * 6/18 to 6/21 Worked on death sprite animations for robot dinos and teleport animations for the green and blue dino characters when they reach the time portal
 at the end of the level. Next step is to implement them into the levels.

@@ -241,21 +241,21 @@ export function createAnimations(anims){
     } 
 
 
-    // robot dino pterasaur animations
+    // robot dino pterosaur animations
     // please note: the key should NOT be the same as the key for the main character animations, otherwise they will overlap and cause issues
-    if (!anims.exists('robotpterasright')) {
+    if (!anims.exists('robotpterosright')) {
         anims.create({
-            key: 'robotpterasright',
-            frames: anims.generateFrameNumbers('roboPteras', { start: 0, end: 1 }),
+            key: 'robotpterosright',
+            frames: anims.generateFrameNumbers('roboPteros', { start: 0, end: 1 }),
             frameRate: 5,
             repeat: -1
         });
     }
 
-    if (!anims.exists('robotpterasleft')) {
+    if (!anims.exists('robotpterosleft')) {
         anims.create({
-            key: 'robotpterasleft',
-            frames: anims.generateFrameNumbers('roboPteras', { start: 0, end: 1 }),
+            key: 'robotpterosleft',
+            frames: anims.generateFrameNumbers('roboPteros', { start: 0, end: 1 }),
             frameRate: 5,
             repeat: -1
         });
@@ -292,6 +292,24 @@ export function createAnimations(anims){
         });
     }
 
+    if (!anims.exists('robotriceradeath')) {
+        anims.create({
+            key: 'robotriceradeath',
+            frames: anims.generateFrameNumbers('roboTriceraDeath', { start: 0, end: 5 }),
+            frameRate: 5,
+            repeat: 0
+        });
+    }
+
+    if (!anims.exists('robopterodeath')) {
+        anims.create({
+            key: 'robopterodeath',
+            frames: anims.generateFrameNumbers('roboPterosDeath', { start: 0, end: 5}),
+            frameRate: 5,
+            repeat: 0
+        });
+    }
+    
     // time portal player teleportation warp animation
     if (!anims.exists('teleportDino1')) {
         anims.create({
@@ -301,6 +319,20 @@ export function createAnimations(anims){
             // frames - use the texture key (ex: dinoWalk) and then set the sprites from the spritesheet to play in the animation
             key: 'teleportDino1',
             frames: anims.generateFrameNumbers('greenDinoTeleport1', { start: 0, end: 8}),
+            frameRate: 5,
+            repeat: 0
+        });
+    }
+
+    // 2nd time portal player teleportation warp animation (this one is for the blue transformed dinosaur)
+    if (!anims.exists('teleportDino2')) {
+        anims.create({
+            //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
+            //repeat - The number of times to repeat playback of the current animation. -1 val means animation will repeat forever
+            // key - a custom name you set for the specific animation that will play (you can make this name up yourself)
+            // frames - use the texture key (ex: dinoWalk) and then set the sprites from the spritesheet to play in the animation
+            key: 'teleportDino2',
+            frames: anims.generateFrameNumbers('blueDinoTeleport1', { start: 0, end: 12 }),
             frameRate: 5,
             repeat: 0
         });

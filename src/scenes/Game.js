@@ -441,13 +441,16 @@ export class Game extends Scene
             // custom physics size (the internal size or the pink box you see in the debug mode)
             //enemy.setSize(200, 350);
 
-            enemy.tiledID = enemyObj.id
+            // the spritename for the object in Tiled
+            enemy.tiledName = enemyObj.properties[0].value;
+            // id number for the object in tiled
+            enemy.tiledID = enemyObj.id;
             this.physics.add.collider(enemy, grasslayer);
             this.physics.add.collider(enemy, platformslayer);
             // Make the enemy body immovable (I implemented this because prior to this, the player was accidentally pushing the enemy when they collided!)
             enemy.body.immovable = true
             enemy.direction = 1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
-            enemy.play('robotrexright');
+            enemy.play('robotrexright', true);
         });
 
 
@@ -470,24 +473,27 @@ export class Game extends Scene
             //enemy.setSize(450, 220);
 
             //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
-            enemy.tiledID = enemyObj.id
+            // the spritename for the object in Tiled
+            enemy.tiledName = enemyObj.properties[0].value;
+            // id number for the object in tiled
+            enemy.tiledID = enemyObj.id;
             this.physics.add.collider(enemy, grasslayer);
             this.physics.add.collider(enemy, platformslayer);
             enemy.body.immovable = true
             enemy.direction = -1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
-            enemy.play('robotriceraleft');
+            enemy.play('robotriceraleft', true);
         });
 
 
         // this object layer handles all the ROBOT TRICERATOPS sprites instead.
-        const objectLayer5 = map.getObjectLayer('RobotPterasNPCs');
-        const enemyObjects3 = objectLayer5.objects.filter(obj => obj.properties.some(prop => prop.name === 'spritename' && prop.value === 'pteras'));
+        const objectLayer5 = map.getObjectLayer('RobotPterosNPCs');
+        const enemyObjects3 = objectLayer5.objects.filter(obj => obj.properties.some(prop => prop.name === 'spritename' && prop.value === 'pteros'));
         this.enemies3 = this.physics.add.group({
             classType: Phaser.Physics.Arcade.Sprite
         });
 
 
-        // pterasaur robot npc loop code that sets physics properties for each ptera.  
+        // pterosaur robot npc loop code that sets physics properties for each ptero.  
         enemyObjects3.forEach(enemyObj => {
             const enemy = this.enemies3.create(enemyObj.x, enemyObj.y, 'roboPteras');
             enemy.setCollideWorldBounds(true);
@@ -497,13 +503,16 @@ export class Game extends Scene
             //enemy.setSize(500, 270);
 
             //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
-            enemy.tiledID = enemyObj.id
+            // the spritename for the object in Tiled
+            enemy.tiledName = enemyObj.properties[0].value;
+            // id number for the object in tiled
+            enemy.tiledID = enemyObj.id;
             enemy.direction = -1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
             /**
             This property determines whether the body is affected by world gravity. Setting it to false means the body will ignore gravity.
              */
             enemy.body.allowGravity = false;
-            enemy.play('robotpterasright');
+            enemy.play('robotpterosright', true);
         });
 
 
@@ -515,7 +524,7 @@ export class Game extends Scene
         this.physics.add.overlap(this.playerDino, this.enemies, this.hitEnemy, null, this);
         // collider between playerDino and triceratops robots
         this.physics.add.overlap(this.playerDino, this.enemies2, this.hitEnemy, null, this);
-        // collider between playerDino and pterasaur robots
+        // collider between playerDino and pterosaur robots
         this.physics.add.overlap(this.playerDino, this.enemies3, this.hitEnemy, null, this);
 
         // collider between player and the spike objects group
@@ -570,7 +579,8 @@ export class Game extends Scene
         this.HighScore = 0;
 
         // high score text being displayed on screen
-        this.HighScoreText = this.add.text(10, 10, `High Score \n ${this.HighScore}`, {fontFamily: 'PressStart2P', fontSize: 25, color: '#ffffff', 
+        this.HighScoreText = this.add.text(10, 10, `High Score \n ${this.HighScore}`, {
+            fontFamily: 'PressStart2P-Regular', fontSize: 25, color: '#ffffff', 
             stroke: '#000000', strokeThickness: 6});
 
         // keep score text fixed on the screen (ignoring camera movement), this means as the player moves through the level, 
@@ -642,7 +652,38 @@ export class Game extends Scene
             if (this.secondBlockHit === true) {
                 console.log("this particular block was already hit so no effect.");
             }
+            else {
+                console.log("this particular block has NOT been hit yet and now it will be.");
 
+
+                // detect when player moved upwards and the player is directly underneath the block (when the collision really happens)
+                if (playerDino.body.bottom >= foodBlock.body.bottom && (playerDino.x + 28 > foodBlock.x && playerDino.x + 10 < foodBlock.x + 50)) {
+                    // when checking if a block was hit (and the special powerup was spawned), use the block ID number from Tiled for each block scenario
+                    this.spawnSpecialPowerup(foodBlock.tiledID);
+
+                    console.log(`\n\n\nplayerdino body.bottom value is ${playerDino.body.bottom} and foodblock body.bottom val is ${foodBlock.body.bottom}`);
+
+                    console.log("player velocity y is less than 0 and player is hitting block from below the block\n\n\n\n")
+                    foodBlock.setVelocity(0, -50); // move the block upwards a little bit to simulate that it was hit from the bottom
+
+                    // keep the block in place by waiting some time then stopping its movement and reseting its position
+                    this.time.delayedCall(400, () => {
+                        foodBlock.setVelocity(0, 0); // stop all block movement
+                        foodBlock.setY(foodBlock.initialYPos); // resets the block to its original y position (Custom property that was set earlier)
+                        // now play the animation of the block turning into a dark blue block (now its useless and cant be hit again to spawn a pizza item)
+                        foodBlock.setTexture('FoodBlockInactive');
+                        //foodBlock.body.enable = true;
+                    });
+
+                    // after another time delay, spawn the powerup 
+                    // this.time.delayedCall(1000, () => {
+                    // });
+                    this.firstBlockHit = true;
+                }
+                else {
+                    console.log("\n\n\nYOU ARE NOT IN THE X and Y RANGE OF THE FOODBLOCK SO YOUR JUMP HIT DOESNT COUNT! TRY AGAIN!\n\n");
+                }
+            }
         }
 
         
@@ -656,11 +697,11 @@ export class Game extends Scene
         let currentPizzaNum = -1;
 
         if (blockID === 147){
-            console.log("at the first block");
+            console.log("will spawn pizza at the first block");
             currentPizzaNum = 1;
         }
         else{
-            console.log("at the second block");
+            console.log("will spawn pizza at the second block");
             currentPizzaNum = 0;
         }
 
@@ -729,7 +770,7 @@ export class Game extends Scene
                 this.isTransformed = true; // check if the player is evolving into its next form
                 playerDino.setVelocityX(0);
                 playerDino.body.moves = false;
-                playerDino.anims.play('evolveDino'); // play the evolving animation here
+                playerDino.play('evolveDino'); // play the evolving animation here
                 this.playerDino.setSize(50, 70); // original was 263,420 (width and height), I adjusted the physics size to account for the bigger dino size
 
                 // players idle animation and movement animations should now be based on the blue dinosaur spritesheet
@@ -774,7 +815,7 @@ export class Game extends Scene
                 playerDino.body.checkCollision.right = false;
 
                 playerDino.anims.stop(); // stop the current animation
-                playerDino.anims.play('blueDie', true); // play death animation
+                playerDino.play('blueDie', true); // play death animation
 
                 // make player rise up a little bit  then drop by using velocity and gravity during their death animation
                 playerDino.setVelocityY(-275);
@@ -809,7 +850,7 @@ export class Game extends Scene
                 playerDino.body.checkCollision.right = false;
 
                 playerDino.anims.stop(); // stop the current animation
-                playerDino.anims.play('die', true); // play death animation
+                playerDino.play('die', true); // play death animation
 
                 // make player rise up a little bit  then drop by using velocity and gravity during their death animation
                 playerDino.setVelocityY(-275);
@@ -894,10 +935,8 @@ export class Game extends Scene
                 }, [], this);
 
             }
-            
             // at this point, the players idle animation and movement animations should now be
             // based on the green dinosaur spritesheet (until they collect another food item)
-
         }
         else{
             // Green dino logic
@@ -914,7 +953,7 @@ export class Game extends Scene
                 playerDino.body.checkCollision.right = false;
 
                 playerDino.anims.stop(); // stop the current animation
-                playerDino.anims.play('die', true); // play death animation
+                playerDino.play('die', true); // play death animation
 
                 // make player rise up a little bit  then drop by using velocity and gravity during their death animation
                 playerDino.setVelocityY(-375);
@@ -1013,7 +1052,7 @@ export class Game extends Scene
 
         // a check to ensure the fireball goes in the same direction the player last moved
         if (this.playerDino.facing === 'left'){
-            fire.setFlipX(true);
+            fire.setFlipX(false);
             // if the player is holding shift down then make the fireball shoot out faster than the player is running.
             if(this.cursors.shift.isDown){
                 fire.setVelocityX(-500);
@@ -1025,7 +1064,7 @@ export class Game extends Scene
         }
         else{
             // player is facing right (or some other direction that isnt 'left')
-            fire.setFlipX(false);
+            fire.setFlipX(true);
             // if the player is holding shift down then make the fireball shoot out faster than the player is running.
             if (this.cursors.shift.isDown) {
                 fire.setVelocityX(500);
@@ -1045,8 +1084,19 @@ export class Game extends Scene
         // stop all movement of the enemy
         enemy.body.moves = false;
 
-        // this special animation plays only when the fireball makes contact with the enemy
-        enemy.play("robotrexdeath");
+        console.log(`\n\n\nTHE CURRENT ENEMY  NAME IS ${enemy.tiledName}!!!!!!!\n\n\n`);
+        console.log(`\n\n\nTHE CURRENT ENEMY  NAME IS ${enemy.tiledName}!!!!!!!\n\n\n`);
+        console.log(`\n\n\nTHE CURRENT ENEMY  NAME IS ${enemy.tiledName}!!!!!!!\n\n\n`);
+
+        // this special animation plays only when the fireball makes contact with the enemy (could be a robot t-rex,triceratops,or pterosaur)
+        if (enemy.tiledName === 'trex'){
+            enemy.play("robotrexdeath",true);
+        }else if (enemy.tiledName === 'tcera'){
+            enemy.play("robotriceradeath",true);
+        }
+        else if (enemy.tiledName === 'pteros'){
+            enemy.play("robopterodeath", true);
+        }
 
         // after a time delay, completely destroy the enemy object and update the high score
         this.time.delayedCall(2000, () => {
@@ -1058,8 +1108,8 @@ export class Game extends Scene
     }
 
     update(){        
-        console.log(`The x position of the player is ${this.playerDino.x}`);
-        console.log(`The x position of the time portal is ${this.timePortals.getChildren().at(0).x}`);
+        //console.log(`The x position of the player is ${this.playerDino.x}`);
+        //console.log(`The x position of the time portal is ${this.timePortals.getChildren().at(0).x}`);
 
         // to activate easter egg, a new scene will appear (starry black sky with an I love you message to my girlfriend)
         if (this.cursors.up.isDown && (this.playerDino.x < 205)){
@@ -1077,7 +1127,7 @@ export class Game extends Scene
 
         //  no conversations currently occurring between player or any NPC
         if (!this.activeConversation) {
-            console.log("not in active conversation right now.......");
+            //console.log("not in active conversation right now.......");
             // I made a group (array) of dialogue speech clouds but in reality only one NPC will be talking (so only one speech cloud currently exists in dialogueGroup)
             // if I decide to add more speech clouds throughout the game then I will modify the group code to accomodate each dialogue cloud separately
             this.dialogueGroup.children.iterate(function (speechCloud) {
@@ -1309,13 +1359,20 @@ export class Game extends Scene
             // dino standing still
             this.playerDino.setVelocityX(0);
             
-            console.log("\n\n\nHEY THE DINOSAUR IS STANDING IDLE, SO IM GONNA TRY TO PLAY THE IDLE ANIMATION (WHETHER ITS TRANSFORMED OR NOT)");
+            //console.log("\n\n\nHEY THE DINOSAUR IS STANDING IDLE, SO IM GONNA TRY TO PLAY THE IDLE ANIMATION (WHETHER ITS TRANSFORMED OR NOT)");
 
             // when player dino is idle, if they are already at the end near the time portal then make sure their idle animation is the teleportation spritesheet anim
             if (this.playerReachedPortal){
                 this.playerDino.body.moves = false;// disable player movement temporarily
                 this.playerDino.anims.stop();
-                this.playerDino.play('teleportDino1',true);
+                if(this.isTransformed){
+                    // play the teleport animation for the BLUE DINO to warp to the next level
+                    this.playerDino.play('teleportDino2', true);
+
+                } else{
+                    // play the teleport animation for the GREEN DINO to warp to the next level
+                    this.playerDino.play('teleportDino1', true);
+                }
             }
             else{
                 // player hasnt reached end portal yet so play their normal idle anims
@@ -1360,13 +1417,13 @@ export class Game extends Scene
                 if (enemy.x >= 1400) {
                     enemy.direction = -1;
                     enemy.setFlipX(true);
-                    enemy.play('robotrexleft');
+                    enemy.play('robotrexleft',true);
                 }
                 // when robo reaches the left boundary then reverse its direction to the right
                 else if (enemy.x <= 1000) {
                     enemy.direction = 1;
                     enemy.setFlipX(false);
-                    enemy.play('robotrexright');
+                    enemy.play('robotrexright',true);
 
                 }
                 // put Example movement logic here });
@@ -1378,13 +1435,13 @@ export class Game extends Scene
                 if (enemy.x >= 3750) {
                     enemy.direction = -1;
                     enemy.setFlipX(true);
-                    enemy.play('robotrexleft');
+                    enemy.play('robotrexleft',true);
                 }
                 // when robo reaches the left boundary then reverse its direction to the right
                 else if (enemy.x <= 3500) {
                     enemy.direction = 1;
                     enemy.setFlipX(false);
-                    enemy.play('robotrexright');
+                    enemy.play('robotrexright', true);
 
                 }
             }
@@ -1410,13 +1467,13 @@ export class Game extends Scene
                 if (enemy.x >= 1400) {
                     enemy.direction = -1;
                     enemy.setFlipX(false);
-                    enemy.play('robotriceraleft');
+                    enemy.play('robotriceraleft', true);
                 }
                 // when robo reaches the left boundary then reverse its direction to the right
                 else if (enemy.x <= 1000) {
                     enemy.direction = 1;
                     enemy.setFlipX(true);
-                    enemy.play('robotriceraright');
+                    enemy.play('robotriceraright', true);
 
                 }
                 // put Example movement logic here });
@@ -1426,13 +1483,13 @@ export class Game extends Scene
                 if (enemy.x >= 3400) {
                     enemy.direction = -1;
                     enemy.setFlipX(false);
-                    enemy.play('robotriceraleft');
+                    enemy.play('robotriceraleft', true);
                 }
                 // when robo reaches the left boundary then reverse its direction to the right
                 else if (enemy.x <= 3000) {
                     enemy.direction = 1;
                     enemy.setFlipX(true);
-                    enemy.play('robotriceraright');
+                    enemy.play('robotriceraright', true);
                 }
             }
         });
@@ -1459,13 +1516,13 @@ export class Game extends Scene
                 if (enemy.x >= 3500) {
                     enemy.direction = -1;
                     enemy.setFlipX(false);
-                    enemy.play('robotpterasleft');
+                    enemy.play('robotpterosleft', true);
                 }
                 // when robo reaches the left boundary then reverse its direction to the right
                 else if (enemy.x <= 3000) {
                     enemy.direction = 1;
                     enemy.setFlipX(true);
-                    enemy.play('robotpterasright');
+                    enemy.play('robotpterosright', true);
 
                 }
             }
@@ -1474,12 +1531,12 @@ export class Game extends Scene
                 if (enemy.x >= 2000){
                     enemy.direction = -1;
                     enemy.setFlipX(false);
-                    enemy.play('robotpterasleft');
+                    enemy.play('robotpterosleft', true);
                 }
                 else if (enemy.x <= 1300){
                     enemy.direction = 1;
                     enemy.setFlipX(true);
-                    enemy.play('robotpterasright');
+                    enemy.play('robotpterosright', true);
                 }
             }
         });
