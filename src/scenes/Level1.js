@@ -1,23 +1,23 @@
 import { Scene } from 'phaser';
 import { createAnimations } from './Animations.js';
-export class Game extends Scene
+export class Level1 extends Scene
 {
     constructor ()
     {
-        super('Game');
+        super('Level1');
     }
 
     create ()
     {
         // print test statement - delete later
-        console.log('Game.create');
+        console.log('Level1.create');
         // create tilemap and add tileset imgs to it
         const map = this.make.tilemap({ key: 'map' });
 
         // Add the image layer from Tiled to the scene 
-        let blueskyBG = this.add.image(0, 0, 'skybg'); 
+        let skyBG = this.add.image(0, 0, 'lvl1bg'); 
         // Adjust the position and size of the background img layer if needed 
-        blueskyBG.setPosition(2560, 320); 
+        skyBG.setPosition(2560, 320); 
 
         // in JS, objects are more like dictionaries/hash maps. 
         // in python and c++ they'd be instances of classes but here that is not the case
@@ -41,7 +41,7 @@ export class Game extends Scene
             { name: 'Building 3', img: 'building3tiles' },
             { name: 'house 4', img: 'house4tiles' },
             { name: 'roof 4', img: 'roof4' },
-            { name: 'Horizontal Rectangle', img: 'horizontalRect' },
+            { name: 'Horizontal Rectangle', img: 'horizontalRect' }
         ];
         
         // add each tileset image of the array to the tilemap (which makes up the entirety of the level)
@@ -373,7 +373,7 @@ export class Game extends Scene
         // 4847 or 4100 (x pos) puts you at end of level
         // 2000 (x pos) right before the first set of spikes
         // when creating a sprite that will be used in create() and other methods then use 'this' to attach it to scene instance
-        this.playerDino = this.physics.add.sprite(4847, 100, 'dinoWalk');
+        this.playerDino = this.physics.add.sprite(130, 100, 'dinoWalk');
 
         /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions.
         As we set the game to be 1000 x 600 then the player won't be able to run outside of this area. 
@@ -1113,8 +1113,9 @@ export class Game extends Scene
 
         // to activate easter egg, a new scene will appear (starry black sky with an I love you message to my girlfriend)
         if (this.cursors.up.isDown && (this.playerDino.x < 205)){
-            //console.log("Currently at an x position between 200 and 205.transitioning to easter egg scene now..");
-            this.scene.start('EasterEgg');
+            console.log("Currently at an x position between 200 and 205.transitioning to easter egg scene now..");
+            this.scene.pause(); // pause main level until you're finished spending time in the easter egg room
+            this.scene.launch('EasterEgg');
         }
 
         // active time portal swirl animation

@@ -1,6 +1,7 @@
 import { Boot } from './scenes/Boot';
 import { EasterEgg } from './scenes/EasterEgg';
-import { Game } from './scenes/Game';
+import { Level1 } from './scenes/Level1';
+import { Level2 } from './scenes/Level2';
 import { GameOver } from './scenes/GameOver';
 import { MainMenu } from './scenes/MainMenu';
 import { Preloader } from './scenes/Preloader';
@@ -43,8 +44,9 @@ const config = {
         Boot,
         Preloader,
         MainMenu,
+        Level1,
         EasterEgg,
-        Game,
+        Level2,
         GameOver
     ]
 };

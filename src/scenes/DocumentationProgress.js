@@ -8,6 +8,11 @@ escape its gravity pull and then the portal animation will play (a swirling moti
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound.
 * Work on adding custom death sprites for enemies
 
+
+* 6/26 final playtest of the first level and finally started working on second level code (as well as placement of sprites and tilemap in Tiled)
+
+* 6/24-6/25 Worked on improving my website code and playtested the first level of my game as well during these days
+
 * 6/23 Implemeneted the robo triceratops and robo ptero death anims as well as the BLUE dino teleport animation. Fixed the long time font error that kept appearing in the console (
 it turns out that I had initialized the same font with the same line of code in the Boot.js file and Preloader.js so I deleted the line in the preloader file and kept the line
 in the boot file).  I also playtested the level but I will have to play test it again tomorrow.

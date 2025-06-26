@@ -16,9 +16,9 @@ export class EasterEgg extends Scene {
         this.easterEggObj.play('easterEggAnimate');
 
         this.input.once('pointerdown', () => {
-
-            this.scene.start('Game');
-
+            // stop the EE room and resume the first level progress again
+            this.scene.stop();
+            this.scene.resume("Level1");
         });
     }
 }
