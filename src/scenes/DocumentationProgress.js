@@ -9,7 +9,10 @@ escape its gravity pull and then the portal animation will play (a swirling moti
 * Work on adding custom death sprites for enemies
 
 
+
 * 6/26 final playtest of the first level and finally started working on second level code (as well as placement of sprites and tilemap in Tiled)
+I have brought in some sprite,tilesets,new tilemap in Tiled, and new background.  I have to find a way to make a global high scores variable
+that will carry over between levels and continue working on level 2 and create a transition from level 1 to level 2.
 
 * 6/24-6/25 Worked on improving my website code and playtested the first level of my game as well during these days
 
