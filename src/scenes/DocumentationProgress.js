@@ -9,6 +9,9 @@ escape its gravity pull and then the portal animation will play (a swirling moti
 * Work on adding custom death sprites for enemies
 
 
+* 6/27 organized all reusable code into a separate utilities file so each level file won't have the same function code being repeated like before.
+added new blocks to the second level, added ability to warp from first level to second level, added ability to carry over HIGH SCORE and active TRANSFORMATION STATE 
+from first level to next levels using phaser3 registry data manager (super useful!)
 
 * 6/26 final playtest of the first level and finally started working on second level code (as well as placement of sprites and tilemap in Tiled)
 I have brought in some sprite,tilesets,new tilemap in Tiled, and new background.  I have to find a way to make a global high scores variable

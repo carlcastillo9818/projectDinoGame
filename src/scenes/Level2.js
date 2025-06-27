@@ -135,8 +135,8 @@ export class Level2 extends Scene
         this.fireBallIsFiring = false;
 
         //Detect spacebar press and release. Handle events with two custom methods.
-        this.input.keyboard.on('keydown-SPACE', this.handleSpaceDown, this); 
-        this.input.keyboard.on('keyup-SPACE', this.handleSpaceUp, this);
+        this.input.keyboard.on('keydown-SPACE', handleSpaceDown, this); 
+        this.input.keyboard.on('keyup-SPACE', handleSpaceUp, this);
 
         // essential flag vars that handle different conditions relating to jumping, transformation of the player dino,  key input duration, text dialogue
         this.spaceDownTime = 0; // To track spacebar press duration 
