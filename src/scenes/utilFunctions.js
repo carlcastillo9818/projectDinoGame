@@ -1,0 +1,539 @@
+// this function will increase the high score of the player character by using the registry data manager of phaser3 to get and set values
+export function increaseHighScore(scene, score) {
+    console.log(`the registry high score currently stored is : ${scene.registry.get('highScore')}`);
+    console.log(`the type of registry high score is ${typeof scene.registry.get('highScore')}`)
+
+    console.log(`the score is ${score}`);
+    console.log(`the type of the score is ${typeof score}`);
+
+
+    if (score > scene.registry.get('highScore')) {
+        console.log("hello");
+        // high score will be considered global data (to carry over to future levels) so use phaser3 data manager
+        scene.registry.set('highScore', score);
+    }
+}
+
+
+/* this function will cause a POWER-UP item to disappear when player interacts with that
+specific powerup item (the other ones will still exist in the level until player touches them too).
+
+Be careful how you use the food parameter vs using this.foodsGroup.  The parameter will let you
+do operations on a SINGLE food powerup but bringing the entire arcade group will let you do operations
+on all the food powerups at the same time...*/
+export function touchPowerup(scene, playerDino, food) {
+    console.log("PLAYER TOUCHED A POWERUP....POWERUP NOW BEING DELETED");
+    // my pseudocode (steps)
+    // if player is in its green form then collect food powerup (and add a certain number of score points to score counter)
+    // then food gets destroyed(disappears) after being collected,
+    // then it starts a new animation (the transformation) turning into its blue dino form (like mario turning into SUPER mario).
+    // player can move again after its in blue form
+    if (!scene.isTransformed) {
+        food.destroy();
+        scene.highScore += 100;
+        // high score will be considered global data (to carry over to future levels) so use phaser3 data manager
+        increaseHighScore(scene, scene.highScore);
+        scene.HighScoreText.setText(`High Score\n${scene.highScore}`);
+        // only allow the player to transform if they collect the greatest food item (pizza)
+        // for other food items, simply increase the high score and ignore transformation (beans, ice cream, etc).
+        if (food.spriteName === "bean") {
+            console.log("you collected a bean!");
+        }
+        else if (food.spriteName === "mintIceCream") {
+            console.log("you collected the mint ice cream!");
+        }
+        else if (food.spriteName === "strwbIceCream") {
+            console.log("you collected the strawberry ice cream!");
+        }
+        else if (food.spriteName === "ChVanillaIceCream") {
+            console.log("you collected the vanilla ice cream!");
+        }
+        else {
+            console.log("you collected a PIZZA, THE BEST FOOD!");
+            console.log("dino is in its green form...turning to blue dino now...");
+            console.log("stop playing current animation and switch to evolving animation");
+            playerDino.anims.stop();
+            scene.isTransformed = true; // check if the player is evolving into its next form
+            playerDino.setVelocityX(0);
+            playerDino.body.moves = false;
+            playerDino.play('evolveDino'); // play the evolving animation here
+            playerDino.setSize(50, 70); // original was 263,420 (width and height), I adjusted the physics size to account for the bigger dino size
+
+            // players idle animation and movement animations should now be based on the blue dinosaur spritesheet
+            // I went in the update method and added the new dino blue form movement animations to take priority after player collects powerup 
+
+            // delay player movement until animation is finished then resume the movement 
+            // (and player dino should now be in their blue form)
+            scene.time.delayedCall(800, () => {
+                console.log("evolve animation finished playing, re-enabling movement..");
+                playerDino.body.moves = true;
+            }, [], scene);
+        }
+    }
+    else {
+        // if player is already in its blue form then 
+        // food gets destroyed after being collected
+        // and collect the powerup, add score points to score counter
+        // nothing about the players appearance changes
+        console.log("dino is already in blue form so no transformation will occur!");
+        food.destroy();
+        scene.highScore += 100;
+        // high score will be considered global data (to carry over to future levels) so use phaser3 data manager
+        increaseHighScore(scene, scene.highScore);
+        scene.HighScoreText.setText(`High Score\n${scene.highScore}`);
+
+    }
+
+}
+
+// these two custom functions handle the player jump event
+// when the player presses down on the spacebar, records the start time and sets the jump state to be active
+export function handleSpaceDown() {
+    if (this.playerDino.body.onFloor()) {
+        this.spaceDownTime = this.time.now; // Record the time the spacebar is pressed 
+        this.isJumping = true; // Player has started jumping
+        this.playerDino.setVelocityY(-130); // Initial jump force 
+        if (this.isTransformed) {
+            // play jump animation for blue dino form
+            this.playerDino.play('blueJump', true);
+        }
+        else {
+            this.playerDino.play('jump', true); // play jump animation for green dino form
+        }
+    }
+}
+
+// when the player is done jumping and lets go of the spacebar bring them back down
+export function handleSpaceUp() {
+    this.isJumping = false; // Reset the jumping state 
+}
+
+
+/* This function will control what happens when a player hits a block, specifically the FOOD block which contains
+a food item inside of it that emerges after the block is hit. */
+export function hitBlock(scene, playerDino, foodBlock){
+    console.log("player is hitting block");
+    console.log(`Player bottom: ${playerDino.body.bottom}`);
+    console.log(`Block top: ${foodBlock.body.top}`);
+    console.log(`Player velocity Y: ${playerDino.body.velocity.y}`);
+    console.log(`currently hitting block id: ${foodBlock.tiledID} which has type ${typeof foodBlock.tiledID}`);
+    console.log(`block x position (top left): ${foodBlock.x}`);
+
+    if (foodBlock.tiledID === 147) {
+        console.log("at the first block");
+        if (scene.firstBlockHit === true) {
+            console.log("this particular block was already hit so no effect.");
+        }
+        else {
+            console.log("this particular block has NOT been hit yet and now it will be.");
+
+
+            // detect when player moved upwards and the player is directly underneath the block (when the collision really happens)
+            if (playerDino.body.bottom >= foodBlock.body.bottom && (playerDino.x + 28 > foodBlock.x && playerDino.x + 10 < foodBlock.x + 50)) {
+                // when checking if a block was hit (and the special powerup was spawned), use the block ID number from Tiled for each block scenario
+                spawnSpecialPowerup(scene, foodBlock.tiledID);
+
+                console.log(`\n\n\nplayerdino body.bottom value is ${playerDino.body.bottom} and foodblock body.bottom val is ${foodBlock.body.bottom}`);
+
+                console.log("player velocity y is less than 0 and player is hitting block from below the block\n\n\n\n")
+                foodBlock.setVelocity(0, -50); // move the block upwards a little bit to simulate that it was hit from the bottom
+
+                // keep the block in place by waiting some time then stopping its movement and reseting its position
+                scene.time.delayedCall(400, () => {
+                    foodBlock.setVelocity(0, 0); // stop all block movement
+                    foodBlock.setY(foodBlock.initialYPos); // resets the block to its original y position (Custom property that was set earlier)
+                    // now play the animation of the block turning into a dark blue block (now its useless and cant be hit again to spawn a pizza item)
+                    foodBlock.setTexture('FoodBlockInactive');
+                    //foodBlock.body.enable = true;
+                });
+
+                // after another time delay, spawn the powerup 
+                // this.time.delayedCall(1000, () => {
+                // });
+                scene.firstBlockHit = true;
+            }
+            else {
+                console.log("\n\n\nYOU ARE NOT IN THE X and Y RANGE OF THE FOODBLOCK SO YOUR JUMP HIT DOESNT COUNT! TRY AGAIN!\n\n");
+            }
+        }
+    }
+    else {
+        console.log("at the second block");
+        if (scene.secondBlockHit === true) {
+            console.log("this particular block was already hit so no effect.");
+        }
+        else {
+            console.log("this particular block has NOT been hit yet and now it will be.");
+
+
+            // detect when player moved upwards and the player is directly underneath the block (when the collision really happens)
+            if (playerDino.body.bottom >= foodBlock.body.bottom && (playerDino.x + 28 > foodBlock.x && playerDino.x + 10 < foodBlock.x + 50)) {
+                // when checking if a block was hit (and the special powerup was spawned), use the block ID number from Tiled for each block scenario
+                spawnSpecialPowerup(scene, foodBlock.tiledID);
+
+                console.log(`\n\n\nplayerdino body.bottom value is ${playerDino.body.bottom} and foodblock body.bottom val is ${foodBlock.body.bottom}`);
+
+                console.log("player velocity y is less than 0 and player is hitting block from below the block\n\n\n\n")
+                foodBlock.setVelocity(0, -50); // move the block upwards a little bit to simulate that it was hit from the bottom
+
+                // keep the block in place by waiting some time then stopping its movement and reseting its position
+                scene.time.delayedCall(400, () => {
+                    foodBlock.setVelocity(0, 0); // stop all block movement
+                    foodBlock.setY(foodBlock.initialYPos); // resets the block to its original y position (Custom property that was set earlier)
+                    // now play the animation of the block turning into a dark blue block (now its useless and cant be hit again to spawn a pizza item)
+                    foodBlock.setTexture('FoodBlockInactive');
+                    //foodBlock.body.enable = true;
+                });
+
+                // after another time delay, spawn the powerup 
+                // this.time.delayedCall(1000, () => {
+                // });
+                scene.secondBlockHit = true;
+            }
+            else {
+                console.log("\n\n\nYOU ARE NOT IN THE X and Y RANGE OF THE FOODBLOCK SO YOUR JUMP HIT DOESNT COUNT! TRY AGAIN!\n\n");
+            }
+        }
+    }
+
+
+
+}
+
+
+
+// this function will create the illusion of a pizza item (the special powerup) coming out of the top of a food block 
+// (think of a mushroom coming out of a question mark block in a mario game)
+export function spawnSpecialPowerup(scene, blockID){
+    // var to hold the current pizza (using their position number in the foodsGroup array)
+    let currentPizzaNum = -1;
+
+    if (blockID === 147) {
+        console.log("will spawn pizza at the first block");
+        currentPizzaNum = 1;
+    }
+    else {
+        console.log("will spawn pizza at the second block");
+        currentPizzaNum = 0;
+    }
+
+
+    // target the pizza food only , disable its body so it doesnt work until it finishes emerging from food block
+    let pizzaItem = scene.foodsGroup.getChildren().at(currentPizzaNum);
+    console.log(`spriteName:${pizzaItem.spriteName}`); // used to identify which pizza item this is
+    console.log(`tiledID: ${pizzaItem.tiledID}`); // used to identify which pizza item this is
+
+    // when physics body enabled then velocity can be adjusted, 
+    // when disabled it cant move and is like a ghost item so player cant collect it
+    console.log(`The pizzas physics enable condition is : ${pizzaItem.body.enable}`);
+    pizzaItem.body.enable = false;
+
+    // animate the pizza moving upwards (instead of changing velocity because that doesnt work if I disabled the body)
+    scene.tweens.add({
+        targets: pizzaItem,
+        y: pizzaItem.y - 63,
+        duration: 1000,
+        ease: "Power2",
+        onComplete: () => {
+            // enable physics AFTER the animation is done
+            pizzaItem.body.enable = true;
+        }
+    });
+
+}
+
+// this function will handle the collision between the player and the spike obstacles in the levels
+export function touchSpikes(currScene, playerDino){
+    console.log("player collided with a set of spikes somewhere in the level");
+
+    // for the blue dino, initiate the blue death animation, otherwise just play the green dino animation as normal
+    if (currScene.isTransformed) {
+        // green dino death anim plays below
+        if (playerDino.anims.currentAnim && playerDino.anims.currentAnim.key != 'blueDie') {
+            // Disable collision on every side of the players collision box within the world bounds 
+            playerDino.setCollideWorldBounds(false);
+            playerDino.body.checkCollision.up = false;
+            playerDino.body.checkCollision.down = false;
+            playerDino.body.checkCollision.left = false;
+            playerDino.body.checkCollision.right = false;
+
+            playerDino.anims.stop(); // stop the current animation
+            playerDino.play('blueDie', true); // play death animation
+
+            // make player rise up a little bit  then drop by using velocity and gravity during their death animation
+            playerDino.setVelocityY(-275);
+
+            // make spikes non physical so the player can pass through them and not bounce on them a second time (for any spikes that the player falls on top of)
+            passThroughSpikes(currScene);
+
+            //keyboard will not work during this time until game restarts   
+            currScene.input.keyboard.enabled = false;
+
+            // Reset left and right arrow key cursor inputs (to avoid any keys continuing to be registered during player collision / death)
+            currScene.cursors.left.isDown = false;
+            currScene.cursors.right.isDown = false;
+
+            currScene.time.delayedCall(2000, () => {
+                // during delay...the scene restarts, 
+                // and then the player can be moved once again with keyboard controls
+                currScene.scene.restart();
+                currScene.input.keyboard.enabled = true
+            });
+
+        }
+    }
+    else {
+        // green dino death anim plays below
+        if (playerDino.anims.currentAnim && playerDino.anims.currentAnim.key != 'die') {
+            // Disable collision on every side of the players collision box within the world bounds 
+            playerDino.setCollideWorldBounds(false);
+            playerDino.body.checkCollision.up = false;
+            playerDino.body.checkCollision.down = false;
+            playerDino.body.checkCollision.left = false;
+            playerDino.body.checkCollision.right = false;
+
+            playerDino.anims.stop(); // stop the current animation
+            playerDino.play('die', true); // play death animation
+
+            // make player rise up a little bit  then drop by using velocity and gravity during their death animation
+            playerDino.setVelocityY(-275);
+
+
+            // make spikes non physical so the player can pass through them and not bounce on them a second time (for any spikes that the player falls on top of)
+            passThroughSpikes(currScene);
+
+            //keyboard will not work during this time until game restarts   
+            currScene.input.keyboard.enabled = false;
+
+            // Reset left and right arrow key cursor inputs (to avoid any keys continuing to be registered during player collision / death)
+            currScene.cursors.left.isDown = false;
+            currScene.cursors.right.isDown = false;
+
+            currScene.time.delayedCall(2000, () => {
+                // during delay...the scene restarts, 
+                // and then the player can be moved once again with keyboard controls
+                currScene.scene.restart();
+                currScene.input.keyboard.enabled = true
+            });
+
+        }
+    }
+
+
+}
+
+// this function handles the event in which player (blue or green form) collides with any robot enemies (3 different enemies)
+export function hitEnemy(currScene, playerDino, enemy) {
+    // enemy tiled ID property is linked to the object ID property in the Tiled app
+    // for example, if it says enemy 49 then it really means the first triceratops in the level
+    // which has ID number 49 assigned to it in the properties page on the Tiled application.
+
+    console.log(`Player collided with enemy #${enemy.tiledID}!`); // Add collision handling logic here
+
+    // blue dino logic
+    /*
+    Work on adding mechanic so player dino (blue form) can take a hit from enemies if the blue dino 
+    is hit from left side or right side which will cause it to 
+    revert to its green form.  if blue dino lands on top of the enemy then 
+    the enemy should be destroyed. There are no enemies that can fall
+    on top of the blue dino so don't worry about that.
+    */
+
+    if (currScene.isTransformed) {
+        // test check for collisions - delete later
+        console.log("dino is in BLUE FORM");
+
+        // body.checkCollision.(someDirection) is meant to be used for enabling and disabling collision borders, thats it.
+        // Solution 1: use body.blocked.(someDirection) to check if there's a collision occurring in some specific border of the collision box of a game object,
+        // Solution 2: check that the player is above the enemy on the Y Axis (a smaller y value) so the jump smash works as intended. (compare y values)
+        // for solution 2, also make sure that the players jump height (y) is less than the enemys height (y) as well as 100 extra pixels so that way the
+        // player doesnt kill the enemy while they're both standing on the same platform (this is possible because technically the dinosaur is taller so its y value is bigger than some enemies' y value)
+        // upon a special collision case -> when players bottom collide border touches enemy in blue form, then destroy enemy
+
+        // quick update 3/3/25 at 5:57pm, I added a second condition here to make sure that the player doesnt KILL an enemy while its in the middle of dying and falling down the level
+        if ((playerDino.y < enemy.y - 50) && (playerDino.anims.currentAnim.key != 'blueDie')) {
+            console.log("player has landed on top of the enemy");
+            console.log(`players y height value was ${playerDino.y} and enemy y height value was ${enemy.y}`)
+            enemy.destroy();
+            currScene.highScore += 300;
+            // high score will be considered global data (to carry over to future levels) so use phaser3 data manager
+            increaseHighScore(currScene, currScene.highScore);
+            currScene.HighScoreText.setText(`High Score\n${currScene.highScore}`);
+        }
+        else {
+            console.log("dino has collided with some enemy from either the right or left side");
+
+            currScene.invincibleDinoState = true; // set player dino's invincible state to be active (to take a free hit from enemies)
+
+            // allows the player dino to move left and right through the enemy while they're reverting to green form (temporarily) 
+            playerDino.body.checkCollision.left = false;
+            playerDino.body.checkCollision.right = false;
+
+            // delay player movement until animation is finished then resume the movement 
+            // (and player dino should now be in their green form)
+            currScene.time.delayedCall(2000, () => {
+                console.log("revert form animation finished playing, re-enabling movement..");
+                currScene.isTransformed = false; // player is no longer be in its transformed state
+                currScene.invincibleDinoState = false; // players invincible state has finished
+                playerDino.body.checkCollision.left = true;
+                playerDino.body.checkCollision.right = true;
+            });
+
+        }
+        // at this point, the players idle animation and movement animations should now be
+        // based on the green dinosaur spritesheet (until they collect another food item)
+    }
+    else {
+        // Green dino logic
+        // check if the current animation key isnt the death animation ( walking, standing still, or something else)
+        if (playerDino.anims.currentAnim && playerDino.anims.currentAnim.key !== 'die') {
+
+            stopAllMovement(currScene); // shut down all movements between player and enemy
+
+            // Disable collision on every side of the players collision box (within world bounds)
+            playerDino.setCollideWorldBounds(false);
+            playerDino.body.checkCollision.up = false;
+            playerDino.body.checkCollision.down = false;
+            playerDino.body.checkCollision.left = false;
+            playerDino.body.checkCollision.right = false;
+
+            playerDino.anims.stop(); // stop the current animation
+            playerDino.play('die', true); // play death animation
+
+            // make player rise up a little bit  then drop by using velocity and gravity during their death animation
+            playerDino.setVelocityY(-375);
+
+            //keyboard will not work during this time until game restarts
+            currScene.input.keyboard.enabled = false;
+
+            // Reset left and right arrow key cursor inputs (to avoid any keys continuing to be registered during player collision / death)
+            currScene.cursors.left.isDown = false;
+            currScene.cursors.right.isDown = false;
+
+            // Add a delay before stopping the player's movement 
+            currScene.time.delayedCall(2000, () => {
+                // during delay the players body wont be able to move anymore, the scene restarts, 
+                // and then the player can be moved once again with keyboard controls
+                playerDino.body.moves = false;
+                currScene.scene.restart();
+                currScene.input.keyboard.enabled = true
+            });
+        }
+    }
+}
+
+
+// this function shuts down all player and enemy movements (to be used with hitEnemy overlap function)
+export function stopAllMovement(scene) {
+    // Stop player movement 
+    scene.playerDino.setVelocity(0);
+
+    // Stop all enemies movement
+    let enemyGroups = [scene.enemies, scene.enemies2, scene.enemies3];
+
+    // cycle through all physics arcade enemy sprite groups and stop them from moving
+    enemyGroups.forEach(currentEnemy => {
+        currentEnemy.children.iterate(function (enemy) {
+            if (enemy) {
+                console.log("STOPPING ENEMY MOVEMENT NOW!!!");
+                enemy.setVelocity(0);
+                enemy.body.moves = false;
+                enemy.anims.stop();
+            }
+            else {
+                console.log("current enemy child does not exists");
+            }
+        }, this);
+    })
+
+}
+
+// this function disables all sides of collision from spike objects (to be used with touchSpikes collision function)
+export function passThroughSpikes(scene){
+    console.log("calling passThroughSpikes method");
+    scene.spikesGroup.children.iterate(function (currentSpike) {
+        if (currentSpike) {
+            console.log("disabling spike physical body so player can go through it (if its a bottom spike obstacle)");
+            currentSpike.body.checkCollision.up = false;
+            currentSpike.body.checkCollision.down = false;
+            currentSpike.body.checkCollision.right = false;
+            currentSpike.body.checkCollision.left = false;
+
+        }
+        else {
+            console.log("current spike obj does not exist");
+        }
+    }, this);
+}
+
+
+
+// this function handles when the fireball projectiles emerge from the player and moves in a certain direction
+export function shootFireBalls(scene){
+    console.log("firing fireballs from blue dino now!");
+    const fire = scene.fireBreathGroup.create(scene.playerDino.x, scene.playerDino.y, 'blueFireBall');
+    // adjust properties of the projectile below..
+    fire.setScale(0.2, 0.2);
+
+    // a check to ensure the fireball goes in the same direction the player last moved
+    if (scene.playerDino.facing === 'left') {
+        fire.setFlipX(false);
+        // if the player is holding shift down then make the fireball shoot out faster than the player is running.
+        if (scene.cursors.shift.isDown) {
+            fire.setVelocityX(-500);
+        }
+        else {
+            // player isnt holding shift down (so they must be walking instead..)
+            fire.setVelocityX(-500);
+        }
+    }
+    else {
+        // player is facing right (or some other direction that isnt 'left')
+        fire.setFlipX(true);
+        // if the player is holding shift down then make the fireball shoot out faster than the player is running.
+        if (scene.cursors.shift.isDown) {
+            fire.setVelocityX(500);
+        }
+        else {
+            // player isnt holding shift down (so they must be walking instead..)
+            fire.setVelocityX(500);
+        }
+    }
+
+}
+
+// this function handles when fireballs collide with the enemies and score will increase
+export function fireHitsEnemy(scene,fireBall, enemy){
+    fireBall.destroy();
+
+    console.log(`${enemy.tiledID}!!!!!!!!!!!!!!!!`);
+
+    // stop all movement of the enemy
+    enemy.body.moves = false;
+
+    console.log(`\n\n\nTHE CURRENT ENEMY  NAME IS ${enemy.tiledName}!!!!!!!\n\n\n`);
+    console.log(`\n\n\nTHE CURRENT ENEMY  NAME IS ${enemy.tiledName}!!!!!!!\n\n\n`);
+    console.log(`\n\n\nTHE CURRENT ENEMY  NAME IS ${enemy.tiledName}!!!!!!!\n\n\n`);
+
+    // this special animation plays only when the fireball makes contact with the enemy (could be a robot t-rex,triceratops,or pterosaur)
+    if (enemy.tiledName === 'trex') {
+        enemy.play("robotrexdeath", true);
+    } else if (enemy.tiledName === 'tcera') {
+        enemy.play("robotriceradeath", true);
+    }
+    else if (enemy.tiledName === 'pteros') {
+        enemy.play("robopterodeath", true);
+    }
+
+    // after a time delay, completely destroy the enemy object and update the high score
+    scene.time.delayedCall(2000, () => {
+        enemy.destroy();
+        scene.highScore += 100;
+        // high score will be considered global data (to carry over to future levels) so use phaser3 data manager
+        increaseHighScore(scene, scene.highScore);
+
+        scene.HighScoreText.setText(`High Score\n${scene.highScore}`);
+        console.log("fireball HIT an enemy");
+    }, [], scene);
+}
+

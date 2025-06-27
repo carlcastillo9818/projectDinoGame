@@ -1,5 +1,7 @@
 import { Scene } from 'phaser';
 import { createAnimations } from './Animations.js';
+import { touchPowerup, handleSpaceDown, handleSpaceUp, hitBlock, touchSpikes, hitEnemy, shootFireBalls, fireHitsEnemy } from './utilFunctions.js';
+
 export class Level2 extends Scene
 {
     constructor ()
@@ -68,7 +70,20 @@ export class Level2 extends Scene
         // 4847 or 4100 (x pos) puts you at end of level
         // 2000 (x pos) right before the first set of spikes
         // when creating a sprite that will be used in create() and other methods then use 'this' to attach it to scene instance
-        this.playerDino = this.physics.add.sprite(130, 100, 'dinoWalk');
+
+        this.isTransformed = this.registry.get('isTransformed'); // check if the player dino is already transformed from the previous level
+
+        // keep the blue form for the player dino from the end of the previous level (and keep its physics size intact)
+        if (this.isTransformed){
+            this.playerDino = this.physics.add.sprite(130, 100, 'dinoBlueWalk');
+            this.playerDino.setSize(50, 70); // original was 263,420 (width and height), I adjusted the physics size to account for the bigger dino size
+        }
+        else{
+            // initialize player dino in the second level as its green form
+            this.playerDino = this.physics.add.sprite(130, 100, 'dinoWalk');
+            // setSize - Sets the internal size of this Game Object, as used for frame or physics body creation. (not the sprite image size)
+            this.playerDino.setSize(28, 50); // original was 263,420 (width and height)
+        }
 
         /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions.
         As we set the game to be 1000 x 600 then the player won't be able to run outside of this area. 
@@ -90,9 +105,7 @@ export class Level2 extends Scene
         console.log(`The width of the player  (internal width) ${this.playerDino.displayWidth}`);
         console.log(`The x position of the player is ${this.playerDino.x}`);
 
-        // setSize - Sets the internal size of this Game Object, as used for frame or physics body creation. (not the sprite image size)
-        this.playerDino.setSize(28, 50); // original was 263,420 (width and height)
-        
+
         
         //setScale - Sets the scale of this Game Object (Vertical and horizontal) 
         // -- this is like changing the actual sprite size!
@@ -129,7 +142,6 @@ export class Level2 extends Scene
         this.spaceDownTime = 0; // To track spacebar press duration 
         this.isJumping = false; // To check if the player is currently jumping
         this.maxJumpDuration = 500; // Maximum jump duration in milliseconds
-        this.isTransformed = false; // check if the player dino has grown into its blue form (transformed form)
         this.invincibleDinoState = false; // becomes true (active) when player dino gets hit by an enemy while the player dino is in their blue form,
         // it will allow for the player to be invincible against any sort of damage from enemies (for a limited amount of time then resets to false). 
 
@@ -141,11 +153,11 @@ export class Level2 extends Scene
         });
 
 
-        // the high score integer counter (starts at zero then goes up when player collects foods)
-        this.HighScore = 0;
+        // the high score integer counter (the number will be whatever the player finished with in level 1, this high score carries over between levels)
+        this.highScore = this.registry.get('highScore');
 
         // high score text being displayed on screen
-        this.HighScoreText = this.add.text(10, 10, `High Score \n ${this.HighScore}`, {
+        this.HighScoreText = this.add.text(10, 10, `High Score \n ${this.highScore}`, {
             fontFamily: 'PressStart2P-Regular', fontSize: 25, color: '#ffffff', 
             stroke: '#000000', strokeThickness: 6});
 
@@ -163,28 +175,6 @@ export class Level2 extends Scene
 
         // flag var that activates when the player reaches end portal (is in the vicinity of the portal)
         this.playerReachedPortal = false;
-    }
-
-    // these two custom functions handle the player jump event
-    // when the player presses down on the spacebar, records the start time and sets the jump state to be active
-    handleSpaceDown() {
-        if (this.playerDino.body.onFloor()) {
-            this.spaceDownTime = this.time.now; // Record the time the spacebar is pressed 
-            this.isJumping = true; // Player has started jumping
-            this.playerDino.setVelocityY(-130); // Initial jump force 
-            if(this.isTransformed){
-                // play jump animation for blue dino form
-                this.playerDino.play('blueJump',true);
-            }
-            else{
-                this.playerDino.play('jump', true); // play jump animation for green dino form
-            }
-        }
-    } 
-    
-    // when the player is done jumping and lets go of the spacebar bring them back down
-    handleSpaceUp() { 
-            this.isJumping = false; // Reset the jumping state 
     }
 
 
