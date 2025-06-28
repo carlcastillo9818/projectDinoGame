@@ -337,4 +337,44 @@ export function createAnimations(anims){
             repeat: 0
         });
     }
+
+    // level 2 items spritesheets animations
+    if (!anims.exists('lampFlash')) {
+        anims.create({
+            //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
+            //repeat - The number of times to repeat playback of the current animation. -1 val means animation will repeat forever
+            // key - a custom name you set for the specific animation that will play (you can make this name up yourself)
+            // frames - use the texture key (ex: dinoWalk) and then set the sprites from the spritesheet to play in the animation
+            key: 'lampFlash',
+            frames: anims.generateFrameNumbers('teslaLamp', { start: 0, end : 1}),
+            frameRate: 5,
+            repeat: -1
+        });
+    }
+
+    if (!anims.exists('coilActive')) {
+        anims.create({
+            //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
+            //repeat - The number of times to repeat playback of the current animation. -1 val means animation will repeat forever
+            // key - a custom name you set for the specific animation that will play (you can make this name up yourself)
+            // frames - use the texture key (ex: dinoWalk) and then set the sprites from the spritesheet to play in the animation
+            key: 'coilActive',
+            frames: anims.generateFrameNumbers('teslaCoil', { start: 0, end: 5 }),
+            frameRate: 5,
+            repeat: -1
+        });
+    }
+
+    if (!anims.exists('generatorActive')) {
+        anims.create({
+            //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
+            //repeat - The number of times to repeat playback of the current animation. -1 val means animation will repeat forever
+            // key - a custom name you set for the specific animation that will play (you can make this name up yourself)
+            // frames - use the texture key (ex: dinoWalk) and then set the sprites from the spritesheet to play in the animation
+            key: 'generatorActive',
+            frames: anims.generateFrameNumbers('teslaGenerator', { start: 0, end: 2 }),
+            frameRate: 5,
+            repeat: -1
+        });
+    }
 }

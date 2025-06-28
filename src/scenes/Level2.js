@@ -1,6 +1,6 @@
 import { Scene } from 'phaser';
 import { createAnimations } from './Animations.js';
-import { touchPowerup, handleSpaceDown, handleSpaceUp, hitBlock, touchSpikes, hitEnemy, shootFireBalls, fireHitsEnemy } from './utilFunctions.js';
+import { touchPowerup, handleSpaceDown, handleSpaceUp , shootFireBalls, touchSpikes} from './utilFunctions.js';
 
 export class Level2 extends Scene
 {
@@ -32,8 +32,10 @@ export class Level2 extends Scene
             { name: 'Square Platform Lower', img: 'lowerblocktiles' },
             { name: 'Square Platform Upper', img: 'upperblocktiles' },
             { name: 'Rectangle Vertical', img: 'rectvert' },
-            { name: 'Horizontal Rectangle', img: 'horizontalRect' },
-            { name: 'barn1', img: 'barntiles' }
+            { name: 'HorizontalBlock2', img: 'horizontalRect2' },
+            { name: 'barn1', img: 'barntiles' },
+            { name: 'PlatformBlock1tiny', img: 'platformtiny1'},
+            { name: 'PlatformBlock2tiny', img: 'platformtiny2' }
         ];
         
         // add each tileset image of the array to the tilemap (which makes up the entirety of the level)
@@ -49,7 +51,8 @@ export class Level2 extends Scene
 
         const platformslayer = map2.createLayer('platforms-layer', [map2.getTileset('Square Platform Lower'),
         map2.getTileset('Square Platform Upper'), map2.getTileset('Rectangle Vertical'),
-        map2.getTileset('Horizontal Rectangle')], 0, 0);
+            map2.getTileset('HorizontalBlock2'), map2.getTileset('PlatformBlock1tiny'),
+            map2.getTileset('PlatformBlock2tiny')], 0, 0);
 
 
         // barn layer is for the tiles that make up the barn (unique structure to level 2)
@@ -60,8 +63,136 @@ export class Level2 extends Scene
         platformslayer.setCollisionByProperty({ collides: true });
         barnlayer.setCollisionByProperty({collides: true});
 
+        // player dino fire breath (obj group) makes up each fire breath that emerges from the blue dino
+        this.fireBreathGroup = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false,
+            immovable: true
+        });
+
+        // spike object layer from tiled
+        // import the three different type of spike platforms as objects in phaser3
+        const spikesLayer = map2.getObjectLayer('spikeObstacles');
+        // the physics group that all spikes will be added into
+        this.spikesGroup = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false, // disable gravity for all STATIC spike objects in this group
+            immovable: true
+        });
+
+        // define each spike object with different spike png sprite images
+        spikesLayer.objects.forEach((obj) => {
+            let spikeObj;
+            if (obj.properties[0].value === 'spikeBlock') {
+                console.log("sprite picked was the spike block!");
+                spikeObj = this.add.sprite(obj.x, obj.y, 'spikes1');
+            }
+            else if (obj.properties[0].value === 'spikeField') {
+                console.log("sprite picked was the spike field (multiple spikes in a single row) !");
+                spikeObj = this.add.sprite(obj.x, obj.y, 'spikes2');
+            }
+            else if (obj.properties[0].value === 'spikeCeiling') {
+                console.log("sprite picked was the spike ceiling (multiple spikes upside down) !");
+                spikeObj = this.add.sprite(obj.x, obj.y, 'spikes3');
+                spikeObj.name = "ceilingSpikes"; // giving a custom name to the sprite object will make it easier to retrieve for operations later
+            }
+
+            // Adjust the sprite's origin to match the object's position 
+            spikeObj.setOrigin(0);
+
+            // enable physics for each spike obj
+            this.physics.add.existing(spikeObj);
+
+            // add each new spike obj to the physics group for collision purposes later!
+            this.spikesGroup.add(spikeObj);
+
+        });
+
+        this.spikesGroup.getChildren().forEach((currSpike) => {
+            // by enabling physics body for the spikes, they can be affected by collisions
+            currSpike.body.enable = true;
+            // check that the spikes on the ceiling have their collision boxes adjusted to a custom size
+            if (currSpike.name === 'ceilingSpikes') {
+                currSpike.body.setSize(432, 93);
+
+            }
+        });
+
         // // load in all animations for all characters here (its important to place  these line before all the characters are created and loaded in)
         createAnimations(this.anims);
+
+
+
+        // all the level 2 tesla related items as an object layer from tiled
+        const teslaItemsLayer = map2.getObjectLayer('teslaItems');
+        this.teslaItemsGroup = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false,
+            immovable: true
+        });
+
+        teslaItemsLayer.objects.forEach((obj) => {
+            let teslaLvlObj;
+            console.log(`the current objects value is ${obj.properties[0].value}`);
+
+            if (obj.properties[0].value === 'table') {
+                console.log("sprite picked was the table food item");
+                teslaLvlObj = this.physics.add.sprite(obj.x, obj.y, 'teslaTable');
+            }
+            else if (obj.properties[0].value === 'bookshelf') {
+                console.log("sprite picked was the bookshelf food item");
+                teslaLvlObj = this.physics.add.sprite(obj.x, obj.y, 'teslaBookshelf');
+            }
+            else if (obj.properties[0].value === 'lamp') {
+                console.log("sprite picked was the lamp food item");
+                teslaLvlObj = this.physics.add.sprite(obj.x, obj.y, 'teslaLamp');
+            }
+            else if (obj.properties[0].value === 'teslacoil') {
+                console.log("sprite picked was the tesla coil item");
+                teslaLvlObj = this.physics.add.sprite(obj.x, obj.y, 'teslaCoil');
+            }
+            else if (obj.properties[0].value === 'generator') {
+                console.log("sprite picked was the generator item");
+                teslaLvlObj = this.physics.add.sprite(obj.x, obj.y, 'teslaGenerator');
+            }
+            // Adjust the sprite's origin to match the Tiled object's position 
+            // using 0 as arg will set the sprites position to its top left corner
+            // using 0.5 will set the sprites position to its center (more appropriate for the food bean but maybe change if using a different item)
+            teslaLvlObj.setOrigin(0.5);
+
+            // created two custom properties for the game object
+            // first custom property to the sprite object (useful for identifying id number, maybe delete this property later)
+            teslaLvlObj.tiledID = obj.id;
+            // second custom property (identifying which specific item that the current object is acting as)
+            teslaLvlObj.spritename = obj.properties[0].value;
+            //console.log(`Sprite name is : ${teslaLvlObj.spriteName}`);
+
+            // enable physics for each item
+            this.physics.add.existing(teslaLvlObj);
+
+            // add each new obj to the physics group for collision purposes later!
+            this.teslaItemsGroup.add(teslaLvlObj);
+        });
+
+
+        this.teslaItemsGroup.getChildren().forEach((currItem) => {
+            console.log(`${currItem.tiledID}`);
+            // by enabling physics body for the items, they can be affected by collisions
+            currItem.body.enable = true;
+            //currItem.setScale(2.5, 2.5);
+            //currItem.body.setSize(100, 100); // adjust collision area of each item
+
+            if (currItem.spritename === "lamp") {
+                currItem.play('lampFlash');
+            }
+            else if (currItem.spritename === "teslacoil"){
+                currItem.play('coilActive');
+            }
+            else if (currItem.spritename === "generator") {
+                currItem.play('generatorActive');
+            }
+        });
+
 
         //the creation of a Physics Sprite and the creation of some animations that it can use.
         /* The sprite was created via the Physics Game Object Factory (this.physics.add) 
@@ -75,12 +206,12 @@ export class Level2 extends Scene
 
         // keep the blue form for the player dino from the end of the previous level (and keep its physics size intact)
         if (this.isTransformed){
-            this.playerDino = this.physics.add.sprite(130, 100, 'dinoBlueWalk');
+            this.playerDino = this.physics.add.sprite(850, 300, 'dinoBlueWalk');
             this.playerDino.setSize(50, 70); // original was 263,420 (width and height), I adjusted the physics size to account for the bigger dino size
         }
         else{
             // initialize player dino in the second level as its green form
-            this.playerDino = this.physics.add.sprite(130, 100, 'dinoWalk');
+            this.playerDino = this.physics.add.sprite(850, 300, 'dinoWalk');
             // setSize - Sets the internal size of this Game Object, as used for frame or physics body creation. (not the sprite image size)
             this.playerDino.setSize(28, 50); // original was 263,420 (width and height)
         }
@@ -117,6 +248,12 @@ export class Level2 extends Scene
         layersCollidingToPlayer.forEach(currentLayer => {
             this.physics.add.collider(this.playerDino,currentLayer);
         });
+
+        // collider between player and the spike objects group
+        this.physics.add.overlap(this.playerDino,this.spikesGroup, (player, spikes) => {
+            touchSpikes(this, player, spikes);
+        }, null,this);
+
         /**
          * This populates the cursors object with four properties: up, down, left, right, 
          * that are all instances of Key objects. Then all we need to do is poll these in 
@@ -146,15 +283,21 @@ export class Level2 extends Scene
         // it will allow for the player to be invincible against any sort of damage from enemies (for a limited amount of time then resets to false). 
 
         // game project title being displayed on screen (TEMPLATE CODE, DELETE LATER)
-        this.add.text(0, 580, 'project dino work in progress made by Cranatis', {
-            fontFamily: 'Arial Black', fontSize: 38, color: '#ffffff',
-            stroke: '#000000', strokeThickness: 8,
-            align: 'center'
-        });
+        // this.add.text(0, 580, 'project dino work in progress made by Cranatis', {
+        //     fontFamily: 'Arial Black', fontSize: 38, color: '#ffffff',
+        //     stroke: '#000000', strokeThickness: 8,
+        //     align: 'center'
+        // });
 
 
-        // the high score integer counter (the number will be whatever the player finished with in level 1, this high score carries over between levels)
-        this.highScore = this.registry.get('highScore');
+        // initialize the high score correctly (to prevent undefined from appearing)
+        if (this.registry.get('highScore') == undefined){
+            this.highScore = 0;
+        }
+        else{
+            // the high score integer counter (the number will be whatever the player finished with in level 1, this high score carries over between levels)
+            this.highScore = this.registry.get('highScore');
+        }
 
         // high score text being displayed on screen
         this.HighScoreText = this.add.text(10, 10, `High Score \n ${this.highScore}`, {
@@ -195,7 +338,7 @@ export class Level2 extends Scene
             // when player presses down on a specific key, activate fireballs (only works when they are in their blue form)
             if (this.keyE.isDown && !this.fireBallIsFiring) {
                 console.log("pressing E key on the keyboard");
-                this.shootFireBalls();
+                shootFireBalls(this);
                 this.fireBallIsFiring = true;
             }
 

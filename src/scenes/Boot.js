@@ -117,11 +117,23 @@ export class Boot extends Scene
         this.load.image('rectvert', 'assets/platforms and obstacles/Rectangle Vertical.png');
         this.load.image('roof4', 'assets/platforms and obstacles/roof 4.png');
         this.load.image('horizontalRect','assets/platforms and obstacles/Horizontal Rectangle.png');
-        
+        this.load.image('horizontalRect2', 'assets/platforms and obstacles/HorizontalBlock2.png');
+        this.load.image('platformtiny1', 'assets/platforms and obstacles/PlatformBlock1tiny.png');
+        this.load.image('platformtiny2', 'assets/platforms and obstacles/PlatformBlock2tiny.png');
+
         // SPIKES layer -> dino can collide with these and they will LOSE the level.
         this.load.image('spikes1','assets/platforms and obstacles/Square Spike.png');
         this.load.image('spikes2', 'assets/platforms and obstacles/Spike.png');
         this.load.image('spikes3', 'assets/platforms and obstacles/UpsideDownSpike.png');
+
+
+        // LEVEL 2 TESLA RELATED ITEMS
+        this.load.spritesheet('teslaTable', 'assets/backgrounds/Level2BGs/Table .png', { frameWidth: 64, frameHeight: 64 });
+        this.load.spritesheet('teslaBookshelf', 'assets/backgrounds/Level2BGs/BookShelf.png', { frameWidth: 128, frameHeight: 128 });
+        this.load.spritesheet('teslaLamp', 'assets/backgrounds/Level2BGs/Lamp Nikolas .png', { frameWidth: 96, frameHeight:96 });
+        this.load.spritesheet('teslaCoil', 'assets/backgrounds/Level2BGs/Tesla Coil.png', { frameWidth: 300, frameHeight: 300 });
+        this.load.spritesheet('teslaGenerator', 'assets/backgrounds/Level2BGs/Generator_Reactor.png', { frameWidth: 96, frameHeight: 96 });
+
 
         //load tilemap json file (which contains objects from ALL the tilesets above, can be viewed in Tiled app)
         this.load.tilemapTiledJSON('map', 'assets/level1map.json');

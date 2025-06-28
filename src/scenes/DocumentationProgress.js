@@ -8,6 +8,8 @@ escape its gravity pull and then the portal animation will play (a swirling moti
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound.
 * Work on adding custom death sprites for enemies
 
+* 6/28 Implemented nikola tesla related items into the second level, as well as spikes, platform blocks, and playtested the second level.
+Must keep working on finishing second level (will be done soon) by importing enemies and food powerups as well.
 
 * 6/27 organized all reusable code into a separate utilities file so each level file won't have the same function code being repeated like before.
 added new blocks to the second level, added ability to warp from first level to second level, added ability to carry over HIGH SCORE and active TRANSFORMATION STATE 
