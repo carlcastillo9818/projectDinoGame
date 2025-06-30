@@ -119,7 +119,10 @@ export function hitBlock(scene, playerDino, foodBlock){
     console.log(`currently hitting block id: ${foodBlock.tiledID} which has type ${typeof foodBlock.tiledID}`);
     console.log(`block x position (top left): ${foodBlock.x}`);
 
-    if (foodBlock.tiledID === 147) {
+    // each level  may have food block(s) with unique IDs so those specific IDs have to be mentioned in the conditions below
+    // eg: block with ID 147 is the FIRST block in the first level, block with ID 24 is the FIRST block in the second level, etc...
+
+    if (foodBlock.tiledID === 147 || foodBlock.tiledID === 24) {
         console.log("at the first block");
         if (scene.firstBlockHit === true) {
             console.log("this particular block was already hit so no effect.");
@@ -147,9 +150,6 @@ export function hitBlock(scene, playerDino, foodBlock){
                     //foodBlock.body.enable = true;
                 });
 
-                // after another time delay, spawn the powerup 
-                // this.time.delayedCall(1000, () => {
-                // });
                 scene.firstBlockHit = true;
             }
             else {
@@ -185,9 +185,6 @@ export function hitBlock(scene, playerDino, foodBlock){
                     //foodBlock.body.enable = true;
                 });
 
-                // after another time delay, spawn the powerup 
-                // this.time.delayedCall(1000, () => {
-                // });
                 scene.secondBlockHit = true;
             }
             else {
@@ -205,15 +202,24 @@ export function hitBlock(scene, playerDino, foodBlock){
 // this function will create the illusion of a pizza item (the special powerup) coming out of the top of a food block 
 // (think of a mushroom coming out of a question mark block in a mario game)
 export function spawnSpecialPowerup(scene, blockID){
-    // var to hold the current pizza (using their position number in the foodsGroup array)
+    // var to hold the current pizza index number
     let currentPizzaNum = -1;
 
-    if (blockID === 147) {
+    console.log("\n\nhello banana");
+    console.log(`${scene.foodsGroup.getChildren()}`);
+    console.log("bye banana\n\n");
+
+    // FIRST block in each level contains these block IDs
+    if (blockID === 147 || blockID === 24) {
         console.log("will spawn pizza at the first block");
+        // the 1 is actually the position number of the food item (the pizza) in the foodsGroup array
+        // since there can be many pizza's in a level, they are identified by their position number (unique to each pizza)
         currentPizzaNum = 1;
     }
     else {
         console.log("will spawn pizza at the second block");
+        // the second pizza in the level should have position number 0 in the foodsGroup array 
+        // (rearrange the food objects in the Tiled app if you see a pizza pop out of a different block than the intended block)
         currentPizzaNum = 0;
     }
 

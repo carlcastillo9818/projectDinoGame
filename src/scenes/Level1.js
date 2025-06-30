@@ -351,12 +351,6 @@ export class Level1 extends Scene
             console.log(`block width ${block.width}`);
             console.log(`block height ${block.width}`);
 
-            //block.setScale(0.25,0.25); // setting the scale of the object (its 64x64 originally so this can be adjusted to be bigger or smaller)
-            //block.body.setSize(block.width, 10); // Reduce height of collision area
-            //block.body.setOffset(0, block.height - 10); // Shift collision zone to the very bottom
-            //block.body.setSize(block.width - 32, 10); // Reduce height of collision area
-            //block.body.setOffset(20, block.height - 10); // Shift collision zone to the very bottom
-
             // original y -val position is useful for later when the food block needs to get reset to its original position
             block.initialYPos = block.y;
             console.log(`the blocks initial y position is at ${block.initialYPos}`);
@@ -598,10 +592,16 @@ export class Level1 extends Scene
         });
 
 
-        // the high score integer counter (starts at zero then goes up when player collects foods)
-        this.highScore = 0;
-        // high score will be considered global data (to carry over to future levels) so use phaser3 data manager
-        this.registry.set('highScore', this.highScore);
+
+        // initialize the high score correctly (to prevent undefined from appearing)
+        if (this.registry.get('highScore') == undefined) {
+            this.highScore = 0;
+            this.registry.set('highScore', this.highScore);
+        }
+        else {
+            // the high score integer counter (the number will be whatever the player finished with in the previous level run, this high score carries over between levels)
+            this.highScore = this.registry.get('highScore');
+        }
 
         // high score text being displayed on screen
         this.HighScoreText = this.add.text(10, 10, `High Score \n ${this.highScore}`, {

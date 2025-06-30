@@ -8,6 +8,10 @@ escape its gravity pull and then the portal animation will play (a swirling moti
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound.
 * Work on adding custom death sprites for enemies
 
+* 6/30 implemented more variety of spikes, all the main food items, the blue food powerup blocks, more variety of platform blocks.
+Still have to add NPCs (nikola tesla at least), dialog cloud, and the 3 main robot enemy types (make sure to adjust the code for them because the second level 
+will have the enemies in different x/y positions compared to the first level enemy placements).
+
 * 6/28 Implemented nikola tesla related items into the second level, as well as spikes, platform blocks, and playtested the second level.
 Must keep working on finishing second level (will be done soon) by importing enemies and food powerups as well.
 
