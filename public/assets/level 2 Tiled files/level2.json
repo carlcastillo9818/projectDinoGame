@@ -663,6 +663,93 @@
          "y":0
         }, 
         {
+         "color":"#ff0000",
+         "draworder":"topdown",
+         "id":14,
+         "name":"RobotTyranoNPCs",
+         "objects":[
+                {
+                 "height":66,
+                 "id":47,
+                 "name":"",
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"trex"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":49,
+                 "x":954.5,
+                 "y":389
+                }],
+         "opacity":1,
+         "type":"objectgroup",
+         "visible":true,
+         "x":0,
+         "y":0
+        }, 
+        {
+         "color":"#ff0000",
+         "draworder":"topdown",
+         "id":15,
+         "name":"RobotTriceraNPCs",
+         "objects":[
+                {
+                 "height":61.1094,
+                 "id":48,
+                 "name":"",
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"tcera"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":92.4475,
+                 "x":1513.77625,
+                 "y":505.4453
+                }],
+         "opacity":1,
+         "type":"objectgroup",
+         "visible":true,
+         "x":0,
+         "y":0
+        }, 
+        {
+         "color":"#ff0000",
+         "draworder":"topdown",
+         "id":16,
+         "name":"RobotPterosNPCs",
+         "objects":[
+                {
+                 "height":90.9982,
+                 "id":49,
+                 "name":"",
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"pteros"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":188.996,
+                 "x":1467.502,
+                 "y":16.5009
+                }],
+         "opacity":1,
+         "type":"objectgroup",
+         "visible":true,
+         "x":0,
+         "y":0
+        }, 
+        {
          "color":"#19f4ff",
          "draworder":"topdown",
          "id":11,
@@ -710,8 +797,8 @@
          "x":0,
          "y":0
         }],
- "nextlayerid":14,
- "nextobjectid":46,
+ "nextlayerid":17,
+ "nextobjectid":50,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.0",

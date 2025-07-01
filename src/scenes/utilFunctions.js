@@ -216,9 +216,11 @@ export function spawnSpecialPowerup(scene, blockID){
         // since there can be many pizza's in a level, they are identified by their position number (unique to each pizza)
         currentPizzaNum = 1;
     }
-    else {
+    else if (blockID === 152 || blockID === 29) {
+        // second block in each level contains these block IDs
+
         console.log("will spawn pizza at the second block");
-        // the second pizza in the level should have position number 0 in the foodsGroup array 
+        // the second pizza in the levels should have position number 0 in the foodsGroup array 
         // (rearrange the food objects in the Tiled app if you see a pizza pop out of a different block than the intended block)
         currentPizzaNum = 0;
     }
