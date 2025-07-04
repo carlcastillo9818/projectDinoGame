@@ -321,14 +321,17 @@ export class Level2 extends Scene
 
         this.isTransformed = this.registry.get('isTransformed'); // check if the player dino is already transformed from the previous level
 
+        let playerStartXPos = 3383;
+        let playerStartYPos = 300;
+
         // keep the blue form for the player dino from the end of the previous level (and keep its physics size intact)
         if (this.isTransformed){
-            this.playerDino = this.physics.add.sprite(130, 300, 'dinoBlueWalk');
+            this.playerDino = this.physics.add.sprite(playerStartXPos, playerStartYPos, 'dinoBlueWalk');
             this.playerDino.setSize(50, 70); // original was 263,420 (width and height), I adjusted the physics size to account for the bigger dino size
         }
         else{
             // initialize player dino in the second level as its green form
-            this.playerDino = this.physics.add.sprite(130, 300, 'dinoWalk');
+            this.playerDino = this.physics.add.sprite(playerStartXPos, playerStartYPos, 'dinoWalk');
             // setSize - Sets the internal size of this Game Object, as used for frame or physics body creation. (not the sprite image size)
             this.playerDino.setSize(28, 50); // original was 263,420 (width and height)
         }
@@ -365,7 +368,7 @@ export class Level2 extends Scene
 
         // this object layer handles all the ROBOT TYRANOUSAURUS sprites instead.
         const trexObjectLayer = map2.getObjectLayer('RobotTyranoNPCs');
-        // this enemyobjects var holds an array of all objects in the object layer
+        // this var holds an array of all objects in the object layer
         const roboTrexObjects = trexObjectLayer.objects.filter(obj => obj.properties.some(prop => prop.name === 'spritename' && prop.value === 'trex'));
         // enemies is a group of physics sprites
         this.enemies = this.physics.add.group({
@@ -380,9 +383,9 @@ export class Level2 extends Scene
             const enemy = this.enemies.create(enemyObj.x, enemyObj.y, 'roboTyrano');
             enemy.setCollideWorldBounds(true);
 
-            //enemy.setScale(0.24, 0.24);
+            enemy.setScale(0.9, 0.9);
             // custom physics size (the internal size or the pink box you see in the debug mode)
-            //enemy.setSize(200, 350);
+            enemy.setSize(50, 50);
 
             // the spritename for the object in Tiled
             enemy.tiledName = enemyObj.properties[0].value;
@@ -400,22 +403,22 @@ export class Level2 extends Scene
 
 
         // this object layer handles all the ROBOT TRICERATOPS sprites instead.
-        const objectLayer4 = map2.getObjectLayer('RobotTriceraNPCs');
-        const enemyObjects2 = objectLayer4.objects.filter(obj => obj.properties.some(prop => prop.name === 'spritename' && prop.value === 'tcera'));
+        const triceraObjectLayer = map2.getObjectLayer('RobotTriceraNPCs');
+        const roboTriceraObjects = triceraObjectLayer.objects.filter(obj => obj.properties.some(prop => prop.name === 'spritename' && prop.value === 'tcera'));
         this.enemies2 = this.physics.add.group({
             classType: Phaser.Physics.Arcade.Sprite
         });
 
 
         // triceratops robot npc loop code
-        enemyObjects2.forEach(enemyObj => {
+        roboTriceraObjects.forEach(enemyObj => {
             const enemy = this.enemies2.create(enemyObj.x, enemyObj.y, 'roboTricera');
             enemy.setCollideWorldBounds(true);
 
             // custom scale (for the image)
-            enemy.setScale(0.5, 0.5);
+            enemy.setScale(0.4, 0.4);
             // custom physics size (the internal size or the pink box you see in the debug mode)
-            //enemy.setSize(450, 220);
+            enemy.setSize(100, 100);
 
             //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
             // the spritename for the object in Tiled
@@ -432,21 +435,23 @@ export class Level2 extends Scene
 
 
         // this object layer handles all the ROBOT TRICERATOPS sprites instead.
-        const objectLayer5 = map2.getObjectLayer('RobotPterosNPCs');
-        const enemyObjects3 = objectLayer5.objects.filter(obj => obj.properties.some(prop => prop.name === 'spritename' && prop.value === 'pteros'));
+        const pterosaurObjectLayer = map2.getObjectLayer('RobotPterosNPCs');
+        const roboPteroObjects = pterosaurObjectLayer.objects.filter(obj => obj.properties.some(prop => prop.name === 'spritename' && prop.value === 'pteros'));
         this.enemies3 = this.physics.add.group({
             classType: Phaser.Physics.Arcade.Sprite
+            
         });
 
 
         // pterosaur robot npc loop code that sets physics properties for each ptero.  
-        enemyObjects3.forEach(enemyObj => {
+        roboPteroObjects.forEach(enemyObj => {
             const enemy = this.enemies3.create(enemyObj.x, enemyObj.y, 'roboPteras');
             enemy.setCollideWorldBounds(true);
-
             //enemy.setScale(0.24, 0.24);
             // custom physics size (the internal size or the pink box you see in the debug mode)
-            //enemy.setSize(500, 270);
+            enemy.setSize(50, 50);
+            // offset to fix the position of the collision box for this enemy type
+            enemy.setOffset(50, 50);
 
             //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
             // the spritename for the object in Tiled
@@ -489,6 +494,16 @@ export class Level2 extends Scene
         // collider between players FIRE BREATH and enemies
         this.physics.add.overlap(this.fireBreathGroup, this.enemies, (fireBreathGroup, trex) => {
             fireHitsEnemy(this, fireBreathGroup, trex);
+        }, null, this);
+
+        // collider between players FIRE BREATH and enemies
+        this.physics.add.overlap(this.fireBreathGroup, this.enemies2, (fireBreathGroup, tricera) => {
+            fireHitsEnemy(this, fireBreathGroup, tricera);
+        }, null, this);
+
+        // collider between players FIRE BREATH and enemies
+        this.physics.add.overlap(this.fireBreathGroup, this.enemies3, (fireBreathGroup, pterosaur) => {
+            fireHitsEnemy(this, fireBreathGroup, pterosaur);
         }, null, this);
 
         /**
@@ -560,6 +575,17 @@ export class Level2 extends Scene
 
 
     update(){        
+        // constantly check that the fireball has left the screen boundaries and destroy it
+        // when fireball goes past the left border of the current scrolling camera screen then extinguish it 
+        this.fireBreathGroup.getChildren().forEach((currFireBall) => {
+            if (currFireBall.x < this.cameras.main.worldView.x) {
+                currFireBall.destroy();
+                console.log("FIRE WAS EXTINGUISHED BECAUSE IT WENT BEYOND THE LEFT BORDER OF THE SCREEN!");
+            }
+        });
+        
+
+
         console.log(`The x position of the player is ${this.playerDino.x}`);
         //console.log(`The x position of the time portal is ${this.timePortals.getChildren().at(0).x}`);
 
@@ -774,7 +800,7 @@ export class Level2 extends Scene
             }
 
             // initially each robo tyrano enemy will move in the right direction
-            let numberOfSteps = 5; // could be set to 10,20,etc. to make the dinosaur move faster
+            let numberOfSteps = 4; // could be set to 10,20,etc. to make the dinosaur move faster
 
             // x position will get updated in the correct direction each time
             enemy.x += numberOfSteps * enemy.direction;
@@ -784,13 +810,13 @@ export class Level2 extends Scene
                 // this block will handle the FIRST robot tyrano that appears near the beginning of the level.
 
                 // when the robo reaches the right boundary then reverse its direction to the left
-                if (enemy.x >= 1100) {
+                if (enemy.x >= 1830) {
                     enemy.direction = -1;
                     enemy.setFlipX(true);
                     enemy.play('robotrexleft', true);
                 }
                 // when robo reaches the left boundary then reverse its direction to the right
-                else if (enemy.x <= 800) {
+                else if (enemy.x <= 1370) {
                     enemy.direction = 1;
                     enemy.setFlipX(false);
                     enemy.play('robotrexright', true);
@@ -835,13 +861,13 @@ export class Level2 extends Scene
                 // this block will handle the FIRST robot triceratops that appears near the beginning of the level.
 
                 // when the robo reaches the right boundary then reverse its direction to the left
-                if (enemy.x >= 1700) {
+                if (enemy.x >= 1770) {
                     enemy.direction = -1;
                     enemy.setFlipX(false);
                     enemy.play('robotriceraleft', true);
                 }
                 // when robo reaches the left boundary then reverse its direction to the right
-                else if (enemy.x <= 1350) {
+                else if (enemy.x <= 1590) {
                     enemy.direction = 1;
                     enemy.setFlipX(true);
                     enemy.play('robotriceraright', true);
@@ -878,36 +904,49 @@ export class Level2 extends Scene
             // x position will get updated in the correct direction each time
             enemy.x += numberOfSteps * enemy.direction;
 
+            // this block handles the first pterosaur near the beginning of the level
             if (enemy.tiledID == 49) {
-                // this block will handle the SECOND robot pterosaur that appears near the beginning of the level.
 
                 // when the robo reaches the right boundary then reverse its direction to the left
-                if (enemy.x >= 1800) {
+                if (enemy.x >= 1850) {
                     enemy.direction = -1;
                     enemy.setFlipX(false);
                     enemy.play('robotpterosleft', true);
                 }
                 // when robo reaches the left boundary then reverse its direction to the right
-                else if (enemy.x <= 1400) {
+                else if (enemy.x <= 1480) {
                     enemy.direction = 1;
                     enemy.setFlipX(true);
                     enemy.play('robotpterosright', true);
 
                 }
             }
-            // // this block handles the first pterosaur near the beginning of the level
-            // else if (enemy.tiledID == 56) {
-            //     if (enemy.x >= 2000) {
-            //         enemy.direction = -1;
-            //         enemy.setFlipX(false);
-            //         enemy.play('robotpterosleft', true);
-            //     }
-            //     else if (enemy.x <= 1300) {
-            //         enemy.direction = 1;
-            //         enemy.setFlipX(true);
-            //         enemy.play('robotpterosright', true);
-            //     }
-            // }
+            else if (enemy.tiledID == 50) {
+                // this block will handle the SECOND robot pterosaur that appears near the beginning of the level.
+                if (enemy.x >= 3200) {
+                    enemy.direction = -1;
+                    enemy.setFlipX(false);
+                    enemy.play('robotpterosleft', true);
+                }
+                else if (enemy.x <= 2890) {
+                    enemy.direction = 1;
+                    enemy.setFlipX(true);
+                    enemy.play('robotpterosright', true);
+                }
+            }
+            else if (enemy.tiledID == 51) {
+                // this block will handle the THIRD robot pterosaur that appears near the beginning of the level.
+                if (enemy.x >= 4100) {
+                    enemy.direction = -1;
+                    enemy.setFlipX(false);
+                    enemy.play('robotpterosleft', true);
+                }
+                else if (enemy.x <= 3700) {
+                    enemy.direction = 1;
+                    enemy.setFlipX(true);
+                    enemy.play('robotpterosright', true);
+                }
+            }
         });
 
 

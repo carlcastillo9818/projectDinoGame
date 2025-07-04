@@ -433,9 +433,9 @@ export class Level1 extends Scene
             const enemy = this.enemies.create(enemyObj.x, enemyObj.y, 'roboTyrano');
             enemy.setCollideWorldBounds(true);
 
-            //enemy.setScale(0.24, 0.24);
+            enemy.setScale(0.9, 0.9);
             // custom physics size (the internal size or the pink box you see in the debug mode)
-            //enemy.setSize(200, 350);
+            enemy.setSize(50, 50);
 
             // the spritename for the object in Tiled
             enemy.tiledName = enemyObj.properties[0].value;
@@ -464,9 +464,9 @@ export class Level1 extends Scene
             enemy.setCollideWorldBounds(true);
             
             // custom scale (for the image)
-            enemy.setScale(0.5, 0.5);
+            enemy.setScale(0.4, 0.4);
             // custom physics size (the internal size or the pink box you see in the debug mode)
-            //enemy.setSize(450, 220);
+            enemy.setSize(100, 100);
 
             //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
             // the spritename for the object in Tiled
@@ -493,9 +493,11 @@ export class Level1 extends Scene
         enemyObjects3.forEach(enemyObj => {
             const enemy = this.enemies3.create(enemyObj.x, enemyObj.y, 'roboPteras');
             enemy.setCollideWorldBounds(true);
-            
-            //enemy.setScale(0.24, 0.24);
             // custom physics size (the internal size or the pink box you see in the debug mode)
+            enemy.setSize(50, 50);
+            // offset to fix the position of the collision box for this enemy type
+            enemy.setOffset(50, 50);
+            //enemy.setScale(0.24, 0.24);
             //enemy.setSize(500, 270);
 
             //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
@@ -629,6 +631,15 @@ export class Level1 extends Scene
         //console.log(`The x position of the player is ${this.playerDino.x}`);
         //console.log(`The x position of the time portal is ${this.timePortals.getChildren().at(0).x}`);
 
+        // constantly check that the fireball has left the screen boundaries and destroy it
+        // when fireball goes past the left border of the current scrolling camera screen then extinguish it 
+        this.fireBreathGroup.getChildren().forEach((currFireBall) => {
+            if (currFireBall.x < this.cameras.main.worldView.x) {
+                currFireBall.destroy();
+                console.log("FIRE WAS EXTINGUISHED BECAUSE IT WENT BEYOND THE LEFT BORDER OF THE SCREEN!");
+            }
+        });
+        
         // to activate easter egg, a new scene will appear (starry black sky with an I love you message to my girlfriend)
         if (this.cursors.up.isDown && (this.playerDino.x < 205)){
             console.log("Currently at an x position between 200 and 205.transitioning to easter egg scene now..");

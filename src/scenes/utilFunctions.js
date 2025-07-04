@@ -488,23 +488,25 @@ export function shootFireBalls(scene){
         fire.setFlipX(false);
         // if the player is holding shift down then make the fireball shoot out faster than the player is running.
         if (scene.cursors.shift.isDown) {
-            fire.setVelocityX(-500);
+            fire.setVelocityX(-400);
         }
         else {
             // player isnt holding shift down (so they must be walking instead..)
-            fire.setVelocityX(-500);
+            fire.setVelocityX(-300);
         }
+
+        
     }
     else {
         // player is facing right (or some other direction that isnt 'left')
         fire.setFlipX(true);
         // if the player is holding shift down then make the fireball shoot out faster than the player is running.
         if (scene.cursors.shift.isDown) {
-            fire.setVelocityX(500);
+            fire.setVelocityX(400);
         }
         else {
             // player isnt holding shift down (so they must be walking instead..)
-            fire.setVelocityX(500);
+            fire.setVelocityX(300);
         }
     }
 

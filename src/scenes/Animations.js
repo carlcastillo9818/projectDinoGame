@@ -205,7 +205,7 @@ export function createAnimations(anims){
         anims.create({
             key: 'robotrexright',
             frames: anims.generateFrameNumbers('roboTyrano', { start: 0, end: 5 }),
-            frameRate: 5,
+            frameRate: 7,
             repeat: -1
         });
     }
@@ -214,7 +214,7 @@ export function createAnimations(anims){
         anims.create({
             key: 'robotrexleft',
             frames: anims.generateFrameNumbers('roboTyrano', { start: 0, end: 5 }),
-            frameRate: 5,
+            frameRate: 7,
             repeat: -1
         });
     } 
