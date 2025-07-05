@@ -8,6 +8,10 @@ escape its gravity pull and then the portal animation will play (a swirling moti
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound.
 * Work on adding custom death sprites for enemies
 
+* 7/5/25 Added A and D left right movement as extra movement keys because it turned out to be easier than I thought to implement.  Added new barn blocks and reconfigured placement
+of different sprites throughout the level.  Added placeholder george washington and dialog cloud, will update these to tesla and new dialog next time.  Fixed jump glitch that was causing
+idle animation to play when dinosaur jumped, now it correctly plays jump animation only.  
+
 * 7/4/25 optimized enemy collision boxes and their sizes for second level, changed position of blue block powerups, deleted old items, adjusted speed of enemies, added functionality for
 fireballs to disappear when they leave the left border screen via update method...next time I need to add the code for when the fireballs go past the right border screen.
 
