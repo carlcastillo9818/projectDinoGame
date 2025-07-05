@@ -1,6 +1,6 @@
 import { Scene } from 'phaser';
 import { createAnimations } from './Animations.js';
-import { touchPowerup, handleSpaceDown, handleSpaceUp, hitBlock, touchSpikes, hitEnemy, shootFireBalls, fireHitsEnemy } from './utilFunctions.js';
+import { touchPowerup, handleSpaceDown, handleSpaceUp, hitBlock, touchSpikes, hitEnemy, shootFireBalls, fireHitsEnemy, isLeftPressed, isRightPressed } from './utilFunctions.js';
 
 export class Level2 extends Scene
 {
@@ -34,8 +34,10 @@ export class Level2 extends Scene
             { name: 'Rectangle Vertical', img: 'rectvert' },
             { name: 'HorizontalBlock2', img: 'horizontalRect2' },
             { name: 'barn1', img: 'barntiles' },
+            { name: 'barnFLOOR1', img: 'barntiles2' },
+            { name: 'barnFLOOR2', img: 'barntiles3' },
             { name: 'PlatformBlock1tiny', img: 'platformtiny1'},
-            { name: 'PlatformBlock2tiny', img: 'platformtiny2' }
+            { name: 'PlatformBlock2tiny', img: 'platformtiny2' },
         ];
         
         // add each tileset image of the array to the tilemap (which makes up the entirety of the level)
@@ -56,7 +58,7 @@ export class Level2 extends Scene
 
 
         // barn layer is for the tiles that make up the barn (unique structure to level 2)
-        const barnlayer = map2.createLayer('barn-layer', [map2.getTileset('barn1')], 0, 0);
+        const barnlayer = map2.createLayer('barn-layer', [map2.getTileset('barn1'), map2.getTileset('barnFLOOR1'), map2.getTileset('barnFLOOR2')], 0, 0);
 
 
         grasslayer.setCollisionByProperty({ collides: true });
@@ -276,6 +278,82 @@ export class Level2 extends Scene
         });
 
 
+        // Create sprites from objects in the object layer (all human based characters)
+        // implemented object layer from tiled into phaser3 (this object layer is also known as the Human NPCs layer).
+        //Try to use the 'Insert Points' command to place the spot where the sprite should go in the object layer in the TILED app.
+        // the getObjectLayer arg will be the name of your object layer in the tiled app (I set my first object layer to be called HumanNPCs).
+        // human NPCs object layer from tiled.
+        const humanNpcObjLayer = map2.getObjectLayer('HumanNPCs');
+        this.humanNPCGroup = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false,
+            immovable: true
+        });
+
+        humanNpcObjLayer.objects.forEach((object) => {
+            let humanObj;
+
+            if (object.properties[0].value === 'gwashington') {
+                humanObj = this.add.sprite(object.x, object.y, 'gwashingtonImg');
+            }
+
+            // Adjust the object's origin point to match the object's position 
+            humanObj.setOrigin(0.5);
+
+            // created two custom properties for the game object
+            // custom property (identifying which specific human npc that the current object is)
+            humanObj.spriteName = object.properties[0].value;
+
+            console.log(`current sprite loading in is ${humanObj.spriteName}`); // delete these console log debug statements later
+
+            // enable physics for each human item
+            this.physics.add.existing(humanObj);
+
+            // add each new human obj to the physics group for collision purposes later!
+            this.humanNPCGroup.add(humanObj);
+        });
+
+
+        // speech bubble for george washington sprite has its own object layer here (in case there's a need for multiple bubbles or just one)
+        const dialogueLayer = map2.getObjectLayer('DialogueClouds');
+        // the dialogue speech bubble physics group exists too
+        this.dialogueGroup = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false,
+            immovable: true,
+
+        });
+
+        // add the speech cloud object layer from tiled into phaser3 and activate physics properties for it
+        dialogueLayer.objects.forEach((tiledCloudObj) => {
+            let cloudSprite;
+            if (tiledCloudObj.properties[0].value === 'cloud1') {
+                cloudSprite = this.add.sprite(tiledCloudObj.x, tiledCloudObj.y, 'speechBubble');
+                console.log("sprite picked was the cloud1 sprite");
+            }
+            else if (tiledCloudObj.properties[0].value === 'cloud2') {
+                cloudSprite = this.add.sprite(tiledCloudObj.x, tiledCloudObj.y, 'speechBubble');
+                console.log("sprite picked was the cloud2 sprite");
+            }
+
+            // Adjust the sprite's origin to match the Tiled object's position 
+            // using 0 as arg will set the sprites position to its top left corner
+            // using 0.5 will set the sprites position to its center (decide based on which one looks better to you)
+            cloudSprite.setOrigin(0.5);
+
+            // created two custom properties for the game object
+            // custom property (identifying which specific cloud bubble that the current object is)
+            cloudSprite.spriteName = tiledCloudObj.properties[0].value;
+
+            console.log(`CLOUD sprites: current sprite loading in is ${cloudSprite.spriteName}`); // delete these console log debug statements later
+
+            // enable physics for each human item
+            this.physics.add.existing(cloudSprite);
+
+            // add each new dialogue cloud obj to the physics group
+            this.dialogueGroup.add(cloudSprite);
+        })
+
         // this object layer handles all the blocks that hide food inside them (really the food is in a separate layer though)
         const foodBlocksLayer = map2.getObjectLayer('foodBlock').objects;
         this.blocksFoodGroup = this.physics.add.group({
@@ -321,7 +399,7 @@ export class Level2 extends Scene
 
         this.isTransformed = this.registry.get('isTransformed'); // check if the player dino is already transformed from the previous level
 
-        let playerStartXPos = 3383;
+        let playerStartXPos = 130;
         let playerStartYPos = 300;
 
         // keep the blue form for the player dino from the end of the previous level (and keep its physics size intact)
@@ -506,6 +584,12 @@ export class Level2 extends Scene
             fireHitsEnemy(this, fireBreathGroup, pterosaur);
         }, null, this);
 
+        // left and right LETTER keys (A and D)
+        this.wasd = this.input.keyboard.addKeys({
+            left: Phaser.Input.Keyboard.KeyCodes.A,
+            right: Phaser.Input.Keyboard.KeyCodes.D
+        });
+
         /**
          * This populates the cursors object with four properties: up, down, left, right, 
          * that are all instances of Key objects. Then all we need to do is poll these in 
@@ -524,8 +608,8 @@ export class Level2 extends Scene
         this.fireBallIsFiring = false;
 
         //Detect spacebar press and release. Handle events with two custom methods.
-        this.input.keyboard.on('keydown-SPACE', handleSpaceDown, this); 
-        this.input.keyboard.on('keyup-SPACE', handleSpaceUp, this);
+        this.input.keyboard.on('keydown-SPACE', () => handleSpaceDown(this));
+        this.input.keyboard.on('keyup-SPACE', () => handleSpaceUp(this));
 
         // essential flag vars that handle different conditions relating to jumping, transformation of the player dino,  key input duration, text dialogue
         this.spaceDownTime = 0; // To track spacebar press duration 
@@ -571,6 +655,16 @@ export class Level2 extends Scene
 
         // flag var that activates when the player reaches end portal (is in the vicinity of the portal)
         this.playerReachedPortal = false;
+
+        // this little sample code is for touch controls which can be added later
+        // const jumpButton = this.add.rectangle(700, 500, 100, 100, 0x00ff00)
+        //     .setInteractive()
+        //     .setScrollFactor(0);
+
+        // jumpButton.on('pointerdown', () => {
+        //     handleSpaceDown(this); // reuse your existing jump logic
+        // });
+
     }
 
 
@@ -578,16 +672,20 @@ export class Level2 extends Scene
         // constantly check that the fireball has left the screen boundaries and destroy it
         // when fireball goes past the left border of the current scrolling camera screen then extinguish it 
         this.fireBreathGroup.getChildren().forEach((currFireBall) => {
-            if (currFireBall.x < this.cameras.main.worldView.x) {
+            if (currFireBall.x < this.cameras.main.worldView.left - 40) {
                 currFireBall.destroy();
                 console.log("FIRE WAS EXTINGUISHED BECAUSE IT WENT BEYOND THE LEFT BORDER OF THE SCREEN!");
             }
+
+            if (currFireBall.x > this.cameras.main.worldView.right + 40) {
+                currFireBall.destroy();
+                console.log("FIRE WAS EXTINGUISHED BECAUSE IT WENT BEYOND THE RIGHT BORDER OF THE SCREEN!");
+            }
         });
         
-
-
-        console.log(`The x position of the player is ${this.playerDino.x}`);
+        //-console.log(`The x position of the player is ${this.playerDino.x}`);
         //console.log(`The x position of the time portal is ${this.timePortals.getChildren().at(0).x}`);
+
 
         // active time portal swirl animation
         this.timePortals.children.iterate(function (portal) {
@@ -618,6 +716,60 @@ export class Level2 extends Scene
             }, [], this);
         }
 
+        //  no conversations currently occurring between player or any NPC
+        if (!this.activeConversation) {
+            //console.log("not in active conversation right now.......");
+            // I made a group (array) of dialogue speech clouds but in reality only one NPC will be talking (so only one speech cloud currently exists in dialogueGroup)
+            // if I decide to add more speech clouds throughout the game then I will modify the group code to accomodate each dialogue cloud separately
+            this.dialogueGroup.children.iterate(function (speechCloud) {
+                // Start the 'speechPlaying' animation
+                speechCloud.play('speechLoading', true);
+
+
+            });
+        }
+
+
+        /* detect if player has gotten within a certain distance of certain npcs (using their x coordinate val),
+        when they're close enough then a button prompt will appear that will allow the player to trigger
+        a conversation with the NPC. */
+        // washington is at index 5 in the npc group and carl is at index 0 (Refer to the humanNPCGroup initalization code above in create method for more info)
+        let xPositionNikoTesla = this.humanNPCGroup.getChildren().at(0).x;
+
+        // different branches, the first one is for when player is in the vicinity of nikola tesla
+        if ((this.playerDino.x > xPositionNikoTesla - 100) && (this.playerDino.x < xPositionNikoTesla + 100)) {
+            console.log("player is near nikola tesla, ready to talk...");
+
+            // detect the T key is being pressed down so the conversation between player and NPC can begin
+            if (Phaser.Input.Keyboard.JustDown(this.keyT)) {
+                console.log("player has pressed the T key, beginning conversation with mr tesla...");
+                // setting this flag to be active means the speech cloud won't show the small dots on screen anymore 
+                this.activeConversation = true;
+
+                //  a conversation has started with the NPC and player
+                console.log("yes you are in active conversation right now.......");
+
+                // quick update: I WILL add more speech clouds so I will create separate code blocks to handle each dialogue cloud separately (depending which NPC the player is talking to)
+                // I directly access the dialogue cloud that I want to manipulate (for the corresponding NPC george washington) and trigger the conversation to play
+                // if player is talking to a different npc in the game then I willl check their x position and retrieve a different dialogue cloud to play its animation like I did below
+
+                // Start the 'speechPlaying' animation (when the current loading animation ends)
+                this.dialogueGroup.getChildren().at(0).play('speechPlaying', true);
+
+                // optional: disable player movement and keyboard access until the conversation is finished (to prevent the player from ditching the npc as they're talking)
+                this.playerDino.body.moves = false;
+                this.input.keyboard.enabled = false;
+
+                // put time delay before resetting conversation
+                this.time.delayedCall(17000, () => {
+                    // reset the bool flag so the conversation can be triggered again later
+                    this.activeConversation = false;
+                    //allow the player to move again, and enable full keyboard for player use again
+                    this.playerDino.body.moves = true;
+                    this.input.keyboard.enabled = true;
+                }, [], this);
+            }
+        }
 
         // Ensure the player will stop moving when necessary, such as during collision with enemies 
         if (!this.playerDino.body.moves) { 
@@ -640,66 +792,76 @@ export class Level2 extends Scene
             }
         }
 
+
         // when the player is jumping, apply the correct jump physics
         if (this.isJumping) {
-            const holdDuration = this.time.now - this.spaceDownTime; 
+            console.log("player is JUMPING right now!!!");
+            const holdDuration = this.time.now - this.spaceDownTime;
             /**
              * Continuously calculates the holdDuration while the spacebar is held down and 
              * adjusts additionalForce accordingly. 
-             * The Phaser.Math.Clamp function ensures the force doesn't exceed a certain maximum.
+             * The Phaser.Math.Clamp function ensures the additional jump force doesn't exceed a certain maximum.
              * 
              */
             const additionalForce = Phaser.Math.Clamp(holdDuration * 2, 0, 134); // Adjust multiplier and max force as needed 
-            
+
             // make sure the jump force doesnt keep increasing forever
-            if (holdDuration < this.maxJumpDuration){
-                this.playerDino.setVelocityY(-130 - additionalForce); // Apply additional force 
-            }else{
-                this.isJumping = false; // stop applying extra jump force after reaching the max duration, 
-                //the character wont jump anymore
+            if (holdDuration < this.maxJumpDuration) {
+                this.playerDino.setVelocityY(-130 - additionalForce); // Apply additional force to the players jump  (the longer they held the spacebar key)
+            } else {
+                // when the spacebar hold duration surpasses the maximum jump duration then stop applying extra jump force after reaching the max duration and the character wont jump anymore (this prevents infinite jump boosting)
+                this.isJumping = false;
             }
 
         }
 
-        // player pressing left ARROW key
-        if (this.cursors.left.isDown) {
+        // player pressing left ARROW or A letter key
+        if (isLeftPressed(this.cursors,this.wasd)) {
             // a check to ensure the game knows which direction the player is facing
             this.playerDino.facing = 'left';
             // dino moving to the left (blue form)
             if(this.isTransformed){
-                // dino is running left
+                // blue dino is running left
                 if (this.cursors.shift.isDown) {
                     console.log("running left in blue form....shift and left arrow key is being pressed");
 
                     this.playerDino.setVelocityX(-300).setFlipX(true);
-                    // the code line below allows for proper animations to play when dino is moving to the left AND touching a floor
-                    this.playerDino.body.onFloor() && this.playerDino.play('blueLeft', true);
+                    // the code line below allows for proper animations to play when dino is moving to the left AND not jumping
+                    if (this.playerDino.body.onFloor() && !this.isJumping) {
+                        this.playerDino.play('blueLeft', true);
+                    }
                 }
                 else {
-                    // dino is walking left
+                    // blue dino is walking left
                     console.log("walking left in blue form....left arrow key is being pressed");
                     this.playerDino.setVelocityX(-200).setFlipX(true);
-                    this.playerDino.body.onFloor() && this.playerDino.play('blueLeft', true);
+                    if (this.playerDino.body.onFloor() && !this.isJumping) {
+                        this.playerDino.play('blueLeft', true);
+                    }
                 }
             }
             else{
                 // dino moving to the left (green form)
-                // dino is running left
+                // green dino is running left
                 if (this.cursors.shift.isDown) {
                     console.log("running left in green form....shift and left arrow key is being pressed");
                     this.playerDino.setVelocityX(-300).setFlipX(true);
-                    // the code line below allows for proper animations to play when dino is moving to the left AND touching a floor
-                    this.playerDino.body.onFloor() && this.playerDino.play('runLeftGreen', true);
+                    // the code line below allows for proper animations to play when dino is moving to the left AND not jumping
+                    if (this.playerDino.body.onFloor() && !this.isJumping) {
+                        this.playerDino.play('runLeftGreen', true);
+                    }
                 }
                 else {
-                    // dino is walking left
+                    // green dino is walking left
                     console.log("walking left in green form....left arrow key is being pressed");
                     this.playerDino.setVelocityX(-200).setFlipX(true);
-                    this.playerDino.body.onFloor() && this.playerDino.play('walkLeftGreen', true);
+                    if(this.playerDino.body.onFloor() && !this.isJumping){
+                        this.playerDino.play('walkLeftGreen', true);
+                    }
                 }
             }
-            // player pressing right ARROW key
-        } else if (this.cursors.right.isDown) {
+            // player pressing right ARROW key or D letter key
+        } else if (isRightPressed(this.cursors,this.wasd)) {
             // a check to ensure the game knows which direction the player is facing
             this.playerDino.facing = 'right';
             // dino moving to the right (blue form)
@@ -708,8 +870,10 @@ export class Level2 extends Scene
                 if (this.cursors.shift.isDown) {
                     console.log("running right in blue form....shift and right arrow key is being pressed");
                     this.playerDino.setVelocityX(300).setFlipX(false);
-                    // the code line below allows for proper animations to play when dino is moving to the right AND touching a floor
-                    this.playerDino.body.onFloor() && this.playerDino.play('blueRight', true);
+                    // the code line below allows for proper animations to play when dino is moving to the right AND not jumping
+                    if (this.playerDino.body.onFloor() && !this.isJumping) {
+                        this.playerDino.play('blueRight', true);
+                                        }
                 }
                 else {
                     // check if blue dino's invincible dino state is active, if so then during this temporary phase,
@@ -724,7 +888,10 @@ export class Level2 extends Scene
                         console.log("walking right in blue form....right arrow key is being pressed");
                         // dino is walking right            
                         this.playerDino.setVelocityX(200).setFlipX(false);
-                        this.playerDino.body.onFloor() && this.playerDino.play('blueRight', true);
+                        // the code line below allows for proper animations to play when dino is moving to the right AND not jumping
+                        if (this.playerDino.body.onFloor() && !this.isJumping) {
+                            this.playerDino.play('blueRight', true);
+                        }
                     }
 
                 }
@@ -735,14 +902,18 @@ export class Level2 extends Scene
                 if (this.cursors.shift.isDown) {
                     console.log("running right in green form....right arrow key is being pressed");
                     this.playerDino.setVelocityX(300).setFlipX(false);
-                    // the code line below allows for proper animations to play when dino is moving to the right AND touching a floor
-                    this.playerDino.body.onFloor() && this.playerDino.play('runRightGreen', true);
+                    // the code line below allows for proper animations to play when dino is moving to the right AND not jumping
+                    if (this.playerDino.body.onFloor() && !this.isJumping) {
+                        this.playerDino.play('runRightGreen', true);
+                    }
                 }
                 else {
                     console.log("walking right in green form....right arrow key is being pressed");
                     // dino is walking right            
                     this.playerDino.setVelocityX(200).setFlipX(false);
-                    this.playerDino.body.onFloor() && this.playerDino.play('walkRightGreen', true);
+                    if (this.playerDino.body.onFloor() && !this.isJumping) {
+                        this.playerDino.play('walkRightGreen', true);
+                    }
                 }
             }
 
@@ -751,8 +922,6 @@ export class Level2 extends Scene
             // dino standing still
             this.playerDino.setVelocityX(0);
             
-            //console.log("\n\n\nHEY THE DINOSAUR IS STANDING IDLE, SO IM GONNA TRY TO PLAY THE IDLE ANIMATION (WHETHER ITS TRANSFORMED OR NOT)");
-
             // when player dino is idle, if they are already at the end near the time portal then make sure their idle animation is the teleportation spritesheet anim
             if (this.playerReachedPortal){
                 this.playerDino.body.moves = false;// disable player movement temporarily
@@ -767,26 +936,27 @@ export class Level2 extends Scene
                 }
             }
             else{
-                // player hasnt reached end portal yet so play their normal idle anims
-
+                // player hasnt reached end portal yet so play their idle animations
                 /* When the player dino is in their blue transformed form then change idle animation to blue idle animation*/
                 if (this.isTransformed) {
+                    // blue dino idle animation here
                     //console.log("standing idle in blue form.");
-                    // players animations will now be based on the blue dinosaur spritesheet
-                    // start with idle animation here
-                    this.playerDino.body.onFloor() && this.playerDino.play('blueIdle', true);
+                    if (this.playerDino.body.onFloor() && (!this.isJumping) && this.playerDino.anims.currentAnim?.key !== 'blueIdle') {
+                        this.playerDino.body.onFloor() && this.playerDino.play('blueIdle', true);
+                    }
                 }
                 else {
+                    // green dino idle animation here
                     //console.log("standing idle in green form.");
-                    // else it hasnt transformed yet so keep playing the green dino idle animation instead
-                    this.playerDino.body.onFloor() && this.playerDino.play('idle', true);
+                    // else it hasnt transformed yet so keep playing the green dino idle animation instead (as long as the dino is on the floor and its current anim isnt currently idle already)
+                    if(this.playerDino.body.onFloor() && (!this.isJumping) && this.playerDino.anims.currentAnim?.key !== 'idle'){
+                        this.playerDino.play('idle', true);
+                    }
                 }
             }
 
             
         }
-
-
 
 
 

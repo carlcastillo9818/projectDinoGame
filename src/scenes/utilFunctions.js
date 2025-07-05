@@ -88,27 +88,35 @@ export function touchPowerup(scene, playerDino, food) {
 
 // these two custom functions handle the player jump event
 // when the player presses down on the spacebar, records the start time and sets the jump state to be active
-export function handleSpaceDown() {
-    if (this.playerDino.body.onFloor()) {
-        this.spaceDownTime = this.time.now; // Record the time the spacebar is pressed 
-        this.isJumping = true; // Player has started jumping
-        this.playerDino.setVelocityY(-130); // Initial jump force 
-        if (this.isTransformed) {
+export function handleSpaceDown(scene) {
+    if (scene.playerDino.body.onFloor()) {
+        scene.spaceDownTime = scene.time.now; // Record the time the spacebar is pressed 
+        scene.isJumping = true; // Player has started jumping
+        scene.playerDino.setVelocityY(-130); // Initial jump force 
+        if (scene.isTransformed) {
             // play jump animation for blue dino form
-            this.playerDino.play('blueJump', true);
+            scene.playerDino.play('blueJump', true);
         }
         else {
-            this.playerDino.play('jump', true); // play jump animation for green dino form
+            scene.playerDino.play('jump', true); // play jump animation for green dino form
         }
     }
 }
 
 // when the player is done jumping and lets go of the spacebar bring them back down
-export function handleSpaceUp() {
-    this.isJumping = false; // Reset the jumping state 
+export function handleSpaceUp(scene) {
+    scene.isJumping = false; // Reset the jumping state 
+}
+
+// this function does a quick check for when the player is moving left with arrow or letter keys
+export function isLeftPressed(cursors,wasd){
+    return cursors.left.isDown || wasd.left.isDown;
 }
 
 
+export function isRightPressed(cursors, wasd) {
+    return cursors.right.isDown || wasd.right.isDown;
+}
 /* This function will control what happens when a player hits a block, specifically the FOOD block which contains
 a food item inside of it that emerges after the block is hit. */
 export function hitBlock(scene, playerDino, foodBlock){

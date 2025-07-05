@@ -304,7 +304,7 @@ export class Level1 extends Scene
             }
             else if (tiledCloudObj.properties[0].value === 'cloud2') {
                 cloudSprite = this.add.sprite(tiledCloudObj.x, tiledCloudObj.y, 'speechBubble');
-                console.log("sprite picked was the cloud1 sprite");
+                console.log("sprite picked was the cloud2 sprite");
             }
 
             // Adjust the sprite's origin to match the Tiled object's position 
@@ -575,8 +575,8 @@ export class Level1 extends Scene
         this.fireBallIsFiring = false;
 
         //Detect spacebar press and release. Handle events with two custom methods.
-        this.input.keyboard.on('keydown-SPACE', handleSpaceDown, this); 
-        this.input.keyboard.on('keyup-SPACE', handleSpaceUp, this);
+        this.input.keyboard.on('keydown-SPACE', () => handleSpaceDown(this)); 
+        this.input.keyboard.on('keyup-SPACE', () => handleSpaceUp(this));
 
         // essential flag vars that handle different conditions relating to jumping, transformation of the player dino,  key input duration, text dialogue
         this.spaceDownTime = 0; // To track spacebar press duration 
@@ -790,64 +790,73 @@ export class Level1 extends Scene
 
         // when the player is jumping, apply the correct jump physics
         if (this.isJumping) {
+            console.log("player is JUMPING right now!!!");
             const holdDuration = this.time.now - this.spaceDownTime; 
             /**
              * Continuously calculates the holdDuration while the spacebar is held down and 
              * adjusts additionalForce accordingly. 
-             * The Phaser.Math.Clamp function ensures the force doesn't exceed a certain maximum.
+             * The Phaser.Math.Clamp function ensures the additional jump force doesn't exceed a certain maximum.
              * 
              */
             const additionalForce = Phaser.Math.Clamp(holdDuration * 2, 0, 134); // Adjust multiplier and max force as needed 
             
             // make sure the jump force doesnt keep increasing forever
             if (holdDuration < this.maxJumpDuration){
-                this.playerDino.setVelocityY(-130 - additionalForce); // Apply additional force 
+                this.playerDino.setVelocityY(-130 - additionalForce); // Apply additional force to the players jump  (the longer they held the spacebar key)
             }else{
-                this.isJumping = false; // stop applying extra jump force after reaching the max duration, 
-                //the character wont jump anymore
+                // when the spacebar hold duration surpasses the maximum jump duration then stop applying extra jump force after reaching the max duration and the character wont jump anymore (this prevents infinite jump boosting)
+                this.isJumping = false; 
             }
 
         }
 
-        // player pressing left ARROW key
-        if (this.cursors.left.isDown) {
+        // player pressing left ARROW or A letter key
+        if (isLeftPressed(this.cursors,this.wasd)) {
             // a check to ensure the game knows which direction the player is facing
             this.playerDino.facing = 'left';
             // dino moving to the left (blue form)
             if(this.isTransformed){
-                // dino is running left
+                // blue dino is running left
                 if (this.cursors.shift.isDown) {
                     console.log("running left in blue form....shift and left arrow key is being pressed");
 
                     this.playerDino.setVelocityX(-300).setFlipX(true);
-                    // the code line below allows for proper animations to play when dino is moving to the left AND touching a floor
-                    this.playerDino.body.onFloor() && this.playerDino.play('blueLeft', true);
+                    // the code line below allows for proper animations to play when dino is moving to the left AND not jumping
+                    if (this.playerDino.body.onFloor() && !this.isJumping) {
+                        this.playerDino.play('blueLeft', true);
+                    }
                 }
                 else {
-                    // dino is walking left
+                    // blue dino is walking left
                     console.log("walking left in blue form....left arrow key is being pressed");
                     this.playerDino.setVelocityX(-200).setFlipX(true);
-                    this.playerDino.body.onFloor() && this.playerDino.play('blueLeft', true);
+                    if (this.playerDino.body.onFloor() && !this.isJumping) {
+                        this.playerDino.play('blueLeft', true);
+                    }
                 }
             }
             else{
                 // dino moving to the left (green form)
-                // dino is running left
+                // green dino is running left
                 if (this.cursors.shift.isDown) {
                     console.log("running left in green form....shift and left arrow key is being pressed");
                     this.playerDino.setVelocityX(-300).setFlipX(true);
-                    // the code line below allows for proper animations to play when dino is moving to the left AND touching a floor
-                    this.playerDino.body.onFloor() && this.playerDino.play('runLeftGreen', true);
+                    // the code line below allows for proper animations to play when dino is moving to the left AND not jumping
+                    if (this.playerDino.body.onFloor() && !this.isJumping) {
+                        this.playerDino.play('runLeftGreen', true);
+                    }
                 }
                 else {
-                    // dino is walking left
+                    // green dino is walking left
                     console.log("walking left in green form....left arrow key is being pressed");
                     this.playerDino.setVelocityX(-200).setFlipX(true);
-                    this.playerDino.body.onFloor() && this.playerDino.play('walkLeftGreen', true);
+                    if(this.playerDino.body.onFloor() && !this.isJumping){
+                        this.playerDino.play('walkLeftGreen', true);
+                    }
                 }
             }
-            // player pressing right ARROW key
-        } else if (this.cursors.right.isDown) {
+            // player pressing right ARROW key or D letter key
+        } else if (isRightPressed(this.cursors,this.wasd)) {
             // a check to ensure the game knows which direction the player is facing
             this.playerDino.facing = 'right';
             // dino moving to the right (blue form)
@@ -856,8 +865,10 @@ export class Level1 extends Scene
                 if (this.cursors.shift.isDown) {
                     console.log("running right in blue form....shift and right arrow key is being pressed");
                     this.playerDino.setVelocityX(300).setFlipX(false);
-                    // the code line below allows for proper animations to play when dino is moving to the right AND touching a floor
-                    this.playerDino.body.onFloor() && this.playerDino.play('blueRight', true);
+                    // the code line below allows for proper animations to play when dino is moving to the right AND not jumping
+                    if (this.playerDino.body.onFloor() && !this.isJumping) {
+                        this.playerDino.play('blueRight', true);
+                                        }
                 }
                 else {
                     // check if blue dino's invincible dino state is active, if so then during this temporary phase,
@@ -872,7 +883,10 @@ export class Level1 extends Scene
                         console.log("walking right in blue form....right arrow key is being pressed");
                         // dino is walking right            
                         this.playerDino.setVelocityX(200).setFlipX(false);
-                        this.playerDino.body.onFloor() && this.playerDino.play('blueRight', true);
+                        // the code line below allows for proper animations to play when dino is moving to the right AND not jumping
+                        if (this.playerDino.body.onFloor() && !this.isJumping) {
+                            this.playerDino.play('blueRight', true);
+                        }
                     }
 
                 }
@@ -883,14 +897,18 @@ export class Level1 extends Scene
                 if (this.cursors.shift.isDown) {
                     console.log("running right in green form....right arrow key is being pressed");
                     this.playerDino.setVelocityX(300).setFlipX(false);
-                    // the code line below allows for proper animations to play when dino is moving to the right AND touching a floor
-                    this.playerDino.body.onFloor() && this.playerDino.play('runRightGreen', true);
+                    // the code line below allows for proper animations to play when dino is moving to the right AND not jumping
+                    if (this.playerDino.body.onFloor() && !this.isJumping) {
+                        this.playerDino.play('runRightGreen', true);
+                    }
                 }
                 else {
                     console.log("walking right in green form....right arrow key is being pressed");
                     // dino is walking right            
                     this.playerDino.setVelocityX(200).setFlipX(false);
-                    this.playerDino.body.onFloor() && this.playerDino.play('walkRightGreen', true);
+                    if (this.playerDino.body.onFloor() && !this.isJumping) {
+                        this.playerDino.play('walkRightGreen', true);
+                    }
                 }
             }
 
@@ -899,8 +917,6 @@ export class Level1 extends Scene
             // dino standing still
             this.playerDino.setVelocityX(0);
             
-            //console.log("\n\n\nHEY THE DINOSAUR IS STANDING IDLE, SO IM GONNA TRY TO PLAY THE IDLE ANIMATION (WHETHER ITS TRANSFORMED OR NOT)");
-
             // when player dino is idle, if they are already at the end near the time portal then make sure their idle animation is the teleportation spritesheet anim
             if (this.playerReachedPortal){
                 this.playerDino.body.moves = false;// disable player movement temporarily
@@ -915,19 +931,22 @@ export class Level1 extends Scene
                 }
             }
             else{
-                // player hasnt reached end portal yet so play their normal idle anims
-
+                // player hasnt reached end portal yet so play their idle animations
                 /* When the player dino is in their blue transformed form then change idle animation to blue idle animation*/
                 if (this.isTransformed) {
+                    // blue dino idle animation here
                     //console.log("standing idle in blue form.");
-                    // players animations will now be based on the blue dinosaur spritesheet
-                    // start with idle animation here
-                    this.playerDino.body.onFloor() && this.playerDino.play('blueIdle', true);
+                    if (this.playerDino.body.onFloor() && (!this.isJumping) && this.playerDino.anims.currentAnim?.key !== 'blueIdle') {
+                        this.playerDino.body.onFloor() && this.playerDino.play('blueIdle', true);
+                    }
                 }
                 else {
+                    // green dino idle animation here
                     //console.log("standing idle in green form.");
-                    // else it hasnt transformed yet so keep playing the green dino idle animation instead
-                    this.playerDino.body.onFloor() && this.playerDino.play('idle', true);
+                    // else it hasnt transformed yet so keep playing the green dino idle animation instead (as long as the dino is on the floor and its current anim isnt currently idle already)
+                    if(this.playerDino.body.onFloor() && (!this.isJumping) && this.playerDino.anims.currentAnim?.key !== 'idle'){
+                        this.playerDino.play('idle', true);
+                    }
                 }
             }
 
