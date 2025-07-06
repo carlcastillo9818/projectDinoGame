@@ -8,6 +8,8 @@ escape its gravity pull and then the portal animation will play (a swirling moti
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound.
 * Work on adding custom death sprites for enemies
 
+* 7/6/25 changed block placements in first level, must add world counter and food counter at the top of the screen (like original mario game).
+
 * 7/5/25 Added A and D left right movement as extra movement keys because it turned out to be easier than I thought to implement.  Added new barn blocks and reconfigured placement
 of different sprites throughout the level.  Added placeholder george washington and dialog cloud, will update these to tesla and new dialog next time.  Fixed jump glitch that was causing
 idle animation to play when dinosaur jumped, now it correctly plays jump animation only.  

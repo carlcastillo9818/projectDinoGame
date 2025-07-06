@@ -488,12 +488,16 @@ export function passThroughSpikes(scene){
 export function shootFireBalls(scene){
     console.log("firing fireballs from blue dino now!");
     const fire = scene.fireBreathGroup.create(scene.playerDino.x, scene.playerDino.y, 'blueFireBall');
+    
     // adjust properties of the projectile below..
     fire.setScale(0.2, 0.2);
 
+    // special animation for the fireball to look like its scorching sizzling after being shot out
+    fire.play('fireBallShoot');
+
     // a check to ensure the fireball goes in the same direction the player last moved
     if (scene.playerDino.facing === 'left') {
-        fire.setFlipX(false);
+        fire.setFlipX(true);
         // if the player is holding shift down then make the fireball shoot out faster than the player is running.
         if (scene.cursors.shift.isDown) {
             fire.setVelocityX(-400);
@@ -507,7 +511,7 @@ export function shootFireBalls(scene){
     }
     else {
         // player is facing right (or some other direction that isnt 'left')
-        fire.setFlipX(true);
+        fire.setFlipX(false);
         // if the player is holding shift down then make the fireball shoot out faster than the player is running.
         if (scene.cursors.shift.isDown) {
             fire.setVelocityX(400);

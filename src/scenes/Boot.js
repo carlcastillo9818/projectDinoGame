@@ -82,7 +82,7 @@ export class Boot extends Scene
         this.load.spritesheet('foodPowerup5', 'assets/sprites/Foods/ChVanillaIceCream.png', { frameWidth: 320, frameHeight: 320 });
         
         // blue fire projectile (that the player shoots out)
-        this.load.spritesheet('blueFireBall','assets/sprites/Misc/Blue flame projectile.png',{frameWidth:512,frameHeight:480});
+        this.load.spritesheet('blueFireBall','assets/sprites/Misc/Blue flame projectile.png',{frameWidth:512,frameHeight:512});
 
         // easter egg animation for a special girl in my heart
         this.load.spritesheet('easterEgg1', 'assets/sprites/Misc/ForMyRania.png', { frameWidth: 600, frameHeight: 320 });

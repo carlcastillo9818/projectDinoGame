@@ -1,6 +1,6 @@
 import { Scene } from 'phaser';
 import { createAnimations } from './Animations.js';
-import { touchPowerup,handleSpaceDown,handleSpaceUp, hitBlock, touchSpikes, hitEnemy, shootFireBalls, fireHitsEnemy} from './utilFunctions.js';
+import { touchPowerup, handleSpaceDown, handleSpaceUp, hitBlock, touchSpikes, hitEnemy, shootFireBalls, fireHitsEnemy, isLeftPressed, isRightPressed } from './utilFunctions.js';
 
 export class Level1 extends Scene
 {
@@ -362,6 +362,10 @@ export class Level1 extends Scene
         // load in all animations for all characters here (its important to place  these line before all the characters are created and loaded in)
         createAnimations(this.anims);
 
+        // Players starting coordinates
+        let playerStartXPos = 130;
+        let playerStartYPos = 300;
+
         //the creation of a Physics Sprite and the creation of some animations that it can use.
         /* The sprite was created via the Physics Game Object Factory (this.physics.add) 
         which means it has a Dynamic Physics body by default. */
@@ -369,7 +373,7 @@ export class Level1 extends Scene
         // 4847 or 4100 (x pos) puts you at end of level
         // 2000 (x pos) right before the first set of spikes
         // when creating a sprite that will be used in create() and other methods then use 'this' to attach it to scene instance
-        this.playerDino = this.physics.add.sprite(4847, 100, 'dinoWalk');
+        this.playerDino = this.physics.add.sprite(playerStartXPos, playerStartYPos, 'dinoWalk');
 
         /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions.
         As we set the game to be 1000 x 600 then the player won't be able to run outside of this area. 
@@ -557,6 +561,14 @@ export class Level1 extends Scene
         this.physics.add.overlap(this.fireBreathGroup, this.enemies3, (fireBreathGroup, ptero) => {
             fireHitsEnemy(this, fireBreathGroup, ptero);
         }, null, this);  
+
+
+        // left and right LETTER keys (A and D)
+        this.wasd = this.input.keyboard.addKeys({
+            left: Phaser.Input.Keyboard.KeyCodes.A,
+            right: Phaser.Input.Keyboard.KeyCodes.D
+        });
+
         /**
          * This populates the cursors object with four properties: up, down, left, right, 
          * that are all instances of Key objects. Then all we need to do is poll these in 
@@ -731,6 +743,9 @@ export class Level1 extends Scene
                     this.playerDino.body.moves = true;
                     this.input.keyboard.enabled = true;
                 }, [], this);
+
+                // After player has talked to george washington at least once then activate a flag var that will allow the player to then teleport with the time portal
+                // 7/6/25
             }
         }
         else if ((this.playerDino.x > xPositionCarl - 100) && (this.playerDino.x < xPositionCarl + 100)){

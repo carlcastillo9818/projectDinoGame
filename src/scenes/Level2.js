@@ -399,6 +399,7 @@ export class Level2 extends Scene
 
         this.isTransformed = this.registry.get('isTransformed'); // check if the player dino is already transformed from the previous level
 
+        // Players starting coordinates
         let playerStartXPos = 130;
         let playerStartYPos = 300;
 

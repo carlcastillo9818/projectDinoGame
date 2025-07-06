@@ -195,7 +195,14 @@ export function createAnimations(anims){
         });
     }
 
-
+    if (!anims.exists('fireBallShoot')) {
+        anims.create({
+            key: 'fireBallShoot',
+            frames: anims.generateFrameNumbers('blueFireBall', { start: 0, end:3}),
+            frameRate: 5,
+            repeat: -1
+        });
+    }
 
 
     // robot dino tyrano animations
