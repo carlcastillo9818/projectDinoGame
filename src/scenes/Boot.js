@@ -103,6 +103,7 @@ export class Boot extends Scene
         this.load.image('house2tiles', 'assets/backgrounds/house2.png');
         this.load.image('building3tiles', 'assets/backgrounds/Building 3.png');
         this.load.image('house4tiles', 'assets/backgrounds/house 4.png');
+        this.load.image('barntiles4', 'assets/backgrounds/Level2BGs/barnCeilingTiles.png');
         this.load.image('barntiles','assets/backgrounds/Level2BGs/barn1.png');
         this.load.image('barntiles2', 'assets/backgrounds/Level2BGs/barnFLOOR1.png');
         this.load.image('barntiles3', 'assets/backgrounds/Level2BGs/barnFLOOR2.png');
@@ -135,6 +136,7 @@ export class Boot extends Scene
         this.load.spritesheet('teslaLamp', 'assets/backgrounds/Level2BGs/Lamp Nikolas .png', { frameWidth: 96, frameHeight:96 });
         this.load.spritesheet('teslaCoil', 'assets/backgrounds/Level2BGs/Tesla Coil.png', { frameWidth: 300, frameHeight: 300 });
         this.load.spritesheet('teslaGenerator', 'assets/backgrounds/Level2BGs/Generator_Reactor.png', { frameWidth: 96, frameHeight: 96 });
+        this.load.spritesheet('teslaClock', 'assets/backgrounds/Level2BGs/clockGlowing.png', { frameWidth: 72, frameHeight: 72 });
 
 
         //load tilemap json file (which contains objects from ALL the tilesets above, can be viewed in Tiled app)

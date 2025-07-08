@@ -599,13 +599,21 @@ export class Level1 extends Scene
         // it will allow for the player to be invincible against any sort of damage from enemies (for a limited amount of time then resets to false). 
 
         // game project title being displayed on screen (TEMPLATE CODE, DELETE LATER)
-        this.add.text(0, 580, 'project dino work in progress made by Cranatis', {
+        this.gameSampleText = this.add.text(0, 580, 'project dino work in progress made by Cranatis', {
             fontFamily: 'Arial Black', fontSize: 38, color: '#ffffff',
             stroke: '#000000', strokeThickness: 8,
             align: 'center'
         });
 
+        this.gameSampleText.setScrollFactor(0);
 
+        // keep gamesample text and world count text scrolling as the player moves through the level (so it appears they follow the player)
+        this.currentWorldCountText = this.add.text(760, 10, `World 1-1`, {
+            fontFamily: 'PressStart2P-Regular', fontSize: 25, color: '#ffffff',
+            stroke: '#000000', strokeThickness: 6
+        });
+
+        this.currentWorldCountText.setScrollFactor(0);
 
         // initialize the high score correctly (to prevent undefined from appearing)
         if (this.registry.get('highScore') == undefined) {

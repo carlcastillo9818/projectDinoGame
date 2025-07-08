@@ -33,6 +33,7 @@ export class Level2 extends Scene
             { name: 'Square Platform Upper', img: 'upperblocktiles' },
             { name: 'Rectangle Vertical', img: 'rectvert' },
             { name: 'HorizontalBlock2', img: 'horizontalRect2' },
+            { name: 'barnCeilingTiles', img: 'barntiles4' },
             { name: 'barn1', img: 'barntiles' },
             { name: 'barnFLOOR1', img: 'barntiles2' },
             { name: 'barnFLOOR2', img: 'barntiles3' },
@@ -58,7 +59,7 @@ export class Level2 extends Scene
 
 
         // barn layer is for the tiles that make up the barn (unique structure to level 2)
-        const barnlayer = map2.createLayer('barn-layer', [map2.getTileset('barn1'), map2.getTileset('barnFLOOR1'), map2.getTileset('barnFLOOR2')], 0, 0);
+        const barnlayer = map2.createLayer('barn-layer', [map2.getTileset('barnCeilingTiles'), map2.getTileset('barn1'), map2.getTileset('barnFLOOR1'), map2.getTileset('barnFLOOR2')], 0, 0);
 
 
         grasslayer.setCollisionByProperty({ collides: true });
@@ -126,6 +127,11 @@ export class Level2 extends Scene
                 //console.log("sprite picked was the generator item");
                 teslaLvlObj = this.physics.add.sprite(obj.x, obj.y, 'teslaGenerator');
             }
+            else if (obj.properties[0].value === 'clock') {
+                //console.log("sprite picked was the generator item");
+                teslaLvlObj = this.physics.add.sprite(obj.x, obj.y, 'teslaClock');
+            }
+
             // Adjust the sprite's origin to match the Tiled object's position 
             // using 0 as arg will set the sprites position to its top left corner
             // using 0.5 will set the sprites position to its center (more appropriate for the food bean but maybe change if using a different item)
@@ -161,6 +167,9 @@ export class Level2 extends Scene
             }
             else if (currItem.spritename === "generator") {
                 currItem.play('generatorActive');
+            }
+            else if (currItem.spritename === "clock") {
+                currItem.play('clockGlowing');
             }
         });
 
@@ -619,12 +628,23 @@ export class Level2 extends Scene
         this.invincibleDinoState = false; // becomes true (active) when player dino gets hit by an enemy while the player dino is in their blue form,
         // it will allow for the player to be invincible against any sort of damage from enemies (for a limited amount of time then resets to false). 
 
+
         // game project title being displayed on screen (TEMPLATE CODE, DELETE LATER)
-        // this.add.text(0, 580, 'project dino work in progress made by Cranatis', {
-        //     fontFamily: 'Arial Black', fontSize: 38, color: '#ffffff',
-        //     stroke: '#000000', strokeThickness: 8,
-        //     align: 'center'
-        // });
+        this.gameSampleText = this.add.text(0, 580, 'project dino work in progress made by Cranatis', {
+            fontFamily: 'Arial Black', fontSize: 38, color: '#ffffff',
+            stroke: '#000000', strokeThickness: 8,
+            align: 'center'
+        });
+
+        this.gameSampleText.setScrollFactor(0);
+
+        // keep gamesample text and world count text scrolling as the player moves through the level (so it appears they follow the player)
+        this.currentWorldCountText = this.add.text(760, 10, `World 1-1`, {
+            fontFamily: 'PressStart2P-Regular', fontSize: 25, color: '#ffffff',
+            stroke: '#000000', strokeThickness: 6
+        });
+
+        this.currentWorldCountText.setScrollFactor(0);
 
 
         // initialize the high score correctly (to prevent undefined from appearing)

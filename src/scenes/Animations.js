@@ -384,4 +384,17 @@ export function createAnimations(anims){
             repeat: -1
         });
     }
+
+    if (!anims.exists('clockGlowing')) {
+        anims.create({
+            //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
+            //repeat - The number of times to repeat playback of the current animation. -1 val means animation will repeat forever
+            // key - a custom name you set for the specific animation that will play (you can make this name up yourself)
+            // frames - use the texture key (ex: dinoWalk) and then set the sprites from the spritesheet to play in the animation
+            key: 'clockGlowing',
+            frames: anims.generateFrameNumbers('teslaClock', { start: 0, end: 8 }),
+            frameRate: 5,
+            repeat: -1
+        });
+    }
 }
