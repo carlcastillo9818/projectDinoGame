@@ -736,7 +736,7 @@ export class Level1 extends Scene
                 // I directly access the dialogue cloud that I want to manipulate (for the corresponding NPC george washington) and trigger the conversation to play
                 // if player is talking to a different npc in the game then I willl check their x position and retrieve a different dialogue cloud to play its animation like I did below
 
-                // Start the 'speechPlaying' animation (when the current loading animation ends)
+                // Start the george washington speech dialog animation (when the current loading animation ends)
                 this.dialogueGroup.getChildren().at(0).play('speechPlaying', true);
 
                 // optional: disable player movement and keyboard access until the conversation is finished (to prevent the player from ditching the npc as they're talking)
@@ -768,7 +768,7 @@ export class Level1 extends Scene
                 //  a conversation has started with the NPC and player
                 console.log("yes you are in active conversation right now.......");
 
-                // Start the 'speechPlaying' animation (when the current loading animation ends)
+                // Start the carl speech dialog animation (when the current loading animation ends)
                 this.dialogueGroup.getChildren().at(1).play('carlSpeechPlaying', true);
 
                 // optional: disable player movement and keyboard access until the conversation is finished (to prevent the player from ditching the npc as they're talking)

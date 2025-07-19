@@ -46,11 +46,13 @@ export class Boot extends Scene
         this.load.spritesheet('speechBubble', 'assets/sprites/Misc/speechCloudSpriteSheet.png', { frameWidth: 256, frameHeight: 256 });
 
         // speech bubble sprite (when George Washington is talking, this replaces the dots with actual text from spritesheet)
-        //this.load.spritesheet('speechBubble2', 'assets/sprites/Misc/singleCloud1.png', { frameWidth: 256, frameHeight: 256 });
-        this.load.spritesheet('speechBubble2', 'assets/sprites/Misc/singleCloud1.png', { frameWidth: 256, frameHeight: 256 });
+        this.load.spritesheet('speechBubble2', 'assets/sprites/Misc/georgeWashingtonQuote.png', { frameWidth: 256, frameHeight: 256 });
+
+        // speech bubble sprite that links to nikola tesla
+        this.load.spritesheet('nikolaSpeech', 'assets/sprites/Misc/nikolaTeslaQuote.png', { frameWidth: 256, frameHeight: 256 });
 
         // speech bubble sprite sheet for the Carl character sprite (When he's talking)
-        this.load.spritesheet('carlSpeech', 'assets/sprites/Misc/carlSpeechCloud.png',{frameWidth:256, frameHeight:256});
+        this.load.spritesheet('carlSpeech', 'assets/sprites/Misc/carlQuote.png',{frameWidth:256, frameHeight:256});
 
         // horse npcs
         this.load.image('horseImg1', 'assets/sprites/Characters/Horse 1.png');

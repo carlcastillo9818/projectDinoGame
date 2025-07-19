@@ -8,6 +8,9 @@ escape its gravity pull and then the portal animation will play (a swirling moti
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound.
 * Work on adding custom death sprites for enemies
 
+* 7/10 - 7/19 worked on creating dialog text for the nikola tesla character (rania will finish the sprite) and slowly implemented the text into the second level
+so the player can talk to the NPC and receive the next piece of coordinate information for final level.  Must still import the tesla sprite next then playtest the whole level.
+
 * 7/8/25 added new custom tesla clock object into the level and redesigned the roof for the 'barn' structure. also redid some blocks that make up the walls.
 
 * 7/6/25 changed block placements in first level and playtested level with team members. 

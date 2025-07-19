@@ -409,7 +409,7 @@ export class Level2 extends Scene
         this.isTransformed = this.registry.get('isTransformed'); // check if the player dino is already transformed from the previous level
 
         // Players starting coordinates
-        let playerStartXPos = 130;
+        let playerStartXPos = 4847;
         let playerStartYPos = 300;
 
         // keep the blue form for the player dino from the end of the previous level (and keep its physics size intact)
@@ -569,6 +569,11 @@ export class Level2 extends Scene
             hitEnemy(this, player, tricera);
         }, null, this);
 
+        // collider between playerDino and triceratops robots
+        this.physics.add.overlap(this.playerDino, this.enemies3, (player, ptero) => {
+            hitEnemy(this, player, ptero);
+        }, null, this);
+
         // collider between player and the spike objects group
         this.physics.add.overlap(this.playerDino,this.spikesGroup, (player, spikes) => {
             touchSpikes(this, player, spikes);
@@ -639,7 +644,7 @@ export class Level2 extends Scene
         this.gameSampleText.setScrollFactor(0);
 
         // keep gamesample text and world count text scrolling as the player moves through the level (so it appears they follow the player)
-        this.currentWorldCountText = this.add.text(760, 10, `World 1-1`, {
+        this.currentWorldCountText = this.add.text(760, 10, `World 1-2`, {
             fontFamily: 'PressStart2P-Regular', fontSize: 25, color: '#ffffff',
             stroke: '#000000', strokeThickness: 6
         });
@@ -774,8 +779,8 @@ export class Level2 extends Scene
                 // I directly access the dialogue cloud that I want to manipulate (for the corresponding NPC george washington) and trigger the conversation to play
                 // if player is talking to a different npc in the game then I willl check their x position and retrieve a different dialogue cloud to play its animation like I did below
 
-                // Start the 'speechPlaying' animation (when the current loading animation ends)
-                this.dialogueGroup.getChildren().at(0).play('speechPlaying', true);
+                // Start the nikola speech dialog animation (when the current loading animation ends)
+                this.dialogueGroup.getChildren().at(0).play('nikolaSpeechPlaying', true);
 
                 // optional: disable player movement and keyboard access until the conversation is finished (to prevent the player from ditching the npc as they're talking)
                 this.playerDino.body.moves = false;
@@ -1113,7 +1118,7 @@ export class Level2 extends Scene
                 }
             }
             else if (enemy.tiledID == 50) {
-                // this block will handle the SECOND robot pterosaur that appears near the beginning of the level.
+                // this block will handle the SECOND robot pterosaur 
                 if (enemy.x >= 3200) {
                     enemy.direction = -1;
                     enemy.setFlipX(false);
@@ -1126,7 +1131,7 @@ export class Level2 extends Scene
                 }
             }
             else if (enemy.tiledID == 51) {
-                // this block will handle the THIRD robot pterosaur that appears near the beginning of the level.
+                // this block will handle the THIRD robot pterosaur 
                 if (enemy.x >= 4100) {
                     enemy.direction = -1;
                     enemy.setFlipX(false);
