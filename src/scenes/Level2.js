@@ -37,6 +37,7 @@ export class Level2 extends Scene
             { name: 'barn1', img: 'barntiles' },
             { name: 'barnFLOOR1', img: 'barntiles2' },
             { name: 'barnFLOOR2', img: 'barntiles3' },
+            { name: 'barnBackgroundWall', img: 'barntiles5'},
             { name: 'PlatformBlock1tiny', img: 'platformtiny1'},
             { name: 'PlatformBlock2tiny', img: 'platformtiny2' },
         ];
@@ -49,7 +50,7 @@ export class Level2 extends Scene
 
         // args for create layer will be the layers name in TILED app, 
         // the tileset var name, x position, y position
-        const grasslayer = map2.createLayer('grass-layer', [map2.getTileset('Grass'), map2.getTileset('Grass2')], 0, 0);
+        const grasslayer = map2.createLayer('grass-layer', [map2.getTileset('Grass2'), map2.getTileset('barnBackgroundWall')], 0, 0);
 
 
         const platformslayer = map2.createLayer('platforms-layer', [map2.getTileset('Square Platform Lower'),
@@ -409,8 +410,8 @@ export class Level2 extends Scene
         this.isTransformed = this.registry.get('isTransformed'); // check if the player dino is already transformed from the previous level
 
         // Players starting coordinates
-        let playerStartXPos = 4847;
-        let playerStartYPos = 300;
+        let playerStartXPos = 130;
+        let playerStartYPos = 510;
 
         // keep the blue form for the player dino from the end of the previous level (and keep its physics size intact)
         if (this.isTransformed){

@@ -109,7 +109,7 @@ export class Boot extends Scene
         this.load.image('barntiles','assets/backgrounds/Level2BGs/barn1.png');
         this.load.image('barntiles2', 'assets/backgrounds/Level2BGs/barnFLOOR1.png');
         this.load.image('barntiles3', 'assets/backgrounds/Level2BGs/barnFLOOR2.png');
-
+        this.load.image('barntiles5', 'assets/backgrounds/Level2BGs/barnBackgroundWall.png');
 
         // OBSTACLES PLATFORMS layer -> dino can collide with these  
         this.load.image('lowerblocktiles', 'assets/platforms and obstacles/Square Platform Lower.png');

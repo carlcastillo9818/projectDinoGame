@@ -1,12 +1,11 @@
 /**
 * 
 * List of essential tasks to complete:
-* Work on time portal mechanic that will pull the player into the center of the portal, player will be unable to
-escape its gravity pull and then the portal animation will play (a swirling motion) and the player will enter the second level. 
-( I might have to create two different versions of this spritesheet for the GREEN and BLUE dino).
 * Work on building and adding a basic title menu screen (play, options, credits like Azetude).
-* Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound.
-* Work on adding custom death sprites for enemies
+* Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. The music for each level should try to reflect the time era of each level or give the similar vibes.
+* Work on including a flag var that will activate after the player has talked to the current level NPC at least once then when its activated, the player can use the portal 
+
+* 7/21 Added background to the barn structure in the second level. 
 
 * 7/10 - 7/19 worked on creating dialog text for the nikola tesla character (rania will finish the sprite) and slowly implemented the text into the second level
 so the player can talk to the NPC and receive the next piece of coordinate information for final level.  Must still import the tesla sprite next then playtest the whole level.
