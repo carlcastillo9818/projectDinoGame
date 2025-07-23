@@ -692,6 +692,9 @@ export class Level2 extends Scene
         //     handleSpaceDown(this); // reuse your existing jump logic
         // });
 
+        // counter var that is incremented after the player finished a conversation with GEORGE WASHINGTON ONLY 
+        // (this is important so the portal doesn't work until this counter is at least 1 indicating the player talked to washington at least once to get the coordinates they need)
+        this.talkedToImportantNPC = 0;
     }
 
 
@@ -723,7 +726,7 @@ export class Level2 extends Scene
         let xPositionTimePortal = this.timePortals.getChildren().at(0).x;
 
         // this branch is specifically for when the player is nearing the time portal at the end of the level (being careful because the portal is close to george washington NPC too)
-        if ((this.playerDino.x > xPositionTimePortal - 20) && (this.playerDino.x < xPositionTimePortal + 30)) {
+        if ((this.playerDino.x > xPositionTimePortal - 20) && (this.playerDino.x < xPositionTimePortal + 30) && (this.talkedToImportantNPC > 0)) {
             console.log("player is near the time portal...getting ready to trigger teleporation animation!");
             this.playerReachedPortal = true;
 
@@ -772,6 +775,9 @@ export class Level2 extends Scene
                 console.log("player has pressed the T key, beginning conversation with mr tesla...");
                 // setting this flag to be active means the speech cloud won't show the small dots on screen anymore 
                 this.activeConversation = true;
+
+                // increase this unique counter (by making it 1 then the portal to the next level should work, otherwise while its 0 the portal will not teleport the player to the next level , the player HAS to talk to the important npc at least once to proceed)
+                this.talkedToImportantNPC += 1;
 
                 //  a conversation has started with the NPC and player
                 console.log("yes you are in active conversation right now.......");

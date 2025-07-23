@@ -363,7 +363,7 @@ export class Level1 extends Scene
         createAnimations(this.anims);
 
         // Players starting coordinates
-        let playerStartXPos = 130;
+        let playerStartXPos = 4847;
         let playerStartYPos = 300;
 
         //the creation of a Physics Sprite and the creation of some animations that it can use.
@@ -644,6 +644,10 @@ export class Level1 extends Scene
 
         // flag var that activates when the player reaches end portal (is in the vicinity of the portal)
         this.playerReachedPortal = false;
+
+        // counter var that is incremented after the player finished a conversation with GEORGE WASHINGTON ONLY 
+        // (this is important so the portal doesn't work until this counter is at least 1 indicating the player talked to washington at least once to get the coordinates they need)
+        this.talkedToImportantNPC = 0;
     }
     
 
@@ -699,8 +703,8 @@ export class Level1 extends Scene
         let xPositionTimePortal = this.timePortals.getChildren().at(0).x;
 
         // this branch is specifically for when the player is nearing the time portal at the end of the level (being careful because the portal is close to george washington NPC too)
-        if ((this.playerDino.x > xPositionTimePortal - 20) && (this.playerDino.x < xPositionTimePortal + 30)){
-            console.log("player is near the time portal...getting ready to trigger teleporation animation!");
+        if ((this.playerDino.x > xPositionTimePortal - 20) && (this.playerDino.x < xPositionTimePortal + 30) && (this.talkedToImportantNPC > 0)){
+            console.log("player is near the time portal and has talked to the important NPC at least ONCE.....now getting ready to trigger teleporation animation!");
             this.playerReachedPortal = true;
 
 
@@ -728,6 +732,9 @@ export class Level1 extends Scene
                 console.log("player has pressed the T key, beginning conversation with washington...");
                 // setting this flag to be active means the speech cloud won't show the small dots on screen anymore 
                 this.activeConversation = true;
+                
+                // increase this unique counter (by making it 1 then the portal to the next level should work, otherwise while its 0 the portal will not teleport the player to the next level , the player HAS to talk to the important npc at least once to proceed)
+                this.talkedToImportantNPC += 1;
 
                 //  a conversation has started with the NPC and player
                 console.log("yes you are in active conversation right now.......");
@@ -751,9 +758,6 @@ export class Level1 extends Scene
                     this.playerDino.body.moves = true;
                     this.input.keyboard.enabled = true;
                 }, [], this);
-
-                // After player has talked to george washington at least once then activate a flag var that will allow the player to then teleport with the time portal
-                // 7/6/25
             }
         }
         else if ((this.playerDino.x > xPositionCarl - 100) && (this.playerDino.x < xPositionCarl + 100)){

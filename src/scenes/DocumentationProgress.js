@@ -3,7 +3,9 @@
 * List of essential tasks to complete:
 * Work on building and adding a basic title menu screen (play, options, credits like Azetude).
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. The music for each level should try to reflect the time era of each level or give the similar vibes.
-* Work on including a flag var that will activate after the player has talked to the current level NPC at least once then when its activated, the player can use the portal 
+
+* 7/23 added a flag/counter var that will activate after the player has talked to the current level NPC at least once then when its activated, the player can use the portal.  Added for ALL levels (level 1 and 2 so far).
+
 
 * 7/21 Added background to the barn structure in the second level. 
 
