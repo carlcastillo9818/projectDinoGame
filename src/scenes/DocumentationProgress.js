@@ -4,6 +4,9 @@
 * Work on building and adding a basic title menu screen (play, options, credits like Azetude).
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. The music for each level should try to reflect the time era of each level or give the similar vibes.
 
+* 7/26 to 7/29 Rania was able to finish the nikola tesla sprite, and I made adjustments to the barn background wall with window cutouts, 
+and moved the text cloud above the spot where Nikola Tesla will stand and talk.
+
 * 7/25 Added new main menu screen image (will modify it more later and add the various buttons later)
 
 * 7/23 added a flag/counter var that will activate after the player has talked to the current level NPC at least once then when its activated, the player can use the portal.  
