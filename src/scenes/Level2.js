@@ -303,8 +303,8 @@ export class Level2 extends Scene
         humanNpcObjLayer.objects.forEach((object) => {
             let humanObj;
 
-            if (object.properties[0].value === 'gwashington') {
-                humanObj = this.add.sprite(object.x, object.y, 'gwashingtonImg');
+            if (object.properties[0].value === 'ntesla') {
+                humanObj = this.add.sprite(object.x, object.y, 'nteslaImg');
             }
 
             // Adjust the object's origin point to match the object's position 

@@ -40,6 +40,7 @@ export class Boot extends Scene
         this.load.image('soldierImg1', 'assets/sprites/Characters/Gun guy 1.png');
         this.load.image('soldierImg2', 'assets/sprites/Characters/Gun guy 2.png');
         this.load.image('gwashingtonImg', 'assets/sprites/Characters/George Washington.png');
+        this.load.image('nteslaImg', 'assets/sprites/Characters/TeslaNicolas.png');
 
         // speech bubble sprite sheet (aka box,cloud) for george washington sprite (when he's not talking)
         //this.load.spritesheet('speechBubble','assets/sprites/Misc/speechCloudSpriteSheet.png', {frameWidth:256, frameHeight:256});

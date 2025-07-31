@@ -4,8 +4,10 @@
 * Work on building and adding a basic title menu screen (play, options, credits like Azetude).
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. The music for each level should try to reflect the time era of each level or give the similar vibes.
 
+* 7/31 added the nikola tesla sprite into the second level successfully!
+
 * 7/26 to 7/29 Rania was able to finish the nikola tesla sprite, and I made adjustments to the barn background wall with window cutouts, 
-and moved the text cloud above the spot where Nikola Tesla will stand and talk.
+and moved the text cloud above the spot where Nikola Tesla will stand and talk. I still need to import the sprite of Tesla.
 
 * 7/25 Added new main menu screen image (will modify it more later and add the various buttons later)
 
