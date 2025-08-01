@@ -363,8 +363,8 @@ export class Level1 extends Scene
         createAnimations(this.anims);
 
         // Players starting coordinates
-        let playerStartXPos = 4847;
-        let playerStartYPos = 300;
+        let playerStartXPos = 130;
+        let playerStartYPos = 510;
 
         //the creation of a Physics Sprite and the creation of some animations that it can use.
         /* The sprite was created via the Physics Game Object Factory (this.physics.add) 
