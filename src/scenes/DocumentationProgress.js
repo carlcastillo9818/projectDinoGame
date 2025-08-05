@@ -4,11 +4,15 @@
 * Work on building and adding a basic title menu screen (play, options, credits like Azetude).
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. The music for each level should try to reflect the time era of each level or give the similar vibes.
 
+* 8/6 implement solution for level 2
+
+* 8/5  Turned off  the enemies physics body upon being hit by fireball so the player (in blue form) can keep moving past them and wont 
+lose their powered up form. Next time I must apply the code from level 1 into level 2 so that level 2 can have the same implemented solution.
+
+* 8/2 to 8/3 uploaded my june and july progress videos onto my youtube channel video archive and to my linkedin project showcase folder as well.
+
 * 8/1 tested first and second levels, seemed to be no issues but I may change the layout of the platforming blocks
-after my testers give me their feedback about it.  also I need to change the length of time that the enemies
-disintegrate so that the player (in blue form) doesn't lose their powered up form upon walking into the destroyed enemies position
-and reverts to green dino. I think this is happening because the collision box of the defeated enemy is still active for a few seconds
-after the enemy has been destroyed, there should be a way to adjust this for tomorrow.
+after my testers give me their feedback about it.  
 
 * 7/31 added the nikola tesla sprite into the second level successfully!
 

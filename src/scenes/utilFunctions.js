@@ -540,15 +540,18 @@ export function fireHitsEnemy(scene,fireBall, enemy){
     // this special animation plays only when the fireball makes contact with the enemy (could be a robot t-rex,triceratops,or pterosaur)
     if (enemy.tiledName === 'trex') {
         enemy.play("robotrexdeath", true);
+        enemy.body.enable = false;// turn off physics in the sprite object so player can pass through the enemy as they're dying.
     } else if (enemy.tiledName === 'tcera') {
         enemy.play("robotriceradeath", true);
+        enemy.body.enable = false;
     }
     else if (enemy.tiledName === 'pteros') {
         enemy.play("robopterodeath", true);
+        enemy.body.enable = false;
     }
 
     // after a time delay, completely destroy the enemy object and update the high score
-    scene.time.delayedCall(2000, () => {
+    scene.time.delayedCall(1500, () => {
         enemy.destroy();
         scene.highScore += 100;
         // high score will be considered global data (to carry over to future levels) so use phaser3 data manager

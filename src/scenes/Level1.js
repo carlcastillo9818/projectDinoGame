@@ -468,7 +468,7 @@ export class Level1 extends Scene
             enemy.setCollideWorldBounds(true);
             
             // custom scale (for the image)
-            enemy.setScale(0.4, 0.4);
+            enemy.setScale(0.5, 0.5);
             // custom physics size (the internal size or the pink box you see in the debug mode)
             enemy.setSize(100, 100);
 
