@@ -4,6 +4,10 @@
 * Work on building and adding a basic title menu screen (play, options, credits like Azetude).
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. The music for each level should try to reflect the time era of each level or give the similar vibes.
 
+* 8/8 implemented the solution below within the second level of the game, and started a new file in Tiled for the upcoming third level. Imported rania's
+red bus and traffic light for the third level and created a basic road tileset to use until improved one can be imported later.  Must resize rania's sprites
+to be bigger because in Tiled they appear to be too small for the level.
+
 * 8/6 implement solution for level 2
 
 * 8/5  Turned off  the enemies physics body upon being hit by fireball so the player (in blue form) can keep moving past them and wont 

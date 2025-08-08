@@ -505,7 +505,7 @@ export class Level2 extends Scene
             enemy.setCollideWorldBounds(true);
 
             // custom scale (for the image)
-            enemy.setScale(0.4, 0.4);
+            enemy.setScale(0.5, 0.5);
             // custom physics size (the internal size or the pink box you see in the debug mode)
             enemy.setSize(100, 100);
 
@@ -1027,24 +1027,6 @@ export class Level2 extends Scene
                 }
                 // put Example movement logic here });
             }
-            // else if (enemy.tiledID == 42) {
-            //     // this block will handle the SECOND robot tyrano that appears in the second half of the level.
-
-            //     // when the robo reaches the right boundary then reverse its direction to the left
-            //     if (enemy.x >= 3750) {
-            //         enemy.direction = -1;
-            //         enemy.setFlipX(true);
-            //         enemy.play('robotrexleft', true);
-            //     }
-            //     // when robo reaches the left boundary then reverse its direction to the right
-            //     else if (enemy.x <= 3500) {
-            //         enemy.direction = 1;
-            //         enemy.setFlipX(false);
-            //         enemy.play('robotrexright', true);
-
-            //     }
-            // }
-
         });
 
 
@@ -1064,13 +1046,13 @@ export class Level2 extends Scene
                 // this block will handle the FIRST robot triceratops that appears near the beginning of the level.
 
                 // when the robo reaches the right boundary then reverse its direction to the left
-                if (enemy.x >= 1770) {
+                if (enemy.x >= 1810) {
                     enemy.direction = -1;
                     enemy.setFlipX(false);
                     enemy.play('robotriceraleft', true);
                 }
                 // when robo reaches the left boundary then reverse its direction to the right
-                else if (enemy.x <= 1590) {
+                else if (enemy.x <= 1610) {
                     enemy.direction = 1;
                     enemy.setFlipX(true);
                     enemy.play('robotriceraright', true);

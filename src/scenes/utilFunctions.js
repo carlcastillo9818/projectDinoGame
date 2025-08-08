@@ -393,6 +393,7 @@ export function hitEnemy(currScene, playerDino, enemy) {
                 currScene.invincibleDinoState = false; // players invincible state has finished
                 playerDino.body.checkCollision.left = true;
                 playerDino.body.checkCollision.right = true;
+                playerDino.setSize(28, 50); // original was 263,420 (width and height)
             });
 
         }
