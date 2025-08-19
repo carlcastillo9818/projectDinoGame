@@ -4,6 +4,9 @@
 * Work on building and adding a basic title menu screen (play, options, credits like Azetude).
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. The music for each level should try to reflect the time era of each level or give the similar vibes.
 
+* 8/18 - 8/19 started new building (that sells guitars) which I will implement into the level 3 later.  Also worked on importing the tilemap and some tilesets into a level 3 JS file and
+did a quick test run of the level (barebones right now but will be filled later).
+
 * 8/14 - 8/16 worked on creating and adding signs (sprites) that will attach to the first building in the background of level 3.  I decided the barber pole
 worked well with the barber shop building but the signs didn't make sense to be placed there so next time I have to create two more buildings that I can attach
 the pizza sign and the bar or music shop sign to.

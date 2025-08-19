@@ -22,7 +22,7 @@ export class MainMenu extends Scene
 
         this.input.once('pointerdown', () => {
 
-            this.scene.start('Level2');
+            this.scene.start('Level3');
 
         });
     }

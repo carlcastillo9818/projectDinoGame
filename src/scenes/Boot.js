@@ -15,6 +15,7 @@ export class Boot extends Scene
         this.load.image('background', 'assets/bg.png');
         this.load.image('lvl1bg','assets/backgrounds/daylightbackground.png');
         this.load.image('lvl2bg', 'assets/backgrounds/Level2BGs/rainybg.png');
+        this.load.image('lvl3bg','assets/backgrounds/Level3BGs/nightskybg.png');
 
         // load sprites images
         // green dinosaur (smaller version)
@@ -111,7 +112,8 @@ export class Boot extends Scene
         this.load.image('barntiles2', 'assets/backgrounds/Level2BGs/barnFLOOR1.png');
         this.load.image('barntiles3', 'assets/backgrounds/Level2BGs/barnFLOOR2.png');
         this.load.image('barntiles5', 'assets/backgrounds/Level2BGs/barnBackgroundWall.png');
-
+        this.load.image('roadtiles', 'assets/backgrounds/Level3BGs/RoadTileSet2.png');
+        
         // OBSTACLES PLATFORMS layer -> dino can collide with these  
         this.load.image('lowerblocktiles', 'assets/platforms and obstacles/Square Platform Lower.png');
         this.load.image('upperblocktiles', 'assets/platforms and obstacles/Square Platform Upper.png');
@@ -145,6 +147,7 @@ export class Boot extends Scene
         //load tilemap json file (which contains objects from ALL the tilesets above, can be viewed in Tiled app)
         this.load.tilemapTiledJSON('map', 'assets/level1map.json');
         this.load.tilemapTiledJSON('map2', 'assets/level 2 Tiled files/level2.json');
+        this.load.tilemapTiledJSON('map3', 'assets/level 3 Tiled files/level3.json');
 
         // load custom font to be used in the levels
         this.load.font('PressStart2P-Regular', '../assets/fonts/press_start_2p/PressStart2P-Regular.ttf');
