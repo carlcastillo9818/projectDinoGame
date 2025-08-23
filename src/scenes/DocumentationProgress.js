@@ -4,6 +4,10 @@
 * Work on building and adding a basic title menu screen (play, options, credits like Azetude).
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. The music for each level should try to reflect the time era of each level or give the similar vibes.
 
+* 8/23 imported several tile layers from the tiled app into the level 3 code file. must still import the guitars (five of them)
+then start importing the object layers (already did the spikes).
+
+* 8/20-8/21 worked on sprites in piskel
 * 8/18 - 8/19 started new building (that sells guitars) which I will implement into the level 3 later.  Also worked on importing the tilemap and some tilesets into a level 3 JS file and
 did a quick test run of the level (barebones right now but will be filled later).
 
