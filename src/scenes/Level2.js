@@ -53,7 +53,7 @@ export class Level2 extends Scene
         const grasslayer = map2.createLayer('grass-layer', [map2.getTileset('Grass2'), map2.getTileset('barnBackgroundWall')], 0, 0);
 
 
-        const platformslayer = map2.createLayer('platforms-layer', [map2.getTileset('Square Platform Lower'),
+        const platformsLayer = map2.createLayer('platforms-layer', [map2.getTileset('Square Platform Lower'),
         map2.getTileset('Square Platform Upper'), map2.getTileset('Rectangle Vertical'),
             map2.getTileset('HorizontalBlock2'), map2.getTileset('PlatformBlock1tiny'),
             map2.getTileset('PlatformBlock2tiny')], 0, 0);
@@ -64,7 +64,7 @@ export class Level2 extends Scene
 
 
         grasslayer.setCollisionByProperty({ collides: true });
-        platformslayer.setCollisionByProperty({ collides: true });
+        platformsLayer.setCollisionByProperty({ collides: true });
         barnlayer.setCollisionByProperty({collides: true});
 
 
@@ -447,7 +447,7 @@ export class Level2 extends Scene
 
 
         // add collision between the player and the specific layers that were defined above
-        const layersCollidingToPlayer = [grasslayer,platformslayer,barnlayer];
+        const layersCollidingToPlayer = [grasslayer,platformsLayer,barnlayer];
 
         layersCollidingToPlayer.forEach(currentLayer => {
             this.physics.add.collider(this.playerDino,currentLayer);
@@ -481,7 +481,7 @@ export class Level2 extends Scene
             // id number for the object in tiled
             enemy.tiledID = enemyObj.id;
             this.physics.add.collider(enemy, grasslayer);
-            this.physics.add.collider(enemy, platformslayer);
+            this.physics.add.collider(enemy, platformsLayer);
             this.physics.add.collider(enemy, barnlayer);
 
             // Make the enemy body immovable (I implemented this because prior to this, the player was accidentally pushing the enemy when they collided!)
@@ -515,7 +515,7 @@ export class Level2 extends Scene
             // id number for the object in tiled
             enemy.tiledID = enemyObj.id;
             this.physics.add.collider(enemy, grasslayer);
-            this.physics.add.collider(enemy, platformslayer);
+            this.physics.add.collider(enemy, platformsLayer);
             this.physics.add.collider(enemy, barnlayer);
             enemy.body.immovable = true
             enemy.direction = -1; // symbolizes the direction enemy will go in, 1 for right, -1 for left

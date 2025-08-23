@@ -135,7 +135,7 @@ export class Boot extends Scene
         this.load.image('spikes3', 'assets/platforms and obstacles/UpsideDownSpike.png');
 
 
-        // LEVEL 2 TESLA RELATED ITEMS
+        // Level 2 tesla barn lab related items
         this.load.spritesheet('teslaTable', 'assets/backgrounds/Level2BGs/Table .png', { frameWidth: 64, frameHeight: 64 });
         this.load.spritesheet('teslaBookshelf', 'assets/backgrounds/Level2BGs/BookShelf.png', { frameWidth: 128, frameHeight: 128 });
         this.load.spritesheet('teslaLamp', 'assets/backgrounds/Level2BGs/Lamp Nikolas .png', { frameWidth: 96, frameHeight:96 });
@@ -143,6 +143,18 @@ export class Boot extends Scene
         this.load.spritesheet('teslaGenerator', 'assets/backgrounds/Level2BGs/Generator_Reactor.png', { frameWidth: 96, frameHeight: 96 });
         this.load.spritesheet('teslaClock', 'assets/backgrounds/Level2BGs/clockGlowing.png', { frameWidth: 72, frameHeight: 72 });
 
+        // Level 3 London city related items
+        this.load.image('londonPizzaBuilding','assets/backgrounds/Level3BGs/pizzabuilding.png');
+        this.load.image('londonTree', 'assets/backgrounds/Level3BGs/LondonTree.png');
+        this.load.image('londonBus', 'assets/backgrounds/Level3BGs/London Bus.png');
+        this.load.image('londonHaircutBuilding', 'assets/backgrounds/Level3BGs/haircutbuilding.png');
+        this.load.image('londonGuitarBuilding', 'assets/backgrounds/Level3BGs/guitarbuildingfinal.png');
+        this.load.image('londonLightPosts', 'assets/backgrounds/Level3BGs/CityLightPost.png');
+        this.load.spritesheet('londonTrafficLight', 'assets/backgrounds/Level3BGs/trafficlight1.png', { frameWidth: 320, frameHeight: 320 });
+        this.load.spritesheet('londonPizzaShopSign', 'assets/backgrounds/Level3BGs/pizzaShopSign.png', { frameWidth: 184, frameHeight: 128 });
+        this.load.spritesheet('londonGuitarShopSign', 'assets/backgrounds/Level3BGs/guitarShopSign.png', { frameWidth: 135, frameHeight: 96});
+        this.load.spritesheet('londonBarberPole', 'assets/backgrounds/Level3BGs/barberpole.png', { frameWidth: 128, frameHeight: 128 });
+        this.load.spritesheet('londonGuitarsHanging', 'assets/backgrounds/Level3BGs/guitarsInStock6.png', { frameWidth: 46, frameHeight: 86 });
 
         //load tilemap json file (which contains objects from ALL the tilesets above, can be viewed in Tiled app)
         this.load.tilemapTiledJSON('map', 'assets/level1map.json');

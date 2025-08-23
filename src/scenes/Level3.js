@@ -1,5 +1,7 @@
 import { Scene } from 'phaser';
 import { createAnimations } from './Animations.js';
+import { touchPowerup, handleSpaceDown, handleSpaceUp, hitBlock, touchSpikes, hitEnemy, shootFireBalls, fireHitsEnemy, isLeftPressed, isRightPressed } from './utilFunctions.js';
+
 export class Level3 extends Scene {
     constructor() {
         super('Level3');
@@ -23,12 +25,19 @@ export class Level3 extends Scene {
         // array of objects (tilesets in this case) used in the level
         // args are the name of the tileset in Tiled and then the img name provided in the Boot.js file
         const tilesets = [
-            { name: 'RoadTileSet2', img: 'roadtiles' },
-            { name: 'Square Platform Lower', img: 'lowerblocktiles' },
-            { name: 'Square Platform Upper', img: 'upperblocktiles' },
+            { name: 'CityLightPost', img: 'londonLightPosts' },
+            { name: 'guitarbuildingfinal', img: 'londonGuitarBuilding' },
+            { name: 'haircutbuilding', img: 'londonHaircutBuilding' },
+            { name: 'London Bus', img: 'londonBus' },
+            { name: 'LondonTree', img: 'londonTree' },
+            { name: 'pizzabuilding', img: 'londonPizzaBuilding' },
             { name: 'PlatformBlock1tiny', img: 'platformtiny1' },
             { name: 'PlatformBlock2tiny', img: 'platformtiny2' },
+            { name: 'RoadTileSet2', img: 'roadtiles' },
+            { name: 'Square Platform Lower', img: 'lowerblocktiles' },
+            { name: 'Square Platform Upper', img: 'upperblocktiles' }
         ];
+
 
         // add each tileset image of the array to the tilemap (which makes up the entirety of the level)
         tilesets.forEach(tileset => {
@@ -36,15 +45,74 @@ export class Level3 extends Scene {
         }
         );
 
-        // args for create layer will be the layers name in TILED app, 
-        // the tileset var name, x position, y position
+        // args for create layer will be the layers name in TILED app followed by the tileset file name, x position, y position
         const roadLayer = map3.createLayer('road-layer', [map3.getTileset('RoadTileSet2')], 0, 0);
 
+        const platformsLayer = map3.createLayer('platforms-layer', [map3.getTileset('Square Platform Lower'),
+        map3.getTileset('Square Platform Upper'), map3.getTileset('PlatformBlock1tiny'),
+        map3.getTileset('PlatformBlock2tiny')], 0, 0);
+
+        const treesLayer = map3.createLayer('trees', [map3.getTileset('LondonTree')],0,0);
+        const lightPostsLayer = map3.createLayer('lightPosts', [map3.getTileset('CityLightPost')], 0, 0);
+        const building1Layer = map3.createLayer('guitarbuilding-layer', [map3.getTileset('guitarbuildingfinal')],0,0);
+        const building2Layer = map3.createLayer('pizzabuilding-layer', [map3.getTileset('pizzabuilding')],0,0);
+        const building3Layer = map3.createLayer('haircutbuilding-layer',[map3.getTileset('haircutbuilding')],0,0);
+        const vehiclesLayer = map3.createLayer('cars-buses',[map3.getTileset('London Bus')],0,0);
 
         roadLayer.setCollisionByProperty({ collides: true });
+        platformsLayer.setCollisionByProperty({ collides: true });
 
+        
         // // load in all animations for all characters here (its important to place  these line before all the characters are created and loaded in)
         createAnimations(this.anims);
+
+        // spike object layer from tiled
+        // import the three different type of spike platforms as objects in phaser3
+        const spikesLayer = map3.getObjectLayer('spikeObstacles');
+        // the physics group that all spikes will be added into
+        this.spikesGroup = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false, // disable gravity for all STATIC spike objects in this group
+            immovable: true
+        });
+
+        // define each spike object with different spike png sprite images
+        spikesLayer.objects.forEach((obj) => {
+            let spikeObj;
+            if (obj.properties[0].value === 'spikeBlock') {
+                //console.log("sprite picked was the spike block!");
+                spikeObj = this.add.sprite(obj.x, obj.y, 'spikes1');
+            }
+            else if (obj.properties[0].value === 'spikeField') {
+                //console.log("sprite picked was the spike field (multiple spikes in a single row) !");
+                spikeObj = this.add.sprite(obj.x, obj.y, 'spikes2');
+            }
+            else if (obj.properties[0].value === 'spikeCeiling') {
+                //console.log("sprite picked was the spike ceiling (multiple spikes upside down) !");
+                spikeObj = this.add.sprite(obj.x, obj.y, 'spikes3');
+                spikeObj.name = "ceilingSpikes"; // giving a custom name to the sprite object will make it easier to retrieve for operations later
+            }
+
+            // Adjust the sprite's origin to match the object's position 
+            spikeObj.setOrigin(0);
+
+            // enable physics for each spike obj
+            this.physics.add.existing(spikeObj);
+
+            // add each new spike obj to the physics group for collision purposes later!
+            this.spikesGroup.add(spikeObj);
+
+        });
+
+        this.spikesGroup.getChildren().forEach((currSpike) => {
+            // by enabling physics body for the spikes, they can be affected by collisions
+            currSpike.body.enable = true;
+            // check that the spikes on the ceiling have their collision boxes adjusted to a custom size
+            if (currSpike.name === 'ceilingSpikes') {
+                currSpike.body.setSize(432, 93);
+
+            }
+        });
 
         //the creation of a Physics Sprite and the creation of some animations that it can use.
         /* The sprite was created via the Physics Game Object Factory (this.physics.add) 
@@ -53,7 +121,24 @@ export class Level3 extends Scene {
         // 4847 or 4100 (x pos) puts you at end of level
         // 2000 (x pos) right before the first set of spikes
         // when creating a sprite that will be used in create() and other methods then use 'this' to attach it to scene instance
-        this.playerDino = this.physics.add.sprite(130, 100, 'dinoWalk');
+
+        this.isTransformed = this.registry.get('isTransformed'); // check if the player dino is already transformed from the previous level
+
+        // Players starting coordinates
+        let playerStartXPos = 130;
+        let playerStartYPos = 510;
+
+        // keep the blue form for the player dino from the end of the previous level (and keep its physics size intact)
+        if (this.isTransformed) {
+            this.playerDino = this.physics.add.sprite(playerStartXPos, playerStartYPos, 'dinoBlueWalk');
+            this.playerDino.setSize(50, 70); // original was 263,420 (width and height), I adjusted the physics size to account for the bigger dino size
+        }
+        else {
+            // initialize player dino in the second level as its green form
+            this.playerDino = this.physics.add.sprite(playerStartXPos, playerStartYPos, 'dinoWalk');
+            // setSize - Sets the internal size of this Game Object, as used for frame or physics body creation. (not the sprite image size)
+            this.playerDino.setSize(28, 50); // original was 263,420 (width and height)
+        }
 
         /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions.
         As we set the game to be 1000 x 600 then the player won't be able to run outside of this area. 
@@ -75,21 +160,30 @@ export class Level3 extends Scene {
         console.log(`The width of the player  (internal width) ${this.playerDino.displayWidth}`);
         console.log(`The x position of the player is ${this.playerDino.x}`);
 
-        // setSize - Sets the internal size of this Game Object, as used for frame or physics body creation. (not the sprite image size)
-        this.playerDino.setSize(28, 50); // original was 263,420 (width and height)
-
-
         //setScale - Sets the scale of this Game Object (Vertical and horizontal) 
         // -- this is like changing the actual sprite size!
         //this.playerDino.setScale(0.5, 0.5);
 
         // add collision between the player and the specific layers that were defined above
-        // const layersCollidingToPlayer = [grasslayer,platformslayer,htpflayer];
-        const layersCollidingToPlayer = [roadLayer];
+        // const layersCollidingToPlayer = [grasslayer,platformsLayer,htpflayer];
+        const layersCollidingToPlayer = [roadLayer, platformsLayer];
 
         layersCollidingToPlayer.forEach(currentLayer => {
             this.physics.add.collider(this.playerDino, currentLayer);
         });
+
+        // collider between player and the spike objects group
+        this.physics.add.overlap(this.playerDino, this.spikesGroup, (player, spikes) => {
+            touchSpikes(this, player, spikes);
+        }, null, this);
+
+
+        // left and right LETTER keys (A and D)
+        this.wasd = this.input.keyboard.addKeys({
+            left: Phaser.Input.Keyboard.KeyCodes.A,
+            right: Phaser.Input.Keyboard.KeyCodes.D
+        });
+
         /**
          * This populates the cursors object with four properties: up, down, left, right, 
          * that are all instances of Key objects. Then all we need to do is poll these in 
@@ -108,33 +202,49 @@ export class Level3 extends Scene {
         this.fireBallIsFiring = false;
 
         //Detect spacebar press and release. Handle events with two custom methods.
-        this.input.keyboard.on('keydown-SPACE', this.handleSpaceDown, this);
-        this.input.keyboard.on('keyup-SPACE', this.handleSpaceUp, this);
+        this.input.keyboard.on('keydown-SPACE', () => handleSpaceDown(this));
+        this.input.keyboard.on('keyup-SPACE', () => handleSpaceUp(this));
 
         // essential flag vars that handle different conditions relating to jumping, transformation of the player dino,  key input duration, text dialogue
         this.spaceDownTime = 0; // To track spacebar press duration 
         this.isJumping = false; // To check if the player is currently jumping
         this.maxJumpDuration = 500; // Maximum jump duration in milliseconds
-        this.isTransformed = false; // check if the player dino has grown into its blue form (transformed form)
         this.invincibleDinoState = false; // becomes true (active) when player dino gets hit by an enemy while the player dino is in their blue form,
         // it will allow for the player to be invincible against any sort of damage from enemies (for a limited amount of time then resets to false). 
 
+
         // game project title being displayed on screen (TEMPLATE CODE, DELETE LATER)
-        this.add.text(0, 580, 'project dino work in progress made by Cranatis', {
+        this.gameSampleText = this.add.text(0, 580, 'project dino work in progress made by Cranatis', {
             fontFamily: 'Arial Black', fontSize: 38, color: '#ffffff',
             stroke: '#000000', strokeThickness: 8,
             align: 'center'
         });
 
+        this.gameSampleText.setScrollFactor(0);
 
-        // the high score integer counter (starts at zero then goes up when player collects foods)
-        this.HighScore = 0;
-
-        // high score text being displayed on screen
-        this.HighScoreText = this.add.text(10, 10, `High Score \n ${this.HighScore}`, {
+        // keep gamesample text and world count text scrolling as the player moves through the level (so it appears they follow the player)
+        this.currentWorldCountText = this.add.text(760, 10, `World 1-3`, {
             fontFamily: 'PressStart2P-Regular', fontSize: 25, color: '#ffffff',
             stroke: '#000000', strokeThickness: 6
         });
+
+        this.currentWorldCountText.setScrollFactor(0);
+
+
+        // initialize the high score correctly (to prevent undefined from appearing)
+        if (this.registry.get('highScore') == undefined){
+            this.highScore = 0;
+            this.registry.set('highScore', this.highScore);
+        }
+        else{
+            // the high score integer counter (the number will be whatever the player finished with in level 1, this high score carries over between levels)
+            this.highScore = this.registry.get('highScore');
+        }
+
+        // high score text being displayed on screen
+        this.HighScoreText = this.add.text(10, 10, `High Score \n ${this.highScore}`, {
+            fontFamily: 'PressStart2P-Regular', fontSize: 25, color: '#ffffff', 
+            stroke: '#000000', strokeThickness: 6});
 
         // keep score text fixed on the screen (ignoring camera movement), this means as the player moves through the level, 
         //the high score text will stay on the top right corner or wherever it was initially placed
@@ -150,6 +260,19 @@ export class Level3 extends Scene {
 
         // flag var that activates when the player reaches end portal (is in the vicinity of the portal)
         this.playerReachedPortal = false;
+
+        // this little sample code is for touch controls which can be added later
+        // const jumpButton = this.add.rectangle(700, 500, 100, 100, 0x00ff00)
+        //     .setInteractive()
+        //     .setScrollFactor(0);
+
+        // jumpButton.on('pointerdown', () => {
+        //     handleSpaceDown(this); // reuse your existing jump logic
+        // });
+
+        // counter var that is incremented after the player finished a conversation with GEORGE WASHINGTON ONLY 
+        // (this is important so the portal doesn't work until this counter is at least 1 indicating the player talked to washington at least once to get the coordinates they need)
+        this.talkedToImportantNPC = 0;
     }
 
     // these two custom functions handle the player jump event
@@ -178,8 +301,6 @@ export class Level3 extends Scene {
     update() {
         //console.log(`The x position of the player is ${this.playerDino.x}`);
         //console.log(`The x position of the time portal is ${this.timePortals.getChildren().at(0).x}`);
-
-
 
         // Ensure the player will stop moving when necessary, such as during collision with enemies 
         if (!this.playerDino.body.moves) {
