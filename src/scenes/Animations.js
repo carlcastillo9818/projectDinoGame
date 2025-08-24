@@ -411,4 +411,32 @@ export function createAnimations(anims){
             repeat: -1
         });
     }
+
+    if (!anims.exists('guitarsSelection')){
+        anims.create({
+            key:'guitarsSelection',
+            frames: anims.generateFrameNumbers('londonGuitarsHanging', {start: 0, end:4}),
+            frameRate: 1,
+            repeat: -1
+        });
+    }
+
+    if (!anims.exists('pizzaSignFlash')){
+        anims.create({
+           key:'pizzaSignFlash',
+           frames: anims.generateFrameNumbers('londonPizzaShopSign', {start:0,end:3}),
+           frameRate: 3,
+           repeat:-1
+        });   
+    }
+
+
+    if (!anims.exists('guitarSignFlash')) {
+        anims.create({
+            key: 'guitarSignFlash',
+            frames: anims.generateFrameNumbers('londonGuitarShopSign', { start: 0, end: 3 }),
+            frameRate: 3,
+            repeat: -1
+        });
+    }
 }

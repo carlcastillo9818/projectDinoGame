@@ -96,7 +96,7 @@ export class Level2 extends Scene
         });
 
 
-        // all the level 2 tesla related items as an object layer from tiled
+        // pull all the level 2 tesla related items as an object layer from tiled
         const teslaItemsLayer = map2.getObjectLayer('teslaItems');
         this.teslaItemsGroup = this.physics.add.group({
             classType: Phaser.Physics.Arcade.Sprite,

@@ -62,9 +62,89 @@ export class Level3 extends Scene {
         roadLayer.setCollisionByProperty({ collides: true });
         platformsLayer.setCollisionByProperty({ collides: true });
 
-        
-        // // load in all animations for all characters here (its important to place  these line before all the characters are created and loaded in)
+        // // load in all animations for all spritesheets here (its important to place  these line before all spritesheet objects are loaded in)
         createAnimations(this.anims);
+
+        // bring in all store signs object layer from tiled
+        const shopSignsLayer = map3.getObjectLayer('storesignslayer');
+        this.shopSignsObjGroup = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false,
+            immovable: true
+        });
+
+        shopSignsLayer.objects.forEach((obj) => {
+            let shopSignObj;
+
+            if (obj.properties[0].value === 'pizzaShopSign'){
+                shopSignObj = this.physics.add.sprite(obj.x,obj.y,'londonPizzaShopSign');
+            }
+            else if (obj.properties[0].value === 'guitarShopSign'){
+                shopSignObj = this.physics.add.sprite(obj.x,obj.y,'londonGuitarShopSign');
+            }
+
+            // Adjust the sprite's origin to match the Tiled object's position
+            // using 0 as arg will set the sprites position to its top left corner
+            // using 0.5 will set the sprites position to its center (more appropriate for the food bean but maybe change if using a different item)
+            shopSignObj.setOrigin(0.5);
+
+            // created two custom properties for the game object
+            shopSignObj.tiledID = obj.id;
+            shopSignObj.spritename = obj.properties[0].value;
+
+            // add each new obj to the physics group for immovable and gravity properties to take effect
+            this.shopSignsObjGroup.add(shopSignObj);
+        });
+
+        this.shopSignsObjGroup.getChildren().forEach((currItem) => {
+            if (currItem.spritename === 'pizzaShopSign'){
+                currItem.play('pizzaSignFlash');
+            }
+            else if (currItem.spritename === 'guitarShopSign'){
+                currItem.play('guitarSignFlash');
+            }
+        })
+
+        // pull all the level 3 guitar related items as an object layer from tiled
+        const guitarsObjLayer = map3.getObjectLayer('guitarsInStock-layer');
+        this.guitarsObjGroup = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false,
+            immovable: true
+        });
+
+        guitarsObjLayer.objects.forEach((obj) => {
+            let guitarObj;
+
+            if (obj.properties[0].value === 'sunburst') {
+                guitarObj = this.physics.add.sprite(obj.x, obj.y, 'londonGuitarsHanging', 0);
+            }
+            else if (obj.properties[0].value === 'red'){
+                guitarObj = this.physics.add.sprite(obj.x, obj.y, 'londonGuitarsHanging',1);
+            }
+            else if (obj.properties[0].value === 'blue') {
+                guitarObj = this.physics.add.sprite(obj.x, obj.y, 'londonGuitarsHanging', 2);
+            }
+            else if (obj.properties[0].value === 'green') {
+                guitarObj = this.physics.add.sprite(obj.x, obj.y, 'londonGuitarsHanging', 3);
+            }
+            else if (obj.properties[0].value === 'butterscotch') {
+                guitarObj = this.physics.add.sprite(obj.x, obj.y, 'londonGuitarsHanging', 4);
+            }
+
+            // Adjust the sprite's origin to match the Tiled object's position
+            // using 0 as arg will set the sprites position to its top left corner
+            // using 0.5 will set the sprites position to its center (more appropriate for the food bean but maybe change if using a different item)
+            guitarObj.setOrigin(0.5);
+
+            // created two custom properties for the game object
+            guitarObj.tiledID = obj.id;
+            guitarObj.spritename = obj.properties[0].value;
+
+            // add each new obj to the physics group for immovable and gravity properties to take effect
+            this.guitarsObjGroup.add(guitarObj);
+        });
+
 
         // spike object layer from tiled
         // import the three different type of spike platforms as objects in phaser3
@@ -118,13 +198,12 @@ export class Level3 extends Scene {
         /* The sprite was created via the Physics Game Object Factory (this.physics.add) 
         which means it has a Dynamic Physics body by default. */
         // 130 (x pos) puts you at beginning of level
-        // 4847 or 4100 (x pos) puts you at end of level
-        // 2000 (x pos) right before the first set of spikes
         // when creating a sprite that will be used in create() and other methods then use 'this' to attach it to scene instance
 
         this.isTransformed = this.registry.get('isTransformed'); // check if the player dino is already transformed from the previous level
 
         // Players starting coordinates
+        // 3295 - middle of level
         let playerStartXPos = 130;
         let playerStartYPos = 510;
 
@@ -299,7 +378,7 @@ export class Level3 extends Scene {
 
 
     update() {
-        //console.log(`The x position of the player is ${this.playerDino.x}`);
+        console.log(`The x position of the player is ${this.playerDino.x}`);
         //console.log(`The x position of the time portal is ${this.timePortals.getChildren().at(0).x}`);
 
         // Ensure the player will stop moving when necessary, such as during collision with enemies 

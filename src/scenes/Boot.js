@@ -152,9 +152,9 @@ export class Boot extends Scene
         this.load.image('londonLightPosts', 'assets/backgrounds/Level3BGs/CityLightPost.png');
         this.load.spritesheet('londonTrafficLight', 'assets/backgrounds/Level3BGs/trafficlight1.png', { frameWidth: 320, frameHeight: 320 });
         this.load.spritesheet('londonPizzaShopSign', 'assets/backgrounds/Level3BGs/pizzaShopSign.png', { frameWidth: 184, frameHeight: 128 });
-        this.load.spritesheet('londonGuitarShopSign', 'assets/backgrounds/Level3BGs/guitarShopSign.png', { frameWidth: 135, frameHeight: 96});
+        this.load.spritesheet('londonGuitarShopSign', 'assets/backgrounds/Level3BGs/guitarShopSign.png', { frameWidth: 180, frameHeight: 128});
         this.load.spritesheet('londonBarberPole', 'assets/backgrounds/Level3BGs/barberpole.png', { frameWidth: 128, frameHeight: 128 });
-        this.load.spritesheet('londonGuitarsHanging', 'assets/backgrounds/Level3BGs/guitarsInStock6.png', { frameWidth: 46, frameHeight: 86 });
+        this.load.spritesheet('londonGuitarsHanging', 'assets/backgrounds/Level3BGs/guitarsInStock6.png', { frameWidth: 44, frameHeight: 82 });
 
         //load tilemap json file (which contains objects from ALL the tilesets above, can be viewed in Tiled app)
         this.load.tilemapTiledJSON('map', 'assets/level1map.json');

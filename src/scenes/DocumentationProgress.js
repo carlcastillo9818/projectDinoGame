@@ -4,6 +4,10 @@
 * Work on building and adding a basic title menu screen (play, options, credits like Azetude).
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. The music for each level should try to reflect the time era of each level or give the similar vibes.
 
+* 8/24 imported animated shop signs and custom transparent guitar sprites into level 3. removed ceiling spikes.  
+must still import enemies (carefully decide on their position in the level), time portal, npc characters (4 of them),
+powerups and food collectibles throughout the level.
+
 * 8/23 imported several tile layers from the tiled app into the level 3 code file. must still import the guitars (five of them)
 then start importing the object layers (already did the spikes).
 

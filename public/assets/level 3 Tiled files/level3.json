@@ -107,60 +107,90 @@
                  "id":30,
                  "name":"",
                  "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"red"
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":3300.66666666667,
-                 "y":465.333333333333
+                 "x":3307.66666666667,
+                 "y":445.333333333333
                 }, 
                 {
                  "height":0,
-                 "id":31,
+                 "id":37,
                  "name":"",
                  "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"sunburst"
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":3345.33333333333,
-                 "y":463.333333333333
+                 "x":3345.66666666667,
+                 "y":445.33
                 }, 
                 {
                  "height":0,
-                 "id":32,
+                 "id":38,
                  "name":"",
                  "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"blue"
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":3391.33333333333,
-                 "y":464
+                 "x":3396,
+                 "y":445.33
                 }, 
                 {
                  "height":0,
-                 "id":33,
+                 "id":39,
                  "name":"",
                  "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"green"
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":3433.33333333333,
-                 "y":461.333333333333
+                 "x":3434,
+                 "y":445.33
                 }, 
                 {
                  "height":0,
-                 "id":34,
+                 "id":40,
                  "name":"",
                  "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"butterscotch"
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":3499.33333333333,
-                 "y":460
+                 "x":3492,
+                 "y":445.33
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -206,23 +236,6 @@
                  "width":673.333333333333,
                  "x":1081.33333333333,
                  "y":14.6666666666667
-                }, 
-                {
-                 "height":81.333333333333,
-                 "id":7,
-                 "name":"",
-                 "properties":[
-                        {
-                         "name":"spriteName",
-                         "type":"string",
-                         "value":"spikeCeiling"
-                        }],
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":551.333333333333,
-                 "x":3591.33333333334,
-                 "y":10
                 }, 
                 {
                  "height":161.333333333333,
@@ -337,12 +350,36 @@
                  "id":25,
                  "name":"",
                  "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"pizzaShopSign"
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":2356,
-                 "y":200
+                 "x":2295,
+                 "y":128
+                }, 
+                {
+                 "height":0,
+                 "id":41,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"guitarShopSign"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":3659.66666666667,
+                 "y":124
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -411,7 +448,7 @@
          "y":0
         }],
  "nextlayerid":24,
- "nextobjectid":37,
+ "nextobjectid":42,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.0",
