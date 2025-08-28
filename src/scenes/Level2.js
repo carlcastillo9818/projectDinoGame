@@ -713,7 +713,7 @@ export class Level2 extends Scene
             }
         });
         
-        //-console.log(`The x position of the player is ${this.playerDino.x}`);
+        //console.log(`The x position of the player is ${this.playerDino.x}`);
         //console.log(`The x position of the time portal is ${this.timePortals.getChildren().at(0).x}`);
 
 
@@ -725,7 +725,7 @@ export class Level2 extends Scene
 
         let xPositionTimePortal = this.timePortals.getChildren().at(0).x;
 
-        // this branch is specifically for when the player is nearing the time portal at the end of the level (being careful because the portal is close to george washington NPC too)
+        // this branch is specifically for when the player is nearing the time portal at the end of the level (being careful because the portal is close to the character NPC too)
         if ((this.playerDino.x > xPositionTimePortal - 20) && (this.playerDino.x < xPositionTimePortal + 30) && (this.talkedToImportantNPC > 0)) {
             console.log("player is near the time portal...getting ready to trigger teleporation animation!");
             this.playerReachedPortal = true;
@@ -742,7 +742,7 @@ export class Level2 extends Scene
                     this.registry.set('isTransformed', false);
                 }
 
-                this.scene.start('Level1');
+                this.scene.start('Level3');
             }, [], this);
         }
 

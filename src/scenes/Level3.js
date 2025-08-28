@@ -65,6 +65,23 @@ export class Level3 extends Scene {
         // // load in all animations for all spritesheets here (its important to place  these line before all spritesheet objects are loaded in)
         createAnimations(this.anims);
 
+
+        // this object layer handles time sprite object layer
+        const timePortalLayer = map3.getObjectLayer('timePortal');
+        const timePortalObjs = timePortalLayer.objects.filter(obj => obj.properties.some(prop => prop.name === 'spritename' && prop.value === 'portal'));
+        this.timePortals = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite
+        });
+
+        // create time portal obj array (although there will only be one time portal in this level)
+        // adjust parameters such as collision and scale for the time portal until its just right 
+        timePortalObjs.forEach(timePortalObj => {
+            const portal = this.timePortals.create(timePortalObj.x, timePortalObj.y, 'timePortal');
+            portal.setCollideWorldBounds(true);
+            this.physics.add.collider(portal, roadLayer);
+        });
+
+
         // bring in all store signs object layer from tiled
         const shopSignsLayer = map3.getObjectLayer('storesignslayer');
         this.shopSignsObjGroup = this.physics.add.group({
@@ -379,7 +396,37 @@ export class Level3 extends Scene {
 
     update() {
         console.log(`The x position of the player is ${this.playerDino.x}`);
-        //console.log(`The x position of the time portal is ${this.timePortals.getChildren().at(0).x}`);
+        console.log(`The x position of the time portal is ${this.timePortals.getChildren().at(0).x}`);
+
+
+        // active time portal swirl animation
+        this.timePortals.children.iterate(function (portal) {
+            // time portal animation will simulate a swirling motion for the player to view
+            portal.play('portalSwirl', true);
+        });
+
+        let xPositionTimePortal = this.timePortals.getChildren().at(0).x;
+
+        // this branch is specifically for when the player is nearing the time portal at the end of the level (being careful because the portal is close to the last character NPC too)
+        if ((this.playerDino.x > xPositionTimePortal - 20) && (this.playerDino.x < xPositionTimePortal + 30) && (this.talkedToImportantNPC > 0)) {
+            console.log("player is near the time portal...getting ready to trigger teleporation animation!");
+            this.playerReachedPortal = true;
+
+
+            // after a small delay, send the player to the next level
+            this.time.delayedCall(1000, () => {
+                // do a final check for determining whether the player should appear in their blue or green form at the start of the next level
+                // carry over this flag var val into the next level
+                if (this.isTransformed) {
+                    this.registry.set('isTransformed', true);
+                }
+                else {
+                    this.registry.set('isTransformed', false);
+                }
+
+                this.scene.start('Level1');
+            }, [], this);
+        }
 
         // Ensure the player will stop moving when necessary, such as during collision with enemies 
         if (!this.playerDino.body.moves) {
