@@ -2,10 +2,12 @@
 * 
 * List of essential tasks to complete:
 * Work on building and adding a basic title menu screen (play, options, credits like Azetude).
-* Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. The music for each level should try to reflect the time era of each level or give the similar vibes.
+* Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. 
+The music for each level should try to reflect the time era of each level or give the similar vibes.
 
 * 8/28 returned to project after busy week with job interviews and completing some projects at summer job with tight deadlines.
-Added time portal into level 3.
+Added time portal into level 3 without the NPC detection but I will return to add the remaining code for the condition
+( this.talkedToImportantNPC > 0) to work properly. 
 
 * 8/24 imported animated shop signs and custom transparent guitar sprites into level 3. removed ceiling spikes.  
 must still import enemies (carefully decide on their position in the level), time portal, npc characters (4 of them),
