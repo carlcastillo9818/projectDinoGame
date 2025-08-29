@@ -5,6 +5,10 @@
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. 
 The music for each level should try to reflect the time era of each level or give the similar vibes.
 
+
+* 8/29 started adding some food collectibles throughout the level. 
+next time add the blue food blocks as well.
+
 * 8/28 returned to project after busy week with job interviews and completing some projects at summer job with tight deadlines.
 Added time portal into level 3 without the NPC detection but I will return to add the remaining code for the condition
 ( this.talkedToImportantNPC > 0) to work properly. 

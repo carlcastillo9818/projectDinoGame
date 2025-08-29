@@ -82,6 +82,70 @@ export class Level3 extends Scene {
         });
 
 
+        // food powerup object layer from tiled
+        const foodsLayer = map3.getObjectLayer('FoodItems');
+        this.foodsGroup = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false,
+            immovable: true
+        });
+
+        foodsLayer.objects.forEach((obj) => {
+            let foodObj;
+            if (obj.properties[0].value === 'pizza') {
+                console.log("sprite picked was the pizza food item");
+                foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup');
+            }
+            else if (obj.properties[0].value === 'bean') {
+                console.log("sprite picked was the bean food item");
+                foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup2');
+            }
+            else if (obj.properties[0].value === 'mintIceCream') {
+                console.log("sprite picked was the mint ice cream food item");
+                foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup3');
+            }
+            else if (obj.properties[0].value === 'strwbIceCream') {
+                console.log("sprite picked was the strawberry ice cream food item");
+                foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup4');
+            }
+            else if (obj.properties[0].value === 'ChVanillaIceCream') {
+                console.log("sprite picked was the vanilla ice cream food item");
+                foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup5');
+            }
+            // Adjust the sprite's origin to match the Tiled object's position 
+            // using 0 as arg will set the sprites position to its top left corner
+            // using 0.5 will set the sprites position to its center (more appropriate for the food bean but maybe change if using a different food)
+            foodObj.setOrigin(0.5);
+
+
+            // created two custom properties for the game object
+            // first custom property to the sprite object (useful for identifying id number, maybe delete this property later)
+            foodObj.tiledID = obj.id;
+            // second custom property (identifying which specific food that the current object is acting as)
+            foodObj.spriteName = obj.properties[0].value;
+
+            // enable physics for each food item
+            this.physics.add.existing(foodObj);
+
+            // add each new food obj to the physics group for collision purposes later!
+            this.foodsGroup.add(foodObj);
+        });
+
+
+        console.log(`first foodsGroup item : ${this.foodsGroup.getChildren().at(0)}`);
+        console.log(`second foodsGroup item : ${this.foodsGroup.getChildren().at(1)}`);
+
+        this.foodsGroup.getChildren().forEach((currFood) => {
+            console.log(`current food ${currFood.spriteName} has a tile ID of ${currFood.tiledID}`);
+            // by enabling physics body for the foods, they can be affected by collisions
+            currFood.body.enable = true;
+
+            currFood.body.setSize(100, 100); // adjust collision area of each food
+            currFood.setScale(0.18, 0.18); // change this value around, maybe 0.20 or 0.25, see which one works best for all foods
+
+
+        });
+
         // bring in all store signs object layer from tiled
         const shopSignsLayer = map3.getObjectLayer('storesignslayer');
         this.shopSignsObjGroup = this.physics.add.group({
@@ -273,7 +337,11 @@ export class Level3 extends Scene {
             touchSpikes(this, player, spikes);
         }, null, this);
 
-
+        // collider between player and food powerups
+        this.physics.add.overlap(this.playerDino, this.foodsGroup, (player, food) => {
+            touchPowerup(this, player, food);
+        }, null, this);
+        
         // left and right LETTER keys (A and D)
         this.wasd = this.input.keyboard.addKeys({
             left: Phaser.Input.Keyboard.KeyCodes.A,
