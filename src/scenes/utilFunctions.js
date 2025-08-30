@@ -130,7 +130,8 @@ export function hitBlock(scene, playerDino, foodBlock){
     // each level  may have food block(s) with unique IDs so those specific IDs have to be mentioned in the conditions below
     // eg: block with ID 147 is the FIRST block in the first level, block with ID 24 is the FIRST block in the second level, etc...
 
-    if (foodBlock.tiledID === 147 || foodBlock.tiledID === 24) {
+    // FIRST BLOCKS IN EACH LEVEL
+    if (foodBlock.tiledID === 147 || foodBlock.tiledID === 24 || foodBlock.tiledID === 52) {
         console.log("at the first block");
         if (scene.firstBlockHit === true) {
             console.log("this particular block was already hit so no effect.");
@@ -166,6 +167,7 @@ export function hitBlock(scene, playerDino, foodBlock){
         }
     }
     else {
+        // SECOND BLOCKS IN EACH LEVEL
         console.log("at the second block");
         if (scene.secondBlockHit === true) {
             console.log("this particular block was already hit so no effect.");

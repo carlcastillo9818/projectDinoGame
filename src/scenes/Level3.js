@@ -227,6 +227,14 @@ export class Level3 extends Scene {
         });
 
 
+        // player dino fire breath (obj group) makes up each fire breath that emerges from the blue dino
+        this.fireBreathGroup = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false,
+            immovable: true
+        });
+
+
         // spike object layer from tiled
         // import the three different type of spike platforms as objects in phaser3
         const spikesLayer = map3.getObjectLayer('spikeObstacles');
@@ -273,6 +281,40 @@ export class Level3 extends Scene {
                 currSpike.body.setSize(432, 93);
 
             }
+        });
+
+
+        // this object layer handles all the blocks that hide food inside them (really the food is in a separate layer though)
+        const foodBlocksLayer = map3.getObjectLayer('foodBlock').objects;
+        this.blocksFoodGroup = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false,
+            immovable: true
+        });
+
+        // for each food block, enable physics for them, set origin position and add them into the physics group
+        foodBlocksLayer.forEach(blockObj => {
+            let block = this.physics.add.sprite(blockObj.x, blockObj.y, 'FoodBlockActive');
+            // by enabling physics body for the block, they can be affected by collisions
+
+            // Adjust the sprite's origin POSITION to match the Tiled object's position 
+            // using 0 as arg will set the sprites position to its top left corner
+            // using 0.5 will set the sprites position to its center
+            block.setOrigin(0.5);
+
+            // created custom properties for the game object
+            // first custom property to the sprite object (useful for identifying id number when there are many identical blocks)
+            block.tiledID = blockObj.id;
+
+            //console.log(`block width ${block.width}`);
+            //console.log(`block height ${block.width}`);
+
+            // original y -val position is useful for later when the food block needs to get reset to its original position
+            block.initialYPos = block.y;
+            //console.log(`the blocks initial y position is at ${block.initialYPos}`);
+
+            // add each new food BLOCK obj to the physics group for collision purposes later!
+            this.blocksFoodGroup.add(block);
         });
 
         //the creation of a Physics Sprite and the creation of some animations that it can use.
@@ -332,6 +374,49 @@ export class Level3 extends Scene {
             this.physics.add.collider(this.playerDino, currentLayer);
         });
 
+
+
+        // this object layer handles all the ROBOT TYRANOUSAURUS sprites instead.
+        const trexObjectLayer = map3.getObjectLayer('RobotTyranoNPCs');
+        // this var holds an array of all objects in the object layer
+        const roboTrexObjects = trexObjectLayer.objects.filter(obj => obj.properties.some(prop => prop.name === 'spritename' && prop.value === 'trex'));
+        // enemies is a group of physics sprites
+        this.enemies = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite
+        });
+
+        // for each enemy in the array, spawn them in using the coordinates of each spawn point marker in the Tiled app
+        // , then set properties such as collision, scale, and animation play.
+        //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
+        // tyrano robot npc loop code
+        roboTrexObjects.forEach(enemyObj => {
+            const enemy = this.enemies.create(enemyObj.x, enemyObj.y, 'roboTyrano');
+            enemy.setCollideWorldBounds(true);
+
+            enemy.setScale(0.9, 0.9);
+            // custom physics size (the internal size or the pink box you see in the debug mode)
+            enemy.setSize(50, 50);
+
+            // the spritename for the object in Tiled
+            enemy.tiledName = enemyObj.properties[0].value;
+            // id number for the object in tiled
+            enemy.tiledID = enemyObj.id;
+            this.physics.add.collider(enemy, roadLayer);
+            this.physics.add.collider(enemy, platformsLayer);
+
+            // Make the enemy body immovable (I implemented this because prior to this, the player was accidentally pushing the enemy when they collided!)
+            enemy.body.immovable = true
+            enemy.direction = 1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
+            enemy.play('robotrexright', true);
+        });
+
+
+
+        // collider between the player dino and the FOOD block that will get hit to trigger an item to emerge
+        this.physics.add.collider(this.playerDino, this.blocksFoodGroup, (player, foodBlocksGroup) => {
+            hitBlock(this, player, foodBlocksGroup);
+        }, null, this);
+
         // collider between player and the spike objects group
         this.physics.add.overlap(this.playerDino, this.spikesGroup, (player, spikes) => {
             touchSpikes(this, player, spikes);
@@ -342,6 +427,12 @@ export class Level3 extends Scene {
             touchPowerup(this, player, food);
         }, null, this);
         
+        // collider between players FIRE BREATH and enemies
+        this.physics.add.overlap(this.fireBreathGroup, this.enemies, (fireBreathGroup, trex) => {
+            fireHitsEnemy(this, fireBreathGroup, trex);
+        }, null, this);
+
+
         // left and right LETTER keys (A and D)
         this.wasd = this.input.keyboard.addKeys({
             left: Phaser.Input.Keyboard.KeyCodes.A,
@@ -466,6 +557,19 @@ export class Level3 extends Scene {
         console.log(`The x position of the player is ${this.playerDino.x}`);
         console.log(`The x position of the time portal is ${this.timePortals.getChildren().at(0).x}`);
 
+        // constantly check that the fireball has left the screen boundaries and destroy it
+        // when fireball goes past the left border of the current scrolling camera screen then extinguish it 
+        this.fireBreathGroup.getChildren().forEach((currFireBall) => {
+            if (currFireBall.x < this.cameras.main.worldView.left - 40) {
+                currFireBall.destroy();
+                console.log("FIRE WAS EXTINGUISHED BECAUSE IT WENT BEYOND THE LEFT BORDER OF THE SCREEN!");
+            }
+
+            if (currFireBall.x > this.cameras.main.worldView.right + 40) {
+                currFireBall.destroy();
+                console.log("FIRE WAS EXTINGUISHED BECAUSE IT WENT BEYOND THE RIGHT BORDER OF THE SCREEN!");
+            }
+        });
 
         // active time portal swirl animation
         this.timePortals.children.iterate(function (portal) {
@@ -507,7 +611,7 @@ export class Level3 extends Scene {
             // when player presses down on a specific key, activate fireballs (only works when they are in their blue form)
             if (this.keyE.isDown && !this.fireBallIsFiring) {
                 console.log("pressing E key on the keyboard");
-                this.shootFireBalls();
+                shootFireBalls(this);
                 this.fireBallIsFiring = true;
             }
 
@@ -662,6 +766,46 @@ export class Level3 extends Scene {
 
 
         }
+
+
+
+        // update the enemy robot tyranos position (constantly)
+        this.enemies.children.iterate(function (enemy) {
+            // added this check to ensure that the enemy will stop moving when necessary
+            // such as during collision with player
+            if (!enemy.body.moves) {
+                enemy.setVelocity(0); // bring velocity to 0, ensuring no more movement 
+                return; // exit early
+            }
+
+            // initially each robo tyrano enemy will move in the right direction
+            let numberOfSteps = 4; // could be set to 10,20,etc. to make the dinosaur move faster
+
+            // x position will get updated in the correct direction each time
+            enemy.x += numberOfSteps * enemy.direction;
+
+
+            if (enemy.tiledID == 55) {
+                // this block will handle the FIRST robot tyrano that appears near the beginning of the level.
+
+                // when the robo reaches the right boundary then reverse its direction to the left
+                if (enemy.x >= 1500) {
+                    enemy.direction = -1;
+                    enemy.setFlipX(true);
+                    enemy.play('robotrexleft', true);
+                }
+                // when robo reaches the left boundary then reverse its direction to the right
+                else if (enemy.x <= 1000) {
+                    enemy.direction = 1;
+                    enemy.setFlipX(false);
+                    enemy.play('robotrexright', true);
+
+                }
+                // put Example movement logic here });
+            }
+        });
+
+
 
     }
 }

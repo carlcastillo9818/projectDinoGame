@@ -991,8 +991,6 @@ export class Level2 extends Scene
             
         }
 
-
-
         // update the enemy robot tyranos position (constantly)
         this.enemies.children.iterate(function (enemy) {
             // added this check to ensure that the enemy will stop moving when necessary

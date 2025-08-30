@@ -5,6 +5,7 @@
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. 
 The music for each level should try to reflect the time era of each level or give the similar vibes.
 
+* 8/30 added blue food block (At least one), scattered food powerups, added robo t-rex to beginning of level 3.
 
 * 8/29 started adding some food collectibles throughout the level. 
 next time add the blue food blocks as well.
