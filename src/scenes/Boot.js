@@ -133,7 +133,7 @@ export class Boot extends Scene
         this.load.image('spikes1','assets/platforms and obstacles/Square Spike.png');
         this.load.image('spikes2', 'assets/platforms and obstacles/Spike.png');
         this.load.image('spikes3', 'assets/platforms and obstacles/UpsideDownSpike.png');
-
+        this.load.image('spikes4', 'assets/platforms and obstacles/medium spike.png');
 
         // Level 2 tesla barn lab related items
         this.load.spritesheet('teslaTable', 'assets/backgrounds/Level2BGs/Table .png', { frameWidth: 64, frameHeight: 64 });

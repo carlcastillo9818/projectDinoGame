@@ -252,9 +252,9 @@ export class Level3 extends Scene {
                 //console.log("sprite picked was the spike block!");
                 spikeObj = this.add.sprite(obj.x, obj.y, 'spikes1');
             }
-            else if (obj.properties[0].value === 'spikeField') {
+            else if (obj.properties[0].value === 'spikeField2') {
                 //console.log("sprite picked was the spike field (multiple spikes in a single row) !");
-                spikeObj = this.add.sprite(obj.x, obj.y, 'spikes2');
+                spikeObj = this.add.sprite(obj.x, obj.y, 'spikes4');
             }
             else if (obj.properties[0].value === 'spikeCeiling') {
                 //console.log("sprite picked was the spike ceiling (multiple spikes upside down) !");
