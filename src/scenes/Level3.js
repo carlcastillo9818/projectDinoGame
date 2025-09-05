@@ -412,6 +412,38 @@ export class Level3 extends Scene {
 
 
 
+        // this object layer handles all the ROBOT TRICERATOPS sprites instead.
+        const triceraObjectLayer = map2.getObjectLayer('RobotTriceraNPCs');
+        const roboTriceraObjects = triceraObjectLayer.objects.filter(obj => obj.properties.some(prop => prop.name === 'spritename' && prop.value === 'tcera'));
+        this.enemies2 = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite
+        });
+
+
+        // triceratops robot npc loop code
+        roboTriceraObjects.forEach(enemyObj => {
+            const enemy = this.enemies2.create(enemyObj.x, enemyObj.y, 'roboTricera');
+            enemy.setCollideWorldBounds(true);
+
+            // custom scale (for the image)
+            enemy.setScale(0.5, 0.5);
+            // custom physics size (the internal size or the pink box you see in the debug mode)
+            enemy.setSize(100, 100);
+
+            //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
+            // the spritename for the object in Tiled
+            enemy.tiledName = enemyObj.properties[0].value;
+            // id number for the object in tiled
+            enemy.tiledID = enemyObj.id;
+            this.physics.add.collider(enemy, grasslayer);
+            this.physics.add.collider(enemy, platformsLayer);
+            this.physics.add.collider(enemy, barnlayer);
+            enemy.body.immovable = true
+            enemy.direction = -1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
+            enemy.play('robotriceraleft', true);
+        });
+
+        
         // collider between the player dino and the FOOD block that will get hit to trigger an item to emerge
         this.physics.add.collider(this.playerDino, this.blocksFoodGroup, (player, foodBlocksGroup) => {
             hitBlock(this, player, foodBlocksGroup);

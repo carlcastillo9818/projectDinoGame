@@ -5,6 +5,11 @@
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. 
 The music for each level should try to reflect the time era of each level or give the similar vibes.
 
+
+* 9/5 added triceratops enemy sprite objects in Tiled and moved around/added new spike blocks into Tiled as well for level 3.
+next time, add the code for the new enemy type into the level 3 js file and playtest the level again.  Then add the final
+enemy type into level 3 with good level placements.
+
 * 9/2 resized bus sprite, playtested the level a few times, adjusted some platform placements.
 
 * 8/30 added blue food block (At least one), scattered food powerups, added robo t-rex to beginning of level 3.
