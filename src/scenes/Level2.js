@@ -585,17 +585,17 @@ export class Level2 extends Scene
             touchPowerup(this, player, food);
         }, null, this);
 
-        // collider between players FIRE BREATH and enemies
+        // collider between players FIRE BREATH and trex enemies
         this.physics.add.overlap(this.fireBreathGroup, this.enemies, (fireBreathGroup, trex) => {
             fireHitsEnemy(this, fireBreathGroup, trex);
         }, null, this);
 
-        // collider between players FIRE BREATH and enemies
+        // collider between players FIRE BREATH and triera enemies
         this.physics.add.overlap(this.fireBreathGroup, this.enemies2, (fireBreathGroup, tricera) => {
             fireHitsEnemy(this, fireBreathGroup, tricera);
         }, null, this);
 
-        // collider between players FIRE BREATH and enemies
+        // collider between players FIRE BREATH and pterosaur enemies
         this.physics.add.overlap(this.fireBreathGroup, this.enemies3, (fireBreathGroup, pterosaur) => {
             fireHitsEnemy(this, fireBreathGroup, pterosaur);
         }, null, this);
@@ -1056,22 +1056,7 @@ export class Level2 extends Scene
                     enemy.play('robotriceraright', true);
 
                 }
-                // put Example movement logic here });
             }
-            // else if (enemy.tiledID == 47) {
-            //     // when the robo reaches the right boundary then reverse its direction to the left
-            //     if (enemy.x >= 3400) {
-            //         enemy.direction = -1;
-            //         enemy.setFlipX(false);
-            //         enemy.play('robotriceraleft', true);
-            //     }
-            //     // when robo reaches the left boundary then reverse its direction to the right
-            //     else if (enemy.x <= 3000) {
-            //         enemy.direction = 1;
-            //         enemy.setFlipX(true);
-            //         enemy.play('robotriceraright', true);
-            //     }
-            // }
         });
 
         // update the enemy robot pterosaur position (constantly)

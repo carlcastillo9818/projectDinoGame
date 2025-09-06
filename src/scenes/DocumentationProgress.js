@@ -5,6 +5,8 @@
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. 
 The music for each level should try to reflect the time era of each level or give the similar vibes.
 
+* 9/6 added triceratops and pterosaurs robots into the level, changed platform block positions and
+ added more spike blocks to make more challenging level 3.
 
 * 9/5 added triceratops enemy sprite objects in Tiled and moved around/added new spike blocks into Tiled as well for level 3.
 next time, add the code for the new enemy type into the level 3 js file and playtest the level again.  Then add the final
