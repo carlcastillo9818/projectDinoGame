@@ -5,6 +5,10 @@
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. 
 The music for each level should try to reflect the time era of each level or give the similar vibes.
 
+* 9/7 playtested the level several times with more spike blocks, food items, and enemies added in. next time work on
+adding the final building at the end of the level and any more obstacles needed.  last thing to add is NPCs (the four beatles musicians)
+and a working version of the time portal.
+
 * 9/6 added triceratops and pterosaurs robots into the level, changed platform block positions and
  added more spike blocks to make more challenging level 3.
 

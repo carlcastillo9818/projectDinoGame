@@ -48,16 +48,16 @@ export class Level3 extends Scene {
         // args for create layer will be the layers name in TILED app followed by the tileset file name, x position, y position
         const roadLayer = map3.createLayer('road-layer', [map3.getTileset('RoadTileSet2')], 0, 0);
 
-        const platformsLayer = map3.createLayer('platforms-layer', [map3.getTileset('Square Platform Lower'),
-        map3.getTileset('Square Platform Upper'), map3.getTileset('PlatformBlock1tiny'),
-        map3.getTileset('PlatformBlock2tiny')], 0, 0);
-
         const treesLayer = map3.createLayer('trees', [map3.getTileset('LondonTree')],0,0);
         const lightPostsLayer = map3.createLayer('lightPosts', [map3.getTileset('CityLightPost')], 0, 0);
         const building1Layer = map3.createLayer('guitarbuilding-layer', [map3.getTileset('guitarbuildingfinal')],0,0);
         const building2Layer = map3.createLayer('pizzabuilding-layer', [map3.getTileset('pizzabuilding')],0,0);
         const building3Layer = map3.createLayer('haircutbuilding-layer',[map3.getTileset('haircutbuilding')],0,0);
         const vehiclesLayer = map3.createLayer('cars-buses',[map3.getTileset('London Bus')],0,0);
+        const platformsLayer = map3.createLayer('platforms-layer', [map3.getTileset('Square Platform Lower'),
+        
+            map3.getTileset('Square Platform Upper'), map3.getTileset('PlatformBlock1tiny'),
+        map3.getTileset('PlatformBlock2tiny')], 0, 0);
 
         roadLayer.setCollisionByProperty({ collides: true });
         platformsLayer.setCollisionByProperty({ collides: true });
@@ -328,7 +328,7 @@ export class Level3 extends Scene {
         // Players starting coordinates
         // 3295 - middle of level
         let playerStartXPos = 130;
-        let playerStartYPos = 510;
+        let playerStartYPos = 100;
 
         // keep the blue form for the player dino from the end of the previous level (and keep its physics size intact)
         if (this.isTransformed) {
