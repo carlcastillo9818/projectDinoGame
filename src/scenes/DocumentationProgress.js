@@ -5,6 +5,9 @@
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. 
 The music for each level should try to reflect the time era of each level or give the similar vibes.
 
+* 9/11 added new building at the end of the level 3 with time portal, must do a playtest of this next time
+, waiting to hear back from some interviews so my time has been spent on that as well. 
+
 * 9/10 spent the last few days starting my rule based chatbot (also being made with JS), now back to this
 project.  started to work on the final building that will go at the end of level 3.
 I still have to add a working time portal and the 4 npc beatles
