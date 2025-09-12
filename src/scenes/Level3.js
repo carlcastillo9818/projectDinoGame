@@ -35,7 +35,8 @@ export class Level3 extends Scene {
             { name: 'PlatformBlock2tiny', img: 'platformtiny2' },
             { name: 'RoadTileSet2', img: 'roadtiles' },
             { name: 'Square Platform Lower', img: 'lowerblocktiles' },
-            { name: 'Square Platform Upper', img: 'upperblocktiles' }
+            { name: 'Square Platform Upper', img: 'upperblocktiles' },
+            { name: 'finalBuildingShopping4', img: 'londonShoppingMall'}
         ];
 
 
@@ -53,10 +54,11 @@ export class Level3 extends Scene {
         const building1Layer = map3.createLayer('guitarbuilding-layer', [map3.getTileset('guitarbuildingfinal')],0,0);
         const building2Layer = map3.createLayer('pizzabuilding-layer', [map3.getTileset('pizzabuilding')],0,0);
         const building3Layer = map3.createLayer('haircutbuilding-layer',[map3.getTileset('haircutbuilding')],0,0);
+        const building4Layer = map3.createLayer('mallBuilding-layer', [map3.getTileset('finalBuildingShopping4')], 0, 0);
+
         const vehiclesLayer = map3.createLayer('cars-buses',[map3.getTileset('London Bus')],0,0);
         const platformsLayer = map3.createLayer('platforms-layer', [map3.getTileset('Square Platform Lower'),
-        
-            map3.getTileset('Square Platform Upper'), map3.getTileset('PlatformBlock1tiny'),
+        map3.getTileset('Square Platform Upper'), map3.getTileset('PlatformBlock1tiny'),
         map3.getTileset('PlatformBlock2tiny')], 0, 0);
 
         roadLayer.setCollisionByProperty({ collides: true });
@@ -327,7 +329,7 @@ export class Level3 extends Scene {
 
         // Players starting coordinates
         // 3295 - middle of level
-        let playerStartXPos = 130;
+        let playerStartXPos = 3295;
         let playerStartYPos = 100;
 
         // keep the blue form for the player dino from the end of the previous level (and keep its physics size intact)

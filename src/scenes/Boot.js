@@ -149,7 +149,7 @@ export class Boot extends Scene
         this.load.image('londonBus', 'assets/backgrounds/Level3BGs/London Bus.png');
         this.load.image('londonHaircutBuilding', 'assets/backgrounds/Level3BGs/haircutbuilding.png');
         this.load.image('londonGuitarBuilding', 'assets/backgrounds/Level3BGs/guitarbuildingfinal.png');
-        this.load.image('londonShoppingMall', 'assets/backgrounds/Level3BGs/finalBuildingShopping2.png');
+        this.load.image('londonShoppingMall', 'assets/backgrounds/Level3BGs/finalBuildingShopping4.png');
         this.load.image('londonLightPosts', 'assets/backgrounds/Level3BGs/CityLightPost.png');
         this.load.spritesheet('londonTrafficLight', 'assets/backgrounds/Level3BGs/trafficlight1.png', { frameWidth: 320, frameHeight: 320 });
         this.load.spritesheet('londonPizzaShopSign', 'assets/backgrounds/Level3BGs/pizzaShopSign.png', { frameWidth: 184, frameHeight: 128 });

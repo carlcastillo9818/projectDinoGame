@@ -5,6 +5,10 @@
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. 
 The music for each level should try to reflect the time era of each level or give the similar vibes.
 
+* 9/12 finished new building, placed it in the level and did some playtests with new platforms and spikes added.
+Only things left to add are the active time portal to warp to LEVEL 4 (a boss fight) and placing the NPC characters
+either throughout the level or all bunched up together at the end (must still think about this).
+
 * 9/11 added new building at the end of the level 3 with time portal, must do a playtest of this next time
 , waiting to hear back from some interviews so my time has been spent on that as well. 
 
