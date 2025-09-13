@@ -5,6 +5,8 @@
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. 
 The music for each level should try to reflect the time era of each level or give the similar vibes.
 
+* 9/13 this line was written on my macbook air m2
+
 * 9/13 cloned this project repo to my new mac mini computer, leaving this comment to see if it syncs with my other devices.
 
 * 9/12 finished new building, placed it in the level and did some playtests with new platforms and spikes added.
