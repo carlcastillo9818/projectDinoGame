@@ -212,34 +212,37 @@ export function hitBlock(scene, playerDino, foodBlock){
 // this function will create the illusion of a pizza item (the special powerup) coming out of the top of a food block 
 // (think of a mushroom coming out of a question mark block in a mario game)
 export function spawnSpecialPowerup(scene, blockID){
-    // var to hold the current pizza index number
-    let currentPizzaNum = -1;
+    console.log("\n\ncurrently in spawn special powerup function");
 
-    console.log("\n\nhello banana");
-    console.log(`${scene.foodsGroup.getChildren()}`);
-    console.log("bye banana\n\n");
+    // holds the index of the pizza powerup element (-1 by default if none can be found) 
+    let pizzaIdx = -1;
 
-    // FIRST block in each level contains these block IDs
-    if (blockID === 147 || blockID === 24) {
-        console.log("will spawn pizza at the first block");
-        // the 1 is actually the position number of the food item (the pizza) in the foodsGroup array
-        // since there can be many pizza's in a level, they are identified by their position number (unique to each pizza)
-        currentPizzaNum = 1;
+    // make sure to convert the food group (a physics arcade group is a 'Set' so while you can iterate with getChildren, 
+    // you CANNOT use indexOf or findIndex unless you convert to basic array first)
+    const childrenOfGroup = scene.foodsGroup.getChildren();
+
+    // FIRST block in Level 1,2,3 contains these block IDs
+    if (blockID === 147 || blockID === 24 || blockID === 53) {
+        console.log("will spawn pizza at the first block in levels 1 and 2 and 3");
+        
+        // go through the list of foods and retrieve the index number for the food that is the FIRST PIZZA item
+        pizzaIdx = childrenOfGroup.findIndex(currFood => currFood.isFirstPizza === true);
     }
-    else if (blockID === 152 || blockID === 29) {
-        // second block in each level contains these block IDs
+    else if (blockID === 152 || blockID === 29 || blockID === 105) {
+        // second block in Level 1,2,3 contains these block IDs
+        console.log("will spawn pizza at the second block in levels 1 and 2 and 3");
 
-        console.log("will spawn pizza at the second block");
-        // the second pizza in the levels should have position number 0 in the foodsGroup array 
-        // (rearrange the food objects in the Tiled app if you see a pizza pop out of a different block than the intended block)
-        currentPizzaNum = 0;
+        // add the pizzaIdx line here but check for isSecondPizza instead
     }
 
 
     // target the pizza food only , disable its body so it doesnt work until it finishes emerging from food block
-    let pizzaItem = scene.foodsGroup.getChildren().at(currentPizzaNum);
+    let pizzaItem = scene.foodsGroup.getChildren().at(pizzaIdx);
     console.log(`spriteName:${pizzaItem.spriteName}`); // used to identify which pizza item this is
     console.log(`tiledID: ${pizzaItem.tiledID}`); // used to identify which pizza item this is
+    console.log(`isFirstPizza: ${pizzaItem.isFirstPizza}`); // used to identify which pizza item this is
+    console.log(`isSecondPizza: ${pizzaItem.isSecondPizza}`); // used to identify which pizza item this is
+
 
     // when physics body enabled then velocity can be adjusted, 
     // when disabled it cant move and is like a ghost item so player cant collect it
@@ -257,6 +260,8 @@ export function spawnSpecialPowerup(scene, blockID){
             pizzaItem.body.enable = true;
         }
     });
+
+    console.log("leaving the function now\n\n");
 
 }
 

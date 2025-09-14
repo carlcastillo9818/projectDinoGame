@@ -5,6 +5,8 @@
         {
          "id":2,
          "image":"..\/backgrounds\/Level3BGs\/nightskybg.png",
+         "imageheight":640,
+         "imagewidth":5120,
          "name":"sky-layer",
          "opacity":1,
          "type":"imagelayer",
@@ -768,6 +770,16 @@
                  "point":true,
                  "properties":[
                         {
+                         "name":"firstPizza",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"secondPizza",
+                         "type":"bool",
+                         "value":false
+                        }, 
+                        {
                          "name":"spritename",
                          "type":"string",
                          "value":"pizza"
@@ -1128,6 +1140,16 @@
                  "point":true,
                  "properties":[
                         {
+                         "name":"firstPizza",
+                         "type":"bool",
+                         "value":false
+                        }, 
+                        {
+                         "name":"secondPizza",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"spritename",
                          "type":"string",
                          "value":"pizza"
@@ -1320,7 +1342,7 @@
  "nextobjectid":111,
  "orientation":"orthogonal",
  "renderorder":"right-down",
- "tiledversion":"1.11.0",
+ "tiledversion":"1.11.2",
  "tileheight":32,
  "tilesets":[
         {
