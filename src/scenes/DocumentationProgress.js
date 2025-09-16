@@ -5,6 +5,11 @@
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. 
 The music for each level should try to reflect the time era of each level or give the similar vibes.
 
+* 9/16 yesterday I worked on a coding algorithm problem for my tutoring side job, now today I returned and finished implementing the food powerup spawn algorithm
+from a few days ago.  the next thing to do is work on adding some more details to the final building sprite and then start working on
+the npc dialog cloud for the band members (beatles) who will be standing together at the end of the level with their instruments and they'll say some words.
+rania still has to work on creating the beatles band members in pixel form but I will try to complete their dialogue at least.
+
 * 9/14 reworked the algorithm for spawning the correct powerups at the correct food blocks throughout level 3 (this fix will also be applied to level 1 and 2 as well),
 I need to finish implementing the algorithm in spawnSpecialPowerup in the utilFunctions file.
 

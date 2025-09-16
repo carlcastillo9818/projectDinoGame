@@ -664,7 +664,7 @@ export class Level2 extends Scene
         }
 
         // high score text being displayed on screen
-        this.HighScoreText = this.add.text(10, 10, `High Score \n ${this.highScore}`, {
+        this.HighScoreText = this.add.text(10, 10, `High Score\n${this.highScore}`, {
             fontFamily: 'PressStart2P-Regular', fontSize: 25, color: '#ffffff', 
             stroke: '#000000', strokeThickness: 6});
 

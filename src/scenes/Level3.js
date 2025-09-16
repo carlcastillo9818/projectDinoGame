@@ -599,12 +599,12 @@ export class Level3 extends Scene {
             this.registry.set('highScore', this.highScore);
         }
         else{
-            // the high score integer counter (the number will be whatever the player finished with in level 1, this high score carries over between levels)
+            // the high score integer counter (the number will be whatever the player finished with in level 2, this high score carries over between levels)
             this.highScore = this.registry.get('highScore');
         }
 
         // high score text being displayed on screen
-        this.HighScoreText = this.add.text(10, 10, `High Score \n ${this.highScore}`, {
+        this.HighScoreText = this.add.text(10, 10, `High Score\n${this.highScore}`, {
             fontFamily: 'PressStart2P-Regular', fontSize: 25, color: '#ffffff', 
             stroke: '#000000', strokeThickness: 6});
 

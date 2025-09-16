@@ -626,10 +626,10 @@ export class Level1 extends Scene
         }
 
         // high score text being displayed on screen
-        this.HighScoreText = this.add.text(10, 10, `High Score \n ${this.highScore}`, {
+        this.HighScoreText = this.add.text(10, 10, `High Score\n${this.highScore}`, {
             fontFamily: 'PressStart2P-Regular', fontSize: 25, color: '#ffffff', 
             stroke: '#000000', strokeThickness: 6});
-
+            
         // keep score text fixed on the screen (ignoring camera movement), this means as the player moves through the level, 
         //the high score text will stay on the top right corner or wherever it was initially placed
         this.HighScoreText.setScrollFactor(0);

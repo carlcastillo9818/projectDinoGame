@@ -223,21 +223,24 @@ export function spawnSpecialPowerup(scene, blockID){
 
     // FIRST block in Level 1,2,3 contains these block IDs
     if (blockID === 147 || blockID === 24 || blockID === 53) {
-        console.log("will spawn pizza at the first block in levels 1 and 2 and 3");
+        console.log("will spawn pizza at the first block in levels 1 or 2 or 3");
         
         // go through the list of foods and retrieve the index number for the food that is the FIRST PIZZA item
         pizzaIdx = childrenOfGroup.findIndex(currFood => currFood.isFirstPizza === true);
     }
     else if (blockID === 152 || blockID === 29 || blockID === 105) {
         // second block in Level 1,2,3 contains these block IDs
-        console.log("will spawn pizza at the second block in levels 1 and 2 and 3");
+        console.log("will spawn pizza at the second block in levels 1 or 2 or 3");
 
-        // add the pizzaIdx line here but check for isSecondPizza instead
+        // get the SECOND PIZZA's index number
+        pizzaIdx = childrenOfGroup.findIndex(currFood => currFood.isSecondPizza === true);
     }
 
 
     // target the pizza food only , disable its body so it doesnt work until it finishes emerging from food block
     let pizzaItem = scene.foodsGroup.getChildren().at(pizzaIdx);
+
+    // delete these later
     console.log(`spriteName:${pizzaItem.spriteName}`); // used to identify which pizza item this is
     console.log(`tiledID: ${pizzaItem.tiledID}`); // used to identify which pizza item this is
     console.log(`isFirstPizza: ${pizzaItem.isFirstPizza}`); // used to identify which pizza item this is
