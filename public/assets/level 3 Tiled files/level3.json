@@ -5,8 +5,6 @@
         {
          "id":2,
          "image":"..\/backgrounds\/Level3BGs\/nightskybg.png",
-         "imageheight":640,
-         "imagewidth":5120,
          "name":"sky-layer",
          "opacity":1,
          "type":"imagelayer",
@@ -1337,12 +1335,71 @@
          "visible":true,
          "x":0,
          "y":0
+        }, 
+        {
+         "color":"#aaff7f",
+         "draworder":"topdown",
+         "id":31,
+         "name":"HumanNPCs",
+         "objects":[
+                {
+                 "height":0,
+                 "id":112,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"beatles"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":4443.5,
+                 "y":486
+                }],
+         "opacity":1,
+         "type":"objectgroup",
+         "visible":true,
+         "x":0,
+         "y":0
+        }, 
+        {
+         "draworder":"topdown",
+         "id":32,
+         "name":"DialogueClouds",
+         "objects":[
+                {
+                 "height":0,
+                 "id":111,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"cloud1"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":4503,
+                 "y":299
+                }],
+         "opacity":0.1,
+         "type":"objectgroup",
+         "visible":true,
+         "x":0,
+         "y":0
         }],
- "nextlayerid":31,
- "nextobjectid":111,
+ "nextlayerid":33,
+ "nextobjectid":113,
  "orientation":"orthogonal",
  "renderorder":"right-down",
- "tiledversion":"1.11.2",
+ "tiledversion":"1.11.0",
  "tileheight":32,
  "tilesets":[
         {

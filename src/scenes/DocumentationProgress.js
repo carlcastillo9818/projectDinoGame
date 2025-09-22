@@ -5,6 +5,11 @@
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. 
 The music for each level should try to reflect the time era of each level or give the similar vibes.
 
+* 9/22 Worked on chatbot project between last time and now, also did some tutoring so I took a break from this project.  Today I implemented the 
+beatles NPC dialoge speech and I made the time portal function properly so it takes the dino to the next level (currently main menu).
+Must work on Beatles NPC sprites (try to build them separately or together in a group with instruments) then playtest the entire level again.
+Next level to work on is the first BOSS level with the Swordsman enemy.
+
 * 9/16 yesterday I worked on a coding algorithm problem for my tutoring side job, now today I returned and finished implementing the food powerup spawn algorithm
 from a few days ago.  added some more details to the final building sprite and then started working on
 the npc dialog cloud for the band members (beatles) who will be standing together at the end of the level with their instruments.

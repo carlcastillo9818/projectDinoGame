@@ -316,6 +316,72 @@ export class Level3 extends Scene {
             }
         });
 
+        const humanNpcObjLayer = map3.getObjectLayer('HumanNPCs');
+        this.humanNPCGroup = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false,
+            immovable: true
+        });
+
+        humanNpcObjLayer.objects.forEach((object) => {
+            let humanObj;
+
+            if (object.properties[0].value === 'beatles') {
+                humanObj = this.add.sprite(object.x, object.y, 'carlImg');
+            }
+
+            // Adjust the object's origin point to match the object's position 
+            humanObj.setOrigin(0.5);
+
+            // created two custom properties for the game object
+            // custom property (identifying which specific human npc that the current object is)
+            humanObj.spriteName = object.properties[0].value;
+
+            console.log(`current sprite loading in is ${humanObj.spriteName}`); // delete these console log debug statements later
+
+            // enable physics for each human item
+            this.physics.add.existing(humanObj);
+
+            // add each new human obj to the physics group for collision purposes later!
+            this.humanNPCGroup.add(humanObj);
+        });
+
+
+        // speech bubble for george washington sprite has its own object layer here (in case there's a need for multiple bubbles or just one)
+        const dialogueLayer = map3.getObjectLayer('DialogueClouds');
+        // the dialogue speech bubble physics group exists too
+        this.dialogueGroup = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false,
+            immovable: true,
+
+        });
+
+        // add the speech cloud object layer from tiled into phaser3 and activate physics properties for it
+        dialogueLayer.objects.forEach((tiledCloudObj) => {
+            let cloudSprite;
+            if (tiledCloudObj.properties[0].value === 'cloud1') {
+                cloudSprite = this.add.sprite(tiledCloudObj.x, tiledCloudObj.y, 'speechBubble');
+                console.log("sprite picked was the cloud1 sprite");
+            }
+
+            // Adjust the sprite's origin to match the Tiled object's position 
+            // using 0 as arg will set the sprites position to its top left corner
+            // using 0.5 will set the sprites position to its center (decide based on which one looks better to you)
+            cloudSprite.setOrigin(0.5);
+
+            // created two custom properties for the game object
+            // custom property (identifying which specific cloud bubble that the current object is)
+            cloudSprite.spriteName = tiledCloudObj.properties[0].value;
+
+            console.log(`CLOUD sprites: current sprite loading in is ${cloudSprite.spriteName}`); // delete these console log debug statements later
+
+            // enable physics for each human item
+            this.physics.add.existing(cloudSprite);
+
+            // add each new dialogue cloud obj to the physics group
+            this.dialogueGroup.add(cloudSprite);
+        })
 
         // this object layer handles all the blocks that hide food inside them (really the food is in a separate layer though)
         const foodBlocksLayer = map3.getObjectLayer('foodBlock').objects;
@@ -360,7 +426,7 @@ export class Level3 extends Scene {
 
         // Players starting coordinates
         // 3295 - middle of level
-        let playerStartXPos = 130;
+        let playerStartXPos = 3700;
         let playerStartYPos = 100;
 
         // keep the blue form for the player dino from the end of the previous level (and keep its physics size intact)
@@ -686,7 +752,7 @@ export class Level3 extends Scene {
 
         let xPositionTimePortal = this.timePortals.getChildren().at(0).x;
 
-        // this branch is specifically for when the player is nearing the time portal at the end of the level (being careful because the portal is close to the last character NPC too)
+        // this branch is specifically for when the player is nearing the time portal at the end of the level (being careful because the portal is close to the character NPC too)
         if ((this.playerDino.x > xPositionTimePortal - 20) && (this.playerDino.x < xPositionTimePortal + 30) && (this.talkedToImportantNPC > 0)) {
             console.log("player is near the time portal...getting ready to trigger teleporation animation!");
             this.playerReachedPortal = true;
@@ -703,9 +769,69 @@ export class Level3 extends Scene {
                     this.registry.set('isTransformed', false);
                 }
 
-                this.scene.start('Level1');
+                this.scene.start('MainMenu');
             }, [], this);
         }
+
+
+        //  no conversations currently occurring between player or any NPC
+        if (!this.activeConversation) {
+            //console.log("not in active conversation right now.......");
+            // I made a group (array) of dialogue speech clouds but in reality only one NPC will be talking (so only one speech cloud currently exists in dialogueGroup)
+            // if I decide to add more speech clouds throughout the game then I will modify the group code to accomodate each dialogue cloud separately
+            this.dialogueGroup.children.iterate(function (speechCloud) {
+                // Start the 'speechPlaying' animation
+                speechCloud.play('speechLoading', true);
+
+
+            });
+        }
+
+
+        /* detect if player has gotten within a certain distance of certain npcs (using their x coordinate val),
+        when they're close enough then a button prompt will appear that will allow the player to trigger
+        a conversation with the NPC. */
+        // washington is at index 5 in the npc group and carl is at index 0 (Refer to the humanNPCGroup initalization code above in create method for more info)
+        let xPositionBeatles = this.humanNPCGroup.getChildren().at(0).x;
+
+        // different branches, the first one is for when player is in the vicinity of nikola tesla
+        if ((this.playerDino.x > xPositionBeatles - 100) && (this.playerDino.x < xPositionBeatles + 100)) {
+            console.log("player is near the beatles, ready to talk...");
+
+            // detect the T key is being pressed down so the conversation between player and NPC can begin
+            if (Phaser.Input.Keyboard.JustDown(this.keyT)) {
+                console.log("player has pressed the T key, beginning conversation with the four beatles...");
+                // setting this flag to be active means the speech cloud won't show the small dots on screen anymore 
+                this.activeConversation = true;
+
+                // increase this unique counter (by making it 1 then the portal to the next level should work, otherwise while its 0 the portal will not teleport the player to the next level , the player HAS to talk to the important npc at least once to proceed)
+                this.talkedToImportantNPC += 1;
+
+                //  a conversation has started with the NPC and player
+                console.log("yes you are in active conversation right now.......");
+
+                // quick update: I WILL add more speech clouds so I will create separate code blocks to handle each dialogue cloud separately (depending which NPC the player is talking to)
+                // I directly access the dialogue cloud that I want to manipulate (for the corresponding NPC george washington) and trigger the conversation to play
+                // if player is talking to a different npc in the game then I willl check their x position and retrieve a different dialogue cloud to play its animation like I did below
+
+                // Start the beatles band members speech dialog animation (when the current loading animation ends)
+                this.dialogueGroup.getChildren().at(0).play('beatlesSpeechPlaying', true);
+
+                // optional: disable player movement and keyboard access until the conversation is finished (to prevent the player from ditching the npc as they're talking)
+                this.playerDino.body.moves = false;
+                this.input.keyboard.enabled = false;
+
+                // put time delay before resetting conversation
+                this.time.delayedCall(18000, () => {
+                    // reset the bool flag so the conversation can be triggered again later
+                    this.activeConversation = false;
+                    //allow the player to move again, and enable full keyboard for player use again
+                    this.playerDino.body.moves = true;
+                    this.input.keyboard.enabled = true;
+                }, [], this);
+            }
+        }
+
 
         // Ensure the player will stop moving when necessary, such as during collision with enemies 
         if (!this.playerDino.body.moves) {

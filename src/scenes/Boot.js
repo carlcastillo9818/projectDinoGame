@@ -43,8 +43,7 @@ export class Boot extends Scene
         this.load.image('gwashingtonImg', 'assets/sprites/Characters/George Washington.png');
         this.load.image('nteslaImg', 'assets/sprites/Characters/TeslaNicolas.png');
 
-        // speech bubble sprite sheet (aka box,cloud) for george washington sprite (when he's not talking)
-        //this.load.spritesheet('speechBubble','assets/sprites/Misc/speechCloudSpriteSheet.png', {frameWidth:256, frameHeight:256});
+        // Idle speech bubble sprite sheet (aka box,cloud) for NPC's to use when they're not speakinig (idle state)
         this.load.spritesheet('speechBubble', 'assets/sprites/Misc/speechCloudSpriteSheet.png', { frameWidth: 256, frameHeight: 256 });
 
         // speech bubble sprite (when George Washington is talking, this replaces the dots with actual text from spritesheet)
@@ -55,6 +54,9 @@ export class Boot extends Scene
 
         // speech bubble sprite sheet for the Carl character sprite (When he's talking)
         this.load.spritesheet('carlSpeech', 'assets/sprites/Misc/carlQuote.png',{frameWidth:256, frameHeight:256});
+
+        // speech bubble for beatles sprites
+        this.load.spritesheet('beatlesSpeech', 'assets/sprites/Misc/beatlesQuotesV4.png', { frameWidth: 256, frameHeight: 256 });
 
         // horse npcs
         this.load.image('horseImg1', 'assets/sprites/Characters/Horse 1.png');
