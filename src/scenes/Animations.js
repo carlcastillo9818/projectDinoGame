@@ -80,7 +80,7 @@ export function createAnimations(anims){
             // frames - use the texture key (ex: dinoWalk) and then set the sprites from the spritesheet to play in the animation
             key: 'beatlesSpeechPlaying',
             frames: anims.generateFrameNumbers('beatlesSpeech', { start: 0, end: 26 }),
-            frameRate: 2,
+            frameRate: 1,
             repeat: 0
         });
     }
