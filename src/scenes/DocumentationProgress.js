@@ -5,6 +5,10 @@
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. 
 The music for each level should try to reflect the time era of each level or give the similar vibes.
 
+* 9/28 Playtested the level 3 again after I implemented the correct NPCs into the end of the level.  The only thing left to do is enable
+collision with ENEMIES (currently the dino can phase through all enemies) then play test one more time.  After this level has been completed,
+either release a playable demo hosted by github pages OR work on 4th level (which will be a boss fight style level).
+
 * 9/22 Worked on chatbot project between last time and now, also did some tutoring so I took a break from this project.  Today I implemented the 
 beatles NPC dialoge speech and I made the time portal function properly so it takes the dino to the next level (currently main menu).
 Must work on Beatles NPC sprites (try to build them separately or together in a group with instruments) then playtest the entire level again.

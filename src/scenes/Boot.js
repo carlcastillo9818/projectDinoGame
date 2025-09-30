@@ -42,6 +42,8 @@ export class Boot extends Scene
         this.load.image('soldierImg2', 'assets/sprites/Characters/Gun guy 2.png');
         this.load.image('gwashingtonImg', 'assets/sprites/Characters/George Washington.png');
         this.load.image('nteslaImg', 'assets/sprites/Characters/TeslaNicolas.png');
+        this.load.image('beatlesImg', 'assets/sprites/Characters/All4BeatlesUnited.png');
+
 
         // Idle speech bubble sprite sheet (aka box,cloud) for NPC's to use when they're not speakinig (idle state)
         this.load.spritesheet('speechBubble', 'assets/sprites/Misc/speechCloudSpriteSheet.png', { frameWidth: 256, frameHeight: 256 });

@@ -327,7 +327,7 @@ export class Level3 extends Scene {
             let humanObj;
 
             if (object.properties[0].value === 'beatles') {
-                humanObj = this.add.sprite(object.x, object.y, 'carlImg');
+                humanObj = this.add.sprite(object.x, object.y, 'beatlesImg');
             }
 
             // Adjust the object's origin point to match the object's position 
@@ -426,8 +426,8 @@ export class Level3 extends Scene {
 
         // Players starting coordinates
         // 3295 - middle of level
-        let playerStartXPos = 3700;
-        let playerStartYPos = 100;
+        let playerStartXPos = 200;
+        let playerStartYPos = 0;
 
         // keep the blue form for the player dino from the end of the previous level (and keep its physics size intact)
         if (this.isTransformed) {
@@ -822,7 +822,7 @@ export class Level3 extends Scene {
                 this.input.keyboard.enabled = false;
 
                 // put time delay before resetting conversation
-                this.time.delayedCall(18000, () => {
+                this.time.delayedCall(29000, () => {
                     // reset the bool flag so the conversation can be triggered again later
                     this.activeConversation = false;
                     //allow the player to move again, and enable full keyboard for player use again
