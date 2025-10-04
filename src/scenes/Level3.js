@@ -581,6 +581,21 @@ export class Level3 extends Scene {
             hitBlock(this, player, foodBlocksGroup);
         }, null, this);
 
+        // Add a collider function to handle playerDino and tyrano robot collision
+        this.physics.add.overlap(this.playerDino, this.enemies, (player, trex) => {
+            hitEnemy(this, player, trex);
+        }, null, this);
+
+        // collider between playerDino and triceratops robots
+        this.physics.add.overlap(this.playerDino, this.enemies2, (player, tricera) => {
+            hitEnemy(this, player, tricera);
+        }, null, this);
+
+        // collider between playerDino and pterosaur robots
+        this.physics.add.overlap(this.playerDino, this.enemies3, (player, ptero) => {
+            hitEnemy(this, player, ptero);
+        }, null, this);
+        
         // collider between player and the spike objects group
         this.physics.add.overlap(this.playerDino, this.spikesGroup, (player, spikes) => {
             touchSpikes(this, player, spikes);

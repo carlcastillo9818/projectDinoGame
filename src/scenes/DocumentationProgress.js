@@ -5,6 +5,10 @@
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. 
 The music for each level should try to reflect the time era of each level or give the similar vibes.
 
+* 10/4 did a playtest of levels 1,2,and 3 altogether.  Found an issue with the blue food blocks not spawning pizzas correctly in levels 1 and 2, must fix this.
+Otherwise, all levels had no other issues that I noticed.  Just have to clean up the powerup layouts a little bit and optimize the collision box for the player 
+a little bit.
+
 * 9/28 Playtested the level 3 again after I implemented the correct NPCs into the end of the level.  The only thing left to do is enable
 collision with ENEMIES (currently the dino can phase through all enemies) then play test one more time.  After this level has been completed,
 either release a playable demo hosted by github pages OR work on 4th level (which will be a boss fight style level).

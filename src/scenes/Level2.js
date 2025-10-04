@@ -570,7 +570,7 @@ export class Level2 extends Scene
             hitEnemy(this, player, tricera);
         }, null, this);
 
-        // collider between playerDino and triceratops robots
+        // collider between playerDino and pterosaur robots
         this.physics.add.overlap(this.playerDino, this.enemies3, (player, ptero) => {
             hitEnemy(this, player, ptero);
         }, null, this);
