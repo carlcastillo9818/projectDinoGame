@@ -5,6 +5,18 @@
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. 
 The music for each level should try to reflect the time era of each level or give the similar vibes.
 
+* 10/5 did another playtest of levels 1, 2 and 3 to check for unnecessary platform blocks and to review all enemy and spike collisions.
+I fixed the issue regarding the blue powerup blocks and pizza items spawning correctly.  Next time try changing the main character's collision box size
+to see if it affects the platforming in each level in a good way (or if its worse then keep the previous collision box size).
+
+Start working on 4th level after you're done experimenting with the collision box of the main character.  The 4th level details
+are in the google drive for the project.  It will be a BOSS level meaning that there will be minimal platforming, and instead it will be
+a fight against a major big enemy that will require depleting their health points until they are destroyed.  After they're destroyed,
+a time portal should appear to take the player to the next world.  Maybe as a reward (within scope) you could provide several pizzas (in a triangle formation) to
+increase high score rapidly, unlock a permanent map that contains all coordinates found so far, and unlock a one time use item (golden pizza pie?) that
+can be used in the later levels for a limited duration (maybe 20-30 seconds?) that allows complete invincibility (no collision) when colliding with enemies
+and spikes.
+
 * 10/4 did a playtest of levels 1,2,and 3 altogether.  Found an issue with the blue food blocks not spawning pizzas correctly in levels 1 and 2, must fix this.
 Otherwise, all levels had no other issues that I noticed.  Just have to clean up the powerup layouts a little bit and optimize the collision box for the player 
 a little bit.

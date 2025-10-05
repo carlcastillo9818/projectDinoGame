@@ -5,6 +5,8 @@
         {
          "id":2,
          "image":"..\/backgrounds\/Level3BGs\/nightskybg.png",
+         "imageheight":640,
+         "imagewidth":5120,
          "name":"sky-layer",
          "opacity":1,
          "type":"imagelayer",
@@ -569,7 +571,7 @@
                  "visible":true,
                  "width":53.333,
                  "x":4228,
-                 "y":318.666666666667
+                 "y":303.666666666667
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -1399,7 +1401,7 @@
  "nextobjectid":113,
  "orientation":"orthogonal",
  "renderorder":"right-down",
- "tiledversion":"1.11.0",
+ "tiledversion":"1.11.2",
  "tileheight":32,
  "tilesets":[
         {

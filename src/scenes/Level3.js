@@ -152,13 +152,11 @@ export class Level3 extends Scene {
             // using 0.5 will set the sprites position to its center (more appropriate for the food bean but maybe change if using a different food)
             foodObj.setOrigin(0.5);
 
-            // created three custom properties for the game objects in phaser3
-            // first custom property to the sprite object (useful for identifying id number, maybe delete this property later)
+            // more custom properties for the game objects in phaser3
+            // useful for identifying id number
             foodObj.tiledID = obj.id;
-            // second custom property (identifying which specific food that the current object is acting as)
+            // identifying which specific food that the current object is acting as
             foodObj.spriteName = customProperties.spritename;
-
-
 
             // enable physics for each food item
             this.physics.add.existing(foodObj);

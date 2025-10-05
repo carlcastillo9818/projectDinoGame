@@ -174,7 +174,6 @@ export class Level2 extends Scene
             }
         });
 
-
         // food powerup object layer from tiled
         const foodsLayer = map2.getObjectLayer('FoodItems');
         this.foodsGroup = this.physics.add.group({
@@ -183,39 +182,71 @@ export class Level2 extends Scene
             immovable: true
         });
 
+        // container that has all the objects from the object layer FoodItems in the Tiled app
         foodsLayer.objects.forEach((obj) => {
-            let foodObj;
-            if (obj.properties[0].value === 'pizza') {
-                console.log("sprite picked was the pizza food item");
-                foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup');
+            const customProperties = {} // dictionary (map) with key-values for the object properties to be accessed more clearly
+            if (obj.properties){
+                obj.properties.forEach(prop => {
+                    customProperties[prop.name] = prop.value;
+                    console.log(`${prop.name} --- ${prop.value}`);
+                    // custom property 1 might be spriteName, customProperty 2 might be something else, etc. presented as a dict/hash map
+                })
             }
-            else if (obj.properties[0].value === 'bean') {
-                console.log("sprite picked was the bean food item");
-                foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup2');
+
+            let foodObj; // represents the obj (A food pickup) from the Tiled app which will become a physics sprite
+
+            // use the dictionary above to check if the keys in the key-val pairs match with the literal food names below
+            switch (customProperties.spritename){
+                case 'pizza':
+                    console.log("sprite picked was the pizza food item");
+                    foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup');
+                    
+                    // assign the two custom properties for the game object in phaser3
+                    foodObj.isFirstPizza = customProperties.firstPizza;
+                    foodObj.isSecondPizza = customProperties.secondPizza;
+
+                    if(foodObj.isFirstPizza){
+                        console.log("this food obj has boolean property firstPizza set to True");
+                        console.log("this food obj is the first pizza in the level");
+                    }
+
+                    if (foodObj.isSecondPizza){
+                        console.log("this food obj has boolean property secondPizza set to True");
+                        console.log("this food obj is the second pizza in the level");
+                    }
+                    
+                    break;
+                case 'bean':
+                    console.log("sprite picked was the bean food item");  
+                    foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup2');
+                    break;
+                case 'mintIceCream':
+                    console.log("sprite picked was the mint ice cream food item");
+                    foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup3');
+                    break;
+                case 'strwbIceCream':
+                    console.log("sprite picked was the strawberry ice cream food item");
+                    foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup4');
+                    break;
+                case 'ChVanillaIceCream':
+                    console.log("sprite picked was the vanilla ice cream food item");
+                    foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup5');
+                    break;
+                default:
+                    console.log(`UNKNOWN SPRITE NAME: ${customProperties.spriteName}`)
+                    return;
             }
-            else if (obj.properties[0].value === 'mintIceCream') {
-                console.log("sprite picked was the mint ice cream food item");
-                foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup3');
-            }
-            else if (obj.properties[0].value === 'strwbIceCream') {
-                console.log("sprite picked was the strawberry ice cream food item");
-                foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup4');
-            }
-            else if (obj.properties[0].value === 'ChVanillaIceCream') {
-                console.log("sprite picked was the vanilla ice cream food item");
-                foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup5');
-            }
+
             // Adjust the sprite's origin to match the Tiled object's position 
             // using 0 as arg will set the sprites position to its top left corner
             // using 0.5 will set the sprites position to its center (more appropriate for the food bean but maybe change if using a different food)
             foodObj.setOrigin(0.5);
 
-
-            // created two custom properties for the game object
-            // first custom property to the sprite object (useful for identifying id number, maybe delete this property later)
+            // more custom properties for the game objects in phaser3
+            //  useful for identifying id number, maybe delete this property later
             foodObj.tiledID = obj.id;
-            // second custom property (identifying which specific food that the current object is acting as)
-            foodObj.spriteName = obj.properties[0].value;
+            // identifying which specific food that the current object is acting as
+            foodObj.spriteName = customProperties.spritename;
 
             // enable physics for each food item
             this.physics.add.existing(foodObj);
@@ -225,19 +256,16 @@ export class Level2 extends Scene
         });
 
 
-        console.log(`first foodsGroup item : ${this.foodsGroup.getChildren().at(0)}`);
-        console.log(`second foodsGroup item : ${this.foodsGroup.getChildren().at(1)}`);
-
         this.foodsGroup.getChildren().forEach((currFood) => {
-            console.log(`current food ${currFood.spriteName} has a tile ID of ${currFood.tiledID}`);
             // by enabling physics body for the foods, they can be affected by collisions
             currFood.body.enable = true;
 
             currFood.body.setSize(100, 100); // adjust collision area of each food
-            currFood.setScale(0.18, 0.18); // change this value around, maybe 0.20 or 0.25, see which one works best for all foods
+            currFood.setScale(0.18,0.18); // change this value around, maybe 0.20 or 0.25, see which one works best for all foods
 
 
         });
+
 
         // spike object layer from tiled
         // import the three different type of spike platforms as objects in phaser3
