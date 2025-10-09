@@ -113,10 +113,12 @@ export function isLeftPressed(cursors,wasd){
     return cursors.left.isDown || wasd.left.isDown;
 }
 
+// this function does a quick check for when the player is moving right with arrow or letter keys
 
 export function isRightPressed(cursors, wasd) {
     return cursors.right.isDown || wasd.right.isDown;
 }
+
 /* This function will control what happens when a player hits a block, specifically the FOOD block which contains
 a food item inside of it that emerges after the block is hit. */
 export function hitBlock(scene, playerDino, foodBlock){
@@ -303,6 +305,7 @@ export function touchSpikes(currScene, playerDino){
                 // during delay...the scene restarts, 
                 // and then the player can be moved once again with keyboard controls
                 currScene.scene.restart();
+                currScene.registry.set('isTransformed', false);
                 currScene.input.keyboard.enabled = true
             });
 

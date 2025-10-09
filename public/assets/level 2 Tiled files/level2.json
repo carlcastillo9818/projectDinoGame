@@ -1,20 +1,10 @@
 { "compressionlevel":-1,
- "editorsettings":
-    {
-     "export":
-        {
-         "format":"json",
-         "target":"level2.json"
-        }
-    },
  "height":20,
  "infinite":false,
  "layers":[
         {
          "id":2,
          "image":"..\/backgrounds\/Level2BGs\/rainybg.png",
-         "imageheight":640,
-         "imagewidth":5120,
          "name":"sky-layer",
          "opacity":1,
          "type":"imagelayer",
@@ -924,7 +914,7 @@
  "nextobjectid":58,
  "orientation":"orthogonal",
  "renderorder":"right-down",
- "tiledversion":"1.11.2",
+ "tiledversion":"1.11.0",
  "tileheight":32,
  "tilesets":[
         {
