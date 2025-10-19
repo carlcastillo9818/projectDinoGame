@@ -25,7 +25,8 @@ and spikes.
 
 
 * 10/10 to 10/19 - edited the 4th levels layout in Tiled (placing the sprites in the best spots and platform sprites that the boss will use to
-traverse and swing his sword attacks from)
+traverse and swing his sword attacks from). Worked on skeleton king sprite in piskel, including the idle form with animations including sword swing
+and glowing eyes with flies around the skeleton kings head
 
 
 * 10/9 playtested levels 1,2,3 one more time and realized the blue dino form needs to have its collision box adjusted but I will revisit this later.
