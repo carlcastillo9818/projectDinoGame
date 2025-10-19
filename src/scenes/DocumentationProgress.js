@@ -5,6 +5,29 @@
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. 
 The music for each level should try to reflect the time era of each level or give the similar vibes.
 
+
+Description for Level 4:
+This boss fight (against the king mecha boss) takes place in a room that is full of gold and treasures. 
+Tables and cabinets full of chalices, jewelry, gold coins and gold bars.  
+ While inside, the background will have giant windows (think of those glass windows with illustrations on them like in church), a throne for the king,
+  red carpetry, and fancy furniture (Seats, tables, etc.).  
+
+It will be a BOSS level meaning that there will be minimal platforming, and instead it will be
+a fight against a big enemy that will require depleting their health points until they are destroyed.  After they're destroyed,
+a time portal should appear to take the player to the next world.  
+
+Maybe as a reward (within scope) you could provide:
+1. several pizzas (in a triangle formation) to increase high score rapidly,
+2. unlock a permanent map that contains all coordinates found so far,
+3. unlock a one time use item (golden pizza pie?) that can be used in the later levels for a limited duration (maybe 20-30 seconds?) that 
+allows complete invincibility (no collision) when colliding with enemies
+and spikes.
+
+
+* 10/10 to 10/19 - edited the 4th levels layout in Tiled (placing the sprites in the best spots and platform sprites that the boss will use to
+traverse and swing his sword attacks from)
+
+
 * 10/9 playtested levels 1,2,3 one more time and realized the blue dino form needs to have its collision box adjusted but I will revisit this later.
 I also noticed some blocks that could be moved or removed entirely to make the platforming more smooth.  
 
@@ -13,21 +36,6 @@ the previous platforming levels.  Created new red tile blocks for the inside of 
 will import the grass blocks from level 1 to reuse in this level's outside portion.   I created a castle wall background, castle torches, three gemstones, 
 and goldbars sprites as well.
 
-Description for Level 4:
-This boss fight (against the king mecha boss) takes place in a room that is full of gold and treasures. 
-Tables and cabinets full of chalices, jewelry, gold coins and gold bars.  The boss fight may start inside the room and end up outside of it. 
- While inside, the background will have giant windows (think of those glass windows with illustrations on them like in church), a throne for the king,
-  red carpetry, and fancy furniture (Seats, tables, etc.).  When the fight goes outside, make it take place directly outside the room.  
-  Time of day is dusk time and there is some clouds in the sky.
-
-Check photos app for reference photos of the level 4 boss fight. 
-
-It will be a BOSS level meaning that there will be minimal platforming, and instead it will be
-a fight against a major big enemy that will require depleting their health points until they are destroyed.  After they're destroyed,
-a time portal should appear to take the player to the next world.  Maybe as a reward (within scope) you could provide several pizzas (in a triangle formation) to
-increase high score rapidly, unlock a permanent map that contains all coordinates found so far, and unlock a one time use item (golden pizza pie?) that
-can be used in the later levels for a limited duration (maybe 20-30 seconds?) that allows complete invincibility (no collision) when colliding with enemies
-and spikes.
 
 
 
