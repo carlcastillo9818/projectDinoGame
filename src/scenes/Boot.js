@@ -16,8 +16,20 @@ export class Boot extends Scene
         this.load.image('lvl1bg','assets/backgrounds/daylightbackground.png');
         this.load.image('lvl2bg', 'assets/backgrounds/Level2BGs/rainybg.png');
         this.load.image('lvl3bg','assets/backgrounds/Level3BGs/nightskybg.png');
+        this.load.image('lvl3bg', 'assets/backgrounds/Level3BGs/nightskybg.png');
 
         // load sprites images
+
+        // skeleton king (boss NPC in level 4 that the dino has to fight and defeat)
+        this.load.spritesheet('kingIdle', 'assets/sprites/Characters/KingIdleState.png', { frameWidth: 160, frameHeight: 160 });
+        this.load.spritesheet('kingTeleportIn', 'assets/sprites/Characters/KingAppearTeleport.png', { frameWidth: 160, frameHeight: 160 });
+        this.load.spritesheet('kingTeleportOut', 'assets/sprites/Characters/KingDisappearTeleport.png', { frameWidth: 160, frameHeight: 160 });
+        this.load.spritesheet('kingAttackLeft', 'assets/sprites/Characters/KingAttackStateLeft.png', { frameWidth: 160, frameHeight: 160 });
+        this.load.spritesheet('kingAttackRight', 'assets/sprites/Characters/KingAttackStateRight.png', { frameWidth: 160, frameHeight: 160 });
+        this.load.spritesheet('kingDie', 'assets/sprites/Characters/KingDeathState.png', { frameWidth: 160, frameHeight: 160 });
+        this.load.spritesheet('kingDamaged', 'assets/sprites/Characters/KingHurtState.png', { frameWidth: 160, frameHeight: 160 });
+
+
         // green dinosaur (smaller version)
         this.load.spritesheet('dinoStandStill', 'assets/sprites/Characters/DinoIdle.png',{frameWidth:102,frameHeight:102});
         this.load.spritesheet('dinoJump', 'assets/sprites/Characters/DinoJump.png', { frameWidth: 102, frameHeight: 102 });

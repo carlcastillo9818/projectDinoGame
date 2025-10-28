@@ -50,6 +50,7 @@ const config = {
         EasterEgg,
         Level2,
         Level3,
+        Level4,
         GameOver
     ]
 };

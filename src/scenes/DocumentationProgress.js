@@ -6,6 +6,13 @@
 The music for each level should try to reflect the time era of each level or give the similar vibes.
 
 
+10/28 started importing the sprite sheets for the skeleton king into the level 4 code file. Keep working on filling out the level 4 code file
+with correct initializations of sprite objects and tile maps and tilesets. make sure the level can load in first then slowly start adding everything
+to it.
+
+
+10/19 to 10/27 - Worked on sprite sheets for the magic skeleton boss fight via Piskel.com throughout these days
+
 Description for Level 4:
 This boss fight (against the king mecha boss) takes place in a room that is full of gold and treasures. 
 Tables and cabinets full of chalices, jewelry, gold coins and gold bars.  
