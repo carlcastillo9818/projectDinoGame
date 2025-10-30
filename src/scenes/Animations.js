@@ -453,4 +453,13 @@ export function createAnimations(anims){
             repeat: -1
         });
     }
+
+    if (!anims.exists('KingIdleState')) {
+        anims.create({
+            key: 'KingIdleState',
+            frames: anims.generateFrameNumbers('skeletonKingIdle', { start: 0, end: 8 }),
+            frameRate: 6,
+            repeat: -1
+        });
+    }
 }

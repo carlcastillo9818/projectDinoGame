@@ -20,8 +20,16 @@ export class Level4 extends Scene {
         // array of objects (tilesets in this case) used in the level
         // args are the name of the tileset in Tiled and then the img name provided in the Boot.js file
         const tilesets = [
-            { name: 'Grass2', img: 'grasstiles2' },
+            { name: 'RedCarpetTileSet2', img: 'redCarpetFloor' },
+            { name: 'grayCastleBackground', img: 'castleGrayWalls'},
+            { name: 'KingThroneSeat', img:'kingThrone'},
+            { name: 'HumanKingPainting', img: 'oldPainting' },
+            { name: 'CastleWalls', img: 'castleBorderWalls'},
+            { name: 'GlassWindowArt', img: 'glassWindows' },
+            { name: 'PlatformBlock2tiny', img: 'platformtiny2' }
+
         ];
+        // this.load.image('glassWindows', 'assets/backgrounds/Level4BGs/GlassWindowArt.png');
 
         // add each tileset image of the array to the tilemap (which makes up the entirety of the level)
         tilesets.forEach(tileset => {
@@ -31,13 +39,102 @@ export class Level4 extends Scene {
 
         // args for create layer will be the layers name in TILED app, 
         // the tileset var name, x position, y position
-        const grasslayer = map4.createLayer('grass-layer', [map4.getTileset('Grass'), map4.getTileset('Grass2')], 0, 0);
+        const backgroundWallsLayer = map4.createLayer('castleBackGround', [map4.getTileset('grayCastleBackground')], 0, 0);
+        const floorLayer = map4.createLayer('redFloor', [map4.getTileset('RedCarpetTileSet2')], 0, 0);
+        const kingThroneLayer = map4.createLayer('kingThrone', [map4.getTileset('KingThroneSeat')], 0, 0);
+        const paintingLayer = map4.createLayer('oldPainting', [map4.getTileset('HumanKingPainting')], 0, 0);
+        const borderWallsLayer = map4.createLayer('castleWalls', [map4.getTileset('CastleWalls')], 0, 0);
+        const borderCeilingLayer = map4.createLayer('castleCeiling', [map4.getTileset('CastleWalls')], 0, 0);
+        const glassWindowsLayer = map4.createLayer('glassWindow', [map4.getTileset('GlassWindowArt')], 0, 0);
+        const platformsLayer = map4.createLayer('platforms', [map4.getTileset('PlatformBlock2tiny')],0,0);
 
-
-        grasslayer.setCollisionByProperty({ collides: true });
+        // enable collision for these specific layers (so the player isnt going through everything like a ghost)
+        floorLayer.setCollisionByProperty({ collides: true });
+        borderWallsLayer.setCollisionByProperty({ collides: true});
+        borderCeilingLayer.setCollisionByProperty({ collides: true });
+        platformsLayer.setCollisionByProperty({ collides: true });
 
         // // load in all animations for all characters here (its important to place  these line before all the characters are created and loaded in)
         createAnimations(this.anims);
+
+        // object layers below will be initialized differently from the tile layers above.
+        // these layers contain objects which can be moved around in a different way compared to the tile layer objects which are fixed to certain positions in Tiled
+        const castleChairsLayer = map4.getObjectLayer('castleChairs').objects;
+
+        // for each chair object, set origin position 
+        castleChairsLayer.forEach(obj => {
+            let chair;
+            
+
+            if (obj.properties[0].value === 'leftChair') {
+                chair = this.add.sprite(obj.x, obj.y, 'castleChairs', 1);
+            }
+            else if (obj.properties[0].value === 'rightChair') {
+                chair = this.add.sprite(obj.x, obj.y, 'castleChairs', 0);
+            }
+
+            // Adjust the sprite's origin POSITION to match the Tiled object's position 
+            // using 0 as arg will set the sprites position to its top left corner
+            // using 0.5 will set the sprites position to its center
+            chair.setOrigin(0.5);
+
+            // dont have to place the chair in a physics group (unlike other objects that may need to have physics to interact with the player)
+        });
+
+
+        const castleTableLayer = map4.getObjectLayer('castleTables').objects;
+
+        // for each chair object, set origin position 
+        castleTableLayer.forEach(obj => {
+            let table;
+
+
+            if (obj.properties[0].value === 'shortTable') {
+                table = this.add.sprite(obj.x, obj.y, 'castleShortTable');
+            }
+            else if (obj.properties[0].value === 'longTable') {
+                table = this.add.sprite(obj.x, obj.y, 'castleLongTable');
+            }
+
+            // Adjust the sprite's origin POSITION to match the Tiled object's position 
+            // using 0 as arg will set the sprites position to its top left corner
+            // using 0.5 will set the sprites position to its center
+            table.setOrigin(0.5);
+
+            // dont have to place the table in a physics group (unless you want the player to be able to stand on the table instead of havinig it be a background object)
+        });
+
+
+        // this object layer handles all the SKELETON KING BOSS sprites
+        const skeletonBossLayer = map4.getObjectLayer('skeletonKing').objects;
+
+        // for each enemy in the array, spawn them in using the coordinates of each spawn point marker in the Tiled app
+        // , then set properties such as collision, scale, and animation play.
+        //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
+        // tyrano robot npc loop code
+        skeletonBossLayer.forEach(enemyObj => {
+            // no need for a physics GROUP because the skeleton king is only one enemy, this is different from the robo enemies that were encountered and initialized as groups
+            const enemy = this.physics.add.sprite(enemyObj.x, enemyObj.y, 'skeletonKingIdle');
+            enemy.setCollideWorldBounds(true);
+            enemy.setScale(0.9, 0.9);
+            // custom physics size (the internal size or the pink box you see in the debug mode)
+            enemy.setSize(50, 50);
+
+            // the spritename for the object in Tiled
+            enemy.tiledName = enemyObj.properties[0].value;
+            // id number for the object in tiled
+            enemy.tiledID = enemyObj.id;
+
+            // make the boss able to collide with the platforms and the red floor in the castle level
+            this.physics.add.collider(enemy, floorLayer);
+            this.physics.add.collider(enemy, platformsLayer);
+
+            enemy.body.allowGravity = false;
+            enemy.play('KingIdleState', true);
+        });
+
+
+        this.isTransformed = this.registry.get('isTransformed'); // check if the player dino is already transformed from the previous level
 
         //the creation of a Physics Sprite and the creation of some animations that it can use.
         /* The sprite was created via the Physics Game Object Factory (this.physics.add) 
@@ -77,8 +174,7 @@ export class Level4 extends Scene {
         //this.playerDino.setScale(0.5, 0.5);
 
         // add collision between the player and the specific layers that were defined above
-        // const layersCollidingToPlayer = [grasslayer,platformslayer,htpflayer];
-        const layersCollidingToPlayer = [grasslayer];
+        const layersCollidingToPlayer = [floorLayer,borderWallsLayer, borderCeilingLayer, platformsLayer];
 
         layersCollidingToPlayer.forEach(currentLayer => {
             this.physics.add.collider(this.playerDino, currentLayer);
@@ -91,7 +187,7 @@ export class Level4 extends Scene {
         this.cursors = this.input.keyboard.createCursorKeys();
         // check for custom keyboard keys (that arent arrow or shift or space by using the code below)
 
-        // for starting conversation with george washington npc
+        // for starting conversation with any NPCs
         this.keyT = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.T);
 
         // for the fireball projectile

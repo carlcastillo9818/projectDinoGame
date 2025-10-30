@@ -5,6 +5,9 @@
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. 
 The music for each level should try to reflect the time era of each level or give the similar vibes.
 
+10/30 started testing out early versions of level 4 with some of the objects implemented and the enemy boss included as well.
+I still have to include the rest of the objects like the torches and add the rest of the skeleton king's animation sprite states
+in the near future.
 
 10/28 started importing the sprite sheets for the skeleton king into the level 4 code file. Keep working on filling out the level 4 code file
 with correct initializations of sprite objects and tile maps and tilesets. make sure the level can load in first then slowly start adding everything

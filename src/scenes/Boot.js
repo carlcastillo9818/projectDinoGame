@@ -16,7 +16,6 @@ export class Boot extends Scene
         this.load.image('lvl1bg','assets/backgrounds/daylightbackground.png');
         this.load.image('lvl2bg', 'assets/backgrounds/Level2BGs/rainybg.png');
         this.load.image('lvl3bg','assets/backgrounds/Level3BGs/nightskybg.png');
-        this.load.image('lvl3bg', 'assets/backgrounds/Level3BGs/nightskybg.png');
 
         // load sprites images
 
@@ -123,13 +122,7 @@ export class Boot extends Scene
         this.load.image('house2tiles', 'assets/backgrounds/house2.png');
         this.load.image('building3tiles', 'assets/backgrounds/Building 3.png');
         this.load.image('house4tiles', 'assets/backgrounds/house 4.png');
-        this.load.image('barntiles4', 'assets/backgrounds/Level2BGs/barnCeilingTiles.png');
-        this.load.image('barntiles','assets/backgrounds/Level2BGs/barn1.png');
-        this.load.image('barntiles2', 'assets/backgrounds/Level2BGs/barnFLOOR1.png');
-        this.load.image('barntiles3', 'assets/backgrounds/Level2BGs/barnFLOOR2.png');
-        this.load.image('barntiles5', 'assets/backgrounds/Level2BGs/barnBackgroundWall.png');
-        this.load.image('roadtiles', 'assets/backgrounds/Level3BGs/RoadTileSet2.png');
-        
+
         // OBSTACLES PLATFORMS layer -> dino can collide with these  
         this.load.image('lowerblocktiles', 'assets/platforms and obstacles/Square Platform Lower.png');
         this.load.image('upperblocktiles', 'assets/platforms and obstacles/Square Platform Upper.png');
@@ -152,6 +145,11 @@ export class Boot extends Scene
         this.load.image('spikes4', 'assets/platforms and obstacles/medium spike.png');
 
         // Level 2 tesla barn lab related items
+        this.load.image('barntiles4', 'assets/backgrounds/Level2BGs/barnCeilingTiles.png');
+        this.load.image('barntiles', 'assets/backgrounds/Level2BGs/barn1.png');
+        this.load.image('barntiles2', 'assets/backgrounds/Level2BGs/barnFLOOR1.png');
+        this.load.image('barntiles3', 'assets/backgrounds/Level2BGs/barnFLOOR2.png');
+        this.load.image('barntiles5', 'assets/backgrounds/Level2BGs/barnBackgroundWall.png');
         this.load.spritesheet('teslaTable', 'assets/backgrounds/Level2BGs/Table .png', { frameWidth: 64, frameHeight: 64 });
         this.load.spritesheet('teslaBookshelf', 'assets/backgrounds/Level2BGs/BookShelf.png', { frameWidth: 128, frameHeight: 128 });
         this.load.spritesheet('teslaLamp', 'assets/backgrounds/Level2BGs/Lamp Nikolas .png', { frameWidth: 96, frameHeight:96 });
@@ -160,6 +158,7 @@ export class Boot extends Scene
         this.load.spritesheet('teslaClock', 'assets/backgrounds/Level2BGs/clockGlowing.png', { frameWidth: 72, frameHeight: 72 });
 
         // Level 3 London city related items
+        this.load.image('roadtiles', 'assets/backgrounds/Level3BGs/RoadTileSet2.png');
         this.load.image('londonPizzaBuilding','assets/backgrounds/Level3BGs/pizzabuilding.png');
         this.load.image('londonTree', 'assets/backgrounds/Level3BGs/LondonTree.png');
         this.load.image('londonBus', 'assets/backgrounds/Level3BGs/London Bus.png');
@@ -173,11 +172,24 @@ export class Boot extends Scene
         this.load.spritesheet('londonBarberPole', 'assets/backgrounds/Level3BGs/barberpole.png', { frameWidth: 128, frameHeight: 128 });
         this.load.spritesheet('londonGuitarsHanging', 'assets/backgrounds/Level3BGs/guitarsInStock6.png', { frameWidth: 44, frameHeight: 82 });
 
+        // level 4 castle interior items
+        this.load.image('redCarpetFloor', 'assets/backgrounds/Level4BGs/RedCarpetTileSet2.png');
+        this.load.image('castleGrayWalls', 'assets/backgrounds/Level4BGs/grayCastleBackground.png');
+        this.load.image('kingThrone', 'assets/backgrounds/Level4BGs/KingThroneSeat.png');
+        this.load.image('oldPainting', 'assets/backgrounds/Level4BGs/HumanKingPainting.png');
+        this.load.image('castleBorderWalls', 'assets/backgrounds/Level4BGs/CastleWalls.png');
+        this.load.image('glassWindows', 'assets/backgrounds/Level4BGs/GlassWindowArt.png');
+        this.load.spritesheet('castleChairs', 'assets/backgrounds/Level4BGs/CastleChairs.png', { frameWidth: 96, frameHeight: 96 });
+        this.load.image('castleShortTable', 'assets/backgrounds/Level4BGs/castleTables.png');
+        this.load.image('castleLongTable', 'assets/backgrounds/Level4BGs/castleLongTable.png');
+        this.load.spritesheet('skeletonKingIdle', 'assets/sprites/Characters/KingIdleState.png', { frameWidth: 160, frameHeight: 160 });
 
-        //load tilemap json file (which contains objects from ALL the tilesets above, can be viewed in Tiled app)
+        //load tilemap json file (which contains objects from ALL the tilesets above, can be viewed in Tiled app, necessary for levels to load correctly in the phaser web server)
         this.load.tilemapTiledJSON('map', 'assets/level1map.json');
         this.load.tilemapTiledJSON('map2', 'assets/level 2 Tiled files/level2.json');
         this.load.tilemapTiledJSON('map3', 'assets/level 3 Tiled files/level3.json');
+        this.load.tilemapTiledJSON('map3', 'assets/level 3 Tiled files/level3.json');
+        this.load.tilemapTiledJSON('map4', 'assets/level 4 Tiled files/level4.json');
 
         // load custom font to be used in the levels
         this.load.font('PressStart2P-Regular', '../assets/fonts/press_start_2p/PressStart2P-Regular.ttf');

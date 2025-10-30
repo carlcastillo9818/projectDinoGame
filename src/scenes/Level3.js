@@ -473,7 +473,7 @@ export class Level3 extends Scene {
 
 
 
-        // this object layer handles all the ROBOT TYRANOUSAURUS sprites instead.
+        // this object layer handles all the ROBOT TYRANOUSAURUS sprites.
         const trexObjectLayer = map3.getObjectLayer('RobotTyranoNPCs');
         // this var holds an array of all objects in the object layer
         const roboTrexObjects = trexObjectLayer.objects.filter(obj => obj.properties.some(prop => prop.name === 'spritename' && prop.value === 'trex'));
@@ -501,15 +501,13 @@ export class Level3 extends Scene {
             this.physics.add.collider(enemy, roadLayer);
             this.physics.add.collider(enemy, platformsLayer);
 
-            // Make the enemy body immovable (I implemented this because prior to this, the player was accidentally pushing the enemy when they collided!)
-            enemy.body.immovable = true
             enemy.direction = 1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
             enemy.play('robotrexright', true);
         });
 
 
 
-        // this object layer handles all the ROBOT TRICERATOPS sprites instead.
+        // this object layer handles all the ROBOT TRICERATOPS sprites .
         const triceraObjectLayer = map3.getObjectLayer('RobotTriceraNPCs');
         const roboTriceraObjects = triceraObjectLayer.objects.filter(obj => obj.properties.some(prop => prop.name === 'spritename' && prop.value === 'tcera'));
         this.enemies2 = this.physics.add.group({
@@ -540,7 +538,7 @@ export class Level3 extends Scene {
         });
 
 
-        // this object layer handles all the ROBOT TRICERATOPS sprites instead.
+        // this object layer handles all the ROBOT TRICERATOPS sprites.
         const pterosaurObjectLayer = map3.getObjectLayer('RobotPterosNPCs');
         const roboPteroObjects = pterosaurObjectLayer.objects.filter(obj => obj.properties.some(prop => prop.name === 'spritename' && prop.value === 'pteros'));
         this.enemies3 = this.physics.add.group({
