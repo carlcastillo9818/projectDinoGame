@@ -26,7 +26,7 @@ export class Level4 extends Scene {
             { name: 'HumanKingPainting', img: 'oldPainting' },
             { name: 'CastleWalls', img: 'castleBorderWalls'},
             { name: 'GlassWindowArt', img: 'glassWindows' },
-            { name: 'PlatformBlock2tiny', img: 'platformtiny2' }
+            { name: 'PlatformBlock1tiny', img: 'platformtiny1' }
 
         ];
         // this.load.image('glassWindows', 'assets/backgrounds/Level4BGs/GlassWindowArt.png');
@@ -46,7 +46,7 @@ export class Level4 extends Scene {
         const borderWallsLayer = map4.createLayer('castleWalls', [map4.getTileset('CastleWalls')], 0, 0);
         const borderCeilingLayer = map4.createLayer('castleCeiling', [map4.getTileset('CastleWalls')], 0, 0);
         const glassWindowsLayer = map4.createLayer('glassWindow', [map4.getTileset('GlassWindowArt')], 0, 0);
-        const platformsLayer = map4.createLayer('platforms', [map4.getTileset('PlatformBlock2tiny')],0,0);
+        const platformsLayer = map4.createLayer('platforms', [map4.getTileset('PlatformBlock1tiny')],0,0);
 
         // enable collision for these specific layers (so the player isnt going through everything like a ghost)
         floorLayer.setCollisionByProperty({ collides: true });
@@ -105,6 +105,25 @@ export class Level4 extends Scene {
         });
 
 
+        const torchLayer = map4.getObjectLayer('castleTorches').objects;
+
+        // for each chair object, set origin position 
+        torchLayer.forEach(obj => {
+            let torch;
+
+
+            torch = this.add.sprite(obj.x, obj.y, 'castleTorch');
+
+
+            // Adjust the sprite's origin POSITION to match the Tiled object's position 
+            // using 0 as arg will set the sprites position to its top left corner
+            // using 0.5 will set the sprites position to its center
+            torch.setOrigin(0.5);
+
+            torch.play('torchFlameActive', true);
+
+        });
+
         // this object layer handles all the SKELETON KING BOSS sprites
         const skeletonBossLayer = map4.getObjectLayer('skeletonKing').objects;
 
@@ -114,7 +133,7 @@ export class Level4 extends Scene {
         // tyrano robot npc loop code
         skeletonBossLayer.forEach(enemyObj => {
             // no need for a physics GROUP because the skeleton king is only one enemy, this is different from the robo enemies that were encountered and initialized as groups
-            const enemy = this.physics.add.sprite(enemyObj.x, enemyObj.y, 'skeletonKingIdle');
+            const enemy = this.physics.add.sprite(enemyObj.x, enemyObj.y, 'skeletonKingRevealed');
             enemy.setCollideWorldBounds(true);
             enemy.setScale(0.9, 0.9);
             // custom physics size (the internal size or the pink box you see in the debug mode)
@@ -130,7 +149,13 @@ export class Level4 extends Scene {
             this.physics.add.collider(enemy, platformsLayer);
 
             enemy.body.allowGravity = false;
-            enemy.play('KingIdleState', true);
+            enemy.play('KingAppearState', true);
+
+            // the once event listener and animationcomplete will ensure the skeleton kings idle state plays directly after the king appear anim state has finished
+            enemy.once('animationcomplete-KingAppearState', () => {
+                enemy.play('KingIdleState', true);
+            });
+
         });
 
 
@@ -143,7 +168,7 @@ export class Level4 extends Scene {
         // 4847 or 4100 (x pos) puts you at end of level
         // 2000 (x pos) right before the first set of spikes
         // when creating a sprite that will be used in create() and other methods then use 'this' to attach it to scene instance
-        this.playerDino = this.physics.add.sprite(130, 100, 'dinoWalk');
+        this.playerDino = this.physics.add.sprite(900, 520, 'dinoStandStill');
 
         /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions.
         As we set the game to be 1000 x 600 then the player won't be able to run outside of this area. 
@@ -209,18 +234,35 @@ export class Level4 extends Scene {
         // it will allow for the player to be invincible against any sort of damage from enemies (for a limited amount of time then resets to false). 
 
         // game project title being displayed on screen (TEMPLATE CODE, DELETE LATER)
-        this.add.text(0, 580, 'project dino work in progress made by Cranatis', {
+        this.gameSampleText = this.add.text(0, 580, 'project dino work in progress made by Cranatis', {
             fontFamily: 'Arial Black', fontSize: 38, color: '#ffffff',
             stroke: '#000000', strokeThickness: 8,
             align: 'center'
         });
 
+        this.gameSampleText.setScrollFactor(0);
 
-        // the high score integer counter (starts at zero then goes up when player collects foods)
-        this.HighScore = 0;
+        // keep gamesample text and world count text scrolling as the player moves through the level (so it appears they follow the player)
+        this.currentWorldCountText = this.add.text(760, 10, `World 1-4`, {
+            fontFamily: 'PressStart2P-Regular', fontSize: 25, color: '#ffffff',
+            stroke: '#000000', strokeThickness: 6
+        });
+
+        this.currentWorldCountText.setScrollFactor(0);
+
+
+        // initialize the high score correctly (to prevent undefined from appearing)
+        if (this.registry.get('highScore') == undefined) {
+            this.highScore = 0;
+            this.registry.set('highScore', this.highScore);
+        }
+        else {
+            // the high score integer counter (the number will be whatever the player finished with in level 2, this high score carries over between levels)
+            this.highScore = this.registry.get('highScore');
+        }
 
         // high score text being displayed on screen
-        this.HighScoreText = this.add.text(10, 10, `High Score \n ${this.HighScore}`, {
+        this.HighScoreText = this.add.text(10, 10, `High Score\n${this.highScore}`, {
             fontFamily: 'PressStart2P-Regular', fontSize: 25, color: '#ffffff',
             stroke: '#000000', strokeThickness: 6
         });
@@ -245,6 +287,7 @@ export class Level4 extends Scene {
     // when the player presses down on the spacebar, records the start time and sets the jump state to be active
     handleSpaceDown() {
         if (this.playerDino.body.onFloor()) {
+            console.log("player is pressing spaceabar down so character is jumping");
             this.spaceDownTime = this.time.now; // Record the time the spacebar is pressed 
             this.isJumping = true; // Player has started jumping
             this.playerDino.setVelocityY(-130); // Initial jump force 
@@ -281,7 +324,7 @@ export class Level4 extends Scene {
             // when player presses down on a specific key, activate fireballs (only works when they are in their blue form)
             if (this.keyE.isDown && !this.fireBallIsFiring) {
                 console.log("pressing E key on the keyboard");
-                this.shootFireBalls();
+                shootFireBalls(this);
                 this.fireBallIsFiring = true;
             }
 
@@ -316,126 +359,84 @@ export class Level4 extends Scene {
         if (this.cursors.left.isDown) {
             // a check to ensure the game knows which direction the player is facing
             this.playerDino.facing = 'left';
-            // dino moving to the left (blue form)
-            if (this.isTransformed) {
-                // dino is running left
-                if (this.cursors.shift.isDown) {
-                    console.log("running left in blue form....shift and left arrow key is being pressed");
 
-                    this.playerDino.setVelocityX(-300).setFlipX(true);
-                    // the code line below allows for proper animations to play when dino is moving to the left AND touching a floor
-                    this.playerDino.body.onFloor() && this.playerDino.play('blueLeft', true);
+            // moved the former inner branches of code that set the characters velocity  (when running or walking left) and horizontal flipped state
+            this.playerDino.setFlipX(true);
+            const isRunning = this.cursors.shift.isDown;
+            const dinoSpeed = isRunning ? -300 : -200;
+            this.playerDino.setVelocityX(dinoSpeed);
+
+            // ensure player (in green or blue form) isnt in the middle of jumping before allowing for run or walks to the left.
+            if (!this.isJumping && this.playerDino.body.onFloor()) {
+                // blue dino moving left 
+                if (this.isTransformed) {
+                    // blue dino is hit by an enemy so revert to the green dino form
+                    if (this.invincibleDinoState && !isRunning) {
+                        console.log("walking left and hit by enemy...reverting to green form..");
+                        this.playerDino.play('dinoRevertAnim', true);
+                    }
+                    else {
+                        this.playerDino.play('blueLeft', true);
+
+                    }
                 }
                 else {
-                    // dino is walking left
-                    console.log("walking left in blue form....left arrow key is being pressed");
-                    this.playerDino.setVelocityX(-200).setFlipX(true);
-                    this.playerDino.body.onFloor() && this.playerDino.play('blueLeft', true);
+                    // green dino moving left 
+                    const dinoAnim = this.cursors.shift.isDown ? 'runLeftGreen' : 'walkLeftGreen';
+                    this.playerDino.play(dinoAnim, true);
                 }
             }
-            else {
-                // dino moving to the left (green form)
-                // dino is running left
-                if (this.cursors.shift.isDown) {
-                    console.log("running left in green form....shift and left arrow key is being pressed");
-                    this.playerDino.setVelocityX(-300).setFlipX(true);
-                    // the code line below allows for proper animations to play when dino is moving to the left AND touching a floor
-                    this.playerDino.body.onFloor() && this.playerDino.play('runLeftGreen', true);
-                }
-                else {
-                    // dino is walking left
-                    console.log("walking left in green form....left arrow key is being pressed");
-                    this.playerDino.setVelocityX(-200).setFlipX(true);
-                    this.playerDino.body.onFloor() && this.playerDino.play('walkLeftGreen', true);
-                }
-            }
+            
             // player pressing right ARROW key
         } else if (this.cursors.right.isDown) {
             // a check to ensure the game knows which direction the player is facing
             this.playerDino.facing = 'right';
-            // dino moving to the right (blue form)
-            if (this.isTransformed) {
-                // dino is running right
-                if (this.cursors.shift.isDown) {
-                    console.log("running right in blue form....shift and right arrow key is being pressed");
-                    this.playerDino.setVelocityX(300).setFlipX(false);
-                    // the code line below allows for proper animations to play when dino is moving to the right AND touching a floor
-                    this.playerDino.body.onFloor() && this.playerDino.play('blueRight', true);
-                }
-                else {
-                    // check if blue dino's invincible dino state is active, if so then during this temporary phase,
-                    // play the revert animation while the dino is moving
-                    if (this.invincibleDinoState) {
-                        console.log("walking right and hit by enemy...reverting to green form..")
-                        // dino is walking right (but play the revert animation as they move)           
-                        this.playerDino.setVelocityX(200).setFlipX(false);
-                        this.playerDino.body.onFloor() && this.playerDino.play('dinoRevertAnim', true);
-                    }
-                    else {
-                        console.log("walking right in blue form....right arrow key is being pressed");
-                        // dino is walking right            
-                        this.playerDino.setVelocityX(200).setFlipX(false);
-                        this.playerDino.body.onFloor() && this.playerDino.play('blueRight', true);
-                    }
+            this.playerDino.setFlipX(false);
 
+            const isRunning = this.cursors.shift.isDown;
+            const dinoSpeed = isRunning ? 300 : 200;
+            this.playerDino.setVelocityX(dinoSpeed);
+            
+            // dino isnt jumping and is currently touching a surface of a tile or some boundary (for example , a platform block)
+            if (!this.isJumping && this.playerDino.body.onFloor()){
+                // blue dino moving right 
+                if (this.isTransformed){
+                    // blue dino is hit by an enemy so revert to the green dino form
+                    if (this.invincibleDinoState && !isRunning){
+                        console.log("walking right and hit by enemy...reverting to green form..");
+                        this.playerDino.play('dinoRevertAnim', true);
+                    }
+                    else{
+                        this.playerDino.play('blueRight', true);
+
+                    }
+                }
+                else{
+                    // green dino moving right 
+                    const dinoAnim = this.cursors.shift.isDown ? 'runRightGreen' : 'walkRightGreen';
+                    this.playerDino.play(dinoAnim,true);
                 }
             }
-            else {
-                // dino moving to the right (green form)
-                // dino is running right
-                if (this.cursors.shift.isDown) {
-                    console.log("running right in green form....right arrow key is being pressed");
-                    this.playerDino.setVelocityX(300).setFlipX(false);
-                    // the code line below allows for proper animations to play when dino is moving to the right AND touching a floor
-                    this.playerDino.body.onFloor() && this.playerDino.play('runRightGreen', true);
-                }
-                else {
-                    console.log("walking right in green form....right arrow key is being pressed");
-                    // dino is walking right            
-                    this.playerDino.setVelocityX(200).setFlipX(false);
-                    this.playerDino.body.onFloor() && this.playerDino.play('walkRightGreen', true);
-                }
-            }
-
         }
         else {
             // dino standing still
             this.playerDino.setVelocityX(0);
 
-            //console.log("\n\n\nHEY THE DINOSAUR IS STANDING IDLE, SO IM GONNA TRY TO PLAY THE IDLE ANIMATION (WHETHER ITS TRANSFORMED OR NOT)");
-
-            // when player dino is idle, if they are already at the end near the time portal then make sure their idle animation is the teleportation spritesheet anim
+            // when player dino is idle, if they are already at the end near the time portal then play one of their teleport states (in blue or green form)
             if (this.playerReachedPortal) {
                 this.playerDino.body.moves = false;// disable player movement temporarily
                 this.playerDino.anims.stop();
-                if (this.isTransformed) {
-                    // play the teleport animation for the BLUE DINO to warp to the next level
-                    this.playerDino.play('teleportDino2', true);
 
-                } else {
-                    // play the teleport animation for the GREEN DINO to warp to the next level
-                    this.playerDino.play('teleportDino1', true);
-                }
+                const teleportAnim = this.isTransformed ? 'teleportDino2' : 'teleportDino1';
+                this.playerDino.play(teleportAnim, true);
             }
             else {
-                // player hasnt reached end portal yet so play their normal idle anims
-
-                /* When the player dino is in their blue transformed form then change idle animation to blue idle animation*/
-                if (this.isTransformed) {
-                    //console.log("standing idle in blue form.");
-                    // players animations will now be based on the blue dinosaur spritesheet
-                    // start with idle animation here
-                    this.playerDino.body.onFloor() && this.playerDino.play('blueIdle', true);
-                }
-                else {
-                    //console.log("standing idle in green form.");
-                    // else it hasnt transformed yet so keep playing the green dino idle animation instead
-                    this.playerDino.body.onFloor() && this.playerDino.play('idle', true);
+                // player hasnt reached end portal yet so play one of their idle states (in blue or green form)
+                if(!this.isJumping && this.playerDino.body.onFloor()){
+                    const idleAnim = this.isTransformed ? 'blueIdle' : 'idle';
+                    this.playerDino.play(idleAnim,true);
                 }
             }
-
-
         }
-
     }
 }

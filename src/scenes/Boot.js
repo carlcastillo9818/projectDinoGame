@@ -30,8 +30,8 @@ export class Boot extends Scene
 
 
         // green dinosaur (smaller version)
-        this.load.spritesheet('dinoStandStill', 'assets/sprites/Characters/DinoIdle.png',{frameWidth:102,frameHeight:102});
-        this.load.spritesheet('dinoJump', 'assets/sprites/Characters/DinoJump.png', { frameWidth: 102, frameHeight: 102 });
+        this.load.spritesheet('dinoStandStill', 'assets/sprites/Characters/DinoIdleGreen3.png',{frameWidth:102,frameHeight:102});
+        this.load.spritesheet('dinoJump', 'assets/sprites/Characters/DinoJump2.png', { frameWidth: 102, frameHeight: 102 });
         this.load.spritesheet('dinoWalk', 'assets/sprites/Characters/DinoWalk.png', { frameWidth: 102, frameHeight: 102});
         this.load.spritesheet('dinoDie', 'assets/sprites/Characters/DinoDeath.png', { frameWidth: 102, frameHeight: 102 });
         this.load.spritesheet('dinoTransform','assets/sprites/Characters/DinoTransformation.png',{frameWidth:120,frameHeight:120});
@@ -182,7 +182,10 @@ export class Boot extends Scene
         this.load.spritesheet('castleChairs', 'assets/backgrounds/Level4BGs/CastleChairs.png', { frameWidth: 96, frameHeight: 96 });
         this.load.image('castleShortTable', 'assets/backgrounds/Level4BGs/castleTables.png');
         this.load.image('castleLongTable', 'assets/backgrounds/Level4BGs/castleLongTable.png');
-        this.load.spritesheet('skeletonKingIdle', 'assets/sprites/Characters/KingIdleState.png', { frameWidth: 160, frameHeight: 160 });
+        this.load.spritesheet('skeletonKingIdle', 'assets/sprites/Characters/KingIdleState.png', { frameWidth: 200, frameHeight: 200 });
+        this.load.spritesheet('skeletonKingRevealed', 'assets/sprites/Characters/KingAppearTeleport.png', { frameWidth: 200, frameHeight: 200 });
+
+        this.load.spritesheet('castleTorch', 'assets/backgrounds/Level4BGs/CastleTorch.png', { frameWidth: 64, frameHeight: 64 });
 
         //load tilemap json file (which contains objects from ALL the tilesets above, can be viewed in Tiled app, necessary for levels to load correctly in the phaser web server)
         this.load.tilemapTiledJSON('map', 'assets/level1map.json');
