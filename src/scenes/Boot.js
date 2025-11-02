@@ -184,8 +184,11 @@ export class Boot extends Scene
         this.load.image('castleLongTable', 'assets/backgrounds/Level4BGs/castleLongTable.png');
         this.load.spritesheet('skeletonKingIdle', 'assets/sprites/Characters/KingIdleState.png', { frameWidth: 200, frameHeight: 200 });
         this.load.spritesheet('skeletonKingRevealed', 'assets/sprites/Characters/KingAppearTeleport.png', { frameWidth: 200, frameHeight: 200 });
-
         this.load.spritesheet('castleTorch', 'assets/backgrounds/Level4BGs/CastleTorch.png', { frameWidth: 64, frameHeight: 64 });
+        this.load.spritesheet('emeralds', 'assets/backgrounds/Level4BGs/Emerald1.png', { frameWidth: 32, frameHeight: 32 });
+        this.load.spritesheet('sapphires', 'assets/backgrounds/Level4BGs/Sapphire1.png', { frameWidth: 32, frameHeight: 32 });
+        this.load.spritesheet('rubies', 'assets/backgrounds/Level4BGs/Ruby1.png', { frameWidth: 32, frameHeight: 32 });
+        this.load.spritesheet('goldBars', 'assets/backgrounds/Level4BGs/GoldBar3.png', { frameWidth: 64, frameHeight: 48 });
 
         //load tilemap json file (which contains objects from ALL the tilesets above, can be viewed in Tiled app, necessary for levels to load correctly in the phaser web server)
         this.load.tilemapTiledJSON('map', 'assets/level1map.json');

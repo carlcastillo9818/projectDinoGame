@@ -94,7 +94,7 @@ export function createAnimations(anims){
             // frames - use the texture key (ex: dinoWalk) and then set the sprites from the spritesheet to play in the animation
             key: 'idle',
             frames: anims.generateFrameNumbers('dinoStandStill', { start: 0, end: 21 }),
-            frameRate: 10,
+            frameRate: 14,
             repeat: -1
         });
     }
@@ -103,7 +103,7 @@ export function createAnimations(anims){
         anims.create({
             key: 'walkRightGreen',
             frames: anims.generateFrameNumbers('dinoWalk', { start: 0, end: 4 }),
-            frameRate: 10,
+            frameRate: 14,
             repeat: -1
         });
     }
@@ -112,7 +112,7 @@ export function createAnimations(anims){
         anims.create({
             key: 'walkLeftGreen',
             frames: anims.generateFrameNumbers('dinoWalk', { start: 0, end: 4}),
-            frameRate: 10,
+            frameRate: 14,
             repeat: -1
         });
     }
@@ -121,7 +121,7 @@ export function createAnimations(anims){
         anims.create({
             key: 'runRightGreen',
             frames: anims.generateFrameNumbers('dinoWalk', { start: 0, end: 4 }),
-            frameRate: 10,
+            frameRate: 14,
             repeat: -1
         });
     }
@@ -130,7 +130,7 @@ export function createAnimations(anims){
         anims.create({
             key: 'runLeftGreen',
             frames: anims.generateFrameNumbers('dinoWalk', { start: 0, end: 4 }),
-            frameRate: 10,
+            frameRate: 14,
             repeat: -1
         });
     }
@@ -139,7 +139,7 @@ export function createAnimations(anims){
         anims.create({
             key: 'jump',
             frames: anims.generateFrameNumbers('dinoJump', { start: 0, end: 6}),
-            frameRate: 10,
+            frameRate: 14,
             repeat: -1
         });
     }
@@ -149,7 +149,7 @@ export function createAnimations(anims){
         anims.create({
             key: 'die',
             frames: anims.generateFrameNumbers('dinoDie', { start: 0, end: 1 }),
-            frameRate: 10,
+            frameRate: 14,
             repeat: -1
         });
     } 
@@ -159,7 +159,7 @@ export function createAnimations(anims){
         anims.create({
             key: 'blueDie',
             frames: anims.generateFrameNumbers('dinoDieBlue', {start:0,end:1}),
-            frameRate: 10,
+            frameRate: 14,
             repeat:-1
         });
     }
@@ -169,7 +169,7 @@ export function createAnimations(anims){
         anims.create({
             key: 'evolveDino',
             frames: anims.generateFrameNumbers('dinoTransform', { start: 0, end: 3}),
-            frameRate: 10,
+            frameRate: 14,
             repeat: 1,
         });
     } 
@@ -178,7 +178,7 @@ export function createAnimations(anims){
         anims.create({
             key: 'dinoRevertAnim',
             frames: anims.generateFrameNumbers('dinoRevert', { start: 0, end: 3 }),
-            frameRate: 10,
+            frameRate: 14,
             repeat: 1
         })
     }
@@ -191,7 +191,7 @@ export function createAnimations(anims){
             // frames - use the texture key (ex: dinoWalk) and then set the sprites from the spritesheet to play in the animation
             key: 'blueIdle',
             frames: anims.generateFrameNumbers('dinoBlueStandStill', { start: 0, end: 8 }),
-            frameRate: 10,
+            frameRate: 14,
             repeat: -1
         });
     }
@@ -200,7 +200,7 @@ export function createAnimations(anims){
         anims.create({
             key: 'blueRight',
             frames: anims.generateFrameNumbers('dinoBlueWalk', {start:0,end:6}),
-            frameRate: 10,
+            frameRate: 14,
             repeat: -1
         });
     }
@@ -209,7 +209,7 @@ export function createAnimations(anims){
         anims.create({
             key: 'blueLeft',
             frames: anims.generateFrameNumbers('dinoBlueWalk', { start: 0, end: 6 }),
-            frameRate: 10,
+            frameRate: 14,
             repeat: -1
         });
     }
@@ -218,7 +218,7 @@ export function createAnimations(anims){
         anims.create({
             key: 'blueJump',
             frames: anims.generateFrameNumbers('dinoBlueJump', { start: 0}),
-            frameRate: 10,
+            frameRate: 14,
             repeat: -1
         });
     }
@@ -458,7 +458,7 @@ export function createAnimations(anims){
         anims.create({
             key: 'torchFlameActive',
             frames: anims.generateFrameNumbers('castleTorch', { start: 0, end: 9 }),
-            frameRate: 6,
+            frameRate: 10,
             repeat: -1
         });
     }
@@ -467,7 +467,7 @@ export function createAnimations(anims){
         anims.create({
             key: 'KingIdleState',
             frames: anims.generateFrameNumbers('skeletonKingIdle', { start: 0, end: 8 }),
-            frameRate: 6,
+            frameRate: 10,
             repeat: -1
         });
     }
@@ -476,7 +476,7 @@ export function createAnimations(anims){
         anims.create({
             key: 'KingAppearState',
             frames: anims.generateFrameNumbers('skeletonKingRevealed', { start: 0, end: 6 }),
-            frameRate: 6,
+            frameRate: 10,
             repeat: 0
         });
     }

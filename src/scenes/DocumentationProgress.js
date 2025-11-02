@@ -5,6 +5,8 @@
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. 
 The music for each level should try to reflect the time era of each level or give the similar vibes.
 
+11/2 added treasures into level 4 (the sapphire,ruby,emerald and gold bars objects) on the tables
+
 11/1 Added more frames to the idle and jump animations of the main character (Green dino form).  Included torches in the boss level (level 1-4)
 and adjusted tiny platforms' tile width and tile height.  Added idle and teleport appear animations for the skeleton king boss as well as made him bigger.
 

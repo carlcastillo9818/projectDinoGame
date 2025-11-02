@@ -84,7 +84,7 @@ export class Level4 extends Scene {
 
         const castleTableLayer = map4.getObjectLayer('castleTables').objects;
 
-        // for each chair object, set origin position 
+        // for each table object, set origin position 
         castleTableLayer.forEach(obj => {
             let table;
 
@@ -101,7 +101,7 @@ export class Level4 extends Scene {
             // using 0.5 will set the sprites position to its center
             table.setOrigin(0.5);
 
-            // dont have to place the table in a physics group (unless you want the player to be able to stand on the table instead of havinig it be a background object)
+            // dont have to place the table in a physics group (unless you want the player to be able to stand on the table instead of having it be a background object)
         });
 
 
@@ -123,6 +123,65 @@ export class Level4 extends Scene {
             torch.play('torchFlameActive', true);
 
         });
+
+
+        // emeralds, sapphires, rubies, and gold bar treasures all have their own separate object layers
+        const emeraldsLayer = map4.getObjectLayer('emeralds').objects;
+        emeraldsLayer.forEach(obj => {
+            let emerald;
+
+
+            emerald = this.add.sprite(obj.x, obj.y, 'emeralds');
+
+
+            // Adjust the sprite's origin POSITION to match the Tiled object's position 
+            // using 0 as arg will set the sprites position to its top left corner
+            // using 0.5 will set the sprites position to its center
+            emerald.setOrigin(0.5);
+        });
+
+        const sapphiresLayer = map4.getObjectLayer('sapphires').objects;
+        sapphiresLayer.forEach(obj => {
+            let sapphire;
+
+
+            sapphire = this.add.sprite(obj.x, obj.y, 'sapphires');
+
+
+            // Adjust the sprite's origin POSITION to match the Tiled object's position 
+            // using 0 as arg will set the sprites position to its top left corner
+            // using 0.5 will set the sprites position to its center
+            sapphire.setOrigin(0.5);
+        });
+
+        const rubiesLayer = map4.getObjectLayer('rubies').objects;
+        rubiesLayer.forEach(obj => {
+            let ruby;
+
+
+            ruby = this.add.sprite(obj.x, obj.y, 'rubies');
+
+
+            // Adjust the sprite's origin POSITION to match the Tiled object's position 
+            // using 0 as arg will set the sprites position to its top left corner
+            // using 0.5 will set the sprites position to its center
+            ruby.setOrigin(0.5);
+        });
+
+        const goldLayer = map4.getObjectLayer('goldBars').objects;
+        goldLayer.forEach(obj => {
+            let gold;
+
+
+            gold = this.add.sprite(obj.x, obj.y, 'goldBars');
+
+
+            // Adjust the sprite's origin POSITION to match the Tiled object's position 
+            // using 0 as arg will set the sprites position to its top left corner
+            // using 0.5 will set the sprites position to its center
+            gold.setOrigin(0.5);
+        });
+
 
         // this object layer handles all the SKELETON KING BOSS sprites
         const skeletonBossLayer = map4.getObjectLayer('skeletonKing').objects;

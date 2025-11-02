@@ -184,8 +184,8 @@
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":599,
-                 "y":441
+                 "x":597.333333333333,
+                 "y":462
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -208,8 +208,8 @@
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":563,
-                 "y":441
+                 "x":562.666666666667,
+                 "y":464
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -232,8 +232,8 @@
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":513,
-                 "y":445
+                 "x":526.333333333333,
+                 "y":464.333333333333
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -255,8 +255,8 @@
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":1462,
-                 "y":450
+                 "x":1438,
+                 "y":470
                 }, 
                 {
                  "height":0,
@@ -267,8 +267,8 @@
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":1510,
-                 "y":450
+                 "x":1504,
+                 "y":470
                 }],
          "opacity":1,
          "type":"objectgroup",
