@@ -59,6 +59,24 @@ export class Level4 extends Scene {
 
         // object layers below will be initialized differently from the tile layers above.
         // these layers contain objects which can be moved around in a different way compared to the tile layer objects which are fixed to certain positions in Tiled
+
+        // this object layer handles time sprite object layer
+        const timePortalLayer = map4.getObjectLayer('timePortal').objects;
+        
+
+        // create time portal obj array (although there will only be one time portal in this level)
+        // adjust parameters such as collision and scale for the time portal until its just right 
+        timePortalLayer.forEach(timePortalObj => {
+            const portal = this.physics.add.sprite(timePortalObj.x, timePortalObj.y, 'timePortal');
+            portal.setCollideWorldBounds(true);
+            this.physics.add.collider(portal, floorLayer);
+
+            portal.play('portalSwirl', true);
+
+        });
+
+
+
         const castleChairsLayer = map4.getObjectLayer('castleChairs').objects;
 
         // for each chair object, set origin position 

@@ -102,7 +102,7 @@ export function createAnimations(anims){
     if (!anims.exists('walkRightGreen')) {
         anims.create({
             key: 'walkRightGreen',
-            frames: anims.generateFrameNumbers('dinoWalk', { start: 0, end: 4 }),
+            frames: anims.generateFrameNumbers('dinoWalk', { start: 0, end: 3 }),
             frameRate: 14,
             repeat: -1
         });
@@ -111,7 +111,7 @@ export function createAnimations(anims){
     if (!anims.exists('walkLeftGreen')) {
         anims.create({
             key: 'walkLeftGreen',
-            frames: anims.generateFrameNumbers('dinoWalk', { start: 0, end: 4}),
+            frames: anims.generateFrameNumbers('dinoWalk', { start: 0, end: 3}),
             frameRate: 14,
             repeat: -1
         });
@@ -120,7 +120,7 @@ export function createAnimations(anims){
     if (!anims.exists('runRightGreen')) {
         anims.create({
             key: 'runRightGreen',
-            frames: anims.generateFrameNumbers('dinoWalk', { start: 0, end: 4 }),
+            frames: anims.generateFrameNumbers('dinoWalk', { start: 0, end: 3 }),
             frameRate: 14,
             repeat: -1
         });
@@ -129,7 +129,7 @@ export function createAnimations(anims){
     if (!anims.exists('runLeftGreen')) {
         anims.create({
             key: 'runLeftGreen',
-            frames: anims.generateFrameNumbers('dinoWalk', { start: 0, end: 4 }),
+            frames: anims.generateFrameNumbers('dinoWalk', { start: 0, end: 3 }),
             frameRate: 14,
             repeat: -1
         });
@@ -138,7 +138,7 @@ export function createAnimations(anims){
     if (!anims.exists('jump')) {
         anims.create({
             key: 'jump',
-            frames: anims.generateFrameNumbers('dinoJump', { start: 0, end: 6}),
+            frames: anims.generateFrameNumbers('dinoJump', { start: 0, end: 5}),
             frameRate: 14,
             repeat: -1
         });

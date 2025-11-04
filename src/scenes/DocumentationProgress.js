@@ -5,6 +5,9 @@
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. 
 The music for each level should try to reflect the time era of each level or give the similar vibes.
 
+11/4 improved jump animation for green dino and playtested level 4 with the improved jump and slightly changed run walk animations for green dino.
+Also added the time portal into the level but I need to make it invisible until the boss is defeated (use a branch condition for this).
+
 11/2 added treasures into level 4 (the sapphire,ruby,emerald and gold bars objects) on the tables
 
 11/1 Added more frames to the idle and jump animations of the main character (Green dino form).  Included torches in the boss level (level 1-4)

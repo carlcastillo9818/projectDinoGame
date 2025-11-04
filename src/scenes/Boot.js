@@ -31,8 +31,8 @@ export class Boot extends Scene
 
         // green dinosaur (smaller version)
         this.load.spritesheet('dinoStandStill', 'assets/sprites/Characters/DinoIdleGreen3.png',{frameWidth:102,frameHeight:102});
-        this.load.spritesheet('dinoJump', 'assets/sprites/Characters/DinoJump2.png', { frameWidth: 102, frameHeight: 102 });
-        this.load.spritesheet('dinoWalk', 'assets/sprites/Characters/DinoWalk.png', { frameWidth: 102, frameHeight: 102});
+        this.load.spritesheet('dinoJump', 'assets/sprites/Characters/DinoJump4.png', { frameWidth: 102, frameHeight: 102 });
+        this.load.spritesheet('dinoWalk', 'assets/sprites/Characters/DinoWalk2.png', { frameWidth: 102, frameHeight: 102});
         this.load.spritesheet('dinoDie', 'assets/sprites/Characters/DinoDeath.png', { frameWidth: 102, frameHeight: 102 });
         this.load.spritesheet('dinoTransform','assets/sprites/Characters/DinoTransformation.png',{frameWidth:120,frameHeight:120});
         this.load.spritesheet('dinoBlueStandStill', 'assets/sprites/Characters/BlueDinoIdle.png',{frameWidth:120, frameHeight:120});
