@@ -73,6 +73,8 @@ export class Level4 extends Scene {
 
             portal.play('portalSwirl', true);
 
+            // to hide or make a sprite look like it's hidden or invisible, set the property visible to false
+            portal.visible = false;
         });
 
 
@@ -210,27 +212,27 @@ export class Level4 extends Scene {
         // tyrano robot npc loop code
         skeletonBossLayer.forEach(enemyObj => {
             // no need for a physics GROUP because the skeleton king is only one enemy, this is different from the robo enemies that were encountered and initialized as groups
-            const enemy = this.physics.add.sprite(enemyObj.x, enemyObj.y, 'skeletonKingRevealed');
-            enemy.setCollideWorldBounds(true);
-            enemy.setScale(0.9, 0.9);
+            this.skeletonBossEnemy = this.physics.add.sprite(enemyObj.x, enemyObj.y, 'skeletonKingRevealed');
+            this.skeletonBossEnemy.setCollideWorldBounds(true);
+            this.skeletonBossEnemy.setScale(0.9, 0.9);
             // custom physics size (the internal size or the pink box you see in the debug mode)
-            enemy.setSize(50, 50);
+            this.skeletonBossEnemy.setSize(50, 50);
 
             // the spritename for the object in Tiled
-            enemy.tiledName = enemyObj.properties[0].value;
+            this.skeletonBossEnemy.tiledName = enemyObj.properties[0].value;
             // id number for the object in tiled
-            enemy.tiledID = enemyObj.id;
+            this.skeletonBossEnemy.tiledID = enemyObj.id;
 
             // make the boss able to collide with the platforms and the red floor in the castle level
-            this.physics.add.collider(enemy, floorLayer);
-            this.physics.add.collider(enemy, platformsLayer);
+            this.physics.add.collider(this.skeletonBossEnemy, floorLayer);
+            this.physics.add.collider(this.skeletonBossEnemy, platformsLayer);
 
-            enemy.body.allowGravity = false;
-            enemy.play('KingAppearState', true);
+            this.skeletonBossEnemy.body.allowGravity = false;
+            this.skeletonBossEnemy.play('KingAppearState', true);
 
             // the once event listener and animationcomplete will ensure the skeleton kings idle state plays directly after the king appear anim state has finished
-            enemy.once('animationcomplete-KingAppearState', () => {
-                enemy.play('KingIdleState', true);
+            this.skeletonBossEnemy.once('animationcomplete-KingAppearState', () => {
+                this.skeletonBossEnemy.play('KingIdleState', true);
             });
 
         });
@@ -358,6 +360,28 @@ export class Level4 extends Scene {
 
         // flag var that activates when the player reaches end portal (is in the vicinity of the portal)
         this.playerReachedPortal = false;
+
+
+        /*
+        after some time has passed, keep updating the boss enemy's x and y position
+        so he can shoot his projectiles from various positions in the stage
+        */
+
+        // use time.addEvent to make a repeating/one-shot timed event that runs independent from the update() loop
+        this.time.addEvent({
+            delay:5000,
+            callback: () => {
+                // generate random number from an array to adjust the skeleton boss x and y position after the time above has passed
+                // const randomX = Phaser.Math.Between(400, 1700); from a range (old code , delete later)
+                const arrayXYPositions = [[400,145], [550,200], [720,300], [1360,300], [1620,180], [1800,120]];
+                const randomPosition = Phaser.Utils.Array.GetRandom(arrayXYPositions);
+
+                console.log(`the value of randomPosition is ${randomPosition}`);
+                this.skeletonBossEnemy.setPosition(randomPosition[0],randomPosition[1]);
+            },
+            callbackScope: this,
+            loop:true
+        });
     }
 
     // these two custom functions handle the player jump event
@@ -385,10 +409,8 @@ export class Level4 extends Scene {
 
 
     update() {
-        //console.log(`The x position of the player is ${this.playerDino.x}`);
+        console.log(`The x position of the player is ${this.playerDino.x}`);
         //console.log(`The x position of the time portal is ${this.timePortals.getChildren().at(0).x}`);
-
-
 
         // Ensure the player will stop moving when necessary, such as during collision with enemies 
         if (!this.playerDino.body.moves) {
