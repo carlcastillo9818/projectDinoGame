@@ -5,6 +5,9 @@
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. 
 The music for each level should try to reflect the time era of each level or give the similar vibes.
 
+11/7 worked on boss attack animation moments, deciding when to have the boss face left or face right when he teleports between various
+positions in the castle stage level.
+
 11/6 made time portal invisible and made boss skeleton NPC able to 'teleport' around the stage by adjusting the x and y position of the sprite on a timer.
 Playtested level and adjusted x and y position values as needed.
 
