@@ -212,11 +212,15 @@ export class Level4 extends Scene {
         // tyrano robot npc loop code
         skeletonBossLayer.forEach(enemyObj => {
             // no need for a physics GROUP because the skeleton king is only one enemy, this is different from the robo enemies that were encountered and initialized as groups
-            this.skeletonBossEnemy = this.physics.add.sprite(enemyObj.x, enemyObj.y, 'skeletonKingRevealed');
+            this.skeletonBossEnemy = this.physics.add.sprite(enemyObj.x, enemyObj.y, 'skeletonKingIdle');
             this.skeletonBossEnemy.setCollideWorldBounds(true);
-            this.skeletonBossEnemy.setScale(0.9, 0.9);
+            // scale of the sprite object itself (size of the sprite image)
+            //this.skeletonBossEnemy.setScale(0.9, 0.9);
+
             // custom physics size (the internal size or the pink box you see in the debug mode)
-            this.skeletonBossEnemy.setSize(50, 50);
+            this.skeletonBossEnemy.setSize(120, 120);
+
+            // console.log(`${this.textures.get('skeletonKingRevealed').getSourceImage()}`);
 
             // the spritename for the object in Tiled
             this.skeletonBossEnemy.tiledName = enemyObj.properties[0].value;
@@ -227,7 +231,10 @@ export class Level4 extends Scene {
             this.physics.add.collider(this.skeletonBossEnemy, floorLayer);
             this.physics.add.collider(this.skeletonBossEnemy, platformsLayer);
 
+            // keep the skeleton from falling down by disabling gravity
             this.skeletonBossEnemy.body.allowGravity = false;
+
+            // play first animation here
             this.skeletonBossEnemy.play('KingAppearState', true);
 
             // the once event listener and animationcomplete will ensure the skeleton kings idle state plays directly after the king appear anim state has finished
@@ -363,12 +370,13 @@ export class Level4 extends Scene {
 
 
         /*
-        after some time has passed, keep updating the boss enemy's x and y position
-        so he can shoot his projectiles from various positions in the stage
+        after a certain amount of time has passed, continously update the boss enemy's x and y position
+        so he can shoot his projectiles from various positions in the stage.
+        
+        Use time.addEvent to make a repeating/one-shot timed event that runs independent from the update() loop
+        
         */
-
-        // use time.addEvent to make a repeating/one-shot timed event that runs independent from the update() loop
-        this.time.addEvent({
+       this.time.addEvent({
             delay:5000,
             callback: () => {
                 // generate random number from an array to adjust the skeleton boss x and y position after the time above has passed
@@ -377,11 +385,70 @@ export class Level4 extends Scene {
                 const randomPosition = Phaser.Utils.Array.GetRandom(arrayXYPositions);
 
                 console.log(`the value of randomPosition is ${randomPosition}`);
-                this.skeletonBossEnemy.setPosition(randomPosition[0],randomPosition[1]);
+
+                // play disappear anim after 5 second wait then revert back ot idle after the disappear state is done
+                // since appear and disappear animation states do not repeat (represented by value 0) then this logic works correctly.
+                // the idle animation is always repeating (represented by val -1) so attempting to play the idle animation then wait for it to complete won't work.
+                this.skeletonBossEnemy.play('KingDisappearState', true);
+
+                this.skeletonBossEnemy.once('animationcomplete-KingDisappearState', () =>{
+
+
+                    // either play attack anim or go to idle anim (possible branch randomization?)
+                    console.log("disappear animation finished, now switch to attack anim for skeleton king");
+                    this.skeletonBossEnemy.setPosition(randomPosition[0], randomPosition[1]);
+
+                    // skeletons saved position (will change every certain amount of seconds)
+                    let skeletonPosition = [this.skeletonBossEnemy.x,this.skeletonBossEnemy.y];
+
+                    console.log(`skeletons x y position is currently ${skeletonPosition}`);
+                    console.log(`array element 1 x y position is currently ${arrayXYPositions[0]}`);
+
+                    // if skeleton spawns in one of the three LEFT spots then play right facing ATTACK anim
+                    // use setFlipX(true or false) to achieve this
+                    // if skeleton spawns in one of the three RIGHT spots then play left facing attack anim
+
+                    // this if else branch wont work because positions can't be compared with === directly due to arrays being reference types
+                    // if (skeletonPosition === arrayXYPositions[0][0]){
+                    //     this.skeletonBossEnemy.play('KingAttackLeft', true);
+                    // }
+                    // else{
+                    //     this.skeletonBossEnemy.play('KingAttackRight', true);
+                    // }
+
+                    // try a helper function below
+                    this.compareSkeletonXYPositions(skeletonPosition, arrayXYPositions)
+
+                })
+
+
             },
             callbackScope: this,
             loop:true
         });
+    }
+
+    /* this custom function handles comparing the boss character's X and Y position (the first and second elements of an array) to a list of fixed positions to determine
+    which animation to play for the skeleton boss character.
+    */
+    compareSkeletonXYPositions(charCurrentPosition, arrayToCompareTo){
+        // check if the skeleton king's current position equals any of the fixed positions on the left side of the boss stage
+        // if any of these are false then the skeleton king should be attacking from the right side of the stage instead
+        let isEqualLeft1 = charCurrentPosition[0] === arrayToCompareTo[0][0] && charCurrentPosition[1] === arrayToCompareTo[0][1];
+        let isEqualLeft2 = charCurrentPosition[0] === arrayToCompareTo[1][0] && charCurrentPosition[1] === arrayToCompareTo[1][1];
+        let isEqualLeft3 = charCurrentPosition[0] === arrayToCompareTo[2][0] && charCurrentPosition[1] === arrayToCompareTo[2][1];
+
+        if (isEqualLeft1 || isEqualLeft2 || isEqualLeft3){
+            console.log("SKELETON IS ON THE LEFT SIDE OF THE STAGE SO PLAY KINGATTACKRIGHT STATE");
+            this.skeletonBossEnemy.play('KingAttackRight', true);
+
+        }
+        else{
+            console.log("SKELETON IS ON THE RIGHT SIDE OF THE STAGE SO PLAY KINGATTACKLEFT STATE");
+            this.skeletonBossEnemy.play('KingAttackLeft', true);
+
+        }
+
     }
 
     // these two custom functions handle the player jump event
@@ -409,7 +476,10 @@ export class Level4 extends Scene {
 
 
     update() {
-        console.log(`The x position of the player is ${this.playerDino.x}`);
+        console.log(`The current anim of the skeleton king object is ${this.skeletonBossEnemy.anims.currentAnim?.key}`);
+
+        // console.log(`The x position of the player is ${this.playerDino.x}`);
+        
         //console.log(`The x position of the time portal is ${this.timePortals.getChildren().at(0).x}`);
 
         // Ensure the player will stop moving when necessary, such as during collision with enemies 

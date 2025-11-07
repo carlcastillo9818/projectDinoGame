@@ -475,9 +475,36 @@ export function createAnimations(anims){
     if (!anims.exists('KingAppearState')) {
         anims.create({
             key: 'KingAppearState',
-            frames: anims.generateFrameNumbers('skeletonKingRevealed', { start: 0, end: 6 }),
+            frames: anims.generateFrameNumbers('skeletonKingTeleport1', { start: 0, end: 6 }),
             frameRate: 10,
             repeat: 0
+        });
+    }
+
+    if (!anims.exists('KingDisappearState')) {
+        anims.create({
+            key: 'KingDisappearState',
+            frames: anims.generateFrameNumbers('skeletonKingTeleport2', { start: 0, end: 6 }),
+            frameRate: 10,
+            repeat: 0
+        });
+    }
+
+    if (!anims.exists('KingAttackLeft')) {
+        anims.create({
+            key: 'KingAttackLeft',
+            frames: anims.generateFrameNumbers('skeletonKingAttackLeft', { start: 0, end: 7}),
+            frameRate: 10,
+            repeat: -1
+        });
+    }
+
+    if (!anims.exists('KingAttackRight')) {
+        anims.create({
+            key: 'KingAttackRight',
+            frames: anims.generateFrameNumbers('skeletonKingAttackRight', { start: 0, end: 7 }),
+            frameRate: 10,
+            repeat: -1
         });
     }
 }

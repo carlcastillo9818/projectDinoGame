@@ -183,7 +183,11 @@ export class Boot extends Scene
         this.load.image('castleShortTable', 'assets/backgrounds/Level4BGs/castleTables.png');
         this.load.image('castleLongTable', 'assets/backgrounds/Level4BGs/castleLongTable.png');
         this.load.spritesheet('skeletonKingIdle', 'assets/sprites/Characters/KingIdleState.png', { frameWidth: 200, frameHeight: 200 });
-        this.load.spritesheet('skeletonKingRevealed', 'assets/sprites/Characters/KingAppearTeleport.png', { frameWidth: 200, frameHeight: 200 });
+        this.load.spritesheet('skeletonKingTeleport1', 'assets/sprites/Characters/KingAppearTeleport.png', { frameWidth: 200, frameHeight: 200 });
+        this.load.spritesheet('skeletonKingTeleport2', 'assets/sprites/Characters/KingDisappearTeleport.png', { frameWidth: 200, frameHeight: 200 });
+        this.load.spritesheet('skeletonKingAttackLeft', 'assets/sprites/Characters/KingAttackStateLeft.png', { frameWidth: 200, frameHeight: 200 });
+        this.load.spritesheet('skeletonKingAttackRight', 'assets/sprites/Characters/KingAttackStateRight.png', { frameWidth: 200, frameHeight: 200 });
+
         this.load.spritesheet('castleTorch', 'assets/backgrounds/Level4BGs/CastleTorch.png', { frameWidth: 64, frameHeight: 64 });
         this.load.spritesheet('emeralds', 'assets/backgrounds/Level4BGs/Emerald1.png', { frameWidth: 32, frameHeight: 32 });
         this.load.spritesheet('sapphires', 'assets/backgrounds/Level4BGs/Sapphire1.png', { frameWidth: 32, frameHeight: 32 });
