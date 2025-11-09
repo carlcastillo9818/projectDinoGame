@@ -182,6 +182,8 @@ export class Boot extends Scene
         this.load.spritesheet('castleChairs', 'assets/backgrounds/Level4BGs/CastleChairs.png', { frameWidth: 96, frameHeight: 96 });
         this.load.image('castleShortTable', 'assets/backgrounds/Level4BGs/castleTables.png');
         this.load.image('castleLongTable', 'assets/backgrounds/Level4BGs/castleLongTable.png');
+        this.load.image('castleKingThrone', 'assets/backgrounds/Level4BGs/KingThroneSeat.png');
+
         this.load.spritesheet('skeletonKingIdle', 'assets/sprites/Characters/KingIdleState.png', { frameWidth: 200, frameHeight: 200 });
         this.load.spritesheet('skeletonKingTeleport1', 'assets/sprites/Characters/KingAppearTeleport.png', { frameWidth: 200, frameHeight: 200 });
         this.load.spritesheet('skeletonKingTeleport2', 'assets/sprites/Characters/KingDisappearTeleport.png', { frameWidth: 200, frameHeight: 200 });
@@ -193,6 +195,10 @@ export class Boot extends Scene
         this.load.spritesheet('sapphires', 'assets/backgrounds/Level4BGs/Sapphire1.png', { frameWidth: 32, frameHeight: 32 });
         this.load.spritesheet('rubies', 'assets/backgrounds/Level4BGs/Ruby1.png', { frameWidth: 32, frameHeight: 32 });
         this.load.spritesheet('goldBars', 'assets/backgrounds/Level4BGs/GoldBar3.png', { frameWidth: 64, frameHeight: 48 });
+
+        // purple magic orb projectile (that the skeleton king boss shoots out)
+        this.load.spritesheet('purpleMagicOrb', 'assets/sprites/Misc/PurpleAttackProjectile.png', { frameWidth: 128, frameHeight: 128 });
+
 
         //load tilemap json file (which contains objects from ALL the tilesets above, can be viewed in Tiled app, necessary for levels to load correctly in the phaser web server)
         this.load.tilemapTiledJSON('map', 'assets/level1map.json');

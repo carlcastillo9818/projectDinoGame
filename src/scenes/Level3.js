@@ -667,6 +667,7 @@ export class Level3 extends Scene {
             stroke: '#000000', strokeThickness: 6
         });
 
+        // keeps the text UI fixed on the screen (object wont scroll with the camera)
         this.currentWorldCountText.setScrollFactor(0);
 
 
@@ -713,29 +714,6 @@ export class Level3 extends Scene {
         // (this is important so the portal doesn't work until this counter is at least 1 indicating the player talked to the NPC at least once to get the coordinates they need)
         this.talkedToImportantNPC = 0;
     }
-
-    // these two custom functions handle the player jump event
-    // when the player presses down on the spacebar, records the start time and sets the jump state to be active
-    handleSpaceDown() {
-        if (this.playerDino.body.onFloor()) {
-            this.spaceDownTime = this.time.now; // Record the time the spacebar is pressed 
-            this.isJumping = true; // Player has started jumping
-            this.playerDino.setVelocityY(-130); // Initial jump force 
-            if (this.isTransformed) {
-                // play jump animation for blue dino form
-                this.playerDino.play('blueJump', true);
-            }
-            else {
-                this.playerDino.play('jump', true); // play jump animation for green dino form
-            }
-        }
-    }
-
-    // when the player is done jumping and lets go of the spacebar bring them back down
-    handleSpaceUp() {
-        this.isJumping = false; // Reset the jumping state 
-    }
-
 
     update() {
         //console.log(`The x position of the player is ${this.playerDino.x}`);

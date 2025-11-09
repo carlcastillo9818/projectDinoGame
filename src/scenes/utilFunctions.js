@@ -576,3 +576,46 @@ export function fireHitsEnemy(scene,fireBall, enemy){
     }, [], scene);
 }
 
+/* this function handles the purple orbs that act as projectiles which emerge from the boss and target the player.The orbs have a slight speed delay and are set to various sizes
+to provide a challenging boss fight experience. */
+export function shootSkeletonMagicOrbs(scene) {
+    console.log("firing magic purple orbs from the skeleton king now!");
+    const magiOrb = scene.evilOrbsGroup.create(scene.skeletonBossEnemy.x, scene.skeletonBossEnemy.y, 'purpleMagicOrb');
+
+    // adjust properties of the projectile below..
+    magiOrb.body.allowGravity = false;
+    magiOrb.body.immovable = true;
+
+    // use this flag var to allow the magic orb projectiles to actually follow the player (as long as its set to true) at every frame via the update() method
+    // magiOrb.isHoming = true;
+
+    // generate a list of various sizes that the magic orbs can spawn as (their scale size)
+    // each orb will be generated with one of these random sizes so they may be big or small orbs
+    const variousOrbSizes = [[1, 1], [0.8, 0.8], [0.5, 0.5]];
+    let randomSizeChoice = Phaser.Utils.Array.GetRandom(variousOrbSizes);
+    magiOrb.setScale(randomSizeChoice[0], randomSizeChoice[1]);
+    console.log(`${randomSizeChoice[0]} and ${randomSizeChoice[1]}`)
+
+    // special animation for the purple magic orbs that are summoned by the skeleton king NPC
+    magiOrb.play('magicOrbShoot');
+
+    // testing out various velocity vals, delete this later and replace with a more precise velocity val
+    // magiOrb.setVelocityX(-400);
+
+
+    // calculate a custom angle and velocity for the magic orb projectile to follow the player correctly
+    const orbAngle = Phaser.Math.Angle.Between(magiOrb.x, magiOrb.y, scene.playerDino.x, scene.playerDino.y);
+    const orbSpeed = 300;
+
+    magiOrb.setVelocity(Math.cos(orbAngle) * orbSpeed, Math.sin(orbAngle) * orbSpeed);
+
+}
+
+
+// this function handles when any orb collides with the player 
+export function orbsHitPlayer(scene,  player, evilOrb) {
+    console.log("magic orb collided with player and was destroyed.");
+    console.log(`Player x position is ${player.x} after colliding with magic orb`);
+    evilOrb.destroy();
+
+}

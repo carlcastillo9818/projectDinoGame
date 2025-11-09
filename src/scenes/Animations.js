@@ -507,4 +507,23 @@ export function createAnimations(anims){
             repeat: -1
         });
     }
+
+    if (!anims.exists('KingAttackRight')) {
+        anims.create({
+            key: 'KingAttackRight',
+            frames: anims.generateFrameNumbers('skeletonKingAttackRight', { start: 0, end: 7 }),
+            frameRate: 10,
+            repeat: -1
+        });
+    }
+
+    if (!anims.exists('magicOrbShoot')) {
+        anims.create({
+            key: 'magicOrbShoot',
+            frames: anims.generateFrameNumbers('purpleMagicOrb', { start: 0, end: 3 }),
+            frameRate: 10,
+            repeat: -1
+        });
+    }
+
 }

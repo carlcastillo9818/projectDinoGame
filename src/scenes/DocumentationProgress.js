@@ -5,7 +5,22 @@
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. 
 The music for each level should try to reflect the time era of each level or give the similar vibes.
 
-11/7 worked on boss attack animation moments, deciding when to have the boss face left or face right when he teleports between various
+11/9 started to implement the purple orbs to act as projectiles which emerge from the boss and target the player.  The orbs
+follow/track the players position but do not act like constant homing missiles (although I did leave that code in the update method in case I change my mind).
+They go to the players last known position at the time that the orbs spawned in.  
+I adjusted the orb speed at which the orbs fire so the player can dodge them if they move fast enough but this can be adjusted again if needed.
+Collision detected between orbs and player was completed as well.
+
+The player in green form can take damage and die immediately if hit by the purple projectiles.  
+If player is in blue form then they can survive one hit but a second hit will kill them when they revert to green form. 
+
+Each time the player hits the boss with a blue fireball then the boss will lose health, the boss can take up to 10 hits before dying (adjust this number to your liking).  
+
+Because a fireball is required to kill the boss, consider having at least one pizza powerup in the level that the player can collect so they can defeat the boss 
+otherwise they’ll be stuck in this level forever. 
+
+
+11/7 worked on boss attack animation positioning, deciding when to have the boss face left or face right when he teleports between various
 positions in the castle stage level.
 
 11/6 made time portal invisible and made boss skeleton NPC able to 'teleport' around the stage by adjusting the x and y position of the sprite on a timer.

@@ -1,5 +1,11 @@
 import { Scene } from 'phaser';
 import { createAnimations } from './Animations.js';
+import { touchPowerup, handleSpaceDown, handleSpaceUp, hitBlock, touchSpikes, hitEnemy, shootFireBalls, fireHitsEnemy, isLeftPressed, isRightPressed,
+    shootSkeletonMagicOrbs,
+    orbsHitPlayer
+} from './utilFunctions.js';
+
+
 export class Level4 extends Scene {
     constructor() {
         super('Level4');
@@ -22,7 +28,6 @@ export class Level4 extends Scene {
         const tilesets = [
             { name: 'RedCarpetTileSet2', img: 'redCarpetFloor' },
             { name: 'grayCastleBackground', img: 'castleGrayWalls'},
-            { name: 'KingThroneSeat', img:'kingThrone'},
             { name: 'HumanKingPainting', img: 'oldPainting' },
             { name: 'CastleWalls', img: 'castleBorderWalls'},
             { name: 'GlassWindowArt', img: 'glassWindows' },
@@ -41,7 +46,6 @@ export class Level4 extends Scene {
         // the tileset var name, x position, y position
         const backgroundWallsLayer = map4.createLayer('castleBackGround', [map4.getTileset('grayCastleBackground')], 0, 0);
         const floorLayer = map4.createLayer('redFloor', [map4.getTileset('RedCarpetTileSet2')], 0, 0);
-        const kingThroneLayer = map4.createLayer('kingThrone', [map4.getTileset('KingThroneSeat')], 0, 0);
         const paintingLayer = map4.createLayer('oldPainting', [map4.getTileset('HumanKingPainting')], 0, 0);
         const borderWallsLayer = map4.createLayer('castleWalls', [map4.getTileset('CastleWalls')], 0, 0);
         const borderCeilingLayer = map4.createLayer('castleCeiling', [map4.getTileset('CastleWalls')], 0, 0);
@@ -60,10 +64,24 @@ export class Level4 extends Scene {
         // object layers below will be initialized differently from the tile layers above.
         // these layers contain objects which can be moved around in a different way compared to the tile layer objects which are fixed to certain positions in Tiled
 
+        const kingThroneLayer = map4.getObjectLayer('kingThrone').objects;
+
+        // for each chair object, set origin position 
+        kingThroneLayer.forEach(obj => {
+            let throne;
+
+            throne = this.add.sprite(obj.x, obj.y, 'castleKingThrone');
+
+            // Adjust the sprite's origin POSITION to match the Tiled object's position 
+            // using 0 as arg will set the sprites position to its top left corner
+            // using 0.5 will set the sprites position to its center
+            throne.setOrigin(0.5);
+
+        });
+
         // this object layer handles time sprite object layer
         const timePortalLayer = map4.getObjectLayer('timePortal').objects;
         
-
         // create time portal obj array (although there will only be one time portal in this level)
         // adjust parameters such as collision and scale for the time portal until its just right 
         timePortalLayer.forEach(timePortalObj => {
@@ -78,7 +96,7 @@ export class Level4 extends Scene {
         });
 
 
-
+        // this object layer handles the chairs within the castle level, sprite object layer
         const castleChairsLayer = map4.getObjectLayer('castleChairs').objects;
 
         // for each chair object, set origin position 
@@ -101,7 +119,7 @@ export class Level4 extends Scene {
             // dont have to place the chair in a physics group (unlike other objects that may need to have physics to interact with the player)
         });
 
-
+        // this object layer handles the tables within the castle level, sprite object layer
         const castleTableLayer = map4.getObjectLayer('castleTables').objects;
 
         // for each table object, set origin position 
@@ -244,17 +262,47 @@ export class Level4 extends Scene {
 
         });
 
+        // player dino fire breath (obj group) makes up each fire breath that emerges from the blue dino
+        this.fireBreathGroup = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false,
+            immovable: true
+        });
+
+        // skeleton king attack orb projectiles (obj group) makes up each orb that emerges from the skeleton boss NPC
+        this.evilOrbsGroup = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite
+        });
 
         this.isTransformed = this.registry.get('isTransformed'); // check if the player dino is already transformed from the previous level
 
         //the creation of a Physics Sprite and the creation of some animations that it can use.
-        /* The sprite was created via the Physics Game Object Factory (this.physics.add) 
+        /* The sprite was created via the Physics Game Object Factory (this.physics.add)
         which means it has a Dynamic Physics body by default. */
         // 130 (x pos) puts you at beginning of level
         // 4847 or 4100 (x pos) puts you at end of level
         // 2000 (x pos) right before the first set of spikes
+        // 900 x pos puts you in center of screen horizontally
+        // 520 y pos puts you in center of screen vertically
+
         // when creating a sprite that will be used in create() and other methods then use 'this' to attach it to scene instance
-        this.playerDino = this.physics.add.sprite(900, 520, 'dinoStandStill');
+
+        // Players starting coordinates
+        // 3295 - middle of level
+        let playerStartXPos = 900;
+        let playerStartYPos = 520;
+
+        // keep the blue form for the player dino from the end of the previous level (and keep its physics size intact)
+        if (this.isTransformed) {
+            this.playerDino = this.physics.add.sprite(playerStartXPos, playerStartYPos, 'dinoBlueWalk');
+            this.playerDino.setSize(50, 70); // original was 263,420 (width and height), I adjusted the physics size to account for the bigger dino size
+        }
+        else {
+            // initialize player dino in the second level as its green form
+            this.playerDino = this.physics.add.sprite(playerStartXPos, playerStartYPos, 'dinoWalk');
+            // setSize - Sets the internal size of this Game Object, as used for frame or physics body creation. (not the sprite image size)
+            this.playerDino.setSize(28, 50); // original was 263,420 (width and height)
+        }
 
         /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions.
         As we set the game to be 1000 x 600 then the player won't be able to run outside of this area. 
@@ -276,9 +324,6 @@ export class Level4 extends Scene {
         console.log(`The width of the player  (internal width) ${this.playerDino.displayWidth}`);
         console.log(`The x position of the player is ${this.playerDino.x}`);
 
-        // setSize - Sets the internal size of this Game Object, as used for frame or physics body creation. (not the sprite image size)
-        this.playerDino.setSize(28, 50); // original was 263,420 (width and height)
-
 
         //setScale - Sets the scale of this Game Object (Vertical and horizontal) 
         // -- this is like changing the actual sprite size!
@@ -290,6 +335,22 @@ export class Level4 extends Scene {
         layersCollidingToPlayer.forEach(currentLayer => {
             this.physics.add.collider(this.playerDino, currentLayer);
         });
+
+
+        // collider between skeleton KING boss MAGIC ORB PROJECTILES and the player t-rex
+        // the parameters for the anonymous function must be in the same ORDER as the parameters that get passed into the orbsHitPlayer function.
+        this.physics.add.overlap(this.playerDino, this.evilOrbsGroup, (player,orb) => {
+            orbsHitPlayer(this, player, orb);
+        }, null, this);
+
+
+        // left and right LETTER keys (A and D)
+        this.wasd = this.input.keyboard.addKeys({
+            left: Phaser.Input.Keyboard.KeyCodes.A,
+            right: Phaser.Input.Keyboard.KeyCodes.D
+        });
+
+
         /**
          * This populates the cursors object with four properties: up, down, left, right, 
          * that are all instances of Key objects. Then all we need to do is poll these in 
@@ -308,8 +369,8 @@ export class Level4 extends Scene {
         this.fireBallIsFiring = false;
 
         //Detect spacebar press and release. Handle events with two custom methods.
-        this.input.keyboard.on('keydown-SPACE', this.handleSpaceDown, this);
-        this.input.keyboard.on('keyup-SPACE', this.handleSpaceUp, this);
+        this.input.keyboard.on('keydown-SPACE', () => handleSpaceDown(this));
+        this.input.keyboard.on('keyup-SPACE', () => handleSpaceUp(this));
 
         // essential flag vars that handle different conditions relating to jumping, transformation of the player dino,  key input duration, text dialogue
         this.spaceDownTime = 0; // To track spacebar press duration 
@@ -326,6 +387,7 @@ export class Level4 extends Scene {
             align: 'center'
         });
 
+        // keeps the text UI fixed on the screen (object wont scroll with the camera)
         this.gameSampleText.setScrollFactor(0);
 
         // keep gamesample text and world count text scrolling as the player moves through the level (so it appears they follow the player)
@@ -334,8 +396,8 @@ export class Level4 extends Scene {
             stroke: '#000000', strokeThickness: 6
         });
 
+        // keeps the text UI fixed on the screen (object wont scroll with the camera)
         this.currentWorldCountText.setScrollFactor(0);
-
 
         // initialize the high score correctly (to prevent undefined from appearing)
         if (this.registry.get('highScore') == undefined) {
@@ -377,7 +439,7 @@ export class Level4 extends Scene {
         
         */
        this.time.addEvent({
-            delay:5000,
+            delay:3000,
             callback: () => {
                 // generate random number from an array to adjust the skeleton boss x and y position after the time above has passed
                 // const randomX = Phaser.Math.Between(400, 1700); from a range (old code , delete later)
@@ -407,18 +469,9 @@ export class Level4 extends Scene {
                     // if skeleton spawns in one of the three LEFT spots then play right facing ATTACK anim
                     // use setFlipX(true or false) to achieve this
                     // if skeleton spawns in one of the three RIGHT spots then play left facing attack anim
-
-                    // this if else branch wont work because positions can't be compared with === directly due to arrays being reference types
-                    // if (skeletonPosition === arrayXYPositions[0][0]){
-                    //     this.skeletonBossEnemy.play('KingAttackLeft', true);
-                    // }
-                    // else{
-                    //     this.skeletonBossEnemy.play('KingAttackRight', true);
-                    // }
-
-                    // try a helper function below
+                    // the helper function below accomplishes the algorithm above correctly.
                     this.compareSkeletonXYPositions(skeletonPosition, arrayXYPositions)
-
+                    shootSkeletonMagicOrbs(this);
                 })
 
 
@@ -439,47 +492,33 @@ export class Level4 extends Scene {
         let isEqualLeft3 = charCurrentPosition[0] === arrayToCompareTo[2][0] && charCurrentPosition[1] === arrayToCompareTo[2][1];
 
         if (isEqualLeft1 || isEqualLeft2 || isEqualLeft3){
-            console.log("SKELETON IS ON THE LEFT SIDE OF THE STAGE SO PLAY KINGATTACKRIGHT STATE");
+            //console.log("SKELETON IS ON THE LEFT SIDE OF THE STAGE SO PLAY KINGATTACKRIGHT STATE");
             this.skeletonBossEnemy.play('KingAttackRight', true);
 
         }
         else{
-            console.log("SKELETON IS ON THE RIGHT SIDE OF THE STAGE SO PLAY KINGATTACKLEFT STATE");
+            //console.log("SKELETON IS ON THE RIGHT SIDE OF THE STAGE SO PLAY KINGATTACKLEFT STATE");
             this.skeletonBossEnemy.play('KingAttackLeft', true);
 
         }
 
     }
 
-    // these two custom functions handle the player jump event
-    // when the player presses down on the spacebar, records the start time and sets the jump state to be active
-    handleSpaceDown() {
-        if (this.playerDino.body.onFloor()) {
-            console.log("player is pressing spaceabar down so character is jumping");
-            this.spaceDownTime = this.time.now; // Record the time the spacebar is pressed 
-            this.isJumping = true; // Player has started jumping
-            this.playerDino.setVelocityY(-130); // Initial jump force 
-            if (this.isTransformed) {
-                // play jump animation for blue dino form
-                this.playerDino.play('blueJump', true);
-            }
-            else {
-                this.playerDino.play('jump', true); // play jump animation for green dino form
-            }
-        }
-    }
-
-    // when the player is done jumping and lets go of the spacebar bring them back down
-    handleSpaceUp() {
-        this.isJumping = false; // Reset the jumping state 
-    }
 
 
     update() {
-        console.log(`The current anim of the skeleton king object is ${this.skeletonBossEnemy.anims.currentAnim?.key}`);
+        // continously update the magic orbs projectiles velocity to target and follow the player
+        // this.evilOrbsGroup.getChildren().forEach(orb => {
+        //     if (orb.active && orb.isHoming) {
+        //         const angle = Phaser.Math.Angle.Between(orb.x, orb.y, this.playerDino.x, this.playerDino.y);
+        //         const speed = 100;
+        //         orb.setVelocity(Math.cos(angle) * speed, Math.sin(angle) * speed);
+        //     }
+        // });
 
+
+        console.log(`The current anim of the skeleton king object is ${this.skeletonBossEnemy.anims.currentAnim?.key}`);
         // console.log(`The x position of the player is ${this.playerDino.x}`);
-        
         //console.log(`The x position of the time portal is ${this.timePortals.getChildren().at(0).x}`);
 
         // Ensure the player will stop moving when necessary, such as during collision with enemies 
