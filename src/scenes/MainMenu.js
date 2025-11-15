@@ -1,4 +1,5 @@
 import { Scene } from 'phaser';
+import { createAnimations } from './Animations.js';
 
 export class MainMenu extends Scene
 {
@@ -9,16 +10,22 @@ export class MainMenu extends Scene
 
     create ()
     {
+
+
         // background's x and y coordinates will be (width / 2) and ( height / 2 ) because phaser3 defaults all image positions to the top left corner 
-        this.add.image(500, 320, 'background');
+        this.menuBackground = this.physics.add.sprite(500, 320, 'titleScreenBG2');
+        this.menuBackground.body.allowGravity = false;
+        // // load in all animations for all spritesheets here (its important to place  these line before all spritesheet objects are loaded in)
+        createAnimations(this.anims);
 
-        //this.add.image(512, 300, 'logo');
+        this.menuBackground.play('mainMenuBackgroundTwinkle');
 
-        // this.add.text(512, 460, 'Main Menu', {
-        //     fontFamily: 'Arial Black', fontSize: 38, color: '#ffffff',
-        //     stroke: '#000000', strokeThickness: 8,
-        //     align: 'center'
-        // }).setOrigin(0.5);
+        // this.add.image(512, 300, 'logo');
+
+        this.titleScreenText = this.add.text(212, 250, 'Project Dino\n\t\tAdventure\n', {
+            fontFamily: 'PressStart2P-Regular', fontSize: 50, color: '#ffffff',
+            stroke: '#000000', strokeThickness: 10
+        });
 
         this.input.once('pointerdown', () => {
 

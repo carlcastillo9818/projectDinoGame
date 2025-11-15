@@ -5,6 +5,11 @@
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. 
 The music for each level should try to reflect the time era of each level or give the similar vibes.
 
+11/15 busy workweek, back to this project. I started working on the main menu / title screen piskel files for the game.
+Implemented the new title screen into the game, next thing to work on is the buttons for play, options, and credits, I told rania to work on those if she has time
+I can work on them too if she's too busy.  After all menu icons and buttons are made then place them on the title screen and allow
+for mouse interactivity like in azetude game menu.  
+
 11/9 started to implement the purple orbs to act as projectiles which emerge from the boss and target the player.  The orbs
 follow/track the players position but do not act like constant homing missiles (although I did leave that code in the update method in case I change my mind).
 They go to the players last known position at the time that the orbs spawned in.  

@@ -1,6 +1,21 @@
 /* This function holds all the animations for every character 
 in the game .*/
 export function createAnimations(anims){
+    // main menu animated background
+    // time portal spritesheet purple swirl animation
+    if (!anims.exists('mainMenuBackgroundTwinkle')) {
+        anims.create({
+            //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
+            //repeat - The number of times to repeat playback of the current animation. -1 val means animation will repeat forever
+            // key - a custom name you set for the specific animation that will play (you can make this name up yourself)
+            // frames - use the texture key (ex: dinoWalk) and then set the sprites from the spritesheet to play in the animation
+            key: 'mainMenuBackgroundTwinkle',
+            frames: anims.generateFrameNumbers('titleScreenBG2', { start: 0, end: 2}),
+            frameRate: 5,
+            repeat: -1
+        });
+    }
+
     // time portal spritesheet purple swirl animation
     if (!anims.exists('portalSwirl')) {
         anims.create({
