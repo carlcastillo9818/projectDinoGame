@@ -9,9 +9,10 @@ export class Preloader extends Scene
 
     init ()
     {
+
         //  We loaded this image in our Boot Scene, so we can display it here
         // the x and y coordinates will be (width / 2) and ( height / 2 ) because phaser3 defaults all image positions to the top left corner 
-        this.add.image(500, 320, 'background');
+        this.add.image(500, 320, 'titleScreenBG');
 
         //  A simple progress bar. This is the outline of the bar.
         this.add.rectangle(512, 384, 468, 32).setStrokeStyle(1, 0xffffff);
@@ -26,13 +27,221 @@ export class Preloader extends Scene
             bar.width = 4 + (460 * progress);
 
         });
+
+
     }
 
     preload ()
     {
+        
         //  Load the assets for the game - Replace with your own assets
         this.load.setPath('assets');
-        this.load.image('logo', 'logo.png');
+
+        // image and sprite sheet for the title screen
+        // this.load.image('titleScreenBG', 'assets/mainMenuBackground.png');
+        this.load.spritesheet('titleScreenBG2', 'mainMenuBackground2.png', { frameWidth: 1000, frameHeight: 640 });
+
+        // loading screen logo img (generic phaser logo)
+        // this.load.image('logo', 'logo.png');
+
+
+        // level backgrounds
+        this.load.image('lvl1bg', 'backgrounds/daylightbackground.png');
+        this.load.image('lvl2bg', 'backgrounds/Level2BGs/rainybg.png');
+        this.load.image('lvl3bg', 'backgrounds/Level3BGs/nightskybg.png');
+
+        // load spritesheets below
+
+        // skeleton king (boss NPC in level 4 that the dino has to fight and defeat)
+        this.load.spritesheet('kingIdle', 'sprites/Characters/KingIdleState.png', { frameWidth: 160, frameHeight: 160 });
+        this.load.spritesheet('kingTeleportIn', 'sprites/Characters/KingAppearTeleport.png', { frameWidth: 160, frameHeight: 160 });
+        this.load.spritesheet('kingTeleportOut', 'sprites/Characters/KingDisappearTeleport.png', { frameWidth: 160, frameHeight: 160 });
+        this.load.spritesheet('kingAttackLeft', 'sprites/Characters/KingAttackStateLeft.png', { frameWidth: 160, frameHeight: 160 });
+        this.load.spritesheet('kingAttackRight', 'sprites/Characters/KingAttackStateRight.png', { frameWidth: 160, frameHeight: 160 });
+        this.load.spritesheet('kingDie', 'sprites/Characters/KingDeathState.png', { frameWidth: 160, frameHeight: 160 });
+        this.load.spritesheet('kingDamaged', 'sprites/Characters/KingHurtState.png', { frameWidth: 160, frameHeight: 160 });
+
+
+        // green dinosaur (smaller version)
+        this.load.spritesheet('dinoStandStill', 'sprites/Characters/DinoIdleGreen3.png', { frameWidth: 102, frameHeight: 102 });
+        this.load.spritesheet('dinoJump', 'sprites/Characters/DinoJump4.png', { frameWidth: 102, frameHeight: 102 });
+        this.load.spritesheet('dinoWalk', 'sprites/Characters/DinoWalk2.png', { frameWidth: 102, frameHeight: 102 });
+        this.load.spritesheet('dinoDie', 'sprites/Characters/DinoDeath.png', { frameWidth: 102, frameHeight: 102 });
+        this.load.spritesheet('dinoTransform', 'sprites/Characters/DinoTransformation.png', { frameWidth: 120, frameHeight: 120 });
+        this.load.spritesheet('dinoBlueStandStill', 'sprites/Characters/BlueDinoIdle.png', { frameWidth: 120, frameHeight: 120 });
+        this.load.spritesheet('dinoBlueJump', 'sprites/Characters/DinoBlueJump.png', { frameWidth: 120, frameHeight: 120 });
+        this.load.spritesheet('dinoBlueWalk', 'sprites/Characters/BlueDinoWalk.png', { frameWidth: 120, frameHeight: 120 });
+        this.load.spritesheet('dinoRevert', 'sprites/Characters/DinoReverted.png', { frameWidth: 120, frameHeight: 120 });
+        this.load.spritesheet('dinoDieBlue', 'sprites/Characters/DinoDeath2.png', { frameWidth: 120, frameHeight: 120 });
+
+        // teleportation spritesheets when the green or blue dino get teleported at the end of a level
+        this.load.spritesheet('greenDinoTeleport1', 'sprites/Characters/GreenDinoTeleport1.png', { frameWidth: 102, frameHeight: 102 });
+        this.load.spritesheet('blueDinoTeleport1', 'sprites/Characters/BlueDinoTeleport1.png', { frameWidth: 120, frameHeight: 120 });
+
+        // human npcs
+        this.load.image('carlImg', 'sprites/Characters/Carls.png');
+        this.load.image('farmerImg1', 'sprites/Characters/Farmer 1.png');
+        this.load.image('farmerImg2', 'sprites/Characters/Farmer 2.png');
+        this.load.image('soldierImg1', 'sprites/Characters/Gun guy 1.png');
+        this.load.image('soldierImg2', 'sprites/Characters/Gun guy 2.png');
+        this.load.image('gwashingtonImg', 'sprites/Characters/George Washington.png');
+        this.load.image('nteslaImg', 'sprites/Characters/TeslaNicolas.png');
+        this.load.image('beatlesImg', 'sprites/Characters/All4BeatlesUnited.png');
+
+
+        // Idle speech bubble sprite sheet (aka box,cloud) for NPC's to use when they're not speakinig (idle state)
+        this.load.spritesheet('speechBubble', 'sprites/Misc/speechCloudSpriteSheet.png', { frameWidth: 256, frameHeight: 256 });
+
+        // speech bubble sprite (when George Washington is talking, this replaces the dots with actual text from spritesheet)
+        this.load.spritesheet('speechBubble2', 'sprites/Misc/georgeWashingtonQuote.png', { frameWidth: 256, frameHeight: 256 });
+
+        // speech bubble sprite that links to nikola tesla
+        this.load.spritesheet('nikolaSpeech', 'sprites/Misc/nikolaTeslaQuote.png', { frameWidth: 256, frameHeight: 256 });
+
+        // speech bubble sprite sheet for the Carl character sprite (When he's talking)
+        this.load.spritesheet('carlSpeech', 'sprites/Misc/carlQuote.png', { frameWidth: 256, frameHeight: 256 });
+
+        // speech bubble for beatles sprites
+        this.load.spritesheet('beatlesSpeech', 'sprites/Misc/beatlesQuotesV4.png', { frameWidth: 256, frameHeight: 256 });
+
+        // horse npcs
+        this.load.image('horseImg1', 'sprites/Characters/Horse 1.png');
+        this.load.image('horseImg2', 'sprites/Characters/Horse 2.png');
+
+        // robot t-rex npcs
+        this.load.spritesheet('roboTyrano', 'sprites/Characters/Trex Robot.png', { frameWidth: 120, frameHeight: 120 });
+
+        // robot triceratops npc
+        this.load.spritesheet('roboTricera', 'sprites/Characters/TriceraRobotFinal.png', { frameWidth: 250, frameHeight: 200 });
+
+        // robot terasaur npc (flying)
+        this.load.spritesheet('roboPteros', 'sprites/Characters/PterosaurRobotFinal3.png', { frameWidth: 120, frameHeight: 120 });
+
+        this.load.spritesheet('roboTyranoDeath', 'sprites/Characters/DeadRoboTRex1.png', { frameWidth: 120, frameHeight: 120 });
+        this.load.spritesheet('roboTriceraDeath', 'sprites/Characters/DeadRoboTricera1.png', { frameWidth: 250, frameHeight: 200 });
+        this.load.spritesheet('roboPterosDeath', 'sprites/Characters/DeadRoboPtero1.png', { frameWidth: 120, frameHeight: 120 });
+
+
+        // TIME PORTAL that appears at the end of the level (it will have multiple frames of animation for the swirl effect)
+        //this.load.spritesheet('timePortal','sprites/Misc/TimePortalPixelsPurple2.png', {frameWidth:256, frameHeight:256});
+        this.load.spritesheet('timePortal', 'sprites/Misc/TimePortalPixelsColor2.png', { frameWidth: 256, frameHeight: 256 });
+
+        // food power ups 
+        this.load.spritesheet('foodPowerup', 'sprites/Foods/PizzaPixels1.png', { frameWidth: 320, frameHeight: 320 });
+        this.load.spritesheet('foodPowerup2', 'sprites/Foods/bean.png', { frameWidth: 320, frameHeight: 320 });
+        this.load.spritesheet('foodPowerup3', 'sprites/Foods/MintIceCream.png', { frameWidth: 320, frameHeight: 320 });
+        this.load.spritesheet('foodPowerup4', 'sprites/Foods/StrwbIceCream.png', { frameWidth: 320, frameHeight: 320 });
+        this.load.spritesheet('foodPowerup5', 'sprites/Foods/ChVanillaIceCream.png', { frameWidth: 320, frameHeight: 320 });
+
+        // blue fire projectile (that the player shoots out)
+        this.load.spritesheet('blueFireBall', 'sprites/Misc/Blue flame projectile.png', { frameWidth: 512, frameHeight: 512 });
+
+        // easter egg animation for a special girl in my heart
+        this.load.spritesheet('easterEgg1', 'sprites/Misc/ForMyRania.png', { frameWidth: 600, frameHeight: 320 });
+        this.load.spritesheet('easterEggBG', 'sprites/Misc/SecretBG.png', { frameWidth: 1000, frameHeight: 600 });
+
+        // active and inactive food blocks (that will hold the food which is a separate sprite)
+        this.load.spritesheet('FoodBlockActive', 'sprites/Misc/FoodBlock1.png', { frameWidth: 64, frameHeight: 64 });
+        this.load.spritesheet('FoodBlockInactive', 'sprites/Misc/FoodBlock2.png', { frameWidth: 64, frameHeight: 64 });
+
+        // load tileset images 
+        // BACKGROUNDS layer -> dino can jump or walk through these
+        //this.load.image('skybg', 'backgrounds/daylightbackground.png');
+        this.load.image('grasstiles2', 'backgrounds/Grass2.png');
+        this.load.image('flagtiles', 'backgrounds/America Flag.png');
+        this.load.image('house1tiles', 'backgrounds/house1.png');
+        this.load.image('treetiles', 'backgrounds/Tree.png');
+        this.load.image('brownpoletiles', 'backgrounds/Pole Platform.png');
+        this.load.image('house2tiles', 'backgrounds/house2.png');
+        this.load.image('building3tiles', 'backgrounds/Building 3.png');
+        this.load.image('house4tiles', 'backgrounds/house 4.png');
+
+        // OBSTACLES PLATFORMS layer -> dino can collide with these  
+        this.load.image('lowerblocktiles', 'platforms and obstacles/Square Platform Lower.png');
+        this.load.image('upperblocktiles', 'platforms and obstacles/Square Platform Upper.png');
+        // I ended up taking roof 1 and merging it with house 1 tiles so roof 1 is part of house 1 tiles.
+        this.load.image('roof2', 'platforms and obstacles/roof 2.png');
+        this.load.image('pole1', 'platforms and obstacles/Pole 1.png');
+        this.load.image('pole2', 'platforms and obstacles/pole 2.png');
+        this.load.image('pole3', 'platforms and obstacles/Pole 3.png');
+        this.load.image('rectvert', 'platforms and obstacles/Rectangle Vertical.png');
+        this.load.image('roof4', 'platforms and obstacles/roof 4.png');
+        this.load.image('horizontalRect', 'platforms and obstacles/Horizontal Rectangle.png');
+        this.load.image('horizontalRect2', 'platforms and obstacles/HorizontalBlock2.png');
+        this.load.image('platformtiny1', 'platforms and obstacles/PlatformBlock1tiny.png');
+        this.load.image('platformtiny2', 'platforms and obstacles/PlatformBlock2tiny.png');
+
+        // SPIKES layer -> dino can collide with these and they will LOSE the level.
+        this.load.image('spikes1', 'platforms and obstacles/Square Spike.png');
+        this.load.image('spikes2', 'platforms and obstacles/Spike.png');
+        this.load.image('spikes3', 'platforms and obstacles/UpsideDownSpike.png');
+        this.load.image('spikes4', 'platforms and obstacles/medium spike.png');
+
+        // Level 2 tesla barn lab related items
+        this.load.image('barntiles4', 'backgrounds/Level2BGs/barnCeilingTiles.png');
+        this.load.image('barntiles', 'backgrounds/Level2BGs/barn1.png');
+        this.load.image('barntiles2', 'backgrounds/Level2BGs/barnFLOOR1.png');
+        this.load.image('barntiles3', 'backgrounds/Level2BGs/barnFLOOR2.png');
+        this.load.image('barntiles5', 'backgrounds/Level2BGs/barnBackgroundWall.png');
+        this.load.spritesheet('teslaTable', 'backgrounds/Level2BGs/Table .png', { frameWidth: 64, frameHeight: 64 });
+        this.load.spritesheet('teslaBookshelf', 'backgrounds/Level2BGs/BookShelf.png', { frameWidth: 128, frameHeight: 128 });
+        this.load.spritesheet('teslaLamp', 'backgrounds/Level2BGs/Lamp Nikolas .png', { frameWidth: 96, frameHeight: 96 });
+        this.load.spritesheet('teslaCoil', 'backgrounds/Level2BGs/Tesla Coil.png', { frameWidth: 300, frameHeight: 300 });
+        this.load.spritesheet('teslaGenerator', 'backgrounds/Level2BGs/Generator_Reactor.png', { frameWidth: 96, frameHeight: 96 });
+        this.load.spritesheet('teslaClock', 'backgrounds/Level2BGs/clockGlowing.png', { frameWidth: 72, frameHeight: 72 });
+
+        // Level 3 London city related items
+        this.load.image('roadtiles', 'backgrounds/Level3BGs/RoadTileSet2.png');
+        this.load.image('londonPizzaBuilding', 'backgrounds/Level3BGs/pizzabuilding.png');
+        this.load.image('londonTree', 'backgrounds/Level3BGs/LondonTree.png');
+        this.load.image('londonBus', 'backgrounds/Level3BGs/London Bus.png');
+        this.load.image('londonHaircutBuilding', 'backgrounds/Level3BGs/haircutbuilding.png');
+        this.load.image('londonGuitarBuilding', 'backgrounds/Level3BGs/guitarbuildingfinal.png');
+        this.load.image('londonShoppingMall', 'backgrounds/Level3BGs/finalBuildingShopping4.png');
+        this.load.image('londonLightPosts', 'backgrounds/Level3BGs/CityLightPost.png');
+        this.load.spritesheet('londonTrafficLight', 'backgrounds/Level3BGs/trafficlight1.png', { frameWidth: 320, frameHeight: 320 });
+        this.load.spritesheet('londonPizzaShopSign', 'backgrounds/Level3BGs/pizzaShopSign.png', { frameWidth: 184, frameHeight: 128 });
+        this.load.spritesheet('londonGuitarShopSign', 'backgrounds/Level3BGs/guitarShopSign.png', { frameWidth: 180, frameHeight: 128 });
+        this.load.spritesheet('londonBarberPole', 'backgrounds/Level3BGs/barberpole.png', { frameWidth: 128, frameHeight: 128 });
+        this.load.spritesheet('londonGuitarsHanging', 'backgrounds/Level3BGs/guitarsInStock6.png', { frameWidth: 44, frameHeight: 82 });
+
+        // level 4 castle interior items
+        this.load.image('redCarpetFloor', 'backgrounds/Level4BGs/RedCarpetTileSet2.png');
+        this.load.image('castleGrayWalls', 'backgrounds/Level4BGs/grayCastleBackground.png');
+        this.load.image('kingThrone', 'backgrounds/Level4BGs/KingThroneSeat.png');
+        this.load.image('oldPainting', 'backgrounds/Level4BGs/HumanKingPainting.png');
+        this.load.image('castleBorderWalls', 'backgrounds/Level4BGs/CastleWalls.png');
+        this.load.image('glassWindows', 'backgrounds/Level4BGs/GlassWindowArt.png');
+        this.load.spritesheet('castleChairs', 'backgrounds/Level4BGs/CastleChairs.png', { frameWidth: 96, frameHeight: 96 });
+        this.load.image('castleShortTable', 'backgrounds/Level4BGs/castleTables.png');
+        this.load.image('castleLongTable', 'backgrounds/Level4BGs/castleLongTable.png');
+        this.load.image('castleKingThrone', 'backgrounds/Level4BGs/KingThroneSeat.png');
+
+        this.load.spritesheet('skeletonKingIdle', 'sprites/Characters/KingIdleState.png', { frameWidth: 200, frameHeight: 200 });
+        this.load.spritesheet('skeletonKingTeleport1', 'sprites/Characters/KingAppearTeleport.png', { frameWidth: 200, frameHeight: 200 });
+        this.load.spritesheet('skeletonKingTeleport2', 'sprites/Characters/KingDisappearTeleport.png', { frameWidth: 200, frameHeight: 200 });
+        this.load.spritesheet('skeletonKingAttackLeft', 'sprites/Characters/KingAttackStateLeft.png', { frameWidth: 200, frameHeight: 200 });
+        this.load.spritesheet('skeletonKingAttackRight', 'sprites/Characters/KingAttackStateRight.png', { frameWidth: 200, frameHeight: 200 });
+
+        this.load.spritesheet('castleTorch', 'backgrounds/Level4BGs/CastleTorch.png', { frameWidth: 64, frameHeight: 64 });
+        this.load.spritesheet('emeralds', 'backgrounds/Level4BGs/Emerald1.png', { frameWidth: 32, frameHeight: 32 });
+        this.load.spritesheet('sapphires', 'backgrounds/Level4BGs/Sapphire1.png', { frameWidth: 32, frameHeight: 32 });
+        this.load.spritesheet('rubies', 'backgrounds/Level4BGs/Ruby1.png', { frameWidth: 32, frameHeight: 32 });
+        this.load.spritesheet('goldBars', 'backgrounds/Level4BGs/GoldBar3.png', { frameWidth: 64, frameHeight: 48 });
+
+        // purple magic orb projectile (that the skeleton king boss shoots out)
+        this.load.spritesheet('purpleMagicOrb', 'sprites/Misc/PurpleAttackProjectile.png', { frameWidth: 128, frameHeight: 128 });
+
+
+        //load tilemap json file (which contains objects from ALL the tilesets above, can be viewed in Tiled app, necessary for levels to load correctly in the phaser web server)
+        this.load.tilemapTiledJSON('map', 'level1map.json');
+        this.load.tilemapTiledJSON('map2', 'level 2 Tiled files/level2.json');
+        this.load.tilemapTiledJSON('map3', 'level 3 Tiled files/level3.json');
+        this.load.tilemapTiledJSON('map3', 'level 3 Tiled files/level3.json');
+        this.load.tilemapTiledJSON('map4', 'level 4 Tiled files/level4.json');
+
+        // load custom font to be used in the levels
+        this.load.font('PressStart2P-Regular', 'fonts/press_start_2p/PressStart2P-Regular.ttf');
 
     }
 
@@ -43,5 +252,7 @@ export class Preloader extends Scene
 
         //  Move to the MainMenu. You could also swap this for a Scene Transition, such as a camera fade.
         this.scene.start('MainMenu');
+
+
     }
 }
