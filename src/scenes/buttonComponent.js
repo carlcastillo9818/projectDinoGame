@@ -1,3 +1,5 @@
+// this class was used in our previous game Azetude for the main menu buttons
+//  I have modified it slightly to work better in this PROJECT DINO game
 class ButtonComponent extends Phaser.GameObjects.Container {
     constructor(config) {
         super(config.scene);
