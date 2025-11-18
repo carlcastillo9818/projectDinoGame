@@ -5,8 +5,16 @@
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. 
 The music for each level should try to reflect the time era of each level or give the similar vibes.
 
-11/16/25 in piskel I worked on three colorful menu buttons that I will use to overlay on top of the space background for the title screen that I
- had made a few days ago. I will most likely place the phaser3 text objects on top of these button images to simulate the buttons having names.
+11/18/25 added the button component class objects into the main menu to see how they looked.  Also included
+the overlay text play,options,credits on the specific buttons. For next time, go back to working on the boss stage since the menu has been mostly taken care of.
+Later on, adjust the options button to take the player to a menu that lets them mute the audio (similar to azetude's menu) and the credits button
+should send them to a new scene that shows the developer names and any free fonts or music used (give credit to all the creators of any assets
+that we used).
+
+11/16/25 in piskel I worked on three colorful menu buttons that I will use to overlay 
+on top of the space background for the title screen that I
+had made a few days ago. I will most likely place the phaser3 text objects 
+on top of these button images to simulate the buttons having names.
 
 11/15 busy workweek, back to this project. I started working on the main menu / title screen piskel files for the game.
 Implemented the new title screen into the game, next thing to work on is the buttons for play, options, and credits, I told rania to work on those if she has time

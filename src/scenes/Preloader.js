@@ -233,6 +233,11 @@ export class Preloader extends Scene
         this.load.spritesheet('purpleMagicOrb', 'sprites/Misc/PurpleAttackProjectile.png', { frameWidth: 128, frameHeight: 128 });
 
 
+        // load in each button image to be used for the button components in the mainmenu js file
+        this.load.spritesheet('button1', 'sprites/Misc/MenuButton1.png', { frameWidth: 512, frameHeight: 512 });
+        this.load.spritesheet('button2', 'sprites/Misc/MenuButton2.png', { frameWidth: 512, frameHeight: 512 });
+        this.load.spritesheet('button3', 'sprites/Misc/MenuButton3.png', { frameWidth: 512, frameHeight: 512 });
+
         //load tilemap json file (which contains objects from ALL the tilesets above, can be viewed in Tiled app, necessary for levels to load correctly in the phaser web server)
         this.load.tilemapTiledJSON('map', 'level1map.json');
         this.load.tilemapTiledJSON('map2', 'level 2 Tiled files/level2.json');
@@ -242,6 +247,7 @@ export class Preloader extends Scene
 
         // load custom font to be used in the levels
         this.load.font('PressStart2P-Regular', 'fonts/press_start_2p/PressStart2P-Regular.ttf');
+
 
     }
 
