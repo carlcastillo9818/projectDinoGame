@@ -875,148 +875,89 @@ export class Level2 extends Scene
             }
 
         }
-
-        // player pressing left ARROW or A letter key
-        if (isLeftPressed(this.cursors,this.wasd)) {
+        
+        // player pressing left ARROW or 'A' letter key
+        if (isLeftPressed(this.cursors, this.wasd)) {
             // a check to ensure the game knows which direction the player is facing
             this.playerDino.facing = 'left';
-            // dino moving to the left (blue form)
-            if(this.isTransformed){
-                // blue dino is running left
-                if (this.cursors.shift.isDown) {
-                    console.log("running left in blue form....shift and left arrow key is being pressed");
 
-                    this.playerDino.setVelocityX(-300).setFlipX(true);
-                    // the code line below allows for proper animations to play when dino is moving to the left AND not jumping
-                    if (this.playerDino.body.onFloor() && !this.isJumping) {
+            // moved the former inner branches of code that set the characters velocity  (when running or walking left) and horizontal flipped state
+            this.playerDino.setFlipX(true);
+            const isRunning = this.cursors.shift.isDown;
+            const dinoSpeed = isRunning ? -300 : -200;
+            this.playerDino.setVelocityX(dinoSpeed);
+
+            // ensure player (in green or blue form) isnt in the middle of jumping before allowing for run or walks to the left.
+            if (!this.isJumping && this.playerDino.body.onFloor()) {
+                // blue dino moving left 
+                if (this.isTransformed) {
+                    // blue dino is hit by an enemy so revert to the green dino form
+                    if (this.invincibleDinoState && !isRunning) {
+                        console.log("walking left and hit by enemy...reverting to green form..");
+                        this.playerDino.play('dinoRevertAnim', true);
+                    }
+                    else {
                         this.playerDino.play('blueLeft', true);
+
                     }
                 }
                 else {
-                    // blue dino is walking left
-                    console.log("walking left in blue form....left arrow key is being pressed");
-                    this.playerDino.setVelocityX(-200).setFlipX(true);
-                    if (this.playerDino.body.onFloor() && !this.isJumping) {
-                        this.playerDino.play('blueLeft', true);
-                    }
+                    // green dino moving left 
+                    const dinoAnim = this.cursors.shift.isDown ? 'runLeftGreen' : 'walkLeftGreen';
+                    this.playerDino.play(dinoAnim, true);
                 }
             }
-            else{
-                // dino moving to the left (green form)
-                // green dino is running left
-                if (this.cursors.shift.isDown) {
-                    console.log("running left in green form....shift and left arrow key is being pressed");
-                    this.playerDino.setVelocityX(-300).setFlipX(true);
-                    // the code line below allows for proper animations to play when dino is moving to the left AND not jumping
-                    if (this.playerDino.body.onFloor() && !this.isJumping) {
-                        this.playerDino.play('runLeftGreen', true);
-                    }
-                }
-                else {
-                    // green dino is walking left
-                    console.log("walking left in green form....left arrow key is being pressed");
-                    this.playerDino.setVelocityX(-200).setFlipX(true);
-                    if(this.playerDino.body.onFloor() && !this.isJumping){
-                        this.playerDino.play('walkLeftGreen', true);
-                    }
-                }
-            }
-            // player pressing right ARROW key or D letter key
-        } else if (isRightPressed(this.cursors,this.wasd)) {
+
+            // player pressing right ARROW key or 'D' letter key
+        } else if (isRightPressed(this.cursors, this.wasd)) {
             // a check to ensure the game knows which direction the player is facing
             this.playerDino.facing = 'right';
-            // dino moving to the right (blue form)
-            if (this.isTransformed){
-                // dino is running right
-                if (this.cursors.shift.isDown) {
-                    console.log("running right in blue form....shift and right arrow key is being pressed");
-                    this.playerDino.setVelocityX(300).setFlipX(false);
-                    // the code line below allows for proper animations to play when dino is moving to the right AND not jumping
-                    if (this.playerDino.body.onFloor() && !this.isJumping) {
+            this.playerDino.setFlipX(false);
+
+            const isRunning = this.cursors.shift.isDown;
+            const dinoSpeed = isRunning ? 300 : 200;
+            this.playerDino.setVelocityX(dinoSpeed);
+
+            // dino isnt jumping and is currently touching a surface of a tile or some boundary (for example , a platform block)
+            if (!this.isJumping && this.playerDino.body.onFloor()) {
+                // blue dino moving right 
+                if (this.isTransformed) {
+                    // blue dino is hit by an enemy so revert to the green dino form
+                    if (this.invincibleDinoState && !isRunning) {
+                        console.log("walking right and hit by enemy...reverting to green form..");
+                        this.playerDino.play('dinoRevertAnim', true);
+                    }
+                    else {
                         this.playerDino.play('blueRight', true);
-                                        }
-                }
-                else {
-                    // check if blue dino's invincible dino state is active, if so then during this temporary phase,
-                    // play the revert animation while the dino is moving
-                    if (this.invincibleDinoState){
-                        console.log("walking right and hit by enemy...reverting to green form..")
-                        // dino is walking right (but play the revert animation as they move)           
-                        this.playerDino.setVelocityX(200).setFlipX(false);
-                        this.playerDino.body.onFloor() && this.playerDino.play('dinoRevertAnim', true);
-                    }
-                    else{
-                        console.log("walking right in blue form....right arrow key is being pressed");
-                        // dino is walking right            
-                        this.playerDino.setVelocityX(200).setFlipX(false);
-                        // the code line below allows for proper animations to play when dino is moving to the right AND not jumping
-                        if (this.playerDino.body.onFloor() && !this.isJumping) {
-                            this.playerDino.play('blueRight', true);
-                        }
-                    }
 
-                }
-            }
-            else{
-                // dino moving to the right (green form)
-                // dino is running right
-                if (this.cursors.shift.isDown) {
-                    console.log("running right in green form....right arrow key is being pressed");
-                    this.playerDino.setVelocityX(300).setFlipX(false);
-                    // the code line below allows for proper animations to play when dino is moving to the right AND not jumping
-                    if (this.playerDino.body.onFloor() && !this.isJumping) {
-                        this.playerDino.play('runRightGreen', true);
                     }
                 }
                 else {
-                    console.log("walking right in green form....right arrow key is being pressed");
-                    // dino is walking right            
-                    this.playerDino.setVelocityX(200).setFlipX(false);
-                    if (this.playerDino.body.onFloor() && !this.isJumping) {
-                        this.playerDino.play('walkRightGreen', true);
-                    }
+                    // green dino moving right 
+                    const dinoAnim = this.cursors.shift.isDown ? 'runRightGreen' : 'walkRightGreen';
+                    this.playerDino.play(dinoAnim, true);
                 }
             }
-
-        } 
+        }
         else {
             // dino standing still
             this.playerDino.setVelocityX(0);
-            
-            // when player dino is idle, if they are already at the end near the time portal then make sure their idle animation is the teleportation spritesheet anim
-            if (this.playerReachedPortal){
+
+            // when player dino is idle, if they are already at the end near the time portal then play one of their teleport states (in blue or green form)
+            if (this.playerReachedPortal) {
                 this.playerDino.body.moves = false;// disable player movement temporarily
                 this.playerDino.anims.stop();
-                if(this.isTransformed){
-                    // play the teleport animation for the BLUE DINO to warp to the next level
-                    this.playerDino.play('teleportDino2', true);
 
-                } else{
-                    // play the teleport animation for the GREEN DINO to warp to the next level
-                    this.playerDino.play('teleportDino1', true);
+                const teleportAnim = this.isTransformed ? 'teleportDino2' : 'teleportDino1';
+                this.playerDino.play(teleportAnim, true);
+            }
+            else {
+                // player hasnt reached end portal yet so play one of their idle states (in blue or green form)
+                if (!this.isJumping && this.playerDino.body.onFloor()) {
+                    const idleAnim = this.isTransformed ? 'blueIdle' : 'idle';
+                    this.playerDino.play(idleAnim, true);
                 }
             }
-            else{
-                // player hasnt reached end portal yet so play their idle animations
-                /* When the player dino is in their blue transformed form then change idle animation to blue idle animation*/
-                if (this.isTransformed) {
-                    // blue dino idle animation here
-                    //console.log("standing idle in blue form.");
-                    if (this.playerDino.body.onFloor() && (!this.isJumping) && this.playerDino.anims.currentAnim?.key !== 'blueIdle') {
-                        this.playerDino.body.onFloor() && this.playerDino.play('blueIdle', true);
-                    }
-                }
-                else {
-                    // green dino idle animation here
-                    //console.log("standing idle in green form.");
-                    // else it hasnt transformed yet so keep playing the green dino idle animation instead (as long as the dino is on the floor and its current anim isnt currently idle already)
-                    if(this.playerDino.body.onFloor() && (!this.isJumping) && this.playerDino.anims.currentAnim?.key !== 'idle'){
-                        this.playerDino.play('idle', true);
-                    }
-                }
-            }
-
-            
         }
 
         // update the enemy robot tyranos position (constantly)

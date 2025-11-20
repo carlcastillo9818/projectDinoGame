@@ -46,7 +46,7 @@ export class MainMenu extends Scene
             text: "PLAY",
             background: 'button1', // must be a loaded key from preload
             onPush: () => {
-                this.scene.start('Level4'); // what happens when clicked
+                this.scene.start('Level2'); // what happens when clicked
             }
         });
 
@@ -58,7 +58,7 @@ export class MainMenu extends Scene
             text: "OPTIONS",
             background: 'button2', // must be a loaded key from preload
             onPush: () => {
-                this.scene.start('Level4'); // what happens when clicked
+                this.scene.start('Level3'); // what happens when clicked
             }
         });
 

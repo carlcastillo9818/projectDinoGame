@@ -381,7 +381,7 @@ export class Level3 extends Scene {
             this.dialogueGroup.add(cloudSprite);
         })
 
-        // this object layer handles all the blocks that hide food inside them (really the food is in a separate layer though)
+        // this object layer handles all the blocks that hide food inside them (the food is in a separate layer though)
         const foodBlocksLayer = map3.getObjectLayer('foodBlock').objects;
         this.blocksFoodGroup = this.physics.add.group({
             classType: Phaser.Physics.Arcade.Sprite,
@@ -569,7 +569,6 @@ export class Level3 extends Scene {
             enemy.body.allowGravity = false;
             enemy.play('robotpterosright', true);
         });
-
 
 
         // collider between the player dino and the FOOD block that will get hit to trigger an item to emerge
@@ -864,8 +863,8 @@ export class Level3 extends Scene {
 
         }
 
-        // player pressing left ARROW key
-        if (this.cursors.left.isDown) {
+        // player pressing left ARROW or 'A' letter key
+        if (isLeftPressed(this.cursors, this.wasd)) {
             // a check to ensure the game knows which direction the player is facing
             this.playerDino.facing = 'left';
 
@@ -896,8 +895,8 @@ export class Level3 extends Scene {
                 }
             }
 
-            // player pressing right ARROW key
-        } else if (this.cursors.right.isDown) {
+            // player pressing right ARROW key or 'D' letter key
+        } else if (isRightPressed(this.cursors, this.wasd)) {
             // a check to ensure the game knows which direction the player is facing
             this.playerDino.facing = 'right';
             this.playerDino.setFlipX(false);

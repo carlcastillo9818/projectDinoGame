@@ -5,8 +5,11 @@
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. 
 The music for each level should try to reflect the time era of each level or give the similar vibes.
 
+11/20/25 added the pizza powerups and blue blocks in the boss level (lvl 4) and playtested it again. Also adjusted the movement code in levels 1,2,3 to match
+the latest level's code.  
+
 11/18/25 added the button component class objects into the main menu to see how they looked.  Also included
-the overlay text play,options,credits on the specific buttons. For next time, go back to working on the boss stage since the menu has been mostly taken care of.
+the overlay text 'play','options',and 'credits' on the specific buttons. For next time, go back to working on the boss stage since the menu has been mostly taken care of.
 Later on, adjust the options button to take the player to a menu that lets them mute the audio (similar to azetude's menu) and the credits button
 should send them to a new scene that shows the developer names and any free fonts or music used (give credit to all the creators of any assets
 that we used).
