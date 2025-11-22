@@ -555,7 +555,7 @@ export class Level4 extends Scene {
         
         */
        this.time.addEvent({
-            delay:3000,
+            delay:5000,
             callback: () => {
                 // generate random number from an array to adjust the skeleton boss x and y position after the time above has passed
                 // const randomX = Phaser.Math.Between(400, 1700); from a range (old code , delete later)
@@ -564,20 +564,19 @@ export class Level4 extends Scene {
 
                 console.log(`the value of randomPosition is ${randomPosition}`);
 
-                // play disappear anim after 5 second wait then revert back ot idle after the disappear state is done
-                // since appear and disappear animation states do not repeat (represented by value 0) then this logic works correctly.
-                // the idle animation is always repeating (represented by val -1) so attempting to play the idle animation then wait for it to complete won't work.
+                /* Play disappear anim after 5 second wait then revert back to idle (or attack state) randomly after the disappear state is done
+                 since appear and disappear animation states do not repeat (represented by value 0) then this logic works correctly.
+                 the idle animation is always repeating (represented by val -1) so attempting to play the idle animation then wait for it to
+                finish won't work.
+                */
                 this.skeletonBossEnemy.play('KingDisappearState', true);
 
                 this.skeletonBossEnemy.once('animationcomplete-KingDisappearState', () =>{
 
-
-                    // either play attack anim or go to idle anim (possible branch randomization?)
-                    console.log("disappear animation finished, now switch to attack anim for skeleton king");
                     this.skeletonBossEnemy.setPosition(randomPosition[0], randomPosition[1]);
 
                     // skeletons saved position (will change every certain amount of seconds)
-                    let skeletonPosition = [this.skeletonBossEnemy.x,this.skeletonBossEnemy.y];
+                    let skeletonPosition = [this.skeletonBossEnemy.x, this.skeletonBossEnemy.y];
 
                     console.log(`skeletons x y position is currently ${skeletonPosition}`);
                     console.log(`array element 1 x y position is currently ${arrayXYPositions[0]}`);
@@ -587,7 +586,23 @@ export class Level4 extends Scene {
                     // if skeleton spawns in one of the three RIGHT spots then play left facing attack anim
                     // the helper function below accomplishes the algorithm above correctly.
                     this.compareSkeletonXYPositions(skeletonPosition, arrayXYPositions)
-                    shootSkeletonMagicOrbs(this);
+
+                    /* Either play attack anim or go to idle anim (possible randomization?)
+                     idle - 0
+                     attack - 1 */
+                    const eachState = [0,1];
+                    let shuffleCurrentState = Phaser.Utils.Array.GetRandom(eachState);
+
+                    // play idle state anim 
+                    if (shuffleCurrentState === 0){
+                        console.log("disappear animation finished, now switch to IDLE anim for skeleton king");
+                        this.skeletonBossEnemy.play('KingIdleState');
+                    }
+                    else{
+                        // instead, play attack state annim
+                        console.log("disappear animation finished, now switch to ATTACK anim for skeleton king");
+                        shootSkeletonMagicOrbs(this);
+                    }
                 })
 
 
@@ -619,7 +634,6 @@ export class Level4 extends Scene {
         }
 
     }
-
 
 
     update() {

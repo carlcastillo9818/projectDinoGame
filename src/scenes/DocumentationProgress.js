@@ -5,6 +5,12 @@
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. 
 The music for each level should try to reflect the time era of each level or give the similar vibes.
 
+11/22/25 added randomized 'states' for the boss enemy to take on when he is teleporting in the level. Sometimes he will
+attack with purple orbs or stand idle with his magic weapon. Also started working on boss health meter that will appear on the bottom of the screen
+, the meter will show an icon of the boss's face and several hearts to indicate his health meter (think of lego star wars having hearts for
+its characters).
+
+
 11/20/25 added the pizza powerups and blue blocks in the boss level (lvl 4) and playtested it again. Also adjusted the movement code in levels 1,2,3 to match
 the latest level's code.  
 
