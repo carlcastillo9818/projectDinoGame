@@ -378,19 +378,29 @@ export class Level4 extends Scene {
         });
 
 
+        this.load.spritesheet('skullBossIcon', 'sprites/Misc/skullBossIcon.png', { frameWidth: 128, frameHeight: 128 });
+
+        const bossSkullIcons = map4.getObjectLayer('skeletonHeadIcon').objects;
+        bossSkullIcons.forEach(obj => {
+            let icon;
+            // setting the scroll factor so that the sprite ignores camera movement (useful for UI icons or health bars)
+            icon = this.add.sprite(obj.x, obj.y, 'bossIcon').setScrollFactor(0);
+        });
+
+        const heartIcons = map4.getObjectLayer('heartIcons').objects;
+        heartIcons.forEach(obj => {
+            let heart;
+            heart = this.add.sprite(obj.x, obj.y, 'heartIcon').setScrollFactor(0);
+        });
+
 
         this.isTransformed = this.registry.get('isTransformed'); // check if the player dino is already transformed from the previous level
-
-        //the creation of a Physics Sprite and the creation of some animations that it can use.
-        /* The sprite was created via the Physics Game Object Factory (this.physics.add)
-        which means it has a Dynamic Physics body by default. */
+  
         // 130 (x pos) puts you at beginning of level
         // 4847 or 4100 (x pos) puts you at end of level
         // 2000 (x pos) right before the first set of spikes
         // 900 x pos puts you in center of screen horizontally
         // 520 y pos puts you in center of screen vertically
-
-        // when creating a sprite that will be used in create() and other methods then use 'this' to attach it to scene instance
 
         // Players starting coordinates
         // 3295 - middle of level
@@ -399,6 +409,9 @@ export class Level4 extends Scene {
 
         // keep the blue form for the player dino from the end of the previous level (and keep its physics size intact)
         if (this.isTransformed) {
+            /* The sprite was created via the Physics Game Object Factory (this.physics.add)
+            which means it has a Dynamic Physics body by default. */
+            // when creating a sprite that will be used in create() and other methods then use 'this' to attach it to scene instance
             this.playerDino = this.physics.add.sprite(playerStartXPos, playerStartYPos, 'dinoBlueWalk');
             this.playerDino.setSize(50, 70); // original was 263,420 (width and height), I adjusted the physics size to account for the bigger dino size
         }
@@ -497,14 +510,14 @@ export class Level4 extends Scene {
         // it will allow for the player to be invincible against any sort of damage from enemies (for a limited amount of time then resets to false). 
 
         // game project title being displayed on screen (TEMPLATE CODE, DELETE LATER)
-        this.gameSampleText = this.add.text(0, 580, 'project dino work in progress made by Cranatis', {
-            fontFamily: 'Arial Black', fontSize: 38, color: '#ffffff',
-            stroke: '#000000', strokeThickness: 8,
-            align: 'center'
-        });
+        // this.gameSampleText = this.add.text(0, 580, 'project dino work in progress made by Cranatis', {
+        //     fontFamily: 'Arial Black', fontSize: 38, color: '#ffffff',
+        //     stroke: '#000000', strokeThickness: 8,
+        //     align: 'center'
+        // });
 
-        // keeps the text UI fixed on the screen (object wont scroll with the camera)
-        this.gameSampleText.setScrollFactor(0);
+        // // keeps the text UI fixed on the screen (object wont scroll with the camera)
+        // this.gameSampleText.setScrollFactor(0);
 
         // keep gamesample text and world count text scrolling as the player moves through the level (so it appears they follow the player)
         this.currentWorldCountText = this.add.text(760, 10, `World 1-4`, {

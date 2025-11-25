@@ -248,6 +248,9 @@ export class Preloader extends Scene
         // load custom font to be used in the levels
         this.load.font('PressStart2P-Regular', 'fonts/press_start_2p/PressStart2P-Regular.ttf');
 
+        // skeleton boss hearts life meter and skull head icon
+        this.load.spritesheet('bossIcon', 'sprites/Misc/skullBossIcon.png', { frameWidth: 64, frameHeight: 64 });
+        this.load.spritesheet('heartIcon', 'sprites/Misc/heartIcons.png', { frameWidth: 64, frameHeight: 64 });
 
     }
 

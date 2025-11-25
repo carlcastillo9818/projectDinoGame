@@ -5,6 +5,9 @@
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. 
 The music for each level should try to reflect the time era of each level or give the similar vibes.
 
+11/25/25 Added a custom boss skull icon to the bottom of the screen, as well as several hearts to indicate the health of the skeleton boss in level 4.
+Next thing to work on is adding the functionality for the hearts to disappear when the skeleton is hit by blue flame from the dinosaur.
+
 11/22/25 added randomized 'states' for the boss enemy to take on when he is teleporting in the level. Sometimes he will
 attack with purple orbs or stand idle with his magic weapon. Also started working on boss health meter that will appear on the bottom of the screen
 , the meter will show an icon of the boss's face and several hearts to indicate his health meter (think of lego star wars having hearts for
