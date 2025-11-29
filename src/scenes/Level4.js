@@ -238,6 +238,9 @@ export class Level4 extends Scene {
             // custom physics size (the internal size or the pink box you see in the debug mode)
             this.skeletonBossEnemy.setSize(120, 120);
 
+            // turn this off if you want the boss to actually move when hit by a blue fireball from the player 
+            this.skeletonBossEnemy.setImmovable(true);
+            
             // console.log(`${this.textures.get('skeletonKingRevealed').getSourceImage()}`);
 
             // the spritename for the object in Tiled
@@ -387,10 +390,28 @@ export class Level4 extends Scene {
             icon = this.add.sprite(obj.x, obj.y, 'bossIcon').setScrollFactor(0);
         });
 
+        // group game object is different from a physics group object(physics would allow collision interaction, overlap checks, and other physics behaviors)
+        this.hearts = this.add.group(); 
         const heartIcons = map4.getObjectLayer('heartIcons').objects;
         heartIcons.forEach(obj => {
+            const customProperties = {} // dictionary (map) with key-values for the object properties to be accessed more clearly
+            if (obj.properties) {
+                obj.properties.forEach(prop => {
+                    customProperties[prop.name] = prop.value;
+                    console.log(`${prop.name} --- ${prop.value}`);
+                    // custom property 1 might be spriteName, customProperty 2 might be something else, etc. presented as a dict/hash map
+                })
+            }
+
             let heart;
             heart = this.add.sprite(obj.x, obj.y, 'heartIcon').setScrollFactor(0);
+            // assign the heart number property as the current unique num for the sprite obj 
+            // this will allow each heart to have their own number which can be used to quickly remove them in order later
+            heart.currentNum = customProperties.heartNum;
+
+            console.log(`hearts current num is ${heart.currentNum}`);
+            
+            this.hearts.add(heart);
         });
 
 
@@ -472,6 +493,9 @@ export class Level4 extends Scene {
             touchPowerup(this, player, food);
         }, null, this);
 
+        // collision between fireball and skeleton king
+        this.physics.add.collider(this.skeletonBossEnemy, this.fireBreathGroup, this.fireHitsSkeleton,
+        null, this);
 
         // left and right LETTER keys (A and D)
         this.wasd = this.input.keyboard.addKeys({
@@ -648,6 +672,21 @@ export class Level4 extends Scene {
 
     }
 
+    // this function will handle what happens when the fireballs collide with the skeleton boss enemy
+    // the hearts live counter should go down each time 
+    fireHitsSkeleton(skeletonKing, fireball){
+        fireball.destroy();
+        // reminder
+        // phaser groups can only use .iterate() and .getChildren()
+        // phaser PHYSICS groups can use .forEach() and .iterate()  and .getChildren()
+        const currentHearts = this.hearts.getChildren();
+        if (currentHearts.length > 0){
+            // destroy whichever heart is currently the last one 
+            const lastHeart = currentHearts[currentHearts.length - 1];
+            lastHeart.destroy();
+        }
+ 
+    }
 
     update() {
         // continously update the magic orbs projectiles velocity to target and follow the player

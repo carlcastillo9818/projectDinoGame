@@ -509,6 +509,12 @@
                  "id":29,
                  "name":"",
                  "point":true,
+                 "properties":[
+                        {
+                         "name":"heartNum",
+                         "type":"int",
+                         "value":1
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
@@ -521,6 +527,12 @@
                  "id":30,
                  "name":"",
                  "point":true,
+                 "properties":[
+                        {
+                         "name":"heartNum",
+                         "type":"int",
+                         "value":2
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
@@ -533,6 +545,12 @@
                  "id":31,
                  "name":"",
                  "point":true,
+                 "properties":[
+                        {
+                         "name":"heartNum",
+                         "type":"int",
+                         "value":3
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
@@ -545,6 +563,12 @@
                  "id":32,
                  "name":"",
                  "point":true,
+                 "properties":[
+                        {
+                         "name":"heartNum",
+                         "type":"int",
+                         "value":4
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
@@ -557,6 +581,12 @@
                  "id":33,
                  "name":"",
                  "point":true,
+                 "properties":[
+                        {
+                         "name":"heartNum",
+                         "type":"int",
+                         "value":5
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
@@ -569,6 +599,12 @@
                  "id":34,
                  "name":"",
                  "point":true,
+                 "properties":[
+                        {
+                         "name":"heartNum",
+                         "type":"int",
+                         "value":6
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
@@ -581,6 +617,12 @@
                  "id":35,
                  "name":"",
                  "point":true,
+                 "properties":[
+                        {
+                         "name":"heartNum",
+                         "type":"int",
+                         "value":7
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
@@ -593,6 +635,12 @@
                  "id":36,
                  "name":"",
                  "point":true,
+                 "properties":[
+                        {
+                         "name":"heartNum",
+                         "type":"int",
+                         "value":8
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
