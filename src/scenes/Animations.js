@@ -523,14 +523,25 @@ export function createAnimations(anims){
         });
     }
 
-    if (!anims.exists('KingAttackRight')) {
+    if (!anims.exists('KingDie')) {
         anims.create({
-            key: 'KingAttackRight',
-            frames: anims.generateFrameNumbers('skeletonKingAttackRight', { start: 0, end: 7 }),
+            key: 'KingDie',
+            frames: anims.generateFrameNumbers('skeletonKingDie', { start: 0, end: 17 }),
+            frameRate: 10,
+            repeat: 0
+        });
+    }
+
+    if (!anims.exists('KingDamaged')) {
+        anims.create({
+            key: 'KingDamaged',
+            frames: anims.generateFrameNumbers('skeletonKingDamaged', { start: 0, end: 3 }),
             frameRate: 10,
             repeat: -1
         });
     }
+
+
 
     if (!anims.exists('magicOrbShoot')) {
         anims.create({

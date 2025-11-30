@@ -583,6 +583,9 @@ export class Level4 extends Scene {
         // flag var that activates when the player reaches end portal (is in the vicinity of the portal)
         this.playerReachedPortal = false;
 
+        // becomes true when the boss heart meter has depleted
+        this.deadBoss = false;
+
 
         /*
         after a certain amount of time has passed, continously update the boss enemy's x and y position
@@ -591,7 +594,7 @@ export class Level4 extends Scene {
         Use time.addEvent to make a repeating/one-shot timed event that runs independent from the update() loop
         
         */
-       this.time.addEvent({
+       this.teleportBossEvent = this.time.addEvent({
             delay:5000,
             callback: () => {
                 // generate random number from an array to adjust the skeleton boss x and y position after the time above has passed
@@ -672,13 +675,15 @@ export class Level4 extends Scene {
 
     }
 
-    // this function will handle what happens when the fireballs collide with the skeleton boss enemy
-    // the hearts live counter should go down each time 
+    /* This function will handle what happens when the fireballs collide with the skeleton boss enemy
+    the hearts live counter should go down each time */
     fireHitsSkeleton(skeletonKing, fireball){
         fireball.destroy();
         // reminder
         // phaser groups can only use .iterate() and .getChildren()
         // phaser PHYSICS groups can use .forEach() and .iterate()  and .getChildren()
+
+        // get the group of 'children' or items that form the hearts group 
         const currentHearts = this.hearts.getChildren();
         if (currentHearts.length > 0){
             // destroy whichever heart is currently the last one 
@@ -698,8 +703,58 @@ export class Level4 extends Scene {
         //     }
         // });
 
+        // change the flag var to be true upon the boss having no more heart points
+        if (!this.deadBoss && this.hearts.getChildren().length === 0){
+            console.log("Boss is finally dead, flag is becoming true, play the death animation here");
 
-        console.log(`The current anim of the skeleton king object is ${this.skeletonBossEnemy.anims.currentAnim?.key}`);
+            // stop the boss 'event' where it was teleporting throughout the level to indicate the battle is done
+            this.teleportBossEvent.remove();
+            this.teleportBossEvent = null;
+
+            // stop the boss from moving any further
+            this.skeletonBossEnemy.body.moves = false;
+
+            // interupt the current anim by playing the death anim and when that finishes , 
+            // then finally delete the boss sprite obj from the game world.
+            this.skeletonBossEnemy.anims.play('KingDie', false);
+            // when you're using .anims.play('KingDie', false) , by setting the second arg (ignoreIfPlaying) to true then dont restart the new animation if its already running
+            // if its false then it will force the new animation to restart even if it's already playing.
+            // the shorter way below will set ignoreIfPlaying to true by default
+            // this.skeletonBossEnemy.play('KingDie');
+
+            // after the death anim has finished playing once then trigger the skeleton boss sprite obj to be removed from the scene
+            this.skeletonBossEnemy.once(
+                Phaser.Animations.Events.ANIMATION_COMPLETE,
+                (anim) => {
+                    if (anim.key === 'KingDie'){
+                        // destroy the boss enemy obj
+                        this.skeletonBossEnemy.destroy();
+
+                        // disable physics body of the physics sprite obj
+                        // this.skeletonBossEnemy.body.enable = false;
+                    }
+                }
+            );
+        
+
+          
+
+            // change the flag to indicate the boss is defeated (so this if block doesnt run again)
+            this.deadBoss = true;
+        }
+
+
+        // only display the animation if the game physics sprite obj hasnt been destroyed
+        if (this.skeletonBossEnemy.active){
+
+            // show the current number of heart objects (for the boss life meter)
+            console.log(`Number of boss hearts remaining : ${this.hearts.getChildren().length}`);
+
+            console.log("the skeleton boss is still alive and hasnt been destroyed so...");
+            // current animation playing for the boss sprite
+            console.log(`The current anim of the skeleton king object is ${this.skeletonBossEnemy.anims.currentAnim?.key}`);
+        }
+
         // console.log(`The x position of the player is ${this.playerDino.x}`);
         //console.log(`The x position of the time portal is ${this.timePortals.getChildren().at(0).x}`);
 

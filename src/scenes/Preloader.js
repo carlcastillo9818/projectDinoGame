@@ -52,15 +52,6 @@ export class Preloader extends Scene
 
         // load spritesheets below
 
-        // skeleton king (boss NPC in level 4 that the dino has to fight and defeat)
-        this.load.spritesheet('kingIdle', 'sprites/Characters/KingIdleState.png', { frameWidth: 160, frameHeight: 160 });
-        this.load.spritesheet('kingTeleportIn', 'sprites/Characters/KingAppearTeleport.png', { frameWidth: 160, frameHeight: 160 });
-        this.load.spritesheet('kingTeleportOut', 'sprites/Characters/KingDisappearTeleport.png', { frameWidth: 160, frameHeight: 160 });
-        this.load.spritesheet('kingAttackLeft', 'sprites/Characters/KingAttackStateLeft.png', { frameWidth: 160, frameHeight: 160 });
-        this.load.spritesheet('kingAttackRight', 'sprites/Characters/KingAttackStateRight.png', { frameWidth: 160, frameHeight: 160 });
-        this.load.spritesheet('kingDie', 'sprites/Characters/KingDeathState.png', { frameWidth: 160, frameHeight: 160 });
-        this.load.spritesheet('kingDamaged', 'sprites/Characters/KingHurtState.png', { frameWidth: 160, frameHeight: 160 });
-
 
         // green dinosaur (smaller version)
         this.load.spritesheet('dinoStandStill', 'sprites/Characters/DinoIdleGreen3.png', { frameWidth: 102, frameHeight: 102 });
@@ -217,11 +208,15 @@ export class Preloader extends Scene
         this.load.image('castleLongTable', 'backgrounds/Level4BGs/castleLongTable.png');
         this.load.image('castleKingThrone', 'backgrounds/Level4BGs/KingThroneSeat.png');
 
+        // skeleton king (boss NPC in level 4 that the dino has to fight and defeat)
         this.load.spritesheet('skeletonKingIdle', 'sprites/Characters/KingIdleState.png', { frameWidth: 200, frameHeight: 200 });
         this.load.spritesheet('skeletonKingTeleport1', 'sprites/Characters/KingAppearTeleport.png', { frameWidth: 200, frameHeight: 200 });
         this.load.spritesheet('skeletonKingTeleport2', 'sprites/Characters/KingDisappearTeleport.png', { frameWidth: 200, frameHeight: 200 });
         this.load.spritesheet('skeletonKingAttackLeft', 'sprites/Characters/KingAttackStateLeft.png', { frameWidth: 200, frameHeight: 200 });
         this.load.spritesheet('skeletonKingAttackRight', 'sprites/Characters/KingAttackStateRight.png', { frameWidth: 200, frameHeight: 200 });
+        this.load.spritesheet('skeletonKingDie', 'sprites/Characters/KingDeathState.png', { frameWidth: 200, frameHeight: 200 });
+        this.load.spritesheet('skeletonKingDamaged', 'sprites/Characters/KingHurtState2.png', { frameWidth: 200, frameHeight: 200 });
+       
 
         this.load.spritesheet('castleTorch', 'backgrounds/Level4BGs/CastleTorch.png', { frameWidth: 64, frameHeight: 64 });
         this.load.spritesheet('emeralds', 'backgrounds/Level4BGs/Emerald1.png', { frameWidth: 32, frameHeight: 32 });

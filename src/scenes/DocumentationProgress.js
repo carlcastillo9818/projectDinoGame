@@ -5,9 +5,11 @@
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. 
 The music for each level should try to reflect the time era of each level or give the similar vibes.
 
+11/30/25 Added code so that the boss disappears when no more lives (completely destroyed from the game scene and plays a final death animation before being destroyed).
+Next time add code so the teleporter time portal appears directly after the skeletons defeat.
+
 11/29/25 Added the functionality for the hearts to disappear in sequential order (Reversed) when the skeleton is hit by blue flame from the dinosaur.
-Next time work on adding code so that the boss disappears when no more lives and the teleporter time portal appears. Also added a custom property 
-called currentNum for each heart in the tiled app, this may be useful later but you can delete it if it goes unused, that property would allow you
+Also added a custom property called currentNum for each heart in the tiled app, this may be useful later but you can delete it if it goes unused, that property would allow you
 to control what happens to specific hearts (maybe change their color over time or make them play a custom animation?)
 
 11/25/25 Added a custom boss skull icon to the bottom of the screen, as well as several hearts to indicate the health of the skeleton boss in level 4.
