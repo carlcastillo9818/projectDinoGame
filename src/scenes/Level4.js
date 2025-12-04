@@ -85,14 +85,13 @@ export class Level4 extends Scene {
         // create time portal obj array (although there will only be one time portal in this level)
         // adjust parameters such as collision and scale for the time portal until its just right 
         timePortalLayer.forEach(timePortalObj => {
-            const portal = this.physics.add.sprite(timePortalObj.x, timePortalObj.y, 'timePortal');
-            portal.setCollideWorldBounds(true);
-            this.physics.add.collider(portal, floorLayer);
+            this.portal = this.physics.add.sprite(timePortalObj.x, timePortalObj.y, 'timePortal');
+            this.portal.setCollideWorldBounds(true);
+            this.physics.add.collider(this.portal, floorLayer);
 
-            portal.play('portalSwirl', true);
 
             // to hide or make a sprite look like it's hidden or invisible, set the property visible to false
-            portal.visible = false;
+            this.portal.visible = false;
         });
 
 
@@ -652,7 +651,7 @@ export class Level4 extends Scene {
         });
     }
 
-    /* this custom function handles comparing the boss character's X and Y position (the first and second elements of an array) to a list of fixed positions to determine
+    /* this function handles comparing the boss character's X and Y position (the first and second elements of an array) to a list of fixed positions to determine
     which animation to play for the skeleton boss character.
     */
     compareSkeletonXYPositions(charCurrentPosition, arrayToCompareTo){
@@ -675,7 +674,7 @@ export class Level4 extends Scene {
 
     }
 
-    /* This function will handle what happens when the fireballs collide with the skeleton boss enemy
+    /* This function handles what happens when the fireballs collide with the skeleton boss enemy
     the hearts live counter should go down each time */
     fireHitsSkeleton(skeletonKing, fireball){
         fireball.destroy();
@@ -737,14 +736,22 @@ export class Level4 extends Scene {
             );
         
 
-          
+            // show the portal now that the boss has been destroyed
+            this.portal.visible = true;
+            this.portal.play('portalSwirl', true);
 
             // change the flag to indicate the boss is defeated (so this if block doesnt run again)
             this.deadBoss = true;
         }
 
+        // when the dead boss flag is true then allow for the portal to give the player to ability to teleport to the next level after 10 seconds and when they've been standing near it
+        if (this.deadBoss){
+            if (this.playerDino.x < this.portal.x + 100 && this.playerDino.x > this.portal.x - 100){
+                console.log("the player is within the boundaries of the portal!!!");
+            }
+        }
 
-        // only display the animation if the game physics sprite obj hasnt been destroyed
+        // only display the animation if the sprite hasnt been destroyed
         if (this.skeletonBossEnemy.active){
 
             // show the current number of heart objects (for the boss life meter)
