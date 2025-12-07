@@ -5,9 +5,13 @@
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. 
 The music for each level should try to reflect the time era of each level or give the similar vibes.
 
-12/4/25 Next time add code so the teleporter time portal appears directly after the skeletons defeat.
-Later on, adjust the options button to take the player to a menu that lets them mute the audio (similar to azetude's menu) and the credits button
+12/7/25 playtested the level 4 (boss fight 1 ) several times and rearranged the blue blocks as well as added functionality for the player to disappear when near the teleporter.
+Currently the time portal / teleporter takes the player back to the main menu but it will be changed later to take them to the next level.  
+Later on you can work on adjust the options button to take the player to a menu that lets them mute the audio (similar to azetude's menu) and the credits button
 should send them to a new scene that shows the developer names and any free fonts or music used (give credit to all the creators of any assets
+
+
+12/4/25 The teleporter time portal appears directly after the skeletons defeat and sends a console message when the player is near it.
 that we used).
 
 

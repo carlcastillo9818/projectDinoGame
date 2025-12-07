@@ -746,10 +746,35 @@ export class Level4 extends Scene {
 
         // when the dead boss flag is true then allow for the portal to give the player to ability to teleport to the next level after 10 seconds and when they've been standing near it
         if (this.deadBoss){
-            if (this.playerDino.x < this.portal.x + 100 && this.playerDino.x > this.portal.x - 100){
-                console.log("the player is within the boundaries of the portal!!!");
+            if ((this.playerDino.x < this.portal.x + 105 && this.playerDino.x > this.portal.x - 105) && (this.playerDino.y < this.portal.y + 100 && this.playerDino.y > this.portal.y - 5)){
+                console.log("the player is within the boundaries of the portal!!!\nstarting countdown");
+
+                this.playerReachedPortal = true;
+
+                // after a small delay, send the player to the next level
+                this.teleportPlayerNextLvl = this.time.addEvent({
+                    delay: 4000,
+                    callback: () => {
+                        // do a final check for determining whether the player should appear in their blue or green form at the start of the next level
+                        // carry over this flag var val into the next level
+                        if (this.isTransformed) {
+                            this.registry.set('isTransformed', true);
+                        }
+                        else {
+                            this.registry.set('isTransformed', false);
+                        }
+                        this.scene.start('MainMenu');
+
+                    },
+                    callbackScope: this,
+                    loop: false
+                });
             }
-        }
+            else{
+                // when the player is not in the vicinity of the portal then reset the flag var
+                this.playerReachedPortal = false;
+            }
+        }   
 
         // only display the animation if the sprite hasnt been destroyed
         if (this.skeletonBossEnemy.active){
