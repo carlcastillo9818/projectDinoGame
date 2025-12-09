@@ -34,12 +34,12 @@ export class Preloader extends Scene
     preload ()
     {
         
-        //  Load the assets for the game - Replace with your own assets
+        //  Load the assets for the game - indicate folder location
         this.load.setPath('assets');
 
         // image and sprite sheet for the title screen
         // this.load.image('titleScreenBG', 'assets/mainMenuBackground.png');
-        this.load.spritesheet('titleScreenBG2', 'mainMenuBackground2.png', { frameWidth: 1000, frameHeight: 640 });
+        this.load.spritesheet('titleScreenBG2', 'titleOptionsCreditsMenus/mainMenuBackground2.png', { frameWidth: 1000, frameHeight: 640 });
 
         // loading screen logo img (generic phaser logo)
         // this.load.image('logo', 'logo.png');
@@ -50,9 +50,17 @@ export class Preloader extends Scene
         this.load.image('lvl2bg', 'backgrounds/Level2BGs/rainybg.png');
         this.load.image('lvl3bg', 'backgrounds/Level3BGs/nightskybg.png');
 
+
+        // all title scene buttons (also may appear in option scene and credits scene)
+        this.load.image('goBackButton', 'titleOptionsCreditsMenus/buttons/back button.png');
+        this.load.image('continueButton1', 'titleOptionsCreditsMenus/buttons/Continue Button.png');
+        this.load.image('goTitleScreenButton1', 'titleOptionsCreditsMenus/buttons/go back to title screen button.png');
+        this.load.image('muteButton', 'titleOptionsCreditsMenus/buttons/Mute Button.png');
+        this.load.image('soundButton', 'titleOptionsCreditsMenus/buttons/Music Button.png');
+        this.load.image('creditsScreen1', 'titleOptionsCreditsMenus/CreditsBackground.png');
+
+
         // load spritesheets below
-
-
         // green dinosaur (smaller version)
         this.load.spritesheet('dinoStandStill', 'sprites/Characters/DinoIdleGreen3.png', { frameWidth: 102, frameHeight: 102 });
         this.load.spritesheet('dinoJump', 'sprites/Characters/DinoJump4.png', { frameWidth: 102, frameHeight: 102 });

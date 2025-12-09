@@ -12,24 +12,12 @@ class ButtonComponent extends Phaser.GameObjects.Container {
         this.y = this.config.y;
         this.scale = this.config.scale;
 
-        // this is for the title screen and option screen buttons
-        //this.setScale(0.3,0.3);
-
-        // this is for the game scene
-        //this.setScale(0.2,0.2);
-
         this.background = this.scene.add.image(0, 0, this.config.background);
-
-        this.background.setInteractive();
-
-        this.background.on('pointerdown', this.onPush, this);
-        this.background.on('pointerup', this.onPull, this);
-        this.background.on('pointerout', this.onOut, this);
 
         this.text = this.scene.add.text(0, 0, this.config.text || '', {
             fontSize: 64,
             fontFamily: 'PressStart2P-Regular',
-            padding: {x:10, y:10},
+            padding: { x: 10, y: 10 },
             align: 'center',
             fill: '#ffffff',
             wordWrap: {
@@ -37,13 +25,26 @@ class ButtonComponent extends Phaser.GameObjects.Container {
             }
         });
 
-        this.text.setOrigin(0.5); // center anchor
-        this.text.setPosition(0, 0); // relative to container center
+        this.text.setOrigin(0.5);
+        this.text.setPosition(0, 0);
 
         this.firstScale = this.background.scale;
 
         this.add(this.background);
         this.add(this.text);
+
+
+        this.setSize(
+            this.background.width - 20,
+            this.background.height - 250,
+        );
+        
+        this.setInteractive();
+
+        this.on('pointerdown', this.onPush, this);
+        this.on('pointerup', this.onPull, this);
+        this.on('pointerout', this.onOut, this);
+
         this.scene.add.existing(this);
     }
 

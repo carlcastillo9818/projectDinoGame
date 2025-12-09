@@ -8,6 +8,8 @@ import { GameOver } from './scenes/GameOver';
 import { MainMenu } from './scenes/MainMenu';
 import { Preloader } from './scenes/Preloader';
 import { FontPlugin } from 'phaser-font-plugin';
+import { Options } from './scenes/Options';
+import { Credits } from './scenes/Credits';
 
 
 const config = {
@@ -31,7 +33,7 @@ const config = {
         default: 'arcade',
         arcade: {
             gravity: { y: 1000 },
-            // debug:true
+            debug:true
         }
     },
     plugins: {
@@ -47,6 +49,8 @@ const config = {
         Boot,
         Preloader,
         MainMenu,
+        Options,
+        Credits,
         Level1,
         EasterEgg,
         Level2,

@@ -5,6 +5,22 @@
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. 
 The music for each level should try to reflect the time era of each level or give the similar vibes.
 
+12/9/25 Cleaned up and optimized the credits and options JS files so the code matches closely to the other code files in this project.
+Now the credit and option buttons take the player to the correct scenes.  Update the existing images later (for now I'm using the placeholder
+azetude menu icons).  
+
+Next time do a play test of levels 1 through 4 and see how everything flows together in a sequence.  Make changes to any of the levels that absolutely need it
+but otherwise if they all play fine then proceed with deciding which of the levels of WORLD 2 and WORLD 3 that you will put into the next four levels.
+I've decided to cut down the game levels from 12 to 8 so that means I have 4 more lvls that rania and I will work on because it will result in a smaller
+game that is more focused and not so large and boring.  Two of the next 4 levels should have a boss fight of some kind in them (including the final
+boss fight between the evil scientist and the dino).
+
+
+12/8/25 format the options and credits js files to match the same structure as other class files in this game project.
+Thosae two class files are from my previous game azetude and I wll be reusing them in this game but changing
+how each scene looks later.
+
+
 12/7/25 playtested the level 4 (boss fight 1 ) several times and rearranged the blue blocks as well as added functionality for the player to disappear when near the teleporter.
 Currently the time portal / teleporter takes the player back to the main menu but it will be changed later to take them to the next level.  
 Later on you can work on adjust the options button to take the player to a menu that lets them mute the audio (similar to azetude's menu) and the credits button

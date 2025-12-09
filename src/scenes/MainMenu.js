@@ -32,8 +32,6 @@ export class MainMenu extends Scene
         this.titleScreenText.setResolution(2);
 
         // After clicking on the screen to make the initial loaded game title disappear, then the buttons will appear on the center of the screen
-
-
         let offsetY1 = 10;
         let offsetY2 = offsetY1 + 100;
         let offsetY3 = offsetY2 + 100;
@@ -58,7 +56,7 @@ export class MainMenu extends Scene
             text: "OPTIONS",
             background: 'button2', // must be a loaded key from preload
             onPush: () => {
-                this.scene.start('Level1'); // what happens when clicked
+                this.scene.start('Options'); // what happens when clicked
             }
         });
 
@@ -70,9 +68,14 @@ export class MainMenu extends Scene
             text: "CREDITS",
             background: 'button3', // must be a loaded key from preload
             onPush: () => {
-                this.scene.start('Level2'); // what happens when clicked
+                this.scene.start('Credits'); // what happens when clicked
             }
         });
+
+        // this.input.enableDebug(playButton);
+        // this.input.enableDebug(optionsButton);
+        // this.input.enableDebug(creditsButton);
+
 
     }
 }
