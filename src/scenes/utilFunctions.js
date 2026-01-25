@@ -21,19 +21,24 @@ specific powerup item (the other ones will still exist in the level until player
 Be careful how you use the food parameter vs using this.foodsGroup.  The parameter will let you
 do operations on a SINGLE food powerup but bringing the entire arcade group will let you do operations
 on all the food powerups at the same time...*/
-export function touchPowerup(scene, playerDino, food) {
+export function touchPowerup(currScene, playerDino, food) {
+    // if the player is dying or in the middle of reverting from its blue form to its green form then dont allow the block to get hit
+    if (playerDino.isDead || currScene.isReverting) {
+        return;
+    }
+
     console.log("PLAYER TOUCHED A POWERUP....POWERUP NOW BEING DELETED");
     // my pseudocode (steps)
     // if player is in its green form then collect food powerup (and add a certain number of score points to score counter)
     // then food gets destroyed(disappears) after being collected,
     // then it starts a new animation (the transformation) turning into its blue dino form (like mario turning into SUPER mario).
     // player can move again after its in blue form
-    if (!scene.isTransformed) {
+    if (!currScene.isTransformed) {
         food.destroy();
-        scene.highScore += 100;
+        currScene.highScore += 100;
         // high score will be considered global data (to carry over to future levels) so use phaser3 data manager
-        increaseHighScore(scene, scene.highScore);
-        scene.HighScoreText.setText(`High Score\n${scene.highScore}`);
+        increaseHighScore(currScene, currScene.highScore);
+        currScene.HighScoreText.setText(`High Score\n${currScene.highScore}`);
         // only allow the player to transform if they collect the greatest food item (pizza)
         // for other food items, simply increase the high score and ignore transformation (beans, ice cream, etc).
         if (food.spriteName === "bean") {
@@ -53,7 +58,7 @@ export function touchPowerup(scene, playerDino, food) {
             console.log("dino is in its green form...turning to blue dino now...");
             console.log("stop playing current animation and switch to evolving animation");
             playerDino.anims.stop();
-            scene.isTransformed = true; // check if the player is evolving into its next form
+            currScene.isTransformed = true; // check if the player is evolving into its next form
             playerDino.setVelocityX(0);
             playerDino.body.moves = false;
             playerDino.play('evolveDino'); // play the evolving animation here
@@ -64,10 +69,10 @@ export function touchPowerup(scene, playerDino, food) {
 
             // delay player movement until animation is finished then resume the movement 
             // (and player dino should now be in their blue form)
-            scene.time.delayedCall(800, () => {
+            currScene.time.delayedCall(800, () => {
                 console.log("evolve animation finished playing, re-enabling movement..");
                 playerDino.body.moves = true;
-            }, [], scene);
+            }, [], currScene);
         }
     }
     else {
@@ -121,7 +126,13 @@ export function isRightPressed(cursors, wasd) {
 
 /* This function will control what happens when a player hits a block, specifically the FOOD block which contains
 a food item inside of it that emerges after the block is hit. */
-export function hitBlock(scene, playerDino, foodBlock){
+export function hitBlock(currScene, playerDino, foodBlock){
+
+    // if the player is dying or in the middle of reverting from its blue form to its green form then dont allow the block to get hit
+    if (playerDino.isDead || currScene.isReverting){
+        return;
+    }
+
     console.log("player is hitting block");
     console.log(`Player bottom: ${playerDino.body.bottom}`);
     console.log(`Block top: ${foodBlock.body.top}`);
@@ -135,7 +146,7 @@ export function hitBlock(scene, playerDino, foodBlock){
     // FIRST BLOCKS IN EACH LEVEL
     if (foodBlock.tiledID === 147 || foodBlock.tiledID === 24 || foodBlock.tiledID === 53) {
         console.log("at the first block");
-        if (scene.firstBlockHit === true) {
+        if (currScene.firstBlockHit === true) {
             console.log("this particular block was already hit so no effect.");
         }
         else {
@@ -143,9 +154,9 @@ export function hitBlock(scene, playerDino, foodBlock){
 
 
             // detect when player moved upwards and the player is directly underneath the block (when the collision really happens)
-            if (playerDino.body.bottom >= foodBlock.body.bottom && (playerDino.x + 28 > foodBlock.x && playerDino.x + 10 < foodBlock.x + 50)) {
+            if (!playerDino.isDead && playerDino.body.bottom >= foodBlock.body.bottom && (playerDino.x + 28 > foodBlock.x && playerDino.x + 10 < foodBlock.x + 50)) {
                 // when checking if a block was hit (and the special powerup was spawned), use the block ID number from Tiled for each block scenario
-                spawnSpecialPowerup(scene, foodBlock.tiledID);
+                spawnSpecialPowerup(currScene, foodBlock.tiledID);
 
                 console.log(`\n\n\nplayerdino body.bottom value is ${playerDino.body.bottom} and foodblock body.bottom val is ${foodBlock.body.bottom}`);
 
@@ -153,7 +164,7 @@ export function hitBlock(scene, playerDino, foodBlock){
                 foodBlock.setVelocity(0, -50); // move the block upwards a little bit to simulate that it was hit from the bottom
 
                 // keep the block in place by waiting some time then stopping its movement and reseting its position
-                scene.time.delayedCall(400, () => {
+                currScene.time.delayedCall(400, () => {
                     foodBlock.setVelocity(0, 0); // stop all block movement
                     foodBlock.setY(foodBlock.initialYPos); // resets the block to its original y position (Custom property that was set earlier)
                     // now play the animation of the block turning into a dark blue block (now its useless and cant be hit again to spawn a pizza item)
@@ -161,7 +172,7 @@ export function hitBlock(scene, playerDino, foodBlock){
                     //foodBlock.body.enable = true;
                 });
 
-                scene.firstBlockHit = true;
+                currScene.firstBlockHit = true;
             }
             else {
                 console.log("\n\n\nYOU ARE NOT IN THE X and Y RANGE OF THE FOODBLOCK SO YOUR JUMP HIT DOESNT COUNT! TRY AGAIN!\n\n");
@@ -171,7 +182,7 @@ export function hitBlock(scene, playerDino, foodBlock){
     else {
         // SECOND BLOCKS IN EACH LEVEL
         console.log("at the second block");
-        if (scene.secondBlockHit === true) {
+        if (currScene.secondBlockHit === true) {
             console.log("this particular block was already hit so no effect.");
         }
         else {
@@ -179,9 +190,9 @@ export function hitBlock(scene, playerDino, foodBlock){
 
 
             // detect when player moved upwards and the player is directly underneath the block (when the collision really happens)
-            if (playerDino.body.bottom >= foodBlock.body.bottom && (playerDino.x + 28 > foodBlock.x && playerDino.x + 10 < foodBlock.x + 50)) {
+            if (!playerDino.isDead && playerDino.body.bottom >= foodBlock.body.bottom && (playerDino.x + 28 > foodBlock.x && playerDino.x + 10 < foodBlock.x + 50)) {
                 // when checking if a block was hit (and the special powerup was spawned), use the block ID number from Tiled for each block scenario
-                spawnSpecialPowerup(scene, foodBlock.tiledID);
+                spawnSpecialPowerup(currScene, foodBlock.tiledID);
 
                 console.log(`\n\n\nplayerdino body.bottom value is ${playerDino.body.bottom} and foodblock body.bottom val is ${foodBlock.body.bottom}`);
 
@@ -189,7 +200,7 @@ export function hitBlock(scene, playerDino, foodBlock){
                 foodBlock.setVelocity(0, -50); // move the block upwards a little bit to simulate that it was hit from the bottom
 
                 // keep the block in place by waiting some time then stopping its movement and reseting its position
-                scene.time.delayedCall(400, () => {
+                currScene.time.delayedCall(400, () => {
                     foodBlock.setVelocity(0, 0); // stop all block movement
                     foodBlock.setY(foodBlock.initialYPos); // resets the block to its original y position (Custom property that was set earlier)
                     // now play the animation of the block turning into a dark blue block (now its useless and cant be hit again to spawn a pizza item)
@@ -197,7 +208,7 @@ export function hitBlock(scene, playerDino, foodBlock){
                     //foodBlock.body.enable = true;
                 });
 
-                scene.secondBlockHit = true;
+                currScene.secondBlockHit = true;
             }
             else {
                 console.log("\n\n\nYOU ARE NOT IN THE X and Y RANGE OF THE FOODBLOCK SO YOUR JUMP HIT DOESNT COUNT! TRY AGAIN!\n\n");
@@ -359,17 +370,14 @@ export function hitEnemy(currScene, playerDino, enemy) {
 
     console.log(`Player collided with enemy #${enemy.tiledID}!`); // Add collision handling logic here
 
-    // blue dino logic
-    /*
+
+    /* blue dino logic
     Work on adding mechanic so player dino (blue form) can take a hit from enemies if the blue dino 
     is hit from left side or right side which will cause it to 
-    revert to its green form.  if blue dino lands on top of the enemy then 
-    the enemy should be destroyed. There are no enemies that can fall
-    on top of the blue dino so don't worry about that.
+    revert to its green form. 
     */
 
     if (currScene.isTransformed) {
-        // test check for collisions - delete later
         console.log("dino is in BLUE FORM");
 
         // body.checkCollision.(someDirection) is meant to be used for enabling and disabling collision borders, thats it.
@@ -613,9 +621,82 @@ export function shootSkeletonMagicOrbs(scene) {
 
 
 // this function handles when any orb collides with the player 
-export function orbsHitPlayer(scene,  player, evilOrb) {
+export function orbsHitPlayer(currScene,  player, evilOrb) {
     console.log("magic orb collided with player and was destroyed.");
     console.log(`Player x position is ${player.x} after colliding with magic orb`);
     evilOrb.destroy();
+
+    //  player is already dead so ignore further hits
+    if (player.isDead) return;
+
+    // Scenario where the blue dino form gets hit by an orb
+    if (currScene.isTransformed) {
+        console.log("Blue dino was hit by an orb! Player will revert to green form and get one more chance at life");
+
+        currScene.invincibleDinoState = true;
+
+        // Disable left/right collision during revert animation
+        player.body.checkCollision.left = false;
+        player.body.checkCollision.right = false;
+
+        // set the reverting flag to true (this will help avoid the animation from being missed)
+        currScene.isReverting = true;
+
+        // Play revert animation
+        player.play('dinoRevertAnim', true);
+
+        // After animation finishes, revert to green form
+        currScene.time.delayedCall(2000, () => {
+            currScene.isReverting = false;
+            currScene.isTransformed = false;
+            currScene.invincibleDinoState = false;
+
+            player.body.checkCollision.left = true;
+            player.body.checkCollision.right = true;
+
+            player.setSize(28, 50); // green dino hitbox
+        });
+
+        return; // IMPORTANT: stop here so green-dino death code doesn't run
+    }
+
+    // -------------------------
+    // GREEN DINO GETS HIT BY ORB
+    // -------------------------
+    console.log("Green dino was hit by an orb - instant death.");
+
+    player.isDead = true;
+
+    // disable the hitBlock function through the collider var
+    currScene.powerUpBlockCollider.active = false;
+    
+    // Disable collision on all sides
+    player.setCollideWorldBounds(false);
+    player.body.checkCollision.up = false;
+    player.body.checkCollision.down = false;
+    player.body.checkCollision.left = false;
+    player.body.checkCollision.right = false;
+
+    // Stop current animation and play death animation
+    player.anims.stop();
+    player.play('die', true);
+
+    // Make player rise up then fall
+    player.setVelocityY(-375);
+
+    // Disable keyboard input
+    currScene.input.keyboard.enabled = false;
+    currScene.cursors.left.isDown = false;
+    currScene.cursors.right.isDown = false;
+
+    // Restart scene after delay
+    currScene.time.delayedCall(2000, () => {
+        player.body.enable = false; // ensure the dead player cant interact with any objects while dying and falling
+
+        // player.body.moves = false;
+        currScene.scene.restart();
+        currScene.input.keyboard.enabled = true;
+    });
+
 
 }

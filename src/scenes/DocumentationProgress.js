@@ -1,11 +1,22 @@
-/**
-* 
+/** 
 * List of essential tasks to complete:
 * Give credit for the font used : https://fonts.google.com/specimen/Press+Start+2P
 Give credit to all sounds used from the Pixabay site that you used for getting music for azetude.
 
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. 
 The music for each level should try to reflect the time era of each level or give the similar vibes.
+
+1/25/26 Playtested level 4 again because its been a while. Added collision for the magic orbs to
+kill the dinosaur upon colliding.  
+
+After lvl 4 is fully playable then start working on piskel BASIC sprites for the next level (remember that lvl 5/6/7 are briefly covered in a comic panel so the 
+next lvl that will be playable is lvl 8 in the desert).
+
+12/20/25 to 1/25/26 -> I took a hiatus from coding and piskel, and during this month time I focused on creating the final level drawings
+as well as comic panels to fill in gaps between levels to help explain the story thats going on with the main character.
+
+
+12/12 to 12/19  Drew the next 3 levels on my iPad, will convert each one into phaser3 levels and sprite soon
 
 12/11/25 Did a  play test of levels 1 through 3 to see how everything flows together in a sequence. Test out level 4 next time. 
 Make note of any bugs or glitches in any of the levels.

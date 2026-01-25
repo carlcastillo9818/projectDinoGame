@@ -449,6 +449,10 @@ export class Level4 extends Scene {
 
         this.playerDino.body.moves = true; // Ensure player movement is enabled when level starts or when level restarts
 
+        this.playerDino.isDead = false; // flag set to false initially, this will become true when the player is hit with the boss projectiles orbs
+
+        this.playerDino.isReverting = false; // flag set to false, this will become true  when the player is going from blue form to green form after colliding with enemy projectile
+
         //Set World Bounds: Define the boundaries of the game world (using the tilemap's width and height).
         this.physics.world.setBounds(0, 0, map4.widthInPixels, map4.heightInPixels);
 
@@ -483,7 +487,7 @@ export class Level4 extends Scene {
 
 
         // collider between the player dino and the FOOD block that will get hit to trigger an item to emerge
-        this.physics.add.collider(this.playerDino, this.blocksFoodGroup, (player, foodBlocksGroup) => {
+        this.powerUpBlockCollider = this.physics.add.collider(this.playerDino, this.blocksFoodGroup, (player, foodBlocksGroup) => {
             hitBlock(this, player, foodBlocksGroup);
         }, null, this);
 
@@ -790,7 +794,19 @@ export class Level4 extends Scene {
         // console.log(`The x position of the player is ${this.playerDino.x}`);
         //console.log(`The x position of the time portal is ${this.timePortals.getChildren().at(0).x}`);
 
-        // Ensure the player will stop moving when necessary, such as during collision with enemies 
+
+        // check if the player is dead before checking for any other player  movements
+        if (this.playerDino.isDead){
+            return;    
+        }
+
+        // check if the BLUE FORM of the dino is in the middle of reverting to its green dino form
+        if (this.isReverting){
+            this.playerDino.setVelocity(0);
+            return;
+        }
+
+        // Ensure the player will stop moving when necessary, such as during collision with enemies or during teleporting portal animation
         if (!this.playerDino.body.moves) {
             this.playerDino.setVelocity(0); // Bring velocity to 0, ensuring no more movement 
             return; // Exit early
@@ -900,6 +916,7 @@ export class Level4 extends Scene {
             this.playerDino.setVelocityX(0);
 
             // when player dino is idle, if they are already at the end near the time portal then play one of their teleport states (in blue or green form)
+            // and ensure they cant move to interrupt the teleportation
             if (this.playerReachedPortal) {
                 this.playerDino.body.moves = false;// disable player movement temporarily
                 this.playerDino.anims.stop();

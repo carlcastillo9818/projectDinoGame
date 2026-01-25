@@ -159,7 +159,7 @@ export function createAnimations(anims){
         });
     }
 
-    // green dino forms death animation
+    // green dino forms' death animation
     if (!anims.exists('die')) {
         anims.create({
             key: 'die',
@@ -206,7 +206,7 @@ export function createAnimations(anims){
             // frames - use the texture key (ex: dinoWalk) and then set the sprites from the spritesheet to play in the animation
             key: 'blueIdle',
             frames: anims.generateFrameNumbers('dinoBlueStandStill', { start: 0, end: 8 }),
-            frameRate: 14,
+            frameRate: 7,
             repeat: -1
         });
     }
