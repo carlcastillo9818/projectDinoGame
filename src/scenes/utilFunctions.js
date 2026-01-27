@@ -22,10 +22,11 @@ Be careful how you use the food parameter vs using this.foodsGroup.  The paramet
 do operations on a SINGLE food powerup but bringing the entire arcade group will let you do operations
 on all the food powerups at the same time...*/
 export function touchPowerup(currScene, playerDino, food) {
-    // if the player is dying or in the middle of reverting from its blue form to its green form then dont allow the block to get hit
-    if (playerDino.isDead || currScene.isReverting) {
+    // if the player is dying or in the middle of reverting from its blue form to its green form or is changing from green to blue form then dont allow the powerup to be collected
+    if (playerDino.isDead || currScene.isReverting || currScene.isEvolving) {
         return;
     }
+
 
     console.log("PLAYER TOUCHED A POWERUP....POWERUP NOW BEING DELETED");
     // my pseudocode (steps)
@@ -58,9 +59,16 @@ export function touchPowerup(currScene, playerDino, food) {
             console.log("dino is in its green form...turning to blue dino now...");
             console.log("stop playing current animation and switch to evolving animation");
             playerDino.anims.stop();
-            currScene.isTransformed = true; // check if the player is evolving into its next form
-            playerDino.setVelocityX(0);
-            playerDino.body.moves = false;
+            currScene.isTransformed = true; // determines if the player is currently in their blue form
+            currScene.isEvolving = true; // determines if the player is in the middle of transforming from green to blue dino form, prevents the update method from overriding the evolveDino animation with other animations.
+
+
+            // the lines below will stop the player from moving left/right but still able to collide with world objects (such as being above a food block)
+            playerDino.setVelocity(0,0);
+            // playerDino.body.allowGravity = false;
+
+            // playerDino.body.moves = false;
+
             playerDino.play('evolveDino'); // play the evolving animation here
             playerDino.setSize(50, 70); // original was 263,420 (width and height), I adjusted the physics size to account for the bigger dino size
 
@@ -69,9 +77,11 @@ export function touchPowerup(currScene, playerDino, food) {
 
             // delay player movement until animation is finished then resume the movement 
             // (and player dino should now be in their blue form)
-            currScene.time.delayedCall(800, () => {
+            currScene.time.delayedCall(1000, () => {
                 console.log("evolve animation finished playing, re-enabling movement..");
-                playerDino.body.moves = true;
+                // playerDino.body.moves = true;
+                // playerDino.body.allowGravity = true;
+                currScene.isEvolving = false; // player dino is out of their 'transform' animation (finished evolving) so allow movement again
             }, [], currScene);
         }
     }
@@ -82,10 +92,10 @@ export function touchPowerup(currScene, playerDino, food) {
         // nothing about the players appearance changes
         console.log("dino is already in blue form so no transformation will occur!");
         food.destroy();
-        scene.highScore += 100;
+        currScene.highScore += 100;
         // high score will be considered global data (to carry over to future levels) so use phaser3 data manager
-        increaseHighScore(scene, scene.highScore);
-        scene.HighScoreText.setText(`High Score\n${scene.highScore}`);
+        increaseHighScore(currScene, currScene.highScore);
+        currScene.HighScoreText.setText(`High Score\n${currScene.highScore}`);
 
     }
 
@@ -128,8 +138,8 @@ export function isRightPressed(cursors, wasd) {
 a food item inside of it that emerges after the block is hit. */
 export function hitBlock(currScene, playerDino, foodBlock){
 
-    // if the player is dying or in the middle of reverting from its blue form to its green form then dont allow the block to get hit
-    if (playerDino.isDead || currScene.isReverting){
+    // if the player is dying or in the middle of reverting from its blue form to its green form or is changing from green to blue form then dont allow the block to get hit
+    if (playerDino.isDead || currScene.isReverting || currScene.isEvolving) {
         return;
     }
 
@@ -368,6 +378,11 @@ export function hitEnemy(currScene, playerDino, enemy) {
     // for example, if it says enemy 49 then it really means the first triceratops in the level
     // which has ID number 49 assigned to it in the properties page on the Tiled application.
 
+    // if the player is dying or in the middle of reverting from its blue form to its green form or is changing from green to blue form then dont allow the enemey to collilde with player
+    if (playerDino.isDead || currScene.isReverting || currScene.isEvolving) {
+        return;
+    }
+
     console.log(`Player collided with enemy #${enemy.tiledID}!`); // Add collision handling logic here
 
 
@@ -587,7 +602,7 @@ export function fireHitsEnemy(scene,fireBall, enemy){
 /* this function handles the purple orbs that act as projectiles which emerge from the boss and target the player.The orbs have a slight speed delay and are set to various sizes
 to provide a challenging boss fight experience. */
 export function shootSkeletonMagicOrbs(scene) {
-    console.log("firing magic purple orbs from the skeleton king now!");
+    // console.log("firing magic purple orbs from the skeleton king now!");
     const magiOrb = scene.evilOrbsGroup.create(scene.skeletonBossEnemy.x, scene.skeletonBossEnemy.y, 'purpleMagicOrb');
 
     // adjust properties of the projectile below..
@@ -626,8 +641,10 @@ export function orbsHitPlayer(currScene,  player, evilOrb) {
     console.log(`Player x position is ${player.x} after colliding with magic orb`);
     evilOrb.destroy();
 
-    //  player is already dead so ignore further hits
-    if (player.isDead) return;
+    // if the player is dying or in the middle of reverting from its blue form to its green form or is changing from green to blue form then ignore further hits
+    if (player.isDead || currScene.isReverting || currScene.isEvolving) {
+        return;
+    }
 
     // Scenario where the blue dino form gets hit by an orb
     if (currScene.isTransformed) {

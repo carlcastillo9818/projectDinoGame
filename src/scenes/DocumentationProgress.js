@@ -1,16 +1,25 @@
 /** 
 * List of essential tasks to complete:
-* Give credit for the font used : https://fonts.google.com/specimen/Press+Start+2P
-Give credit to all sounds used from the Pixabay site that you used for getting music for azetude.
-
+* Give credit for the font used : https://fonts.google.com/specimen/Press+Start+2P and
+to all sounds used from the Pixabay site/other sites.
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. 
 The music for each level should try to reflect the time era of each level or give the similar vibes.
+
+
+1/27/26 double check the dino rex's attack fireballs are not hitting the boss 1 when they leave the screen.  they should disappear before
+reaching the borders of the screen.  also check that the pizza spawns a little bit higher so that when the player touches it, their new blue form's
+collision box doesn't overlap into the food block's collision box which would cause the player to FALL THROUGH the old food block while transforming.
 
 1/25/26 Playtested level 4 again because its been a while. Added collision for the magic orbs to
 kill the dinosaur upon colliding.  
 
 After lvl 4 is fully playable then start working on piskel BASIC sprites for the next level (remember that lvl 5/6/7 are briefly covered in a comic panel so the 
 next lvl that will be playable is lvl 8 in the desert).
+
+
+
+
+
 
 12/20/25 to 1/25/26 -> I took a hiatus from coding and piskel, and during this month time I focused on creating the final level drawings
 as well as comic panels to fill in gaps between levels to help explain the story thats going on with the main character.

@@ -408,7 +408,7 @@ export class Level4 extends Scene {
             // this will allow each heart to have their own number which can be used to quickly remove them in order later
             heart.currentNum = customProperties.heartNum;
 
-            console.log(`hearts current num is ${heart.currentNum}`);
+            // console.log(`hearts current num is ${heart.currentNum}`);
             
             this.hearts.add(heart);
         });
@@ -532,9 +532,11 @@ export class Level4 extends Scene {
         this.spaceDownTime = 0; // To track spacebar press duration 
         this.isJumping = false; // To check if the player is currently jumping
         this.maxJumpDuration = 500; // Maximum jump duration in milliseconds
-        this.isTransformed = false; // check if the player dino has grown into its blue form (transformed form)
-        this.invincibleDinoState = false; // becomes true (active) when player dino gets hit by an enemy while the player dino is in their blue form,
-        // it will allow for the player to be invincible against any sort of damage from enemies (for a limited amount of time then resets to false). 
+        this.isTransformed = false; // check if the player dino rex is in its blue form (transformed form)
+        this.invincibleDinoState = false; // becomes true (active) when player dino gets hit by an enemy while the player dino is in their blue form, it will allow for the player to be invincible against any sort of damage from enemies (for a limited amount of time then resets to false). 
+
+        // used to track if the player rex dino is in the middle of their 'evolveDino' transform animation 
+        this.isEvolving = false;
 
         // game project title being displayed on screen (TEMPLATE CODE, DELETE LATER)
         // this.gameSampleText = this.add.text(0, 580, 'project dino work in progress made by Cranatis', {
@@ -621,8 +623,8 @@ export class Level4 extends Scene {
                     // skeletons saved position (will change every certain amount of seconds)
                     let skeletonPosition = [this.skeletonBossEnemy.x, this.skeletonBossEnemy.y];
 
-                    console.log(`skeletons x y position is currently ${skeletonPosition}`);
-                    console.log(`array element 1 x y position is currently ${arrayXYPositions[0]}`);
+                    // console.log(`skeletons x y position is currently ${skeletonPosition}`);
+                    // console.log(`array element 1 x y position is currently ${arrayXYPositions[0]}`);
 
                     // if skeleton spawns in one of the three LEFT spots then play right facing ATTACK anim
                     // use setFlipX(true or false) to achieve this
@@ -638,12 +640,12 @@ export class Level4 extends Scene {
 
                     // play idle state anim 
                     if (shuffleCurrentState === 0){
-                        console.log("disappear animation finished, now switch to IDLE anim for skeleton king");
+                        // console.log("disappear animation finished, now switch to IDLE anim for skeleton king");
                         this.skeletonBossEnemy.play('KingIdleState');
                     }
                     else{
                         // instead, play attack state annim
-                        console.log("disappear animation finished, now switch to ATTACK anim for skeleton king");
+                        // console.log("disappear animation finished, now switch to ATTACK anim for skeleton king");
                         shootSkeletonMagicOrbs(this);
                     }
                 })
@@ -706,9 +708,27 @@ export class Level4 extends Scene {
         //     }
         // });
 
+        if (this.isEvolving){
+            return; // causes any movement or animation logic to be skipped when the player is in the midde of evolving from green to blue dino form
+        }
+
+        // constantly check that the fireball has left the screen boundaries and destroy it
+        // when fireball goes past the left border of the current scrolling camera screen then extinguish it 
+        this.fireBreathGroup.getChildren().forEach((currFireBall) => {
+            if (currFireBall.x < this.cameras.main.worldView.left) {
+                currFireBall.destroy();
+                console.log("FIRE WAS EXTINGUISHED BECAUSE IT WENT BEYOND THE LEFT BORDER OF THE SCREEN!");
+            }
+
+            if (currFireBall.x > this.cameras.main.worldView.right) {
+                currFireBall.destroy();
+                console.log("FIRE WAS EXTINGUISHED BECAUSE IT WENT BEYOND THE RIGHT BORDER OF THE SCREEN!");
+            }
+        });
+
         // change the flag var to be true upon the boss having no more heart points
         if (!this.deadBoss && this.hearts.getChildren().length === 0){
-            console.log("Boss is finally dead, flag is becoming true, play the death animation here");
+            // console.log("Boss is finally dead, flag is becoming true, play the death animation here");
 
             // stop the boss 'event' where it was teleporting throughout the level to indicate the battle is done
             this.teleportBossEvent.remove();
@@ -784,11 +804,11 @@ export class Level4 extends Scene {
         if (this.skeletonBossEnemy.active){
 
             // show the current number of heart objects (for the boss life meter)
-            console.log(`Number of boss hearts remaining : ${this.hearts.getChildren().length}`);
+            // console.log(`Number of boss hearts remaining : ${this.hearts.getChildren().length}`);
 
-            console.log("the skeleton boss is still alive and hasnt been destroyed so...");
+            // console.log("the skeleton boss is still alive and hasnt been destroyed so...");
             // current animation playing for the boss sprite
-            console.log(`The current anim of the skeleton king object is ${this.skeletonBossEnemy.anims.currentAnim?.key}`);
+            // console.log(`The current anim of the skeleton king object is ${this.skeletonBossEnemy.anims.currentAnim?.key}`);
         }
 
         // console.log(`The x position of the player is ${this.playerDino.x}`);
