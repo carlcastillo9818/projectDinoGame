@@ -153,12 +153,12 @@ export function hitBlock(currScene, playerDino, foodBlock){
         return;
     }
 
-    console.log("player is hitting block");
-    console.log(`Player bottom: ${playerDino.body.bottom}`);
-    console.log(`Block top: ${foodBlock.body.top}`);
-    console.log(`Player velocity Y: ${playerDino.body.velocity.y}`);
-    console.log(`currently hitting block id: ${foodBlock.tiledID} which has type ${typeof foodBlock.tiledID}`);
-    console.log(`block x position (top left): ${foodBlock.x}`);
+    // console.log("player is hitting block");
+    // console.log(`Player bottom: ${playerDino.body.bottom}`);
+    // console.log(`Block top: ${foodBlock.body.top}`);
+    // console.log(`Player velocity Y: ${playerDino.body.velocity.y}`);
+    // console.log(`currently hitting block id: ${foodBlock.tiledID} which has type ${typeof foodBlock.tiledID}`);
+    // console.log(`block x position (top left): ${foodBlock.x}`);
 
     // each level  may have food block(s) with unique IDs so those specific IDs have to be mentioned in the conditions below
     // eg: block with ID 147 is the FIRST block in the first level, block with ID 24 is the FIRST block in the second level, etc...
@@ -174,7 +174,10 @@ export function hitBlock(currScene, playerDino, foodBlock){
 
 
             // detect when player moved upwards and the player is directly underneath the block (when the collision really happens)
-            if (!playerDino.isDead && playerDino.body.bottom >= foodBlock.body.bottom && (playerDino.x + 28 > foodBlock.x && playerDino.x + 10 < foodBlock.x + 50)) {
+            if ( playerDino.body.top >= foodBlock.body.bottom - 4 &&   // small tolerance
+                 playerDino.body.top <= foodBlock.body.bottom + 6 &&   // prevents false positives
+                (playerDino.x + 28 > foodBlock.x && playerDino.x + 10 < foodBlock.x + 50)) {
+                
                 // when checking if a block was hit (and the special powerup was spawned), use the block ID number from Tiled for each block scenario
                 spawnSpecialPowerup(currScene, foodBlock.tiledID);
 
@@ -210,7 +213,10 @@ export function hitBlock(currScene, playerDino, foodBlock){
 
 
             // detect when player moved upwards and the player is directly underneath the block (when the collision really happens)
-            if (!playerDino.isDead && playerDino.body.bottom >= foodBlock.body.bottom && (playerDino.x + 28 > foodBlock.x && playerDino.x + 10 < foodBlock.x + 50)) {
+            if (playerDino.body.top >= foodBlock.body.bottom - 4 &&   // small tolerance
+                playerDino.body.top <= foodBlock.body.bottom + 6 &&   // prevents false positives
+                (playerDino.x + 28 > foodBlock.x && playerDino.x + 10 < foodBlock.x + 50)) {
+                
                 // when checking if a block was hit (and the special powerup was spawned), use the block ID number from Tiled for each block scenario
                 spawnSpecialPowerup(currScene, foodBlock.tiledID);
 
@@ -717,12 +723,20 @@ export function orbsHitPlayer(currScene,  player, evilOrb) {
     player.body.checkCollision.left = false;
     player.body.checkCollision.right = false;
 
+
+    // freeze horizontal movement
+    player.setVelocity(0, 0);
+    player.setDrag(2000, 0);
+    
     // Stop current animation and play death animation
     player.anims.stop();
     player.play('die', true);
 
     // Make player rise up then fall
-    player.setVelocityY(-375);
+    player.y -= 24;
+
+    // Add bounce impulse when the player dies after being hit by any magic orb
+    player.setVelocityY(-250); 
 
     // Disable keyboard input
     currScene.input.keyboard.enabled = false;

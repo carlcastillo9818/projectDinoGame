@@ -521,9 +521,6 @@ export class Level4 extends Scene {
         // for the fireball projectile
         this.keyE = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.E);
 
-        // for fireball projectile too (flag var)
-        this.fireBallIsFiring = false;
-
         //Detect spacebar press and release. Handle events with two custom methods.
         this.input.keyboard.on('keydown-SPACE', () => handleSpaceDown(this));
         this.input.keyboard.on('keyup-SPACE', () => handleSpaceUp(this));
@@ -538,7 +535,7 @@ export class Level4 extends Scene {
         // used to track if the player rex dino is in the middle of their 'evolveDino' transform animation 
         this.isEvolving = false;
 
-        // game project title being displayed on screen (TEMPLATE CODE, DELETE LATER)
+        //game project title being displayed on screen (TEMPLATE CODE, DELETE LATER)
         // this.gameSampleText = this.add.text(0, 580, 'project dino work in progress made by Cranatis', {
         //     fontFamily: 'Arial Black', fontSize: 38, color: '#ffffff',
         //     stroke: '#000000', strokeThickness: 8,
@@ -591,6 +588,9 @@ export class Level4 extends Scene {
         // becomes true when the boss heart meter has depleted
         this.deadBoss = false;
 
+        // fireball related vars, these act as a cooldown timer so the player cannot SPAM fireballs
+        this.fireCooldown = 1000; // milliseconds between shots
+        this.lastFireTime = 0;
 
         /*
         after a certain amount of time has passed, continously update the boss enemy's x and y position
@@ -607,7 +607,7 @@ export class Level4 extends Scene {
                 const arrayXYPositions = [[400,145], [550,200], [720,300], [1360,300], [1620,180], [1800,120]];
                 const randomPosition = Phaser.Utils.Array.GetRandom(arrayXYPositions);
 
-                console.log(`the value of randomPosition is ${randomPosition}`);
+                // console.log(`the value of randomPosition is ${randomPosition}`);
 
                 /* Play disappear anim after 5 second wait then revert back to idle (or attack state) randomly after the disappear state is done
                  since appear and disappear animation states do not repeat (represented by value 0) then this logic works correctly.
@@ -699,15 +699,6 @@ export class Level4 extends Scene {
     }
 
     update() {
-        // continously update the magic orbs projectiles velocity to target and follow the player
-        // this.evilOrbsGroup.getChildren().forEach(orb => {
-        //     if (orb.active && orb.isHoming) {
-        //         const angle = Phaser.Math.Angle.Between(orb.x, orb.y, this.playerDino.x, this.playerDino.y);
-        //         const speed = 100;
-        //         orb.setVelocity(Math.cos(angle) * speed, Math.sin(angle) * speed);
-        //     }
-        // });
-
         if (this.isEvolving){
             return; // causes any movement or animation logic to be skipped when the player is in the midde of evolving from green to blue dino form
         }
@@ -753,7 +744,7 @@ export class Level4 extends Scene {
                         // destroy the boss enemy obj
                         this.skeletonBossEnemy.destroy();
 
-                        // disable physics body of the physics sprite obj
+                        // disable physics body of the physics sprite obj - old delete later
                         // this.skeletonBossEnemy.body.enable = false;
                     }
                 }
@@ -770,7 +761,7 @@ export class Level4 extends Scene {
 
         // when the dead boss flag is true then allow for the portal to give the player to ability to teleport to the next level after 10 seconds and when they've been standing near it
         if (this.deadBoss){
-            if ((this.playerDino.x < this.portal.x + 105 && this.playerDino.x > this.portal.x - 105) && (this.playerDino.y < this.portal.y + 100 && this.playerDino.y > this.portal.y - 5)){
+            if ((this.playerDino.x < this.portal.x + 105 && this.playerDino.x > this.portal.x - 105) && (this.playerDino.y < this.portal.y + 300 && this.playerDino.y > this.portal.y - 5)){
                 console.log("the player is within the boundaries of the portal!!!\nstarting countdown");
 
                 this.playerReachedPortal = true;
@@ -800,20 +791,6 @@ export class Level4 extends Scene {
             }
         }   
 
-        // only display the animation if the sprite hasnt been destroyed
-        if (this.skeletonBossEnemy.active){
-
-            // show the current number of heart objects (for the boss life meter)
-            console.log(`Number of boss hearts remaining : ${this.hearts.getChildren().length}`);
-
-            console.log("the skeleton boss is still alive and hasnt been destroyed so...");
-            // current animation playing for the boss sprite
-            console.log(`The current anim of the skeleton king object is ${this.skeletonBossEnemy.anims.currentAnim?.key}`);
-        }
-
-        // console.log(`The x position of the player is ${this.playerDino.x}`);
-        //console.log(`The x position of the time portal is ${this.timePortals.getChildren().at(0).x}`);
-
 
         // check if the player is dead before checking for any other player  movements
         if (this.playerDino.isDead){
@@ -837,16 +814,14 @@ export class Level4 extends Scene {
 
         // make sure player is transformed before checking their ability to use the fireball
         if (this.isTransformed) {
-            // when player presses down on a specific key, activate fireballs (only works when they are in their blue form)
-            if (this.keyE.isDown && !this.fireBallIsFiring) {
-                console.log("pressing E key on the keyboard");
-                shootFireBalls(this);
-                this.fireBallIsFiring = true;
-            }
+            const now = this.time.now;
 
-            // when the player lets go of the key above, then reset the flag that allows it to fire fireballs
-            if (this.keyE.isUp) {
-                this.fireBallIsFiring = false;
+            // when blue dino player presses down on a specific key, release fireballs 
+            // cooldown timer is active for fireCooldown (miliseconds between fireball shots) 
+            if (this.keyE.isDown && now - this.lastFireTime >= this.fireCooldown) {
+                console.log("pressing E key on the keyboard to shoot fireball!");
+                shootFireBalls(this);
+                this.lastFireTime = now;
             }
         }
 

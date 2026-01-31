@@ -5,9 +5,17 @@ to all sounds used from the Pixabay site/other sites.
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. 
 The music for each level should try to reflect the time era of each level or give the similar vibes.
 
-1/29/26 double check on the green player set size and .y -= 50 in the orbsHitPlayer util function! Player after they revert, they're falling through the food block, opposite of the issue that I fixed earlier 
-.  I fixed the other issue where the blue dino would fall through the food block.
+2/1/26 start working on a new Tiled map file for level 5 (the desert UFO level) and in your first iteration of level 5 make sure to create BASIC sprites in piskel to represent
+the objects throughout the level (the jets/UFOs/airfield/mountains/etc. backgrounds and sprites).  This will speed up development of the level.  It will be a platforming level (no boss) so use
+level 3 as your template code file.  Test the level for any glitches that come up.  Use tiled to make tile layers, object layers, and image layers if needed.  
 
+1/31/26 finished fixing the glitches in level 4, all thats left is to make small little changes to some number values but otherwise the level is complete.
+Player in blue form no longer falls through the food block or any other platform block when they are reverting to green form.  Fireballs stop existing once they reach border of the screen.
+Player no longer falls through food block when standing on top in their green form either.
+
+
+1/29/26 double check on the green player set size and .y -= 50 in the orbsHitPlayer util function! Player after they revert, they're falling through the food block, opposite of the issue that I fixed earlier.
+I fixed the other issue where the blue dino would fall through the food block.
 
 1/27/26 double check the dino rex's attack fireballs are not hitting the boss 1 when they leave the screen.  they should disappear before
 reaching the borders of the screen.  also check that the pizza spawns a little bit higher so that when the player touches it, their new blue form's

@@ -636,9 +636,6 @@ export class Level3 extends Scene {
         // for the fireball projectile
         this.keyE = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.E);
 
-        // for fireball projectile too (flag var)
-        this.fireBallIsFiring = false;
-
         //Detect spacebar press and release. Handle events with two custom methods.
         this.input.keyboard.on('keydown-SPACE', () => handleSpaceDown(this));
         this.input.keyboard.on('keyup-SPACE', () => handleSpaceUp(this));
@@ -650,6 +647,8 @@ export class Level3 extends Scene {
         this.invincibleDinoState = false; // becomes true (active) when player dino gets hit by an enemy while the player dino is in their blue form,
         // it will allow for the player to be invincible against any sort of damage from enemies (for a limited amount of time then resets to false). 
 
+        // used to track if the player rex dino is in the middle of their 'evolveDino' transform animation 
+        this.isEvolving = false;
 
         // game project title being displayed on screen (TEMPLATE CODE, DELETE LATER)
         this.gameSampleText = this.add.text(0, 580, 'project dino work in progress made by Cranatis', {
@@ -709,24 +708,29 @@ export class Level3 extends Scene {
         //     handleSpaceDown(this); // reuse your existing jump logic
         // });
 
+        // fireball related vars, these act as a cooldown timer so the player cannot SPAM fireballs
+        this.fireCooldown = 1000; // milliseconds between shots
+        this.lastFireTime = 0;
+
         // counter var that is incremented after the player finished a conversation with the current levels important NPC person.
         // (this is important so the portal doesn't work until this counter is at least 1 indicating the player talked to the NPC at least once to get the coordinates they need)
         this.talkedToImportantNPC = 0;
     }
 
     update() {
-        //console.log(`The x position of the player is ${this.playerDino.x}`);
-        //console.log(`The x position of the time portal is ${this.timePortals.getChildren().at(0).x}`);
+        if (this.isEvolving){
+            return; // causes any movement or animation logic to be skipped when the player is in the midde of evolving from green to blue dino form
+        }
 
         // constantly check that the fireball has left the screen boundaries and destroy it
         // when fireball goes past the left border of the current scrolling camera screen then extinguish it 
         this.fireBreathGroup.getChildren().forEach((currFireBall) => {
-            if (currFireBall.x < this.cameras.main.worldView.left - 40) {
+            if (currFireBall.x < this.cameras.main.worldView.left) {
                 currFireBall.destroy();
                 console.log("FIRE WAS EXTINGUISHED BECAUSE IT WENT BEYOND THE LEFT BORDER OF THE SCREEN!");
             }
 
-            if (currFireBall.x > this.cameras.main.worldView.right + 40) {
+            if (currFireBall.x > this.cameras.main.worldView.right) {
                 currFireBall.destroy();
                 console.log("FIRE WAS EXTINGUISHED BECAUSE IT WENT BEYOND THE RIGHT BORDER OF THE SCREEN!");
             }
@@ -821,24 +825,39 @@ export class Level3 extends Scene {
         }
 
 
-        // Ensure the player will stop moving when necessary, such as during collision with enemies 
+        
+
+        // check if the player is dead before checking for any other player  movements
+        if (this.playerDino.isDead) {
+            return;
+        }
+
+        // check if the BLUE FORM of the dino is in the middle of reverting to its green dino form
+        if (this.isReverting) {
+
+            // freeze horizontal movement only
+            this.playerDino.setVelocityX(0);
+
+            return;
+        }
+
+        // Ensure the player will stop moving when necessary, such as during collision with enemies or during teleporting portal animation
         if (!this.playerDino.body.moves) {
             this.playerDino.setVelocity(0); // Bring velocity to 0, ensuring no more movement 
             return; // Exit early
         }
 
+
         // make sure player is transformed before checking their ability to use the fireball
         if (this.isTransformed) {
-            // when player presses down on a specific key, activate fireballs (only works when they are in their blue form)
-            if (this.keyE.isDown && !this.fireBallIsFiring) {
-                console.log("pressing E key on the keyboard");
-                shootFireBalls(this);
-                this.fireBallIsFiring = true;
-            }
+            const now = this.time.now;
 
-            // when the player lets go of the key above, then reset the flag that allows it to fire fireballs
-            if (this.keyE.isUp) {
-                this.fireBallIsFiring = false;
+            // when blue dino player presses down on a specific key, release fireballs 
+            // cooldown timer is active for fireCooldown (miliseconds between fireball shots) 
+            if (this.keyE.isDown && now - this.lastFireTime >= this.fireCooldown) {
+                console.log("pressing E key on the keyboard to shoot fireball!");
+                shootFireBalls(this);
+                this.lastFireTime = now;
             }
         }
 
@@ -931,6 +950,7 @@ export class Level3 extends Scene {
             this.playerDino.setVelocityX(0);
 
             // when player dino is idle, if they are already at the end near the time portal then play one of their teleport states (in blue or green form)
+            // and ensure they cant move to interrupt the teleportation
             if (this.playerReachedPortal) {
                 this.playerDino.body.moves = false;// disable player movement temporarily
                 this.playerDino.anims.stop();
@@ -946,7 +966,7 @@ export class Level3 extends Scene {
                 }
             }
         }
-
+    
 
 
         // update the enemy robot tyranos position (constantly)
