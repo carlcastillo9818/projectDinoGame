@@ -804,11 +804,11 @@ export class Level4 extends Scene {
         if (this.skeletonBossEnemy.active){
 
             // show the current number of heart objects (for the boss life meter)
-            // console.log(`Number of boss hearts remaining : ${this.hearts.getChildren().length}`);
+            console.log(`Number of boss hearts remaining : ${this.hearts.getChildren().length}`);
 
-            // console.log("the skeleton boss is still alive and hasnt been destroyed so...");
+            console.log("the skeleton boss is still alive and hasnt been destroyed so...");
             // current animation playing for the boss sprite
-            // console.log(`The current anim of the skeleton king object is ${this.skeletonBossEnemy.anims.currentAnim?.key}`);
+            console.log(`The current anim of the skeleton king object is ${this.skeletonBossEnemy.anims.currentAnim?.key}`);
         }
 
         // console.log(`The x position of the player is ${this.playerDino.x}`);
@@ -821,8 +821,11 @@ export class Level4 extends Scene {
         }
 
         // check if the BLUE FORM of the dino is in the middle of reverting to its green dino form
-        if (this.isReverting){
-            this.playerDino.setVelocity(0);
+        if (this.isReverting) {
+
+            // freeze horizontal movement only
+            this.playerDino.setVelocityX(0);
+
             return;
         }
 

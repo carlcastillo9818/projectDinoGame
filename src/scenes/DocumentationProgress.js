@@ -5,6 +5,9 @@ to all sounds used from the Pixabay site/other sites.
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. 
 The music for each level should try to reflect the time era of each level or give the similar vibes.
 
+1/29/26 double check on the green player set size and .y -= 50 in the orbsHitPlayer util function! Player after they revert, they're falling through the food block, opposite of the issue that I fixed earlier 
+.  I fixed the other issue where the blue dino would fall through the food block.
+
 
 1/27/26 double check the dino rex's attack fireballs are not hitting the boss 1 when they leave the screen.  they should disappear before
 reaching the borders of the screen.  also check that the pizza spawns a little bit higher so that when the player touches it, their new blue form's

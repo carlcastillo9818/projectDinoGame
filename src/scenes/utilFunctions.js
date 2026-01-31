@@ -62,15 +62,25 @@ export function touchPowerup(currScene, playerDino, food) {
             currScene.isTransformed = true; // determines if the player is currently in their blue form
             currScene.isEvolving = true; // determines if the player is in the middle of transforming from green to blue dino form, prevents the update method from overriding the evolveDino animation with other animations.
 
+            // delete later if this doesnt work
+            // all the steps below (before delayedCall) will ensure the player doesnt fall through the food block after collecting their pizza and becoming blue dino
+            // enable gravity and collision for player body
+            playerDino.body.allowGravity = true;
+            playerDino.body.enable = true;
 
-            // the lines below will stop the player from moving left/right but still able to collide with world objects (such as being above a food block)
-            playerDino.setVelocity(0,0);
-            // playerDino.body.allowGravity = false;
+            // freeze horizontal movements
+            playerDino.setVelocityX(0);
+            playerDino.setDrag(2000,0);
 
-            // playerDino.body.moves = false;
+            // lift player slightly before the resizing occurs, this prevents overlap with the block
+            playerDino.y -= 22;
 
-            playerDino.play('evolveDino'); // play the evolving animation here
+            // resize player hitbox now
             playerDino.setSize(50, 70); // original was 263,420 (width and height), I adjusted the physics size to account for the bigger dino size
+            
+            // play the evolve animation so the player becomes blue dino
+            playerDino.play('evolveDino'); // play the evolving animation here
+
 
             // players idle animation and movement animations should now be based on the blue dinosaur spritesheet
             // I went in the update method and added the new dino blue form movement animations to take priority after player collects powerup 
@@ -79,8 +89,6 @@ export function touchPowerup(currScene, playerDino, food) {
             // (and player dino should now be in their blue form)
             currScene.time.delayedCall(1000, () => {
                 console.log("evolve animation finished playing, re-enabling movement..");
-                // playerDino.body.moves = true;
-                // playerDino.body.allowGravity = true;
                 currScene.isEvolving = false; // player dino is out of their 'transform' animation (finished evolving) so allow movement again
             }, [], currScene);
         }
@@ -138,6 +146,8 @@ export function isRightPressed(cursors, wasd) {
 a food item inside of it that emerges after the block is hit. */
 export function hitBlock(currScene, playerDino, foodBlock){
 
+    // check if removing ''isReverting'' in this guard line will fix the issue with green dino falling through the block
+    
     // if the player is dying or in the middle of reverting from its blue form to its green form or is changing from green to blue form then dont allow the block to get hit
     if (playerDino.isDead || currScene.isReverting || currScene.isEvolving) {
         return;
@@ -650,28 +660,41 @@ export function orbsHitPlayer(currScene,  player, evilOrb) {
     if (currScene.isTransformed) {
         console.log("Blue dino was hit by an orb! Player will revert to green form and get one more chance at life");
 
+        // currScene.powerUpBlockCollider.active = false; maybe add this later? or delete it if not used
         currScene.invincibleDinoState = true;
-
-        // Disable left/right collision during revert animation
-        player.body.checkCollision.left = false;
-        player.body.checkCollision.right = false;
-
         // set the reverting flag to true (this will help avoid the animation from being missed)
         currScene.isReverting = true;
 
-        // Play revert animation
+        // active gravity and collisions
+        player.body.allowGravity = true;
+        player.body.enable = true;
+
+        // freeze horizontal movement
+        player.setVelocity(0,0);
+        player.setDrag(2000,0);
+        
+        // disable block collider so the resizing of the dino doesnt cause any sinking (if player is standing on top of a block)
+        // currScene.powerUpBlockCollider.active = false;
+
+        // Play revert to green dino form animation
         player.play('dinoRevertAnim', true);
 
         // After animation finishes, revert to green form
-        currScene.time.delayedCall(2000, () => {
+        currScene.time.delayedCall(1000, () => {
+
+            // resize green dino's physics body hitbox  correctly
+            player.setSize(28, 50);
+
+            // lift the player slightly to avoid the overlap with any blocks below them
+            player.y -= 24;
+
+            // restore the player to block collider at this point
+            // currScene.powerUpBlockCollider.active = true;
+
+            // reset flag vars
             currScene.isReverting = false;
             currScene.isTransformed = false;
             currScene.invincibleDinoState = false;
-
-            player.body.checkCollision.left = true;
-            player.body.checkCollision.right = true;
-
-            player.setSize(28, 50); // green dino hitbox
         });
 
         return; // IMPORTANT: stop here so green-dino death code doesn't run
@@ -685,7 +708,7 @@ export function orbsHitPlayer(currScene,  player, evilOrb) {
     player.isDead = true;
 
     // disable the hitBlock function through the collider var
-    currScene.powerUpBlockCollider.active = false;
+    // currScene.powerUpBlockCollider.active = false;
     
     // Disable collision on all sides
     player.setCollideWorldBounds(false);
@@ -713,6 +736,7 @@ export function orbsHitPlayer(currScene,  player, evilOrb) {
         // player.body.moves = false;
         currScene.scene.restart();
         currScene.input.keyboard.enabled = true;
+        // currScene.powerUpBlockCollider.active = true;
     });
 
 
