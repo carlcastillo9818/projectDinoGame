@@ -5,6 +5,11 @@ to all sounds used from the Pixabay site/other sites.
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. 
 The music for each level should try to reflect the time era of each level or give the similar vibes.
 
+IMPORTANT NOTE TO RANIA: Use a canvas size with dimensions 1000x640 for redrawing each comic panel that I made originally.  
+Also if you need more space then use
+2000x1280 canvas size.
+
+
 2/1/26 created new Tiled map file for level 5 (the desert UFO level), created a new lvl5.js file, and started creating BASIC sprites in piskel to represent
 the objects throughout the level (the jets/UFOs/airfield/mountains/desert floor, mountain backgrounds and sprites).  This will speed up development of the level.  
 It will be a platforming level (no boss) so I'm using level 3 as your template.  Test the level for any glitches that come up.  
