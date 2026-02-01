@@ -170,7 +170,6 @@ export class Level3 extends Scene {
         this.foodsGroup.getChildren().forEach((currFood) => {
             // by enabling physics body for the foods, they can be affected by collisions
             currFood.body.enable = true;
-
             currFood.body.setSize(100, 100); // adjust collision area of each food
             currFood.setScale(0.18, 0.18); // change this value around, maybe 0.20 or 0.25, see which one works best for all foods
             
@@ -403,9 +402,6 @@ export class Level3 extends Scene {
             // first custom property to the sprite object (useful for identifying id number when there are many identical blocks)
             block.tiledID = blockObj.id;
 
-            //console.log(`block width ${block.width}`);
-            //console.log(`block height ${block.width}`);
-
             // original y -val position is useful for later when the food block needs to get reset to its original position
             block.initialYPos = block.y;
             //console.log(`the blocks initial y position is at ${block.initialYPos}`);
@@ -445,6 +441,10 @@ export class Level3 extends Scene {
         this.playerDino.setCollideWorldBounds(true);
 
         this.playerDino.body.moves = true; // Ensure player movement is enabled when level starts or when level restarts
+
+        this.playerDino.isDead = false; // flag set to false initially, this will become true when the player is hit by enemy or projectiles
+
+        this.playerDino.isReverting = false; // flag set to false, this will become true  when the player is going from blue form to green form after colliding with enemy projectile
 
         //Set World Bounds: Define the boundaries of the game world (using the tilemap's width and height).
         this.physics.world.setBounds(0, 0, map3.widthInPixels, map3.heightInPixels);
@@ -572,7 +572,7 @@ export class Level3 extends Scene {
 
 
         // collider between the player dino and the FOOD block that will get hit to trigger an item to emerge
-        this.physics.add.collider(this.playerDino, this.blocksFoodGroup, (player, foodBlocksGroup) => {
+        this.powerUpBlockCollider = this.physics.add.collider(this.playerDino, this.blocksFoodGroup, (player, foodBlocksGroup) => {
             hitBlock(this, player, foodBlocksGroup);
         }, null, this);
 
@@ -644,8 +644,8 @@ export class Level3 extends Scene {
         this.spaceDownTime = 0; // To track spacebar press duration 
         this.isJumping = false; // To check if the player is currently jumping
         this.maxJumpDuration = 500; // Maximum jump duration in milliseconds
-        this.invincibleDinoState = false; // becomes true (active) when player dino gets hit by an enemy while the player dino is in their blue form,
-        // it will allow for the player to be invincible against any sort of damage from enemies (for a limited amount of time then resets to false). 
+        this.isTransformed = false; // check if the player dino rex is in its blue form (transformed form)
+        this.invincibleDinoState = false; // becomes true (active) when player dino gets hit by an enemy while the player dino is in their blue form, it will allow for the player to be invincible against any sort of damage from enemies (for a limited amount of time then resets to false). 
 
         // used to track if the player rex dino is in the middle of their 'evolveDino' transform animation 
         this.isEvolving = false;
@@ -761,7 +761,7 @@ export class Level3 extends Scene {
                     this.registry.set('isTransformed', false);
                 }
 
-                this.scene.start('MainMenu');
+                this.scene.start('Level4');
             }, [], this);
         }
 
@@ -834,10 +834,8 @@ export class Level3 extends Scene {
 
         // check if the BLUE FORM of the dino is in the middle of reverting to its green dino form
         if (this.isReverting) {
-
             // freeze horizontal movement only
             this.playerDino.setVelocityX(0);
-
             return;
         }
 
@@ -946,21 +944,23 @@ export class Level3 extends Scene {
             }
         }
         else {
-            // dino standing still
+            // console.log("player body is NOT touching the floor yet....");
+
+            // Always stop horizontal movement
             this.playerDino.setVelocityX(0);
 
-            // when player dino is idle, if they are already at the end near the time portal then play one of their teleport states (in blue or green form)
-            // and ensure they cant move to interrupt the teleportation
-            if (this.playerReachedPortal) {
-                this.playerDino.body.moves = false;// disable player movement temporarily
-                this.playerDino.anims.stop();
+            // Only run idle logic if ON THE GROUND
+            if (this.playerDino.body.onFloor()) {
+                // console.log("player body is touching the floor");
 
-                const teleportAnim = this.isTransformed ? 'teleportDino2' : 'teleportDino1';
-                this.playerDino.play(teleportAnim, true);
-            }
-            else {
-                // player hasnt reached end portal yet so play one of their idle states (in blue or green form)
-                if (!this.isJumping && this.playerDino.body.onFloor()) {
+                if (this.playerReachedPortal) {
+                    // console.log("player is at the time portal so play teleport anim");
+
+                    this.playerDino.anims.stop();
+                    const teleportAnim = this.isTransformed ? 'teleportDino2' : 'teleportDino1';
+                    this.playerDino.play(teleportAnim, true);
+                } else if (!this.isJumping) {
+                    // console.log("player is not at the time portal yet and they're not jumping either so play idle anim");
                     const idleAnim = this.isTransformed ? 'blueIdle' : 'idle';
                     this.playerDino.play(idleAnim, true);
                 }

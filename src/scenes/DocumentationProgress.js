@@ -5,9 +5,11 @@ to all sounds used from the Pixabay site/other sites.
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. 
 The music for each level should try to reflect the time era of each level or give the similar vibes.
 
-2/1/26 start working on a new Tiled map file for level 5 (the desert UFO level) and in your first iteration of level 5 make sure to create BASIC sprites in piskel to represent
-the objects throughout the level (the jets/UFOs/airfield/mountains/etc. backgrounds and sprites).  This will speed up development of the level.  It will be a platforming level (no boss) so use
-level 3 as your template code file.  Test the level for any glitches that come up.  Use tiled to make tile layers, object layers, and image layers if needed.  
+2/1/26 created new Tiled map file for level 5 (the desert UFO level), created a new lvl5.js file, and started creating BASIC sprites in piskel to represent
+the objects throughout the level (the jets/UFOs/airfield/mountains/desert floor, mountain backgrounds and sprites).  This will speed up development of the level.  
+It will be a platforming level (no boss) so I'm using level 3 as your template.  Test the level for any glitches that come up.  
+Use tiled to make tile layers, object layers, and also image layers if needed.  
+
 
 1/31/26 finished fixing the glitches in level 4, all thats left is to make small little changes to some number values but otherwise the level is complete.
 Player in blue form no longer falls through the food block or any other platform block when they are reverting to green form.  Fireballs stop existing once they reach border of the screen.

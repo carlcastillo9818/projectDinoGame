@@ -403,20 +403,12 @@ export function hitEnemy(currScene, playerDino, enemy) {
 
 
     /* blue dino logic
-    Work on adding mechanic so player dino (blue form) can take a hit from enemies if the blue dino 
+    Player dino (blue form) can take a hit from enemies if the blue dino 
     is hit from left side or right side which will cause it to 
     revert to its green form. 
     */
-
     if (currScene.isTransformed) {
         console.log("dino is in BLUE FORM");
-
-        // body.checkCollision.(someDirection) is meant to be used for enabling and disabling collision borders, thats it.
-        // Solution 1: use body.blocked.(someDirection) to check if there's a collision occurring in some specific border of the collision box of a game object,
-        // Solution 2: check that the player is above the enemy on the Y Axis (a smaller y value) so the jump smash works as intended. (compare y values)
-        // for solution 2, also make sure that the players jump height (y) is less than the enemys height (y) as well as 100 extra pixels so that way the
-        // player doesnt kill the enemy while they're both standing on the same platform (this is possible because technically the dinosaur is taller so its y value is bigger than some enemies' y value)
-        // upon a special collision case -> when players bottom collide border touches enemy in blue form, then destroy enemy
 
         // quick update 3/3/25 at 5:57pm, I added a second condition here to make sure that the player doesnt KILL an enemy while its in the middle of dying and falling down the level
         if ((playerDino.y < enemy.y - 50) && (playerDino.anims.currentAnim.key != 'blueDie')) {
@@ -456,6 +448,7 @@ export function hitEnemy(currScene, playerDino, enemy) {
         // Green dino logic
         // check if the current animation key isnt the death animation ( walking, standing still, or something else)
         if (playerDino.anims.currentAnim && playerDino.anims.currentAnim.key !== 'die') {
+            playerDino.isDead = true; // dead flag is true at this point
 
             stopAllMovement(currScene); // shut down all movements between player and enemy
 
@@ -479,6 +472,7 @@ export function hitEnemy(currScene, playerDino, enemy) {
             currScene.cursors.left.isDown = false;
             currScene.cursors.right.isDown = false;
 
+
             // Add a delay before stopping the player's movement 
             currScene.time.delayedCall(2000, () => {
                 // during delay the players body wont be able to move anymore, the scene restarts, 
@@ -486,6 +480,7 @@ export function hitEnemy(currScene, playerDino, enemy) {
                 playerDino.body.moves = false;
                 currScene.scene.restart();
                 currScene.input.keyboard.enabled = true
+                playerDino.isDead = false;
             });
         }
     }
@@ -749,8 +744,10 @@ export function orbsHitPlayer(currScene,  player, evilOrb) {
 
         // player.body.moves = false;
         currScene.scene.restart();
+        player.isDead = false;
         currScene.input.keyboard.enabled = true;
         // currScene.powerUpBlockCollider.active = true;
+
     });
 
 

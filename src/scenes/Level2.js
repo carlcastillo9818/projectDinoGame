@@ -940,20 +940,23 @@ export class Level2 extends Scene
             }
         }
         else {
-            // dino standing still
+            // console.log("player body is NOT touching the floor yet....");
+
+            // Always stop horizontal movement
             this.playerDino.setVelocityX(0);
 
-            // when player dino is idle, if they are already at the end near the time portal then play one of their teleport states (in blue or green form)
-            if (this.playerReachedPortal) {
-                this.playerDino.body.moves = false;// disable player movement temporarily
-                this.playerDino.anims.stop();
+            // Only run idle logic if ON THE GROUND
+            if (this.playerDino.body.onFloor()) {
+                // console.log("player body is touching the floor");
 
-                const teleportAnim = this.isTransformed ? 'teleportDino2' : 'teleportDino1';
-                this.playerDino.play(teleportAnim, true);
-            }
-            else {
-                // player hasnt reached end portal yet so play one of their idle states (in blue or green form)
-                if (!this.isJumping && this.playerDino.body.onFloor()) {
+                if (this.playerReachedPortal) {
+                    // console.log("player is at the time portal so play teleport anim");
+
+                    this.playerDino.anims.stop();
+                    const teleportAnim = this.isTransformed ? 'teleportDino2' : 'teleportDino1';
+                    this.playerDino.play(teleportAnim, true);
+                } else if (!this.isJumping) {
+                    // console.log("player is not at the time portal yet and they're not jumping either so play idle anim");
                     const idleAnim = this.isTransformed ? 'blueIdle' : 'idle';
                     this.playerDino.play(idleAnim, true);
                 }

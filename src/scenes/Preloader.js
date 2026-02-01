@@ -49,6 +49,8 @@ export class Preloader extends Scene
         this.load.image('lvl1bg', 'backgrounds/daylightbackground.png');
         this.load.image('lvl2bg', 'backgrounds/Level2BGs/rainybg.png');
         this.load.image('lvl3bg', 'backgrounds/Level3BGs/nightskybg.png');
+        // level 4 doesnt have an image layer background, instead the background is made up of tiles so thats why its skipped here
+        this.load.image('lvl5bg', 'backgrounds/Level5BGs/desertBg.png');
 
 
         // all title scene buttons (also may appear in option scene and credits scene)
@@ -224,8 +226,6 @@ export class Preloader extends Scene
         this.load.spritesheet('skeletonKingAttackRight', 'sprites/Characters/KingAttackStateRight.png', { frameWidth: 200, frameHeight: 200 });
         this.load.spritesheet('skeletonKingDie', 'sprites/Characters/KingDeathState.png', { frameWidth: 200, frameHeight: 200 });
         this.load.spritesheet('skeletonKingDamaged', 'sprites/Characters/KingHurtState2.png', { frameWidth: 200, frameHeight: 200 });
-       
-
         this.load.spritesheet('castleTorch', 'backgrounds/Level4BGs/CastleTorch.png', { frameWidth: 64, frameHeight: 64 });
         this.load.spritesheet('emeralds', 'backgrounds/Level4BGs/Emerald1.png', { frameWidth: 32, frameHeight: 32 });
         this.load.spritesheet('sapphires', 'backgrounds/Level4BGs/Sapphire1.png', { frameWidth: 32, frameHeight: 32 });
@@ -235,6 +235,8 @@ export class Preloader extends Scene
         // purple magic orb projectile (that the skeleton king boss shoots out)
         this.load.spritesheet('purpleMagicOrb', 'sprites/Misc/PurpleAttackProjectile.png', { frameWidth: 128, frameHeight: 128 });
 
+        // level 5 desert level items 
+        this.load.image('desertTiles', 'backgrounds/Level5BGs/SandTileSet1.png');
 
         // load in each button image to be used for the button components in the mainmenu js file
         this.load.spritesheet('button1', 'sprites/Misc/MenuButton1.png', { frameWidth: 512, frameHeight: 512 });
@@ -247,6 +249,7 @@ export class Preloader extends Scene
         this.load.tilemapTiledJSON('map3', 'level 3 Tiled files/level3.json');
         this.load.tilemapTiledJSON('map3', 'level 3 Tiled files/level3.json');
         this.load.tilemapTiledJSON('map4', 'level 4 Tiled files/level4.json');
+        this.load.tilemapTiledJSON('map5', 'level 5 Tiled files/level5.json');
 
         // load custom font to be used in the levels
         this.load.font('PressStart2P-Regular', 'fonts/press_start_2p/PressStart2P-Regular.ttf');

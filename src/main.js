@@ -4,6 +4,8 @@ import { Level1 } from './scenes/Level1';
 import { Level2 } from './scenes/Level2';
 import { Level3 } from './scenes/Level3';
 import { Level4 } from './scenes/Level4';
+import { Level5 } from './scenes/Level5';
+
 import { GameOver } from './scenes/GameOver';
 import { MainMenu } from './scenes/MainMenu';
 import { Preloader } from './scenes/Preloader';
@@ -56,6 +58,7 @@ const config = {
         Level2,
         Level3,
         Level4,
+        Level5,
         GameOver
     ]
 };
