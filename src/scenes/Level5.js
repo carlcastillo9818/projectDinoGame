@@ -1,6 +1,6 @@
 import { Scene } from 'phaser';
 import { createAnimations } from './Animations.js';
-import { touchPowerup, handleSpaceDown, handleSpaceUp, hitBlock, touchSpikes, hitEnemy, shootFireBalls, fireHitsEnemy, isLeftPressed, isRightPressed } from './utilFunctions.js';
+import { touchPowerup, handleSpaceDown, handleSpaceUp, hitBlock, touchSpikes, hitEnemy, shootFireBalls, fireHitsEnemy, isLeftPressed, isRightPressed, touchMovingPlatforms } from './utilFunctions.js';
 
 export class Level5 extends Scene {
     constructor() {
@@ -158,12 +158,7 @@ export class Level5 extends Scene {
         //     currFood.body.enable = true;
         //     currFood.body.setSize(100, 100); // adjust collision area of each food
         //     currFood.setScale(0.18, 0.18); // change this value around, maybe 0.20 or 0.25, see which one works best for all foods
-            
-
         // });
-
-        
-
 
         // player dino fire breath (obj group) makes up each fire breath that emerges from the blue dino
         // this.fireBreathGroup = this.physics.add.group({
@@ -171,6 +166,44 @@ export class Level5 extends Scene {
         //     allowGravity: false,
         //     immovable: true
         // });
+
+        // actively moving platforms from Tiled
+        const platformsObjLayer1= map5.getObjectLayer('platforms1').objects;
+
+        // the physics group that all moving platforms (Type 1) will be added into
+        this.platformsGroup1 = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite
+        });
+
+        // pterosaur robot npc loop code that sets physics properties for each ptero.  
+        platformsObjLayer1.forEach(platformObj => {
+            // moving platform block
+            const platBlock = this.platformsGroup1.create(platformObj.x, platformObj.y, 'upperblocktiles');
+            platBlock.setCollideWorldBounds(true);
+            // custom physics size (the internal size or the pink box you see in the debug mode)
+            platBlock.setSize(50, 50);
+
+            // custom string property 'tiledName' for the platform object in tiled
+            platBlock.tiledName = platformObj.properties[0].value;
+
+            // the number id property (built in to every object in the object layer in Tiled)
+            platBlock.tiledID = platformObj.id;
+
+            //  note: you can use the platformObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
+            // the spritename for the object in Tiled
+            // enemy.tiledName = enemyObj.properties[0].value;
+            // id number for the object in tiled
+            // enemy.tiledID = enemyObj.id; 
+            
+            /**
+            This property determines whether the body is affected by world gravity. Setting it to false means the body will ignore gravity.
+             */
+            platBlock.body.allowGravity = false;
+            platBlock.body.immovable = true;
+            platBlock.setVelocityX(100); // must set the x velocity for these moving platforms that will be moving left and right (not the x position) 
+
+            // enemy.play('robotpterosright', true);
+        });
 
 
         // spike object layer from tiled
@@ -182,6 +215,7 @@ export class Level5 extends Scene {
         //     allowGravity: false, // disable gravity for all STATIC spike objects in this group
         //     immovable: true
         // });
+
 
         // // define each spike object with different spike png sprite images
         // spikesLayer.objects.forEach((obj) => {
@@ -521,6 +555,13 @@ export class Level5 extends Scene {
         // this.physics.add.overlap(this.fireBreathGroup, this.enemies3, (fireBreathGroup, pterosaur) => {
         //     fireHitsEnemy(this, fireBreathGroup, pterosaur);
         // }, null, this);
+        
+        // collider between player and the 1st type of moving platforms 
+        this.physics.add.collider(this.playerDino, this.platformsGroup1, (player, platforms) => {
+            touchMovingPlatforms(this, player, platforms);
+        }, null, this);
+
+
         
         // left and right LETTER keys (A and D)
         this.wasd = this.input.keyboard.addKeys({
@@ -1016,7 +1057,39 @@ export class Level5 extends Scene {
         //     }
         // });
 
+        // update the first group of platforms constantly (moving them in any given direction)
+        this.platformsGroup1.children.iterate(function (platform) {
+            // this block handles the first moving platform near the beginning of the level
+            if (platform.tiledName == "1") {
 
+                // when the moving platform block reaches the right boundary then reverse its direction to the left
+                if (platform.x >= 1000) {
+                    platform.setVelocityX(-100);
+                }
+                // when moving platform block reaches the left boundary then reverse its direction to the right
+                else if (platform.x <= 580) {
+                    platform.setVelocityX(100);
 
+                }
+            }
+            else if (platform.tiledName == "2") {
+                // the SECOND moving platform block
+                if (platform.x >= 1000) {
+                    platform.setVelocityX(-200);
+                }
+                else if (platform.x <= 800) {
+                    platform.setVelocityX(200);
+                }
+            }
+            else if (platform.tiledName == "3") {
+                // the SECOND moving platform block
+                if (platform.x >= 1300) {
+                    platform.setVelocityX(-300);
+                }
+                else if (platform.x <= 900) {
+                    platform.setVelocityX(300);
+                }
+            }
+        });
     }
 }

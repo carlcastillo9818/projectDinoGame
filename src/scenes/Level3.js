@@ -593,7 +593,7 @@ export class Level3 extends Scene {
         
         // collider between player and the spike objects group
         this.physics.add.overlap(this.playerDino, this.spikesGroup, (player, spikes) => {
-            touchSpikes(this, player, spikes);
+            touchSpikes(this, player);
         }, null, this);
 
         // collider between player and food powerups

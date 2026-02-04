@@ -160,6 +160,7 @@ export class Preloader extends Scene
         // OBSTACLES PLATFORMS layer -> dino can collide with these  
         this.load.image('lowerblocktiles', 'platforms and obstacles/Square Platform Lower.png');
         this.load.image('upperblocktiles', 'platforms and obstacles/Square Platform Upper.png');
+        
         // I ended up taking roof 1 and merging it with house 1 tiles so roof 1 is part of house 1 tiles.
         this.load.image('roof2', 'platforms and obstacles/roof 2.png');
         this.load.image('pole1', 'platforms and obstacles/Pole 1.png');
@@ -237,6 +238,15 @@ export class Preloader extends Scene
 
         // level 5 desert level items 
         this.load.image('desertTiles', 'backgrounds/Level5BGs/SandTileSet1.png');
+
+        // MOVING PLATFORMS layer -> dino can collide with these and they will LOSE the level.
+        // the images below have already been loaded in this file, many lines above, so just putting this here for reference.
+        // this.load.image('platformtiny1', 'platforms and obstacles/PlatformBlock1tiny.png');
+        // this.load.image('platformtiny2', 'platforms and obstacles/PlatformBlock2tiny.png');
+        // this.load.image('lowerblocktiles', 'platforms and obstacles/Square Platform Lower.png');
+        // this.load.image('upperblocktiles', 'platforms and obstacles/Square Platform Upper.png');
+
+
 
         // load in each button image to be used for the button components in the mainmenu js file
         this.load.spritesheet('button1', 'sprites/Misc/MenuButton1.png', { frameWidth: 512, frameHeight: 512 });

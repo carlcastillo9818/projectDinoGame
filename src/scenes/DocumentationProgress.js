@@ -9,6 +9,10 @@ IMPORTANT NOTE TO RANIA: Use a canvas size with dimensions 1000x640 for redrawin
 Also if you need more space then use
 2000x1280 canvas size.
 
+2/4/26 added one type of platform layer that actually moves inside level 5, this is different from the prior levels that only had static platforms.
+the first platform layer moves from left to right by altering their X velocity.  I added three into the level , they all belong to the same object layer group in Tiled.
+Continue by adding other platforms that move up and down and then add the usual game enemies and objects from previous levels along with some unique backgrounds
+and unique objects.
 
 2/1/26 created new Tiled map file for level 5 (the desert UFO level), created a new lvl5.js file, and started creating BASIC sprites in piskel to represent
 the objects throughout the level (the jets/UFOs/airfield/mountains/desert floor, mountain backgrounds and sprites).  This will speed up development of the level.  
