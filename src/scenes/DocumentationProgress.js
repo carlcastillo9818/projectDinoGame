@@ -9,6 +9,10 @@ IMPORTANT NOTE TO RANIA: Use a canvas size with dimensions 1000x640 for redrawin
 Also if you need more space then use
 2000x1280 canvas size.
 
+2/5/26 added fence background sprite to level 5 and optimized the code of each moving platform for the first type of platform.
+
+
+
 2/4/26 added one type of platform layer that actually moves inside level 5, this is different from the prior levels that only had static platforms.
 the first platform layer moves from left to right by altering their X velocity.  I added three into the level , they all belong to the same object layer group in Tiled.
 Continue by adding other platforms that move up and down and then add the usual game enemies and objects from previous levels along with some unique backgrounds

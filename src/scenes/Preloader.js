@@ -237,7 +237,8 @@ export class Preloader extends Scene
         this.load.spritesheet('purpleMagicOrb', 'sprites/Misc/PurpleAttackProjectile.png', { frameWidth: 128, frameHeight: 128 });
 
         // level 5 desert level items 
-        this.load.image('desertTiles', 'backgrounds/Level5BGs/SandTileSet1.png');
+        this.load.spritesheet('desertTiles', 'backgrounds/Level5BGs/SandTileSet1.png', {frameWidth:32, frameHeight:32});
+        this.load.spritesheet('fenceSprites', 'backgrounds/Level5BGs/fenceSprite.png', { frameWidth: 192, frameHeight: 192 });
 
         // MOVING PLATFORMS layer -> dino can collide with these and they will LOSE the level.
         // the images below have already been loaded in this file, many lines above, so just putting this here for reference.

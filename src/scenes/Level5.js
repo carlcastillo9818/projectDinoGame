@@ -48,6 +48,20 @@ export class Level5 extends Scene {
         // // load in all animations for all spritesheets here (its important to place  these line before all spritesheet objects are loaded in)
         createAnimations(this.anims);
 
+        const fenceLayer = map5.getObjectLayer('fences').objects;
+        fenceLayer.forEach(obj => {
+            let fence;
+
+
+            fence = this.add.sprite(obj.x, obj.y, 'fenceSprites');
+
+
+            // Adjust the sprite's origin POSITION to match the Tiled object's position 
+            // using 0 as arg will set the sprites position to its top left corner
+            // using 0.5 will set the sprites position to its center
+            fence.setOrigin(0.5);
+        });
+
         // desertFloorLayer.renderDebug(this.add.graphics(), {
         //     tileColor: null,
         //     collidingTileColor: new Phaser.Display.Color(255, 0, 0, 100),
@@ -200,7 +214,9 @@ export class Level5 extends Scene {
              */
             platBlock.body.allowGravity = false;
             platBlock.body.immovable = true;
-            platBlock.setVelocityX(100); // must set the x velocity for these moving platforms that will be moving left and right (not the x position) 
+
+            platBlock.customSpeed = 225;
+            platBlock.setVelocityX(platBlock.customSpeed); // must set the x velocity for these moving platforms that will be moving left and right (not the x position) 
 
             // enemy.play('robotpterosright', true);
         });
@@ -1063,31 +1079,31 @@ export class Level5 extends Scene {
             if (platform.tiledName == "1") {
 
                 // when the moving platform block reaches the right boundary then reverse its direction to the left
-                if (platform.x >= 1000) {
-                    platform.setVelocityX(-100);
+                if (platform.x >= 800) {
+                    platform.setVelocityX(-platform.customSpeed);
                 }
                 // when moving platform block reaches the left boundary then reverse its direction to the right
-                else if (platform.x <= 580) {
-                    platform.setVelocityX(100);
+                else if (platform.x <= 600) {
+                    platform.setVelocityX(platform.customSpeed);
 
                 }
             }
             else if (platform.tiledName == "2") {
                 // the SECOND moving platform block
                 if (platform.x >= 1000) {
-                    platform.setVelocityX(-200);
+                    platform.setVelocityX(-platform.customSpeed);
                 }
                 else if (platform.x <= 800) {
-                    platform.setVelocityX(200);
+                    platform.setVelocityX(platform.customSpeed);
                 }
             }
             else if (platform.tiledName == "3") {
                 // the SECOND moving platform block
                 if (platform.x >= 1300) {
-                    platform.setVelocityX(-300);
+                    platform.setVelocityX(-platform.customSpeed);
                 }
-                else if (platform.x <= 900) {
-                    platform.setVelocityX(300);
+                else if (platform.x <= 1100) {
+                    platform.setVelocityX(platform.customSpeed);
                 }
             }
         });
