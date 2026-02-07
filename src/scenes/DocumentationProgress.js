@@ -9,6 +9,9 @@ IMPORTANT NOTE TO RANIA: Use a canvas size with dimensions 1000x640 for redrawin
 Also if you need more space then use
 2000x1280 canvas size.
 
+2/6/26 added series of spikes and veritcal moving platforms to the level 5 layout, need to fix problem with the vertical moving platforms that is causing
+the player to bounce when the platform reaches the highest point its been assigned.
+
 2/5/26 added fence background sprite to level 5 and optimized the code of each moving platform for the first type of platform.
 
 
