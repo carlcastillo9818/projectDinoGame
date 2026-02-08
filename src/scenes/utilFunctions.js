@@ -8,17 +8,17 @@ export function touchMovingPlatformsHorizontal(currScene, playerDino, movingPlat
     }
 }
 
-export function touchMovingPlatformsVertical(currScene, playerDino, movingPlatform) {
-    if (playerDino.body.touching.down && movingPlatform.body.touching.up) {
+// export function touchMovingPlatformsVertical(currScene, playerDino, movingPlatform) {
+//     if (playerDino.body.touching.down && movingPlatform.body.touching.up) {
 
-        playerDino.isOnMovingPlatform = true;
+//         playerDino.isOnMovingPlatform = true;
 
-        // Only carry the player UP, not down
-        if (movingPlatform.body.deltaY() < 0) {
-            playerDino.y += movingPlatform.body.deltaY();
-        }
-    }
-}
+//         // Only carry the player UP, not down
+//         if (movingPlatform.body.deltaY() < 0) {
+//             playerDino.y += movingPlatform.body.deltaY();
+//         }
+//     }
+// }
 
 // this function will increase the high score of the player character by using the registry data manager of phaser3 to get and set values
 export function increaseHighScore(scene, score) {

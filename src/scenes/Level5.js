@@ -1,6 +1,6 @@
 import { Scene } from 'phaser';
 import { createAnimations } from './Animations.js';
-import { touchPowerup, handleSpaceDown, handleSpaceUp, hitBlock, touchSpikes, hitEnemy, shootFireBalls, fireHitsEnemy, isLeftPressed, isRightPressed, touchMovingPlatforms } from './utilFunctions.js';
+import { touchPowerup, handleSpaceDown, handleSpaceUp, hitBlock, touchSpikes, hitEnemy, shootFireBalls, fireHitsEnemy, isLeftPressed, isRightPressed, touchMovingPlatformsHorizontal } from './utilFunctions.js';
 
 export class Level5 extends Scene {
     constructor() {
@@ -221,6 +221,46 @@ export class Level5 extends Scene {
             // enemy.play('robotpterosright', true);
         });
 
+        // actively moving platforms from Tiled
+        const platformsObjLayer2 = map5.getObjectLayer('platforms2').objects;
+
+        // the physics group that all moving platforms (Type 1) will be added into
+        this.platformsGroup2 = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite
+        });
+
+        // pterosaur robot npc loop code that sets physics properties for each ptero.  
+        platformsObjLayer2.forEach(platformObj => {
+            // moving platform block
+            const platBlock = this.platformsGroup2.create(platformObj.x, platformObj.y, 'lowerblocktiles');
+            platBlock.setCollideWorldBounds(true);
+            // custom physics size (the internal size or the pink box you see in the debug mode)
+            platBlock.setSize(50, 50);
+
+            // custom string property 'tiledName' for the platform object in tiled
+            platBlock.tiledName = platformObj.properties[0].value;
+
+            // the number id property (built in to every object in the object layer in Tiled)
+            platBlock.tiledID = platformObj.id;
+
+            //  note: you can use the platformObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
+            // the spritename for the object in Tiled
+            // enemy.tiledName = enemyObj.properties[0].value;
+            // id number for the object in tiled
+            // enemy.tiledID = enemyObj.id; 
+
+            /**
+            This property determines whether the body is affected by world gravity. Setting it to false means the body will ignore gravity.
+             */
+            platBlock.body.allowGravity = false;
+            platBlock.body.immovable = true;
+
+            platBlock.customSpeed = 150;
+            platBlock.setVelocityY(platBlock.customSpeed); // must set the x velocity for these moving platforms that will be moving left and right (not the x position) 
+
+            // enemy.play('robotpterosright', true);
+        });
+
 
         // spike object layer from tiled
         // import the three different type of spike platforms as objects in phaser3
@@ -244,10 +284,9 @@ export class Level5 extends Scene {
                 //console.log("sprite picked was the spike field (multiple spikes in a single row) !");
                 spikeObj = this.add.sprite(obj.x, obj.y, 'spikes4');
             }
-            else if (obj.properties[0].value === 'spikeCeiling') {
+            else if (obj.properties[0].value === 'spikeField') {
                 //console.log("sprite picked was the spike ceiling (multiple spikes upside down) !");
                 spikeObj = this.add.sprite(obj.x, obj.y, 'spikes3');
-                spikeObj.name = "ceilingSpikes"; // giving a custom name to the sprite object will make it easier to retrieve for operations later
             }
 
             // Adjust the sprite's origin to match the object's position 
@@ -378,7 +417,7 @@ export class Level5 extends Scene {
 
         // Players starting coordinates
         // 3295 - middle of level
-        let playerStartXPos = 200;
+        let playerStartXPos = 1600;
         let playerStartYPos = 26;
 
         // keep the blue form for the player dino from the end of the previous level (and keep its physics size intact)
@@ -547,10 +586,10 @@ export class Level5 extends Scene {
         //     hitEnemy(this, player, ptero);
         // }, null, this);
         
-        // // collider between player and the spike objects group
-        // this.physics.add.overlap(this.playerDino, this.spikesGroup, (player, spikes) => {
-        //     touchSpikes(this, player, spikes);
-        // }, null, this);
+        // collider between player and the spike objects group
+        this.physics.add.overlap(this.playerDino, this.spikesGroup, (player, spikes) => {
+            touchSpikes(this, player, spikes);
+        }, null, this);
 
         // // collider between player and food powerups
         // this.physics.add.overlap(this.playerDino, this.foodsGroup, (player, food) => {
@@ -574,10 +613,13 @@ export class Level5 extends Scene {
         
         // collider between player and the 1st type of moving platforms 
         this.physics.add.collider(this.playerDino, this.platformsGroup1, (player, platforms) => {
-            touchMovingPlatforms(this, player, platforms);
+            touchMovingPlatformsHorizontal(this, player, platforms);
         }, null, this);
 
-
+        // collider between player and the 1st type of moving platforms 
+        this.physics.add.collider(this.playerDino, this.platformsGroup2, (player, platforms) => {
+            touchMovingPlatformsHorizontal(this, player, platforms);
+        }, null, this);
         
         // left and right LETTER keys (A and D)
         this.wasd = this.input.keyboard.addKeys({
@@ -1104,6 +1146,22 @@ export class Level5 extends Scene {
                 }
                 else if (platform.x <= 1100) {
                     platform.setVelocityX(platform.customSpeed);
+                }
+            }
+        });
+
+        // update the first group of platforms constantly (moving them in any given direction)
+        this.platformsGroup2.children.iterate(function (platform) {
+            // this block handles the first moving platform near the beginning of the level
+            if (platform.tiledName == "1") {
+                // when the moving platform block reaches the bottom boundary then reverse its direction to go up
+                if (platform.y >= 540) {
+                    platform.setVelocityY(-platform.customSpeed);
+                }
+                // when moving platform block reaches the top boundary then reverse its direction to go down
+                else if (platform.y <= 200) {
+                    platform.setVelocityY(platform.customSpeed);
+
                 }
             }
         });

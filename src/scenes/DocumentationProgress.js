@@ -9,6 +9,10 @@ IMPORTANT NOTE TO RANIA: Use a canvas size with dimensions 1000x640 for redrawin
 Also if you need more space then use
 2000x1280 canvas size.
 
+2/8/26 I had accidentally deleted some js files and the json file, I was able to piece it back together for level 5 , 
+this was a close call but everything is mostly back to what it was at the end of 2/7/2026.  
+Next time work on fixing the vertical block player bouncing when the block is at its highest point.
+
 2/6/26 added series of spikes and veritcal moving platforms to the level 5 layout, need to fix problem with the vertical moving platforms that is causing
 the player to bounce when the platform reaches the highest point its been assigned.
 
