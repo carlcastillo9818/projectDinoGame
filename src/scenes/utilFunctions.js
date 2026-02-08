@@ -1,12 +1,24 @@
-export function touchMovingPlatforms(currScene, playerDino, movingPlatform) {
-    console.log("HEY HELLOL GOODBYEEEE");
+export function touchMovingPlatformsHorizontal(currScene, playerDino, movingPlatform) {
+    console.log("touching the moving block");
 
     // Only move the player if they are standing on top of the platform
     if (playerDino.body.touching.down && movingPlatform.body.touching.up) {
+
         playerDino.x += movingPlatform.body.deltaX();
     }
 }
 
+export function touchMovingPlatformsVertical(currScene, playerDino, movingPlatform) {
+    if (playerDino.body.touching.down && movingPlatform.body.touching.up) {
+
+        playerDino.isOnMovingPlatform = true;
+
+        // Only carry the player UP, not down
+        if (movingPlatform.body.deltaY() < 0) {
+            playerDino.y += movingPlatform.body.deltaY();
+        }
+    }
+}
 
 // this function will increase the high score of the player character by using the registry data manager of phaser3 to get and set values
 export function increaseHighScore(scene, score) {

@@ -1,6 +1,6 @@
 import { Scene } from 'phaser';
 import { createAnimations } from './Animations.js';
-import { touchPowerup, handleSpaceDown, handleSpaceUp, hitBlock, touchSpikes, hitEnemy, shootFireBalls, fireHitsEnemy, isLeftPressed, isRightPressed, touchMovingPlatforms } from './utilFunctions.js';
+import { touchPowerup, handleSpaceDown, handleSpaceUp, hitBlock, touchSpikes, hitEnemy, shootFireBalls, fireHitsEnemy, isLeftPressed, isRightPressed, touchMovingPlatformsHorizontal, touchMovingPlatformsVertical} from './utilFunctions.js';
 
 export class Level5 extends Scene {
     constructor() {
@@ -181,7 +181,7 @@ export class Level5 extends Scene {
         //     immovable: true
         // });
 
-        // actively moving platforms from Tiled
+        // GROUP 1 of actively moving platforms from Tiled
         const platformsObjLayer1= map5.getObjectLayer('platforms1').objects;
 
         // the physics group that all moving platforms (Type 1) will be added into
@@ -203,12 +203,6 @@ export class Level5 extends Scene {
             // the number id property (built in to every object in the object layer in Tiled)
             platBlock.tiledID = platformObj.id;
 
-            //  note: you can use the platformObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
-            // the spritename for the object in Tiled
-            // enemy.tiledName = enemyObj.properties[0].value;
-            // id number for the object in tiled
-            // enemy.tiledID = enemyObj.id; 
-            
             /**
             This property determines whether the body is affected by world gravity. Setting it to false means the body will ignore gravity.
              */
@@ -217,59 +211,91 @@ export class Level5 extends Scene {
 
             platBlock.customSpeed = 225;
             platBlock.setVelocityX(platBlock.customSpeed); // must set the x velocity for these moving platforms that will be moving left and right (not the x position) 
+        });
 
-            // enemy.play('robotpterosright', true);
+        // GROUP 2 of actively moving platforms from Tiled
+        const platformsObjLayer2 = map5.getObjectLayer('platforms2').objects;
+
+        // the physics group that all moving platforms (Type 1) will be added into
+        this.platformsGroup2 = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite
+        });
+
+        // pterosaur robot npc loop code that sets physics properties for each ptero.  
+        platformsObjLayer2.forEach(platformObj => {
+            // moving platform block
+            const platBlock = this.platformsGroup2.create(platformObj.x, platformObj.y, 'lowerblocktiles');
+            platBlock.setCollideWorldBounds(true);
+
+
+            // custom string property 'tiledName' for the platform object in tiled
+            platBlock.tiledName = platformObj.properties[0].value;
+
+            // the number id property (built in to every object in the object layer in Tiled)
+            platBlock.tiledID = platformObj.id;
+
+            /**
+            This property determines whether the body is affected by world gravity. Setting it to false means the body will ignore gravity.
+             */
+            platBlock.body.allowGravity = false;
+            platBlock.body.immovable = true;
+
+            platBlock.customSpeed = 120;
+            platBlock.setVelocityY(platBlock.customSpeed); // must set the x velocity for these moving platforms that will be moving left and right (not the x position) 
         });
 
 
         // spike object layer from tiled
         // import the three different type of spike platforms as objects in phaser3
-        // const spikesLayer = map5.getObjectLayer('spikeObstacles');
-        // // the physics group that all spikes will be added into
-        // this.spikesGroup = this.physics.add.group({
-        //     classType: Phaser.Physics.Arcade.Sprite,
-        //     allowGravity: false, // disable gravity for all STATIC spike objects in this group
-        //     immovable: true
-        // });
+        const spikesLayer = map5.getObjectLayer('spikeObstacles');
+        // the physics group that all spikes will be added into
+        this.spikesGroup = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false, // disable gravity for all STATIC spike objects in this group
+            immovable: true
+        });
 
 
-        // // define each spike object with different spike png sprite images
-        // spikesLayer.objects.forEach((obj) => {
-        //     let spikeObj;
-        //     if (obj.properties[0].value === 'spikeBlock') {
-        //         //console.log("sprite picked was the spike block!");
-        //         spikeObj = this.add.sprite(obj.x, obj.y, 'spikes1');
-        //     }
-        //     else if (obj.properties[0].value === 'spikeField2') {
-        //         //console.log("sprite picked was the spike field (multiple spikes in a single row) !");
-        //         spikeObj = this.add.sprite(obj.x, obj.y, 'spikes4');
-        //     }
-        //     else if (obj.properties[0].value === 'spikeCeiling') {
-        //         //console.log("sprite picked was the spike ceiling (multiple spikes upside down) !");
-        //         spikeObj = this.add.sprite(obj.x, obj.y, 'spikes3');
-        //         spikeObj.name = "ceilingSpikes"; // giving a custom name to the sprite object will make it easier to retrieve for operations later
-        //     }
+        // define each spike object with different spike png sprite images
+        spikesLayer.objects.forEach((obj) => {
+            let spikeObj;
+            if (obj.properties[0].value === 'spikeBlock') {
+                //console.log("sprite picked was the spike block!");
+                spikeObj = this.add.sprite(obj.x, obj.y, 'spikes1');
+            }
+            else if (obj.properties[0].value === 'spikeField2') {
+                //console.log("sprite picked was the spike field (multiple spikes in a single row) !");
+                spikeObj = this.add.sprite(obj.x, obj.y, 'spikes4');
+            }
+            else if (obj.properties[0].value === 'spikeField') {
+                spikeObj = this.add.sprite(obj.x, obj.y, 'spikes2');
+            }
+            else if (obj.properties[0].value === 'spikeCeiling') {
+                //console.log("sprite picked was the spike ceiling (multiple spikes upside down) !");
+                spikeObj = this.add.sprite(obj.x, obj.y, 'spikes3');
+                spikeObj.name = "ceilingSpikes"; // giving a custom name to the sprite object will make it easier to retrieve for operations later
+            }
 
-        //     // Adjust the sprite's origin to match the object's position 
-        //     spikeObj.setOrigin(0);
+            // Adjust the sprite's origin to match the object's position 
+            spikeObj.setOrigin(0);
 
-        //     // enable physics for each spike obj
-        //     this.physics.add.existing(spikeObj);
+            // enable physics for each spike obj
+            this.physics.add.existing(spikeObj);
 
-        //     // add each new spike obj to the physics group for collision purposes later!
-        //     this.spikesGroup.add(spikeObj);
+            // add each new spike obj to the physics group for collision purposes later!
+            this.spikesGroup.add(spikeObj);
 
-        // });
+        });
 
-        // this.spikesGroup.getChildren().forEach((currSpike) => {
-        //     // by enabling physics body for the spikes, they can be affected by collisions
-        //     currSpike.body.enable = true;
-        //     // check that the spikes on the ceiling have their collision boxes adjusted to a custom size
-        //     if (currSpike.name === 'ceilingSpikes') {
-        //         currSpike.body.setSize(432, 93);
+        this.spikesGroup.getChildren().forEach((currSpike) => {
+            // by enabling physics body for the spikes, they can be affected by collisions
+            currSpike.body.enable = true;
+            // check that the spikes on the ceiling have their collision boxes adjusted to a custom size
+            if (currSpike.name === 'ceilingSpikes') {
+                currSpike.body.setSize(432, 93);
 
-        //     }
-        // });
+            }
+        });
 
         // const humanNpcObjLayer = map5.getObjectLayer('HumanNPCs');
         // this.humanNPCGroup = this.physics.add.group({
@@ -378,7 +404,8 @@ export class Level5 extends Scene {
 
         // Players starting coordinates
         // 3295 - middle of level
-        let playerStartXPos = 200;
+        //200 start of level
+        let playerStartXPos = 1684;
         let playerStartYPos = 26;
 
         // keep the blue form for the player dino from the end of the previous level (and keep its physics size intact)
@@ -548,9 +575,9 @@ export class Level5 extends Scene {
         // }, null, this);
         
         // // collider between player and the spike objects group
-        // this.physics.add.overlap(this.playerDino, this.spikesGroup, (player, spikes) => {
-        //     touchSpikes(this, player, spikes);
-        // }, null, this);
+        this.physics.add.overlap(this.playerDino, this.spikesGroup, (player, spikes) => {
+            touchSpikes(this, player, spikes);
+        }, null, this);
 
         // // collider between player and food powerups
         // this.physics.add.overlap(this.playerDino, this.foodsGroup, (player, food) => {
@@ -574,10 +601,12 @@ export class Level5 extends Scene {
         
         // collider between player and the 1st type of moving platforms 
         this.physics.add.collider(this.playerDino, this.platformsGroup1, (player, platforms) => {
-            touchMovingPlatforms(this, player, platforms);
+            touchMovingPlatformsHorizontal(this, player, platforms);
         }, null, this);
 
-
+        this.physics.add.collider(this.playerDino, this.platformsGroup2, (player, platforms) => {
+            touchMovingPlatformsVertical(this, player, platforms);
+        }, null, this);
         
         // left and right LETTER keys (A and D)
         this.wasd = this.input.keyboard.addKeys({
@@ -680,6 +709,8 @@ export class Level5 extends Scene {
     }
 
     update() {
+        console.log(`The x position of the player is ${this.playerDino.x}`);
+
         if (this.isEvolving){
             console.log("player .isEvolving is true!");
 
@@ -1104,6 +1135,29 @@ export class Level5 extends Scene {
                 }
                 else if (platform.x <= 1100) {
                     platform.setVelocityX(platform.customSpeed);
+                }
+            }
+        });
+
+        const currentScene = this;
+        // update the second group of platforms constantly (moving them in any given direction)
+        this.platformsGroup2.children.iterate(function (platform) {
+            if (platform.tiledName === "1") {
+
+                // reached bottom
+                if (platform.y >= 550) {
+                    platform.setVelocityY(0); // reset any velocity
+
+                    // wait a short amount of time to prevent player from bouncing off the platform
+                    currentScene.time.delayedCall(100, () => {
+                        platform.setVelocityY(-platform.customSpeed);
+                    });
+                }
+
+                // reached top
+                else if (platform.y <= 200) {
+                    platform.setVelocityY(platform.customSpeed);
+
                 }
             }
         });
