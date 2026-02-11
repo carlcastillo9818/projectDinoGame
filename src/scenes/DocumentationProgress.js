@@ -9,6 +9,12 @@ IMPORTANT NOTE TO RANIA: Use a canvas size with dimensions 1000x640 for redrawin
 Also if you need more space then use
 2000x1280 canvas size.
 
+2/11/26 spent some days trying to fix the vertical moving block problem of the player bouncing from it.
+finally found the solution which was to match the Y velocity across the platform and the player in the update() method code.
+Next time, add more platforms throughout the level (moving along the x or y axis) and add piskel created sprites throughout the level
+using your drawing as a reference point.
+
+
 2/8/26 I had accidentally deleted some js files and the json file, I was able to piece it back together for level 5 , 
 this was a close call but everything is mostly back to what it was at the end of 2/7/2026.  
 Next time work on fixing the vertical block player bouncing when the block is at its highest point.

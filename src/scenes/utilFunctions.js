@@ -1,9 +1,8 @@
 export function touchMovingPlatformsHorizontal(currScene, playerDino, movingPlatform) {
     console.log("touching the moving block");
 
-    // Only move the player if they are standing on top of the platform
+    // // Only move the player if they are standing on top of the platform
     if (playerDino.body.touching.down && movingPlatform.body.touching.up) {
-
         playerDino.x += movingPlatform.body.deltaX();
     }
 }

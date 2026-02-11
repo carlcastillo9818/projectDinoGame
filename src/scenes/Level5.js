@@ -255,7 +255,7 @@ export class Level5 extends Scene {
             platBlock.body.allowGravity = false;
             platBlock.body.immovable = true;
 
-            platBlock.customSpeed = 150;
+            platBlock.customSpeed = 100;
             platBlock.setVelocityY(platBlock.customSpeed); // must set the x velocity for these moving platforms that will be moving left and right (not the x position) 
 
             // enemy.play('robotpterosright', true);
@@ -617,9 +617,8 @@ export class Level5 extends Scene {
         }, null, this);
 
         // collider between player and the 1st type of moving platforms 
-        this.physics.add.collider(this.playerDino, this.platformsGroup2, (player, platforms) => {
-            touchMovingPlatformsHorizontal(this, player, platforms);
-        }, null, this);
+        // don't need to add the callback function (touchMovingPlatforms) as a third arg, leave blank since its working without it.
+        this.physics.add.collider(this.playerDino, this.platformsGroup2);
         
         // left and right LETTER keys (A and D)
         this.wasd = this.input.keyboard.addKeys({
@@ -1151,7 +1150,7 @@ export class Level5 extends Scene {
         });
 
         // update the first group of platforms constantly (moving them in any given direction)
-        this.platformsGroup2.children.iterate(function (platform) {
+        this.platformsGroup2.children.iterate((platform) => {
             // this block handles the first moving platform near the beginning of the level
             if (platform.tiledName == "1") {
                 // when the moving platform block reaches the bottom boundary then reverse its direction to go up
@@ -1160,6 +1159,12 @@ export class Level5 extends Scene {
                 }
                 // when moving platform block reaches the top boundary then reverse its direction to go down
                 else if (platform.y <= 200) {
+                    console.log("reached highest point...going down now");
+
+                    // for this brief short time, copy the platforms velocity to the players velocity
+                    // this ensures the player will not 'bounce' off the top of the platform as its going up (little trick)
+                    this.playerDino.body.velocity.y = platform.body.velocity.y;
+
                     platform.setVelocityY(platform.customSpeed);
 
                 }
