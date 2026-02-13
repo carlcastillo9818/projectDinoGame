@@ -26,7 +26,9 @@ export class Level5 extends Scene {
         // args are the name of the tileset in Tiled and then the img name is the name provided in the Preloader.js file
         const tilesets = [
             { name: 'SandTileSet1', img: 'desertTiles' },
+            { name: 'PlatformBlock1tiny', img: 'platformtiny1' }
         ];
+        this.load.image('platformtiny1', 'platforms and obstacles/PlatformBlock1tiny.png');
 
 
         // add each tileset image of the array to the tilemap (which makes up the entirety of the level)
@@ -37,13 +39,10 @@ export class Level5 extends Scene {
 
         // args for create layer will be the layers name in TILED app followed by the tileset file name, x position, y position
         const desertFloorLayer = map5.createLayer('sandTiles', [map5.getTileset('SandTileSet1')], 0, 0);
-
-        // const platformsLayer = map5.createLayer('platforms-layer', [map5.getTileset('Square Platform Lower'),
-        // map5.getTileset('Square Platform Upper'), map5.getTileset('PlatformBlock1tiny'),
-        // map5.getTileset('PlatformBlock2tiny')], 0, 0);
-
+        const nonMovingPlatformsLayer = map5.createLayer('nonMovingPlatforms', [map5.getTileset('PlatformBlock1tiny')],0,0);
+        
         desertFloorLayer.setCollisionByProperty({ collides: true });
-        // platformsLayer.setCollisionByProperty({ collides: true });
+        nonMovingPlatformsLayer.setCollisionByProperty({ collides: true });
 
         // // load in all animations for all spritesheets here (its important to place  these line before all spritesheet objects are loaded in)
         createAnimations(this.anims);
@@ -61,6 +60,8 @@ export class Level5 extends Scene {
             // using 0.5 will set the sprites position to its center
             fence.setOrigin(0.5);
         });
+
+
 
         // desertFloorLayer.renderDebug(this.add.graphics(), {
         //     tileColor: null,
@@ -417,7 +418,7 @@ export class Level5 extends Scene {
 
         // Players starting coordinates
         // 3295 - middle of level
-        let playerStartXPos = 1600;
+        let playerStartXPos = 260;
         let playerStartYPos = 26;
 
         // keep the blue form for the player dino from the end of the previous level (and keep its physics size intact)
@@ -462,7 +463,7 @@ export class Level5 extends Scene {
 
         // add collision between the player and the specific layers that were defined above
         // const layersCollidingToPlayer = [grasslayer,platformsLayer,htpflayer];
-        const layersCollidingToPlayer = [desertFloorLayer];
+        const layersCollidingToPlayer = [desertFloorLayer, nonMovingPlatformsLayer];
 
         layersCollidingToPlayer.forEach(currentLayer => {
             this.physics.add.collider(this.playerDino, currentLayer);
@@ -1131,19 +1132,19 @@ export class Level5 extends Scene {
             }
             else if (platform.tiledName == "2") {
                 // the SECOND moving platform block
-                if (platform.x >= 1000) {
+                if (platform.x >= 1050) {
                     platform.setVelocityX(-platform.customSpeed);
                 }
-                else if (platform.x <= 800) {
+                else if (platform.x <= 850) {
                     platform.setVelocityX(platform.customSpeed);
                 }
             }
             else if (platform.tiledName == "3") {
                 // the SECOND moving platform block
-                if (platform.x >= 1300) {
+                if (platform.x >= 2600) {
                     platform.setVelocityX(-platform.customSpeed);
                 }
-                else if (platform.x <= 1100) {
+                else if (platform.x <= 2250) {
                     platform.setVelocityX(platform.customSpeed);
                 }
             }
