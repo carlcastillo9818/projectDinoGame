@@ -216,7 +216,7 @@ export class Level5 extends Scene {
             platBlock.body.allowGravity = false;
             platBlock.body.immovable = true;
 
-            platBlock.customSpeed = 225;
+            platBlock.customSpeed = 100;
             platBlock.setVelocityX(platBlock.customSpeed); // must set the x velocity for these moving platforms that will be moving left and right (not the x position) 
 
             // enemy.play('robotpterosright', true);
@@ -280,14 +280,20 @@ export class Level5 extends Scene {
             if (obj.properties[0].value === 'spikeBlock') {
                 //console.log("sprite picked was the spike block!");
                 spikeObj = this.add.sprite(obj.x, obj.y, 'spikes1');
+                spikeObj.name = "spikeSquares"; // giving a custom name to the sprite object will make it easier to retrieve for operations later
+
             }
             else if (obj.properties[0].value === 'spikeField2') {
                 //console.log("sprite picked was the spike field (multiple spikes in a single row) !");
                 spikeObj = this.add.sprite(obj.x, obj.y, 'spikes4');
+                spikeObj.name = "groundSpikes"; // giving a custom name to the sprite object will make it easier to retrieve for operations later
+
             }
             else if (obj.properties[0].value === 'spikeField') {
                 //console.log("sprite picked was the spike ceiling (multiple spikes upside down) !");
                 spikeObj = this.add.sprite(obj.x, obj.y, 'spikes3');
+                spikeObj.name = "ceilingSpikes"; // giving a custom name to the sprite object will make it easier to retrieve for operations later
+
             }
 
             // Adjust the sprite's origin to match the object's position 
@@ -305,9 +311,15 @@ export class Level5 extends Scene {
             // by enabling physics body for the spikes, they can be affected by collisions
             currSpike.body.enable = true;
             // check that the spikes on the ceiling have their collision boxes adjusted to a custom size
-            if (currSpike.name === 'ceilingSpikes') {
+            if (currSpike.name === 'spikeSquares') {
+                currSpike.body.setSize(64, 64);
+            }
+            else if (currSpike.name === 'groundSpikes') {
+                currSpike.body.setSize(355, 64);
+                currSpike.body.setOffset(0,20);
+            }
+            else if (currSpike.name === 'ceilingSpikes') {
                 currSpike.body.setSize(432, 93);
-
             }
         });
 
@@ -656,13 +668,13 @@ export class Level5 extends Scene {
         this.isEvolving = false;
 
         // game project title being displayed on screen (TEMPLATE CODE, DELETE LATER)
-        this.gameSampleText = this.add.text(0, 580, 'project dino work in progress made by Cranatis', {
-            fontFamily: 'Arial Black', fontSize: 38, color: '#ffffff',
-            stroke: '#000000', strokeThickness: 8,
-            align: 'center'
-        });
+        // this.gameSampleText = this.add.text(0, 580, 'project dino work in progress made by Cranatis', {
+        //     fontFamily: 'Arial Black', fontSize: 38, color: '#ffffff',
+        //     stroke: '#000000', strokeThickness: 8,
+        //     align: 'center'
+        // });
 
-        this.gameSampleText.setScrollFactor(0);
+        // this.gameSampleText.setScrollFactor(0);
 
         // keep gamesample text and world count text scrolling as the player moves through the level (so it appears they follow the player)
         this.currentWorldCountText = this.add.text(760, 10, `World 2-1`, {
@@ -1120,11 +1132,11 @@ export class Level5 extends Scene {
             // this block handles the first moving platform near the beginning of the level
             if (platform.tiledName == "1") {
 
-                // when the moving platform block reaches the right boundary then reverse its direction to the left
+                // when the moving platform block reaches the right boundary then reverse its speed and direction  to the left
                 if (platform.x >= 800) {
                     platform.setVelocityX(-platform.customSpeed);
                 }
-                // when moving platform block reaches the left boundary then reverse its direction to the right
+                // when moving platform block reaches the left boundary then reverse its speed and direction to the right
                 else if (platform.x <= 600) {
                     platform.setVelocityX(platform.customSpeed);
 
@@ -1140,34 +1152,55 @@ export class Level5 extends Scene {
                 }
             }
             else if (platform.tiledName == "3") {
-                // the SECOND moving platform block
-                if (platform.x >= 2600) {
+                if (platform.x >= 2500) {
                     platform.setVelocityX(-platform.customSpeed);
                 }
-                else if (platform.x <= 2250) {
+                else if (platform.x <= 2200) {
+                    platform.setVelocityX(platform.customSpeed);
+                }
+            }
+            else if (platform.tiledName == "4") {
+                if (platform.x >= 3990) {
+                    platform.setVelocityX(-platform.customSpeed);
+                }
+                else if (platform.x <= 3660) {
                     platform.setVelocityX(platform.customSpeed);
                 }
             }
         });
 
-        // update the first group of platforms constantly (moving them in any given direction)
+        // update the second group of platforms constantly (moving them in any given direction)
         this.platformsGroup2.children.iterate((platform) => {
-            // this block handles the first moving platform near the beginning of the level
+            // this block handles the vertical moving block that goes up between 200 and 520 y coordinates (can be duplicate blocks or just one block)
             if (platform.tiledName == "1") {
                 // when the moving platform block reaches the bottom boundary then reverse its direction to go up
-                if (platform.y >= 540) {
+                if (platform.y >= 520) {
                     platform.setVelocityY(-platform.customSpeed);
                 }
                 // when moving platform block reaches the top boundary then reverse its direction to go down
                 else if (platform.y <= 200) {
                     console.log("reached highest point...going down now");
 
-                    // for this brief short time, copy the platforms velocity to the players velocity
-                    // this ensures the player will not 'bounce' off the top of the platform as its going up (little trick)
-                    this.playerDino.body.velocity.y = platform.body.velocity.y;
+                    // --- PROXIMITY CHECK ---
+                    const playerBottom = this.playerDino.y + this.playerDino.body.height / 2;
+                    const platformTop = platform.y - platform.body.height / 2;
+                    
+                    // this custom algorithm will check the players proximity to the platform block.
+                    // the flag is true when the player is directly on top of the block when its reached its highest Y position
+                    // A smaller tolerance means the player must be almost perfectly aligned with the platform top.
+                    // A larger tolerance gives a little wiggle room for tiny sub‑pixel offsets, rounding differences, or animation shifts
+                    const tolerance = 6;
+                    const isStandingOnPlatform =
+                        Math.abs(playerBottom - platformTop) < tolerance &&
+                        this.playerDino.x > platform.x - platform.body.width / 2 &&
+                        this.playerDino.x < platform.x + platform.body.width / 2;
+
+                    if (isStandingOnPlatform) {
+                        console.log("currently standing on vertical platform at its highest point so STOP PLAYER FROM BOUNCING THIS MOMENT");
+                        this.playerDino.body.velocity.y = platform.body.velocity.y;
+                    }
 
                     platform.setVelocityY(platform.customSpeed);
-
                 }
             }
         });

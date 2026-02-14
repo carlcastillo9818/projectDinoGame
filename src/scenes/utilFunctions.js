@@ -4,8 +4,12 @@ export function touchMovingPlatformsHorizontal(currScene, playerDino, movingPlat
     // // Only move the player if they are standing on top of the platform
     if (playerDino.body.touching.down && movingPlatform.body.touching.up) {
         playerDino.x += movingPlatform.body.deltaX();
+
     }
 }
+
+
+
 
 // export function touchMovingPlatformsVertical(currScene, playerDino, movingPlatform) {
 //     if (playerDino.body.touching.down && movingPlatform.body.touching.up) {

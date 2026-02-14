@@ -9,12 +9,15 @@ IMPORTANT NOTE TO RANIA: Use a canvas size with dimensions 1000x640 for redrawin
 Also if you need more space then use
 2000x1280 canvas size.
 
-2/13/26 Added several more spikes as well as static platforms (dont move) into the level 5 alongside the moving platforms too.
-Did some test runs.  Next thing to do is start adding enemies into the level.  Lastly, add some background decorations/objects from your drawing
+Next thing to do is start adding enemies into the level.  Lastly, add some background decorations/objects from your drawing
 reference picture.  The UFO at the end of the level will be a background object and the alien will be an NPC that can be talked to.
 There will not be a time portal at the end of this level, instead after the alien is done talking it will cut to the next level which
 is a boss fight.
 
+2/14/26  Rearranged new spikes and platforms in the middle and  the end of the level.  Did more test runs.
+
+2/13/26 Added several more spikes as well as static platforms (dont move) into the level 5 alongside the moving platforms too.
+Did some test runs.  
 2/11/26 spent some days trying to fix the vertical moving block problem of the player bouncing from it.
 finally found the solution which was to match the Y velocity across the platform and the player in the update() method code.
 Next time, add more platforms throughout the level (moving along the x or y axis) and add piskel created sprites throughout the level
