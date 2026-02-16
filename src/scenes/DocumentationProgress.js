@@ -9,10 +9,12 @@ IMPORTANT NOTE TO RANIA: Use a canvas size with dimensions 1000x640 for redrawin
 Also if you need more space then use
 2000x1280 canvas size.
 
-Next thing to do is start adding enemies into the level.  Lastly, add some background decorations/objects from your drawing
-reference picture.  The UFO at the end of the level will be a background object and the alien will be an NPC that can be talked to.
+Next thing to do is start placing and coding enemies into the level.  The UFO at the end of the level will be a background object and the alien will be an NPC that can be talked to.
 There will not be a time portal at the end of this level, instead after the alien is done talking it will cut to the next level which
 is a boss fight.
+
+2/16/16 created enemy layer groups in Tiled (for each robot type) in level 5. created early versions of alien and ufo sprites in piskel.
+I set up the layers in tiled for the ufo related sprites too.   Created scenery sprites (background aircrafts, signs, tall lamps) in piskel.
 
 2/14/26  Rearranged new spikes and platforms in the middle and  the end of the level.  Did more test runs.
 
