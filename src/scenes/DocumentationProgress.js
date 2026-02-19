@@ -13,7 +13,9 @@ Next thing to do is start placing and coding enemies into the level.  The UFO at
 There will not be a time portal at the end of this level, instead after the alien is done talking it will cut to the next level which
 is a boss fight.
 
-2/16/16 created enemy layer groups in Tiled (for each robot type) in level 5. created early versions of alien and ufo sprites in piskel.
+2/19/26  Finished creating the scenery sprites (more UFOs and an aircraft container base).
+
+2/16/26 created enemy layer groups in Tiled (for each robot type) in level 5. created early versions of alien and ufo sprites in piskel.
 I set up the layers in tiled for the ufo related sprites too.   Created scenery sprites (background aircrafts, signs, tall lamps) in piskel.
 
 2/14/26  Rearranged new spikes and platforms in the middle and  the end of the level.  Did more test runs.
