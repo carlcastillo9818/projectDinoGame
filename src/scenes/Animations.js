@@ -541,8 +541,6 @@ export function createAnimations(anims){
         });
     }
 
-
-
     if (!anims.exists('magicOrbShoot')) {
         anims.create({
             key: 'magicOrbShoot',
@@ -552,4 +550,12 @@ export function createAnimations(anims){
         });
     }
 
+    if (!anims.exists('UFOglow')) {
+        anims.create({
+            key: 'UFOglow',
+            frames: anims.generateFrameNumbers('UFOBottom', { start: 0, end: 2 }),
+            frameRate: 5,
+            repeat: -1
+        });
+    }
 }

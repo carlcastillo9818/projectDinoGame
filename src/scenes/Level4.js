@@ -144,7 +144,7 @@ export class Level4 extends Scene {
 
         const torchLayer = map4.getObjectLayer('castleTorches').objects;
 
-        // for each chair object, set origin position 
+        // for each torch light object, set origin position 
         torchLayer.forEach(obj => {
             let torch;
 

@@ -62,6 +62,34 @@ export class Level5 extends Scene {
         });
 
 
+        const ufoLayer = map5.getObjectLayer('UFO').objects;
+
+        // for each torch light object, set origin position 
+        ufoLayer.forEach(obj => {
+            let ufo;
+
+
+
+            if (obj.properties[0].value === 'UFOBottom') {
+                ufo = this.add.sprite(obj.x, obj.y, 'UFOBottom');
+                ufo.play('UFOglow', true);
+            }
+            else if (obj.properties[0].value === 'UFOlegs') {
+                ufo = this.add.sprite(obj.x, obj.y, 'UFOLegs');
+            }
+            else if (obj.properties[0].value === 'UFOalien') {
+                ufo = this.add.sprite(obj.x, obj.y, 'UFOAlien');
+            }
+
+            // Adjust the sprite's origin POSITION to match the Tiled object's position 
+            // using 0 as arg will set the sprites position to its top left corner
+            // using 0.5 will set the sprites position to its center
+            ufo.setOrigin(0.5);
+
+
+
+        });
+
 
         // desertFloorLayer.renderDebug(this.add.graphics(), {
         //     tileColor: null,
@@ -430,7 +458,7 @@ export class Level5 extends Scene {
 
         // Players starting coordinates
         // 3295 - middle of level
-        let playerStartXPos = 260;
+        let playerStartXPos = 220;
         let playerStartYPos = 26;
 
         // keep the blue form for the player dino from the end of the previous level (and keep its physics size intact)
@@ -482,101 +510,100 @@ export class Level5 extends Scene {
         });
 
         // this object layer handles all the ROBOT TYRANOUSAURUS sprites.
-        // const trexObjectLayer = map5.getObjectLayer('RobotTyranoNPCs');
+        const trexObjectLayer = map5.getObjectLayer('RobotTyranoNPCs');
         // // this var holds an array of all objects in the object layer
-        // const roboTrexObjects = trexObjectLayer.objects.filter(obj => obj.properties.some(prop => prop.name === 'spritename' && prop.value === 'trex'));
-        // // enemies is a group of physics sprites
-        // this.enemies = this.physics.add.group({
-        //     classType: Phaser.Physics.Arcade.Sprite
-        // });
+        const roboTrexObjects = trexObjectLayer.objects.filter(obj => obj.properties.some(prop => prop.name === 'spritename' && prop.value === 'trex'));
+        // enemies is a group of physics sprites
+        this.enemies = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite
+        });
 
         // for each enemy in the array, spawn them in using the coordinates of each spawn point marker in the Tiled app
         // , then set properties such as collision, scale, and animation play.
         //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
         // tyrano robot npc loop code
-        // roboTrexObjects.forEach(enemyObj => {
-        //     const enemy = this.enemies.create(enemyObj.x, enemyObj.y, 'roboTyrano');
-        //     enemy.setCollideWorldBounds(true);
+        roboTrexObjects.forEach(enemyObj => {
+            const enemy = this.enemies.create(enemyObj.x, enemyObj.y, 'roboTyrano');
+            enemy.setCollideWorldBounds(true);
 
-        //     enemy.setScale(0.9, 0.9);
-        //     // custom physics size (the internal size or the pink box you see in the debug mode)
-        //     enemy.setSize(50, 50);
+            enemy.setScale(0.9, 0.9);
+            // custom physics size (the internal size or the pink box you see in the debug mode)
+            enemy.setSize(50, 50);
 
-        //     // the spritename for the object in Tiled
-        //     enemy.tiledName = enemyObj.properties[0].value;
-        //     // id number for the object in tiled
-        //     enemy.tiledID = enemyObj.id;
-        //     this.physics.add.collider(enemy, roadLayer);
-        //     this.physics.add.collider(enemy, platformsLayer);
+            // the spritename for the object in Tiled
+            enemy.tiledName = enemyObj.properties[0].value;
+            // id number for the object in tiled
+            enemy.tiledID = enemyObj.id;
+            this.physics.add.collider(enemy, desertFloorLayer);
+            this.physics.add.collider(enemy, spikesLayer);
 
-        //     enemy.direction = 1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
-        //     enemy.play('robotrexright', true);
-        // });
+            enemy.direction = 1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
+            enemy.play('robotrexright', true);
+        });
 
 
 
         // this object layer handles all the ROBOT TRICERATOPS sprites .
-        // const triceraObjectLayer = map5.getObjectLayer('RobotTriceraNPCs');
-        // const roboTriceraObjects = triceraObjectLayer.objects.filter(obj => obj.properties.some(prop => prop.name === 'spritename' && prop.value === 'tcera'));
-        // this.enemies2 = this.physics.add.group({
-        //     classType: Phaser.Physics.Arcade.Sprite
-        // });
+        const triceraObjectLayer = map5.getObjectLayer('RobotTriceraNPCs');
+        const roboTriceraObjects = triceraObjectLayer.objects.filter(obj => obj.properties.some(prop => prop.name === 'spritename' && prop.value === 'tcera'));
+        this.enemies2 = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite
+        });
 
 
         // triceratops robot npc loop code
-        // roboTriceraObjects.forEach(enemyObj => {
-        //     const enemy = this.enemies2.create(enemyObj.x, enemyObj.y, 'roboTricera');
-        //     enemy.setCollideWorldBounds(true);
+        roboTriceraObjects.forEach(enemyObj => {
+            const enemy = this.enemies2.create(enemyObj.x, enemyObj.y, 'roboTricera');
+            enemy.setCollideWorldBounds(true);
 
-        //     // custom scale (for the image)
-        //     enemy.setScale(0.5, 0.5);
-        //     // custom physics size (the internal size or the pink box you see in the debug mode)
-        //     enemy.setSize(100, 100);
+            // custom scale (for the image)
+            enemy.setScale(0.5, 0.5);
+            // custom physics size (the internal size or the pink box you see in the debug mode)
+            enemy.setSize(100, 100);
 
-        //     //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
-        //     // the spritename for the object in Tiled
-        //     enemy.tiledName = enemyObj.properties[0].value;
-        //     // id number for the object in tiled
-        //     enemy.tiledID = enemyObj.id;
-        //     this.physics.add.collider(enemy, roadLayer);
-        //     this.physics.add.collider(enemy, platformsLayer);
-        //     enemy.body.immovable = true
-        //     enemy.direction = -1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
-        //     enemy.play('robotriceraleft', true);
-        // });
+            //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
+            // the spritename for the object in Tiled
+            enemy.tiledName = enemyObj.properties[0].value;
+            // id number for the object in tiled
+            enemy.tiledID = enemyObj.id;
+            this.physics.add.collider(enemy, desertFloorLayer);
+            this.physics.add.collider(enemy, spikesLayer);
+            enemy.direction = -1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
+            enemy.play('robotriceraleft', true);
+        });
 
 
         // this object layer handles all the ROBOT TRICERATOPS sprites.
-        // const pterosaurObjectLayer = map5.getObjectLayer('RobotPterosNPCs');
-        // const roboPteroObjects = pterosaurObjectLayer.objects.filter(obj => obj.properties.some(prop => prop.name === 'spritename' && prop.value === 'pteros'));
-        // this.enemies3 = this.physics.add.group({
-        //     classType: Phaser.Physics.Arcade.Sprite
+        const pterosaurObjectLayer = map5.getObjectLayer('RobotPterosNPCs');
+        const roboPteroObjects = pterosaurObjectLayer.objects.filter(obj => obj.properties.some(prop => prop.name === 'spritename' && prop.value === 'pteros'));
+        this.enemies3 = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite
 
-        // });
+        });
 
 
         // pterosaur robot npc loop code that sets physics properties for each ptero.  
-        // roboPteroObjects.forEach(enemyObj => {
-        //     const enemy = this.enemies3.create(enemyObj.x, enemyObj.y, 'roboPteras');
-        //     enemy.setCollideWorldBounds(true);
-        //     //enemy.setScale(0.24, 0.24);
-        //     // custom physics size (the internal size or the pink box you see in the debug mode)
-        //     enemy.setSize(50, 50);
-        //     // offset to fix the position of the collision box for this enemy type
-        //     enemy.setOffset(50, 50);
+        roboPteroObjects.forEach(enemyObj => {
+            const enemy = this.enemies3.create(enemyObj.x, enemyObj.y, 'roboPteras');
+            enemy.setCollideWorldBounds(true);
+            //enemy.setScale(0.24, 0.24);
+            // custom physics size (the internal size or the pink box you see in the debug mode)
+            enemy.setSize(50, 50);
+            // offset to fix the position of the collision box for this enemy type
+            enemy.setOffset(50, 50);
 
-        //     //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
-        //     // the spritename for the object in Tiled
-        //     enemy.tiledName = enemyObj.properties[0].value;
-        //     // id number for the object in tiled
-        //     enemy.tiledID = enemyObj.id;
-        //     enemy.direction = -1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
-        //     /**
-        //     This property determines whether the body is affected by world gravity. Setting it to false means the body will ignore gravity.
-        //      */
-        //     enemy.body.allowGravity = false;
-        //     enemy.play('robotpterosright', true);
-        // });
+            //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
+            // the spritename for the object in Tiled
+            enemy.tiledName = enemyObj.properties[0].value;
+            // id number for the object in tiled
+            enemy.tiledID = enemyObj.id;
+            enemy.direction = -1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
+            /**
+            This property determines whether the body is affected by world gravity. Setting it to false means the body will ignore gravity.
+             */
+            enemy.body.allowGravity = false;
+            enemy.play('robotpterosright', true);
+        });
 
 
         // collider between the player dino and the FOOD block that will get hit to trigger an item to emerge
@@ -677,7 +704,7 @@ export class Level5 extends Scene {
         // this.gameSampleText.setScrollFactor(0);
 
         // keep gamesample text and world count text scrolling as the player moves through the level (so it appears they follow the player)
-        this.currentWorldCountText = this.add.text(760, 10, `World 2-1`, {
+        this.currentWorldCountText = this.add.text(760, 10, `Level 8`, {
             fontFamily: 'PressStart2P-Regular', fontSize: 25, color: '#ffffff',
             stroke: '#000000', strokeThickness: 6
         });
@@ -845,9 +872,11 @@ export class Level5 extends Scene {
 
         
 
+        //UPDATE THIS BLOCK IN THE OTHER PREVIOUS LEVELS (MODIFIED ON 2/22/26)
         // check if the player is dead before checking for any other player  movements
         if (this.playerDino.isDead) {
             console.log("player .isDead is true!");
+            this.playerDino.setVelocityX(0);
 
             return;
         }
@@ -999,133 +1028,117 @@ export class Level5 extends Scene {
     
 
 
-        // // update the enemy robot tyranos position (constantly)
-        // this.enemies.children.iterate(function (enemy) {
-        //     // added this check to ensure that the enemy will stop moving when necessary
-        //     // such as during collision with player
-        //     if (!enemy.body.moves) {
-        //         enemy.setVelocity(0); // bring velocity to 0, ensuring no more movement 
-        //         return; // exit early
-        //     }
+        // update the enemy robot tyranos position (constantly)
+        this.enemies.children.iterate(function (enemy) {
+            // added this check to ensure that the enemy will stop moving when necessary
+            // such as during collision with player
+            if (!enemy.body.moves) {
+                enemy.setVelocity(0); // bring velocity to 0, ensuring no more movement 
+                return; // exit early
+            }
 
-        //     // initially each robo tyrano enemy will move in the right direction
-        //     let numberOfSteps = 4; // could be set to 10,20,etc. to make the dinosaur move faster
+            // initially each robo tyrano enemy will move in the right direction
+            let numberOfSteps = 2; // could be set to 10,20,etc. to make the dinosaur move faster
 
-        //     // x position will get updated in the correct direction each time
-        //     enemy.x += numberOfSteps * enemy.direction;
-
-
-        //     if (enemy.tiledID == 55) {
-        //         // this block will handle the FIRST robot tyrano that appears near the beginning of the level.
-
-        //         // when the robo reaches the right boundary then reverse its direction to the left
-        //         if (enemy.x >= 1500) {
-        //             enemy.direction = -1;
-        //             enemy.setFlipX(true);
-        //             enemy.play('robotrexleft', true);
-        //         }
-        //         // when robo reaches the left boundary then reverse its direction to the right
-        //         else if (enemy.x <= 1000) {
-        //             enemy.direction = 1;
-        //             enemy.setFlipX(false);
-        //             enemy.play('robotrexright', true);
-
-        //         }
-        //         // put Example movement logic here });
-        //     }
-        // });
+            // x position will get updated in the correct direction each time
+            enemy.x += numberOfSteps * enemy.direction;
 
 
-        // // update the enemy robot triceratops position (constantly)
-        // this.enemies2.children.iterate(function (enemy) {
-        //     if (!enemy.body.moves) {
-        //         enemy.setVelocity(0); // bring velocity to 0, ensuring no more movement 
-        //         return; // exit early
-        //     }
-        //     // initially each robo tricera enemy will move in the right direction
-        //     let numberOfSteps = 3; // could be set to 10,20,etc. to make the dinosaur move faster
+            if (enemy.tiledID == 87) {
+                // this block will handle the FIRST robot tyrano
+                // when the robo reaches the right boundary then reverse its direction to the left
+                if (enemy.x >= 2990) {
+                    enemy.direction = -1;
+                    enemy.setFlipX(true);
+                    enemy.play('robotrexleft', true);
+                }
+                // when robo reaches the left boundary then reverse its direction to the right
+                else if (enemy.x <= 2760) {
+                    enemy.direction = 1;
+                    enemy.setFlipX(false);
+                    enemy.play('robotrexright', true);
 
-        //     // x position will get updated in the correct direction each time
-        //     enemy.x += numberOfSteps * enemy.direction;
-
-        //     if (enemy.tiledID == 62) {
-        //         // this block will handle the FIRST robot triceratops that appears near the beginning of the level.
-
-        //         // when the robo reaches the right boundary then reverse its direction to the left
-        //         if (enemy.x >= 3200) {
-        //             enemy.direction = -1;
-        //             enemy.setFlipX(false);
-        //             enemy.play('robotriceraleft', true);
-        //         }
-        //         // when robo reaches the left boundary then reverse its direction to the right
-        //         else if (enemy.x <= 2882) {
-        //             enemy.direction = 1;
-        //             enemy.setFlipX(true);
-        //             enemy.play('robotriceraright', true);
-
-        //         }
-        //     }
-        //     else if (enemy.tiledID == 63) {
-        //         // when the robo reaches the right boundary then reverse its direction to the left
-        //         if (enemy.x >= 4075) {
-        //             enemy.direction = -1;
-        //             enemy.setFlipX(false);
-        //             enemy.play('robotriceraleft', true);
-        //         }
-        //         // when robo reaches the left boundary then reverse its direction to the right
-        //         else if (enemy.x <= 3700) {
-        //             enemy.direction = 1;
-        //             enemy.setFlipX(true);
-        //             enemy.play('robotriceraright', true);
-        //         }
-        //     }
-        // });
+                }
+                // put Example movement logic here });
+            }
+        });
 
 
-        // // update the enemy robot pterosaur position (constantly)
-        // this.enemies3.children.iterate(function (enemy) {
-        //     if (!enemy.body.moves) {
-        //         enemy.setVelocity(0); // bring velocity to 0, ensuring no more movement 
-        //         return; // exit early
-        //     }
+        // update the enemy robot triceratops position (constantly)
+        this.enemies2.children.iterate(function (enemy) {
+            if (!enemy.body.moves) {
+                enemy.setVelocity(0); // bring velocity to 0, ensuring no more movement 
+                return; // exit early
+            }
+            // initially each robo tricera enemy will move in the right direction
+            let numberOfSteps = 2; // could be set to 10,20,etc. to make the dinosaur move faster
 
-        //     // initially each robo pterosaur enemy will move in the right direction
-        //     let numberOfSteps = 3; // could be set to 10,20,etc. to make the dinosaur move faster
+            // x position will get updated in the correct direction each time
+            enemy.x += numberOfSteps * enemy.direction;
 
-        //     // x position will get updated in the correct direction each time
-        //     enemy.x += numberOfSteps * enemy.direction;
+            if (enemy.tiledID == 86) {
+                // this block will handle the FIRST robot triceratops 
+                // when the robo reaches the right boundary then reverse its direction to the left
+                if (enemy.x >= 1880) {
+                    enemy.direction = -1;
+                    enemy.setFlipX(false);
+                    enemy.play('robotriceraleft', true);
+                }
+                // when robo reaches the left boundary then reverse its direction to the right
+                else if (enemy.x <= 1380) {
+                    enemy.direction = 1;
+                    enemy.setFlipX(true);
+                    enemy.play('robotriceraright', true);
 
-        //     // this block handles the first pterosaur near the beginning of the level
-        //     if (enemy.tiledID == 60) {
+                }
+            }
+        });
 
-        //         // when the robo reaches the right boundary then reverse its direction to the left
-        //         if (enemy.x >= 2187) {
-        //             enemy.direction = -1;
-        //             enemy.setFlipX(false);
-        //             enemy.play('robotpterosleft', true);
-        //         }
-        //         // when robo reaches the left boundary then reverse its direction to the right
-        //         else if (enemy.x <= 1800) {
-        //             enemy.direction = 1;
-        //             enemy.setFlipX(true);
-        //             enemy.play('robotpterosright', true);
 
-        //         }
-        //     }
-        //     else if (enemy.tiledID == 61) {
-        //         // this block will handle the SECOND robot pterosaur 
-        //         if (enemy.x >= 4700) {
-        //             enemy.direction = -1;
-        //             enemy.setFlipX(false);
-        //             enemy.play('robotpterosleft', true);
-        //         }
-        //         else if (enemy.x <= 4200) {
-        //             enemy.direction = 1;
-        //             enemy.setFlipX(true);
-        //             enemy.play('robotpterosright', true);
-        //         }
-        //     }
-        // });
+        // update the enemy robot pterosaur position (constantly)
+        this.enemies3.children.iterate(function (enemy) {
+            if (!enemy.body.moves) {
+                enemy.setVelocity(0); // bring velocity to 0, ensuring no more movement 
+                return; // exit early
+            }
+
+            // initially each robo pterosaur enemy will move in the right direction
+            let numberOfSteps = 2; // could be set to 10,20,etc. to make the dinosaur move faster
+
+            // x position will get updated in the correct direction each time
+            enemy.x += numberOfSteps * enemy.direction;
+
+            // this block handles the first pterosaur 
+            if (enemy.tiledID == 82) {
+
+                // when the robo reaches the right boundary then reverse its direction to the left
+                if (enemy.x >= 4450) {
+                    enemy.direction = -1;
+                    enemy.setFlipX(false);
+                    enemy.play('robotpterosleft', true);
+                }
+                // when robo reaches the left boundary then reverse its direction to the right
+                else if (enemy.x <= 4150) {
+                    enemy.direction = 1;
+                    enemy.setFlipX(true);
+                    enemy.play('robotpterosright', true);
+
+                }
+            }
+            else if (enemy.tiledID == 83) {
+                // this block will handle the SECOND robot pterosaur 
+                if (enemy.x >= 4650) {
+                    enemy.direction = -1;
+                    enemy.setFlipX(false);
+                    enemy.play('robotpterosleft', true);
+                }
+                else if (enemy.x <= 4400) {
+                    enemy.direction = 1;
+                    enemy.setFlipX(true);
+                    enemy.play('robotpterosright', true);
+                }
+            }
+        });
 
         // update the first group of platforms constantly (moving them in any given direction)
         this.platformsGroup1.children.iterate(function (platform) {

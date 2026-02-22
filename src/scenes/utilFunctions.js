@@ -338,7 +338,9 @@ export function touchSpikes(currScene, playerDino){
 
     // for the blue dino, initiate the blue death animation, otherwise just play the green dino animation as normal
     if (currScene.isTransformed) {
-        // green dino death anim plays below
+        playerDino.isDead = true;
+
+        // blues dino death anim plays below
         if (playerDino.anims.currentAnim && playerDino.anims.currentAnim.key != 'blueDie') {
             // Disable collision on every side of the players collision box within the world bounds 
             playerDino.setCollideWorldBounds(false);
@@ -346,6 +348,8 @@ export function touchSpikes(currScene, playerDino){
             playerDino.body.checkCollision.down = false;
             playerDino.body.checkCollision.left = false;
             playerDino.body.checkCollision.right = false;
+
+
 
             playerDino.anims.stop(); // stop the current animation
             playerDino.play('blueDie', true); // play death animation
@@ -366,7 +370,10 @@ export function touchSpikes(currScene, playerDino){
             currScene.time.delayedCall(2000, () => {
                 // during delay...the scene restarts, 
                 // and then the player can be moved once again with keyboard controls
+                playerDino.isDead = false;
+
                 currScene.scene.restart();
+
                 currScene.registry.set('isTransformed', false);
                 currScene.input.keyboard.enabled = true
             });
@@ -376,6 +383,8 @@ export function touchSpikes(currScene, playerDino){
     else {
         // green dino death anim plays below
         if (playerDino.anims.currentAnim && playerDino.anims.currentAnim.key != 'die') {
+            playerDino.isDead = true;
+
             // Disable collision on every side of the players collision box within the world bounds 
             playerDino.setCollideWorldBounds(false);
             playerDino.body.checkCollision.up = false;
@@ -385,6 +394,7 @@ export function touchSpikes(currScene, playerDino){
 
             playerDino.anims.stop(); // stop the current animation
             playerDino.play('die', true); // play death animation
+
 
             // make player rise up a little bit  then drop by using velocity and gravity during their death animation
             playerDino.setVelocityY(-275);
@@ -401,6 +411,8 @@ export function touchSpikes(currScene, playerDino){
             currScene.cursors.right.isDown = false;
 
             currScene.time.delayedCall(2000, () => {
+                playerDino.isDead = false;
+
                 // during delay...the scene restarts, 
                 // and then the player can be moved once again with keyboard controls
                 currScene.scene.restart();

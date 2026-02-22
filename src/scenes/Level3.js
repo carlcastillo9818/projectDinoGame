@@ -532,7 +532,6 @@ export class Level3 extends Scene {
             enemy.tiledID = enemyObj.id;
             this.physics.add.collider(enemy, roadLayer);
             this.physics.add.collider(enemy, platformsLayer);
-            enemy.body.immovable = true
             enemy.direction = -1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
             enemy.play('robotriceraleft', true);
         });

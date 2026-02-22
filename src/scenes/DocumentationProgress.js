@@ -9,9 +9,12 @@ IMPORTANT NOTE TO RANIA: Use a canvas size with dimensions 1000x640 for redrawin
 Also if you need more space then use
 2000x1280 canvas size.
 
-Next thing to do is start placing and coding enemies into the level.  The UFO at the end of the level will be a background object and the alien will be an NPC that can be talked to.
-There will not be a time portal at the end of this level, instead after the alien is done talking it will cut to the next level which
-is a boss fight.
+Add code to allow for the alien NPC to be talked to and create the alien dialog sentences.
+After the alien is done talking it will cut to the next level which is a boss fight.
+
+2/22/2026 adjusted spikes,platforms,all three enemy types into the level 5.  added UFO sprite at the end of the level and alien npc.
+
+2/21/2026 started implementing the code for t-rex ROBOT enemies (next time, add the other two enemy types as well)
 
 2/19/26  Finished creating the scenery sprites (more UFOs and an aircraft container base).
 
