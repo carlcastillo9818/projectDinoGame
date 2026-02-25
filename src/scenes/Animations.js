@@ -558,4 +558,31 @@ export function createAnimations(anims){
             repeat: -1
         });
     }
+
+    if (!anims.exists('UFO2flash')) {
+        anims.create({
+            key: 'UFO2flash',
+            frames: anims.generateFrameNumbers('UFO2', { start: 0, end: 2 }),
+            frameRate: 5,
+            repeat: -1
+        });
+    }
+
+    if (!anims.exists('UFO3flash')) {
+        anims.create({
+            key: 'UFO3flash',
+            frames: anims.generateFrameNumbers('UFO3', { start: 0, end: 2 }),
+            frameRate: 5,
+            repeat: -1
+        });
+    }
+
+    if (!anims.exists('UFO4flash')) {
+        anims.create({
+            key: 'UFO4flash',
+            frames: anims.generateFrameNumbers('UFO4', { start: 0, end: 1 }),
+            frameRate: 5,
+            repeat: -1
+        });
+    }
 }

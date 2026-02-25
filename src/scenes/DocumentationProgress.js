@@ -9,8 +9,10 @@ IMPORTANT NOTE TO RANIA: Use a canvas size with dimensions 1000x640 for redrawin
 Also if you need more space then use
 2000x1280 canvas size.
 
-Add code to allow for the alien NPC to be talked to and create the alien dialog sentences.
+Add the rest of the level background objects to the desert level such as the signs and more fences. Add code to allow for the alien NPC to be talked to and create the alien dialog sentences.
 After the alien is done talking it will cut to the next level which is a boss fight.
+
+2/25/2026 placed more ufo objects, aircraft runway, and last alien UFO in the level. proceeded to do a few test runs but I must continue more next time.
 
 2/22/2026 adjusted spikes,platforms,all three enemy types into the level 5.  added UFO sprite at the end of the level and alien npc.
 

@@ -26,10 +26,9 @@ export class Level5 extends Scene {
         // args are the name of the tileset in Tiled and then the img name is the name provided in the Preloader.js file
         const tilesets = [
             { name: 'SandTileSet1', img: 'desertTiles' },
-            { name: 'PlatformBlock1tiny', img: 'platformtiny1' }
+            { name: 'PlatformBlock1tiny', img: 'platformtiny1' },
+            { name: 'aircraftRunway', img: 'runwayTiles' }
         ];
-        this.load.image('platformtiny1', 'platforms and obstacles/PlatformBlock1tiny.png');
-
 
         // add each tileset image of the array to the tilemap (which makes up the entirety of the level)
         tilesets.forEach(tileset => {
@@ -39,27 +38,14 @@ export class Level5 extends Scene {
 
         // args for create layer will be the layers name in TILED app followed by the tileset file name, x position, y position
         const desertFloorLayer = map5.createLayer('sandTiles', [map5.getTileset('SandTileSet1')], 0, 0);
-        const nonMovingPlatformsLayer = map5.createLayer('nonMovingPlatforms', [map5.getTileset('PlatformBlock1tiny')],0,0);
-        
+        const aircraftRunwayLayer = map5.createLayer('aircraftRunwayRoad', [map5.getTileset('aircraftRunway')], 0, 0);
+        const nonMovingPlatformsLayer = map5.createLayer('nonMovingPlatforms', [map5.getTileset('PlatformBlock1tiny')], 0, 0);
+
         desertFloorLayer.setCollisionByProperty({ collides: true });
         nonMovingPlatformsLayer.setCollisionByProperty({ collides: true });
 
         // // load in all animations for all spritesheets here (its important to place  these line before all spritesheet objects are loaded in)
         createAnimations(this.anims);
-
-        const fenceLayer = map5.getObjectLayer('fences').objects;
-        fenceLayer.forEach(obj => {
-            let fence;
-
-
-            fence = this.add.sprite(obj.x, obj.y, 'fenceSprites');
-
-
-            // Adjust the sprite's origin POSITION to match the Tiled object's position 
-            // using 0 as arg will set the sprites position to its top left corner
-            // using 0.5 will set the sprites position to its center
-            fence.setOrigin(0.5);
-        });
 
 
         const ufoLayer = map5.getObjectLayer('UFO').objects;
@@ -80,6 +66,21 @@ export class Level5 extends Scene {
             else if (obj.properties[0].value === 'UFOalien') {
                 ufo = this.add.sprite(obj.x, obj.y, 'UFOAlien');
             }
+            else if (obj.properties[0].value === 'UFO2') {
+                ufo = this.add.sprite(obj.x, obj.y, 'UFO2');
+                ufo.play('UFO2flash', true);
+
+            }
+            else if (obj.properties[0].value === 'UFO3') {
+                ufo = this.add.sprite(obj.x, obj.y, 'UFO3');
+                ufo.play('UFO3flash', true);
+
+            }
+            else if (obj.properties[0].value === 'UFO4') {
+                ufo = this.add.sprite(obj.x, obj.y, 'UFO4');
+                ufo.play('UFO4flash', true);
+
+            }
 
             // Adjust the sprite's origin POSITION to match the Tiled object's position 
             // using 0 as arg will set the sprites position to its top left corner
@@ -90,6 +91,20 @@ export class Level5 extends Scene {
 
         });
 
+
+        const fenceLayer = map5.getObjectLayer('fences').objects;
+        fenceLayer.forEach(obj => {
+            let fence;
+
+
+            fence = this.add.sprite(obj.x, obj.y, 'fenceSprites');
+
+
+            // Adjust the sprite's origin POSITION to match the Tiled object's position 
+            // using 0 as arg will set the sprites position to its top left corner
+            // using 0.5 will set the sprites position to its center
+            fence.setOrigin(0.5);
+        });
 
         // desertFloorLayer.renderDebug(this.add.graphics(), {
         //     tileColor: null,
