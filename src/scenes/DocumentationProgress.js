@@ -9,14 +9,17 @@ IMPORTANT NOTE TO RANIA: Use a canvas size with dimensions 1000x640 for redrawin
 Also if you need more space then use
 2000x1280 canvas size.
 
-Add the rest of the level background objects to the desert level such as the signs and more fences. Add code to allow for the alien NPC to be talked to and create the alien dialog sentences.
-After the alien is done talking it will cut to the next level which is a boss fight.
+Next time I need to adjust the order of the objects in the code because
+there are some items that are in front of other sprites that shouldn't be.  Add code to allow for the alien NPC to be talked to and create the alien dialogue.
+After the alien is done talking then player will start the next level which is a boss fight (Above the UFO, fighting a wide robot type enemy created by the aliens).
 
-2/25/2026 placed more ufo objects, aircraft runway, and last alien UFO in the level. proceeded to do a few test runs but I must continue more next time.
+2/28/26 placed the remaining sprites into the level and did a test run video focused on the latest level.  
 
-2/22/2026 adjusted spikes,platforms,all three enemy types into the level 5.  added UFO sprite at the end of the level and alien npc.
+2/25/26 placed more ufo objects, aircraft runway, and last alien UFO in the level. proceeded to do a few test runs but I must continue more next time.
 
-2/21/2026 started implementing the code for t-rex ROBOT enemies (next time, add the other two enemy types as well)
+2/22/26 adjusted spikes,platforms,all three enemy types into the level 5.  added UFO sprite at the end of the level and alien npc.
+
+2/21/26 started implementing the code for t-rex ROBOT enemies (next time, add the other two enemy types as well)
 
 2/19/26  Finished creating the scenery sprites (more UFOs and an aircraft container base).
 

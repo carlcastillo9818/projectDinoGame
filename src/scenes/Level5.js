@@ -47,10 +47,23 @@ export class Level5 extends Scene {
         // // load in all animations for all spritesheets here (its important to place  these line before all spritesheet objects are loaded in)
         createAnimations(this.anims);
 
+        const bunkerLayer = map5.getObjectLayer('aircraftBunkers').objects;
+        bunkerLayer.forEach(obj => {
+            let bunker;
 
+
+            bunker = this.add.sprite(obj.x, obj.y, 'bunkerSprite');
+
+
+            // Adjust the sprite's origin POSITION to match the Tiled object's position 
+            // using 0 as arg will set the sprites position to its top left corner
+            // using 0.5 will set the sprites position to its center
+            bunker.setOrigin(0.5);
+        });
+        
         const ufoLayer = map5.getObjectLayer('UFO').objects;
 
-        // for each torch light object, set origin position 
+        // for each object, assign their sprite texture, set origin position, and play animation if it has one 
         ufoLayer.forEach(obj => {
             let ufo;
 
@@ -91,6 +104,19 @@ export class Level5 extends Scene {
 
         });
 
+        const jetLayer = map5.getObjectLayer('jets').objects;
+        jetLayer.forEach(obj => {
+            let jet;
+
+
+            jet = this.add.sprite(obj.x, obj.y, 'jetSprite');
+
+
+            // Adjust the sprite's origin POSITION to match the Tiled object's position 
+            // using 0 as arg will set the sprites position to its top left corner
+            // using 0.5 will set the sprites position to its center
+            jet.setOrigin(0.5);
+        });
 
         const fenceLayer = map5.getObjectLayer('fences').objects;
         fenceLayer.forEach(obj => {
@@ -105,6 +131,23 @@ export class Level5 extends Scene {
             // using 0.5 will set the sprites position to its center
             fence.setOrigin(0.5);
         });
+
+
+
+        const postSigns = map5.getObjectLayer('postSigns').objects;
+        postSigns.forEach(obj => {
+            let signPosted;
+
+
+            signPosted = this.add.sprite(obj.x, obj.y, 'signSprite');
+
+
+            // Adjust the sprite's origin POSITION to match the Tiled object's position 
+            // using 0 as arg will set the sprites position to its top left corner
+            // using 0.5 will set the sprites position to its center
+            signPosted.setOrigin(0.5);
+        });
+
 
         // desertFloorLayer.renderDebug(this.add.graphics(), {
         //     tileColor: null,

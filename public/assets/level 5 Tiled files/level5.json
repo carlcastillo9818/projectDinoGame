@@ -289,6 +289,30 @@
          "y":0
         }, 
         {
+         "color":"#00ff7f",
+         "draworder":"topdown",
+         "id":18,
+         "name":"jets",
+         "objects":[
+                {
+                 "height":0,
+                 "id":107,
+                 "name":"",
+                 "point":true,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":221.333333333333,
+                 "y":444
+                }],
+         "opacity":1,
+         "type":"objectgroup",
+         "visible":true,
+         "x":0,
+         "y":0
+        }, 
+        {
          "draworder":"topdown",
          "id":6,
          "name":"spikeObstacles",
@@ -647,6 +671,78 @@
          "y":0
         }, 
         {
+         "color":"#464646",
+         "draworder":"topdown",
+         "id":16,
+         "name":"postSigns",
+         "objects":[
+                {
+                 "height":0,
+                 "id":111,
+                 "name":"",
+                 "point":true,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":554,
+                 "y":470
+                }, 
+                {
+                 "height":0,
+                 "id":112,
+                 "name":"",
+                 "point":true,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":1510,
+                 "y":470
+                }],
+         "opacity":1,
+         "type":"objectgroup",
+         "visible":true,
+         "x":0,
+         "y":0
+        }, 
+        {
+         "color":"#ffff7f",
+         "draworder":"topdown",
+         "id":17,
+         "name":"aircraftBunkers",
+         "objects":[
+                {
+                 "height":0,
+                 "id":109,
+                 "name":"",
+                 "point":true,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":2271.33333333333,
+                 "y":378
+                }, 
+                {
+                 "height":0,
+                 "id":113,
+                 "name":"",
+                 "point":true,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":2576.66666666667,
+                 "y":378
+                }],
+         "opacity":1,
+         "type":"objectgroup",
+         "visible":true,
+         "x":0,
+         "y":0
+        }, 
+        {
          "color":"#0000ff",
          "draworder":"topdown",
          "id":13,
@@ -739,8 +835,8 @@
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":858,
-                 "y":396
+                 "x":1138,
+                 "y":438.666666666667
                 }, 
                 {
                  "height":0,
@@ -775,8 +871,8 @@
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":376,
-                 "y":423.333333333333
+                 "x":748,
+                 "y":445.333333333333
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -874,8 +970,8 @@
          "x":0,
          "y":0
         }],
- "nextlayerid":16,
- "nextobjectid":106,
+ "nextlayerid":19,
+ "nextobjectid":114,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.0",
