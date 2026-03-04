@@ -19,6 +19,7 @@ export class Level5 extends Scene {
         // Adjust the position and size of the background img layer if needed 
         skyBG.setPosition(2560, 320);
 
+
         // in JS, objects are more like dictionaries/hash maps. 
         // in python and c++ they'd be instances of classes but here that is not the case
 
@@ -44,6 +45,8 @@ export class Level5 extends Scene {
         desertFloorLayer.setCollisionByProperty({ collides: true });
         nonMovingPlatformsLayer.setCollisionByProperty({ collides: true });
 
+
+
         // // load in all animations for all spritesheets here (its important to place  these line before all spritesheet objects are loaded in)
         createAnimations(this.anims);
 
@@ -60,7 +63,6 @@ export class Level5 extends Scene {
             // using 0.5 will set the sprites position to its center
             bunker.setOrigin(0.5);
         });
-        
         const ufoLayer = map5.getObjectLayer('UFO').objects;
 
         // for each object, assign their sprite texture, set origin position, and play animation if it has one 
@@ -76,18 +78,13 @@ export class Level5 extends Scene {
             else if (obj.properties[0].value === 'UFOlegs') {
                 ufo = this.add.sprite(obj.x, obj.y, 'UFOLegs');
             }
-            else if (obj.properties[0].value === 'UFOalien') {
-                ufo = this.add.sprite(obj.x, obj.y, 'UFOAlien');
-            }
             else if (obj.properties[0].value === 'UFO2') {
                 ufo = this.add.sprite(obj.x, obj.y, 'UFO2');
                 ufo.play('UFO2flash', true);
-
             }
             else if (obj.properties[0].value === 'UFO3') {
                 ufo = this.add.sprite(obj.x, obj.y, 'UFO3');
                 ufo.play('UFO3flash', true);
-
             }
             else if (obj.properties[0].value === 'UFO4') {
                 ufo = this.add.sprite(obj.x, obj.y, 'UFO4');
@@ -409,72 +406,72 @@ export class Level5 extends Scene {
             }
         });
 
-        // const humanNpcObjLayer = map5.getObjectLayer('HumanNPCs');
-        // this.humanNPCGroup = this.physics.add.group({
-        //     classType: Phaser.Physics.Arcade.Sprite,
-        //     allowGravity: false,
-        //     immovable: true
-        // });
+        const alienNpcObjLayer = map5.getObjectLayer('alienNPC');
+        this.alienNPCGroup = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false,
+            immovable: true
+        });
 
-        // humanNpcObjLayer.objects.forEach((object) => {
-        //     let humanObj;
+        alienNpcObjLayer.objects.forEach((object) => {
+            let alien;
 
-        //     if (object.properties[0].value === 'beatles') {
-        //         humanObj = this.add.sprite(object.x, object.y, 'beatlesImg');
-        //     }
+            if (object.properties[0].value === 'alien') {
+                alien = this.add.sprite(object.x, object.y, 'UFOAlien');
+            }
 
-        //     // Adjust the object's origin point to match the object's position 
-        //     humanObj.setOrigin(0.5);
+            // Adjust the object's origin point to match the object's position 
+            alien.setOrigin(0.5);
 
-        //     // created two custom properties for the game object
-        //     // custom property (identifying which specific human npc that the current object is)
-        //     humanObj.spriteName = object.properties[0].value;
+            // created two custom properties for the game object
+            // custom property (identifying which specific human npc that the current object is)
+            alien.spriteName = object.properties[0].value;
 
-        //     console.log(`current sprite loading in is ${humanObj.spriteName}`); // delete these console log debug statements later
+            console.log(`current sprite loading in is ${alien.spriteName}`); // delete these console log debug statements later
 
-        //     // enable physics for each human item
-        //     this.physics.add.existing(humanObj);
+            // enable physics for each human item
+            this.physics.add.existing(alien);
 
-        //     // add each new human obj to the physics group for collision purposes later!
-        //     this.humanNPCGroup.add(humanObj);
-        // });
+            // add each new human obj to the physics group for collision purposes later!
+            this.alienNPCGroup.add(alien);
+        });
 
 
         // speech bubble for george washington sprite has its own object layer here (in case there's a need for multiple bubbles or just one)
-        // const dialogueLayer = map5.getObjectLayer('DialogueClouds');
-        // // the dialogue speech bubble physics group exists too
-        // this.dialogueGroup = this.physics.add.group({
-        //     classType: Phaser.Physics.Arcade.Sprite,
-        //     allowGravity: false,
-        //     immovable: true,
+        const dialogueLayer = map5.getObjectLayer('DialogueClouds');
+        // the dialogue speech bubble physics group exists too
+        this.dialogueGroup = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false,
+            immovable: true,
 
-        // });
+        });
 
         // add the speech cloud object layer from tiled into phaser3 and activate physics properties for it
-        // dialogueLayer.objects.forEach((tiledCloudObj) => {
-        //     let cloudSprite;
-        //     if (tiledCloudObj.properties[0].value === 'cloud1') {
-        //         cloudSprite = this.add.sprite(tiledCloudObj.x, tiledCloudObj.y, 'speechBubble');
-        //         console.log("sprite picked was the cloud1 sprite");
-        //     }
+        dialogueLayer.objects.forEach((tiledCloudObj) => {
+            let cloudSprite;
+            if (tiledCloudObj.properties[0].value === 'cloud1') {
+                cloudSprite = this.add.sprite(tiledCloudObj.x, tiledCloudObj.y, 'speechBubble');
+                console.log("sprite picked was the cloud1 sprite");
+            }
 
-        //     // Adjust the sprite's origin to match the Tiled object's position 
-        //     // using 0 as arg will set the sprites position to its top left corner
-        //     // using 0.5 will set the sprites position to its center (decide based on which one looks better to you)
-        //     cloudSprite.setOrigin(0.5);
+            // Adjust the sprite's origin to match the Tiled object's position 
+            // using 0 as arg will set the sprites position to its top left corner
+            // using 0.5 will set the sprites position to its center (decide based on which one looks better to you)
+            cloudSprite.setOrigin(0.5);
 
-        //     // created two custom properties for the game object
-        //     // custom property (identifying which specific cloud bubble that the current object is)
-        //     cloudSprite.spriteName = tiledCloudObj.properties[0].value;
+            // created two custom properties for the game object
+            // custom property (identifying which specific cloud bubble that the current object is)
+            cloudSprite.spriteName = tiledCloudObj.properties[0].value;
 
-        //     console.log(`CLOUD sprites: current sprite loading in is ${cloudSprite.spriteName}`); // delete these console log debug statements later
+            console.log(`CLOUD sprites: current sprite loading in is ${cloudSprite.spriteName}`); // delete these console log debug statements later
 
-        //     // enable physics for each human item
-        //     this.physics.add.existing(cloudSprite);
+            // enable physics for each human item
+            this.physics.add.existing(cloudSprite);
 
-        //     // add each new dialogue cloud obj to the physics group
-        //     this.dialogueGroup.add(cloudSprite);
-        // })
+            // add each new dialogue cloud obj to the physics group
+            this.dialogueGroup.add(cloudSprite);
+        })
 
         // this object layer handles all the blocks that hide food inside them (the food is in a separate layer though)
         // const foodBlocksLayer = map5.getObjectLayer('foodBlock').objects;
