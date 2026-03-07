@@ -9,10 +9,15 @@ IMPORTANT NOTE TO RANIA: Use a canvas size with dimensions 1000x640 for redrawin
 Also if you need more space then use
 2000x1280 canvas size.
 
-Next time Add code to allow for the alien NPC to trigger interactive conversation. and create the alien dialogue text in piskel.
+Next time create the alien dialogue text in piskel.
 After the alien is done talking then player will start the next level which 
 is a boss fight (Above the UFO, fighting a wide robot type enemy created by the aliens).
-I need to change the dialog CLOUD sprite so it looks like its pointing from the bottom left of the alien.
+
+3/7/26 added code to freeze the platform groups when the alien and player are talking in conversation.
+Also added the dialog cloud but I remade the cloud sprite because the current one is blocking the alien's view.
+Next time I need to add the new dialog cloud spritesheet with the proper animation to play it (idle and talking),
+the new one can be positioned beneath the alien because the cloud has a small black arrow pointing upwards.
+
 
 3/4/26 returned from a short hiatus, fixed the arrangement of certain items being behind others. Also
 added the dialog cloud next to the alien and put the alien in its own object layer in tiled.

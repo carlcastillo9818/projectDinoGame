@@ -512,8 +512,10 @@ export class Level5 extends Scene {
         this.isTransformed = this.registry.get('isTransformed'); // check if the player dino is already transformed from the previous level
 
         // Players starting coordinates
+        // 220 - beginning of level
         // 3295 - middle of level
-        let playerStartXPos = 220;
+        // 
+        let playerStartXPos = 4500;
         let playerStartYPos = 26;
 
         // keep the blue form for the player dino from the end of the previous level (and keep its physics size intact)
@@ -682,9 +684,9 @@ export class Level5 extends Scene {
         // }, null, this);
         
         // collider between player and the spike objects group
-        this.physics.add.overlap(this.playerDino, this.spikesGroup, (player, spikes) => {
-            touchSpikes(this, player, spikes);
-        }, null, this);
+        // this.physics.add.overlap(this.playerDino, this.spikesGroup, (player, spikes) => {
+        //     touchSpikes(this, player, spikes);
+        // }, null, this);
 
         // // collider between player and food powerups
         // this.physics.add.overlap(this.playerDino, this.foodsGroup, (player, food) => {
@@ -813,6 +815,9 @@ export class Level5 extends Scene {
         // counter var that is incremented after the player finished a conversation with the current levels important NPC person.
         // (this is important so the portal doesn't work until this counter is at least 1 indicating the player talked to the NPC at least once to get the coordinates they need)
         this.talkedToImportantNPC = 0;
+
+        // flag to control the movement of the ACTIVE moving platforms
+        this.freezeMovingPlatforms = false;
     }
 
     update() {
@@ -867,62 +872,83 @@ export class Level5 extends Scene {
 
 
         //  no conversations currently occurring between player or any NPC
-        // if (!this.activeConversation) {
-        //     //console.log("not in active conversation right now.......");
-        //     // I made a group (array) of dialogue speech clouds but in reality only one NPC will be talking (so only one speech cloud currently exists in dialogueGroup)
-        //     // if I decide to add more speech clouds throughout the game then I will modify the group code to accomodate each dialogue cloud separately
-        //     this.dialogueGroup.children.iterate(function (speechCloud) {
-        //         // Start the 'speechPlaying' animation
-        //         speechCloud.play('speechLoading', true);
+        if (!this.activeConversation) {
+            //console.log("not in active conversation right now.......");
+            // I made a group (array) of dialogue speech clouds but in reality only one NPC will be talking (so only one speech cloud currently exists in dialogueGroup)
+            // if I decide to add more speech clouds throughout the game then I will modify the group code to accomodate each dialogue cloud separately
+            this.dialogueGroup.children.iterate(function (speechCloud) {
+                // Start the 'speechPlaying' animation
+                speechCloud.play('speechLoading', true);
 
 
-        //     });
-        // }
+            });
+        }
 
 
         /* detect if player has gotten within a certain distance of certain npcs (using their x coordinate val),
         when they're close enough then a button prompt will appear that will allow the player to trigger
         a conversation with the NPC. */
-        // washington is at index 5 in the npc group and carl is at index 0 (Refer to the humanNPCGroup initalization code above in create method for more info)
-        // let xPositionBeatles = this.humanNPCGroup.getChildren().at(0).x;
+        let xPositionAlienNPC = this.alienNPCGroup.getChildren().at(0).x;
 
-        // // different branches, the first one is for when player is in the vicinity of nikola tesla
-        // if ((this.playerDino.x > xPositionBeatles - 100) && (this.playerDino.x < xPositionBeatles + 100)) {
-        //     console.log("player is near the beatles, ready to talk...");
+        // different branches, the first one is for when player is in the vicinity of the npc
+        if ((this.playerDino.x > xPositionAlienNPC - 100) && (this.playerDino.x < xPositionAlienNPC + 100) && (this.playerDino.body.velocity.x === 0 && this.playerDino.body.velocity.y === 0)) {
+            console.log("player is near the alien, ready to talk...");
+        
+            // detect the T key is being pressed down so the conversation between player and NPC can begin
+            if (Phaser.Input.Keyboard.JustDown(this.keyT)) {
+                console.log("player has pressed the T key, beginning conversation with the alien npc..");
+                
+                // freeze all moving platforms by using the flag here
+                this.freezeMovingPlatforms = true;
 
-        //     // detect the T key is being pressed down so the conversation between player and NPC can begin
-        //     if (Phaser.Input.Keyboard.JustDown(this.keyT)) {
-        //         console.log("player has pressed the T key, beginning conversation with the four beatles...");
-        //         // setting this flag to be active means the speech cloud won't show the small dots on screen anymore 
-        //         this.activeConversation = true;
+                // stop all platform groups moving motion immediately
+                this.platformsGroup1.children.iterate(p => p.setVelocity(0, 0));
+                this.platformsGroup2.children.iterate(p => p.setVelocity(0, 0));
 
-        //         // increase this unique counter (by making it 1 then the portal to the next level should work, otherwise while its 0 the portal will not teleport the player to the next level , the player HAS to talk to the important npc at least once to proceed)
-        //         this.talkedToImportantNPC += 1;
+                // setting this flag to be active means the speech cloud won't show the small dots on screen anymore 
+                this.activeConversation = true;
 
-        //         //  a conversation has started with the NPC and player
-        //         console.log("yes you are in active conversation right now.......");
+                // increase this unique counter (by making it 1 then the portal to the next level should work, otherwise while its 0 the portal will not teleport the player to the next level , the player HAS to talk to the important npc at least once to proceed)
+                this.talkedToImportantNPC += 1;
 
-        //         // quick update: I WILL add more speech clouds so I will create separate code blocks to handle each dialogue cloud separately (depending which NPC the player is talking to)
-        //         // I directly access the dialogue cloud that I want to manipulate (for the corresponding NPC george washington) and trigger the conversation to play
-        //         // if player is talking to a different npc in the game then I willl check their x position and retrieve a different dialogue cloud to play its animation like I did below
+                //  a conversation has started with the NPC and player
+                console.log("yes you are in active conversation right now.......");
 
-        //         // Start the beatles band members speech dialog animation (when the current loading animation ends)
-        //         this.dialogueGroup.getChildren().at(0).play('beatlesSpeechPlaying', true);
+                // quick update: I WILL add more speech clouds so I will create separate code blocks to handle each dialogue cloud separately (depending which NPC the player is talking to)
+                // I directly access the dialogue cloud that I want to manipulate (for the corresponding NPC george washington) and trigger the conversation to play
+                // if player is talking to a different npc in the game then I willl check their x position and retrieve a different dialogue cloud to play its animation like I did below
 
-        //         // optional: disable player movement and keyboard access until the conversation is finished (to prevent the player from ditching the npc as they're talking)
-        //         this.playerDino.body.moves = false;
-        //         this.input.keyboard.enabled = false;
+                // Start the npc speech dialog animation (when the current loading animation ends)
+                this.dialogueGroup.getChildren().at(0).play('beatlesSpeechPlaying', true);
 
-        //         // put time delay before resetting conversation
-        //         this.time.delayedCall(29000, () => {
-        //             // reset the bool flag so the conversation can be triggered again later
-        //             this.activeConversation = false;
-        //             //allow the player to move again, and enable full keyboard for player use again
-        //             this.playerDino.body.moves = true;
-        //             this.input.keyboard.enabled = true;
-        //         }, [], this);
-        //     }
-        // }
+                // optional: disable player movement and keyboard access until the conversation is finished (to prevent the player from ditching the npc as they're talking)
+                this.playerDino.body.moves = false;
+                this.input.keyboard.enabled = false;
+
+                // put time delay before resetting conversation
+                this.time.delayedCall(29000, () => {
+                    // reset the bool flag so the conversation can be triggered again later
+                    this.activeConversation = false;
+
+                    // freeze all moving platforms by using the flag here
+                    this.freezeMovingPlatforms = false;
+
+                    // restore both platform group's movement
+                    this.platformsGroup1.children.iterate(p => {
+                        if (p.customSpeed) p.setVelocityX(p.customSpeed);
+                    });
+                    this.platformsGroup2.children.iterate(p => {
+                        if (p.customSpeed) p.setVelocityY(p.customSpeed);
+                    });
+
+                    //allow the player to move again, and enable full keyboard for player use again
+                    this.playerDino.body.moves = true;
+                    this.playerDino.setVelocityX(0);
+
+                    this.input.keyboard.enabled = true;
+                }, [], this);
+            }
+        }
 
 
         
@@ -1195,82 +1221,87 @@ export class Level5 extends Scene {
             }
         });
 
-        // update the first group of platforms constantly (moving them in any given direction)
-        this.platformsGroup1.children.iterate(function (platform) {
-            // this block handles the first moving platform near the beginning of the level
-            if (platform.tiledName == "1") {
+        if (!this.freezeMovingPlatforms){
 
-                // when the moving platform block reaches the right boundary then reverse its speed and direction  to the left
-                if (platform.x >= 800) {
-                    platform.setVelocityX(-platform.customSpeed);
-                }
-                // when moving platform block reaches the left boundary then reverse its speed and direction to the right
-                else if (platform.x <= 600) {
-                    platform.setVelocityX(platform.customSpeed);
+            // update the first group of platforms constantly (moving them in any given direction)
+            this.platformsGroup1.children.iterate(function (platform) {
+                // this block handles the first moving platform near the beginning of the level
+                if (platform.tiledName == "1") {
 
-                }
-            }
-            else if (platform.tiledName == "2") {
-                // the SECOND moving platform block
-                if (platform.x >= 1050) {
-                    platform.setVelocityX(-platform.customSpeed);
-                }
-                else if (platform.x <= 850) {
-                    platform.setVelocityX(platform.customSpeed);
-                }
-            }
-            else if (platform.tiledName == "3") {
-                if (platform.x >= 2500) {
-                    platform.setVelocityX(-platform.customSpeed);
-                }
-                else if (platform.x <= 2200) {
-                    platform.setVelocityX(platform.customSpeed);
-                }
-            }
-            else if (platform.tiledName == "4") {
-                if (platform.x >= 3990) {
-                    platform.setVelocityX(-platform.customSpeed);
-                }
-                else if (platform.x <= 3660) {
-                    platform.setVelocityX(platform.customSpeed);
-                }
-            }
-        });
-
-        // update the second group of platforms constantly (moving them in any given direction)
-        this.platformsGroup2.children.iterate((platform) => {
-            // this block handles the vertical moving block that goes up between 200 and 520 y coordinates (can be duplicate blocks or just one block)
-            if (platform.tiledName == "1") {
-                // when the moving platform block reaches the bottom boundary then reverse its direction to go up
-                if (platform.y >= 520) {
-                    platform.setVelocityY(-platform.customSpeed);
-                }
-                // when moving platform block reaches the top boundary then reverse its direction to go down
-                else if (platform.y <= 200) {
-                    console.log("reached highest point...going down now");
-
-                    // --- PROXIMITY CHECK ---
-                    const playerBottom = this.playerDino.y + this.playerDino.body.height / 2;
-                    const platformTop = platform.y - platform.body.height / 2;
-                    
-                    // this custom algorithm will check the players proximity to the platform block.
-                    // the flag is true when the player is directly on top of the block when its reached its highest Y position
-                    // A smaller tolerance means the player must be almost perfectly aligned with the platform top.
-                    // A larger tolerance gives a little wiggle room for tiny sub‑pixel offsets, rounding differences, or animation shifts
-                    const tolerance = 6;
-                    const isStandingOnPlatform =
-                        Math.abs(playerBottom - platformTop) < tolerance &&
-                        this.playerDino.x > platform.x - platform.body.width / 2 &&
-                        this.playerDino.x < platform.x + platform.body.width / 2;
-
-                    if (isStandingOnPlatform) {
-                        console.log("currently standing on vertical platform at its highest point so STOP PLAYER FROM BOUNCING THIS MOMENT");
-                        this.playerDino.body.velocity.y = platform.body.velocity.y;
+                    // when the moving platform block reaches the right boundary then reverse its speed and direction  to the left
+                    if (platform.x >= 800) {
+                        platform.setVelocityX(-platform.customSpeed);
                     }
+                    // when moving platform block reaches the left boundary then reverse its speed and direction to the right
+                    else if (platform.x <= 600) {
+                        platform.setVelocityX(platform.customSpeed);
 
-                    platform.setVelocityY(platform.customSpeed);
+                    }
                 }
-            }
-        });
+                else if (platform.tiledName == "2") {
+                    // the SECOND moving platform block
+                    if (platform.x >= 1050) {
+                        platform.setVelocityX(-platform.customSpeed);
+                    }
+                    else if (platform.x <= 850) {
+                        platform.setVelocityX(platform.customSpeed);
+                    }
+                }
+                else if (platform.tiledName == "3") {
+                    if (platform.x >= 2500) {
+                        platform.setVelocityX(-platform.customSpeed);
+                    }
+                    else if (platform.x <= 2200) {
+                        platform.setVelocityX(platform.customSpeed);
+                    }
+                }
+                else if (platform.tiledName == "4") {
+                    if (platform.x >= 3990) {
+                        platform.setVelocityX(-platform.customSpeed);
+                    }
+                    else if (platform.x <= 3660) {
+                        platform.setVelocityX(platform.customSpeed);
+                    }
+                }
+            });
+
+            // update the second group of platforms constantly (moving them in any given direction)
+            this.platformsGroup2.children.iterate((platform) => {
+                // this block handles the vertical moving block that goes up between 200 and 520 y coordinates (can be duplicate blocks or just one block)
+                if (platform.tiledName == "1") {
+                    // when the moving platform block reaches the bottom boundary then reverse its direction to go up
+                    if (platform.y >= 520) {
+                        platform.setVelocityY(-platform.customSpeed);
+                    }
+                    // when moving platform block reaches the top boundary then reverse its direction to go down
+                    else if (platform.y <= 200) {
+                        console.log("reached highest point...going down now");
+
+                        // --- PROXIMITY CHECK ---
+                        const playerBottom = this.playerDino.y + this.playerDino.body.height / 2;
+                        const platformTop = platform.y - platform.body.height / 2;
+
+                        // this custom algorithm will check the players proximity to the platform block.
+                        // the flag is true when the player is directly on top of the block when its reached its highest Y position
+                        // A smaller tolerance means the player must be almost perfectly aligned with the platform top.
+                        // A larger tolerance gives a little wiggle room for tiny sub‑pixel offsets, rounding differences, or animation shifts
+                        const tolerance = 6;
+                        const isStandingOnPlatform =
+                            Math.abs(playerBottom - platformTop) < tolerance &&
+                            this.playerDino.x > platform.x - platform.body.width / 2 &&
+                            this.playerDino.x < platform.x + platform.body.width / 2;
+
+                        if (isStandingOnPlatform) {
+                            console.log("currently standing on vertical platform at its highest point so STOP PLAYER FROM BOUNCING THIS MOMENT");
+                            this.playerDino.body.velocity.y = platform.body.velocity.y;
+                        }
+
+                        platform.setVelocityY(platform.customSpeed);
+                    }
+                }
+            });
+        }
+    
+
     }
 }

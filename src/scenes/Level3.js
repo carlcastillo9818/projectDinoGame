@@ -782,7 +782,6 @@ export class Level3 extends Scene {
         /* detect if player has gotten within a certain distance of certain npcs (using their x coordinate val),
         when they're close enough then a button prompt will appear that will allow the player to trigger
         a conversation with the NPC. */
-        // washington is at index 5 in the npc group and carl is at index 0 (Refer to the humanNPCGroup initalization code above in create method for more info)
         let xPositionBeatles = this.humanNPCGroup.getChildren().at(0).x;
 
         // different branches, the first one is for when player is in the vicinity of nikola tesla
