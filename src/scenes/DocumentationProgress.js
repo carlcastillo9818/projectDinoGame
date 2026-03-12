@@ -9,9 +9,12 @@ IMPORTANT NOTE TO RANIA: Use a canvas size with dimensions 1000x640 for redrawin
 Also if you need more space then use
 2000x1280 canvas size.
 
-Next time create the alien dialogue text in piskel.
 After the alien is done talking then player will start the next level which 
 is a boss fight (Above the UFO, fighting a wide robot type enemy created by the aliens).
+
+
+3/10/26 to 3/12/26 working on the dialogue text in piskel
+
 
 3/7/26 added code to freeze the platform groups when the alien and player are talking in conversation.
 Also added the dialog cloud but I remade the cloud sprite because the current one is blocking the alien's view.

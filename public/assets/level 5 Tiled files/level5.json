@@ -863,35 +863,6 @@
          "y":0
         }, 
         {
-         "draworder":"topdown",
-         "id":20,
-         "name":"DialogueClouds",
-         "objects":[
-                {
-                 "height":0,
-                 "id":115,
-                 "name":"",
-                 "point":true,
-                 "properties":[
-                        {
-                         "name":"spritename",
-                         "type":"string",
-                         "value":"cloud1"
-                        }],
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":0,
-                 "x":4684,
-                 "y":164
-                }],
-         "opacity":1,
-         "type":"objectgroup",
-         "visible":true,
-         "x":0,
-         "y":0
-        }, 
-        {
          "color":"#00ff00",
          "draworder":"topdown",
          "id":19,
