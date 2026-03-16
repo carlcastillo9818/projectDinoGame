@@ -5,6 +5,8 @@
         {
          "id":3,
          "image":"..\/backgrounds\/Level5BGs\/desertBg.png",
+         "imageheight":640,
+         "imagewidth":5120,
          "name":"desertBackground",
          "opacity":1,
          "type":"imagelayer",
@@ -981,12 +983,41 @@
          "visible":true,
          "x":0,
          "y":0
+        }, 
+        {
+         "draworder":"topdown",
+         "id":21,
+         "name":"DialogueClouds",
+         "objects":[
+                {
+                 "height":0,
+                 "id":116,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"cloud1"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":4799.43433825421,
+                 "y":222.262992144832
+                }],
+         "opacity":1,
+         "type":"objectgroup",
+         "visible":true,
+         "x":0,
+         "y":0
         }],
- "nextlayerid":21,
- "nextobjectid":116,
+ "nextlayerid":22,
+ "nextobjectid":117,
  "orientation":"orthogonal",
  "renderorder":"right-down",
- "tiledversion":"1.11.0",
+ "tiledversion":"1.11.2",
  "tileheight":32,
  "tilesets":[
         {

@@ -451,7 +451,7 @@ export class Level5 extends Scene {
         dialogueLayer.objects.forEach((tiledCloudObj) => {
             let cloudSprite;
             if (tiledCloudObj.properties[0].value === 'cloud1') {
-                cloudSprite = this.add.sprite(tiledCloudObj.x, tiledCloudObj.y, 'speechBubble');
+                cloudSprite = this.add.sprite(tiledCloudObj.x, tiledCloudObj.y, 'lowSpeechBubble');
                 console.log("sprite picked was the cloud1 sprite");
             }
 
@@ -877,8 +877,8 @@ export class Level5 extends Scene {
             // I made a group (array) of dialogue speech clouds but in reality only one NPC will be talking (so only one speech cloud currently exists in dialogueGroup)
             // if I decide to add more speech clouds throughout the game then I will modify the group code to accomodate each dialogue cloud separately
             this.dialogueGroup.children.iterate(function (speechCloud) {
-                // Start the 'speechPlaying' animation
-                speechCloud.play('speechLoading', true);
+                // Start the idle speech (...) animation
+                speechCloud.play('upsideDownSpeechIdle', true);
 
 
             });
@@ -919,7 +919,7 @@ export class Level5 extends Scene {
                 // if player is talking to a different npc in the game then I willl check their x position and retrieve a different dialogue cloud to play its animation like I did below
 
                 // Start the npc speech dialog animation (when the current loading animation ends)
-                this.dialogueGroup.getChildren().at(0).play('beatlesSpeechPlaying', true);
+                this.dialogueGroup.getChildren().at(0).play('alienSpeech', true);
 
                 // optional: disable player movement and keyboard access until the conversation is finished (to prevent the player from ditching the npc as they're talking)
                 this.playerDino.body.moves = false;

@@ -12,7 +12,11 @@ Also if you need more space then use
 After the alien is done talking then player will start the next level which 
 is a boss fight (Above the UFO, fighting a wide robot type enemy created by the aliens).
 
-
+3/15/26 and 3/16/26 : I finished working on the alien dialog text in piskel, imported it into VS code and then I added proper
+object layers through tiled so that the dialog and the animation for the dialog of the alien can play correctly at the end
+of the level.  Double check that the code works (on your windows computer!) .  I did this work on my macbook and it seems like
+the animations are being buggy. DOnt forget to push these changes on github.
+ 
 3/10/26 to 3/12/26 working on the dialogue text in piskel
 
 

@@ -93,18 +93,25 @@ export class Preloader extends Scene
         // Idle speech bubble sprite sheet (aka box,cloud) for NPC's to use when they're not speakinig (idle state)
         this.load.spritesheet('speechBubble', 'sprites/Misc/speechCloudSpriteSheet.png', { frameWidth: 256, frameHeight: 256 });
 
-        // speech bubble sprite (when George Washington is talking, this replaces the dots with actual text from spritesheet)
+        // dialog sprite (when George Washington is talking, this replaces the dots with actual text from spritesheet)
         this.load.spritesheet('speechBubble2', 'sprites/Misc/georgeWashingtonQuote.png', { frameWidth: 256, frameHeight: 256 });
 
-        // speech bubble sprite that links to nikola tesla
+        // dialog sprite that links to nikola tesla
         this.load.spritesheet('nikolaSpeech', 'sprites/Misc/nikolaTeslaQuote.png', { frameWidth: 256, frameHeight: 256 });
 
-        // speech bubble sprite sheet for the Carl character sprite (When he's talking)
+        // dialog sprite sheet for the Carl character sprite (When he's talking)
         this.load.spritesheet('carlSpeech', 'sprites/Misc/carlQuote.png', { frameWidth: 256, frameHeight: 256 });
 
-        // speech bubble for beatles sprites
+        // dialog sprite for beatles sprites
         this.load.spritesheet('beatlesSpeech', 'sprites/Misc/beatlesQuotesV4.png', { frameWidth: 256, frameHeight: 256 });
 
+        // idle upside down speech bubble (when a character is close to the top of the screen, the cloud should be underneath them in this case, the alien in the desert level would be an example)
+        this.load.spritesheet('lowSpeechBubble', 'sprites/Misc/upsideDownCloud.png', { frameWidth: 256, frameHeight: 256 });
+
+        // dialog sprite for the alien named Alpha, in the desert level
+        this.load.spritesheet('alienSpeech', 'sprites/Misc/alienAlphaQuote.png', { frameWidth: 256, frameHeight: 256 });
+        
+        
         // horse npcs
         this.load.image('horseImg1', 'sprites/Characters/Horse 1.png');
         this.load.image('horseImg2', 'sprites/Characters/Horse 2.png');
