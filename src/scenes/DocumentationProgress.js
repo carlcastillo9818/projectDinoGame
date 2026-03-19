@@ -9,8 +9,14 @@ IMPORTANT NOTE TO RANIA: Use a canvas size with dimensions 1000x640 for redrawin
 Also if you need more space then use
 2000x1280 canvas size.
 
-After the alien is done talking then player will start the next level which 
+AFTER LEVEL IS COMPLETED: Player will start the next level which 
 is a boss fight (Above the UFO, fighting a wide robot type enemy created by the aliens).
+
+3/19/26 I tested the alien dialog conversation at the end of the level and realized I needed to change
+the amount of frames and the start and end numbers for the 'upsideDownSpeechIdle' animation as well as
+the 'alienSpeechPlaying' animation. I must check this on my Windows PC to see if the spritesheets got
+messed up because I noticed some of the sprites are not exactly the same as the ones I made in piskel a week ago.
+
 
 3/15/26 and 3/16/26 : I finished working on the alien dialog text in piskel, imported it into VS code and then I added proper
 object layers through tiled so that the dialog and the animation for the dialog of the alien can play correctly at the end

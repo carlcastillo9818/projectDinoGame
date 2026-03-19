@@ -919,7 +919,7 @@ export class Level5 extends Scene {
                 // if player is talking to a different npc in the game then I willl check their x position and retrieve a different dialogue cloud to play its animation like I did below
 
                 // Start the npc speech dialog animation (when the current loading animation ends)
-                this.dialogueGroup.getChildren().at(0).play('alienSpeech', true);
+                this.dialogueGroup.getChildren().at(0).play('alienSpeechPlaying', true);
 
                 // optional: disable player movement and keyboard access until the conversation is finished (to prevent the player from ditching the npc as they're talking)
                 this.playerDino.body.moves = false;
