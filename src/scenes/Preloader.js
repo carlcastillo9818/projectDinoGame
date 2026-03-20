@@ -106,10 +106,10 @@ export class Preloader extends Scene
         this.load.spritesheet('beatlesSpeech', 'sprites/Misc/beatlesQuotesV4.png', { frameWidth: 256, frameHeight: 256 });
 
         // idle upside down speech bubble (when a character is close to the top of the screen, the cloud should be underneath them in this case, the alien in the desert level would be an example)
-        this.load.spritesheet('lowSpeechBubble', 'sprites/Misc/upsideDownCloudRev1.png', { frameWidth: 256, frameHeight: 256 });
+        this.load.spritesheet('lowSpeechBubble', 'sprites/Misc/upsideDownCloudRev2.png', { frameWidth: 256, frameHeight: 256 });
 
         // dialog sprite for the alien named Alpha, in the desert level
-        this.load.spritesheet('alienSpeech', 'sprites/Misc/alienAlphaQuote.png', { frameWidth: 256, frameHeight: 256 });
+        this.load.spritesheet('alienSpeech', 'sprites/Misc/alienDialogue5.png', { frameWidth: 256, frameHeight: 256 });
         
         
         // horse npcs

@@ -12,6 +12,10 @@ Also if you need more space then use
 AFTER LEVEL IS COMPLETED: Player will start the next level which 
 is a boss fight (Above the UFO, fighting a wide robot type enemy created by the aliens).
 
+3/20/26 added food items into the beginning of the desert level to debug and test them out in the environment.  Also added blue food blocks into the level.
+Must enable colliders for the food items to the player, enable collider for player against all enemy types, enable collider for fire breath against enemies,
+enabe collider for spikes and player
+
 3/19/26 I tested the alien dialog conversation at the end of the level and realized I needed to change
 the amount of frames and the start and end numbers for the 'upsideDownSpeechIdle' animation as well as
 the 'alienSpeechPlaying' animation. I must check this on my Windows PC to see if the spritesheets got

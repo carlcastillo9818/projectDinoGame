@@ -159,111 +159,103 @@ export class Level5 extends Scene {
         //     classType: Phaser.Physics.Arcade.Sprite
         // });
 
-        // create time portal obj array (although there will only be one time portal in this level)
-        // adjust parameters such as collision and scale for the time portal until its just right 
-        // timePortalObjs.forEach(timePortalObj => {
-        //     const portal = this.timePortals.create(timePortalObj.x, timePortalObj.y, 'timePortal');
-        //     portal.setCollideWorldBounds(true);
-        //     this.physics.add.collider(portal, roadLayer);
-        // });
-
 
         // food powerup object layer from tiled
-        // const foodsLayer = map5.getObjectLayer('FoodItems');
-        // this.foodsGroup = this.physics.add.group({
-        //     classType: Phaser.Physics.Arcade.Sprite,
-        //     allowGravity: false,
-        //     immovable: true
-        // });
+        const foodsLayer = map5.getObjectLayer('foodItems');
+        this.foodsGroup = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false,
+            immovable: true
+        });
 
         // container that has all the objects from the object layer FoodItems in the Tiled app
-        // foodsLayer.objects.forEach((obj) => {
-        //     const customProperties = {} // dictionary (map) with key-values for the object properties to be accessed more clearly
-        //     if (obj.properties){
-        //         obj.properties.forEach(prop => {
-        //             customProperties[prop.name] = prop.value;
-        //             console.log(`${prop.name} --- ${prop.value}`);
-        //             // custom property 1 might be spriteName, customProperty 2 might be something else, etc. presented as a dict/hash map
-        //         })
-        //     }
+        foodsLayer.objects.forEach((obj) => {
+            const customProperties = {} // dictionary (map) with key-values for the object properties to be accessed more clearly
+            if (obj.properties){
+                obj.properties.forEach(prop => {
+                    customProperties[prop.name] = prop.value;
+                    console.log(`${prop.name} --- ${prop.value}`);
+                    // custom property 1 might be spriteName, customProperty 2 might be something else, etc. presented as a dict/hash map
+                })
+            }
 
-        //     let foodObj; // represents the obj (A food pickup) from the Tiled app which will become a physics sprite
+            let foodObj; // represents the obj (A food pickup) from the Tiled app which will become a physics sprite
 
-        //     // use the dictionary above to check if the keys in the key-val pairs match with the literal food names below
-        //     switch (customProperties.spritename){
-        //         case 'pizza':
-        //             console.log("sprite picked was the pizza food item");
-        //             foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup');
+            // use the dictionary above to check if the keys in the key-val pairs match with the literal food names below
+            switch (customProperties.spritename){
+                case 'pizza':
+                    console.log("sprite picked was the pizza food item");
+                    foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup');
                     
-        //             // assign the two custom properties for the game object in phaser3
-        //             foodObj.isFirstPizza = customProperties.firstPizza;
-        //             foodObj.isSecondPizza = customProperties.secondPizza;
+                    // assign the two custom properties for the game object in phaser3
+                    foodObj.isFirstPizza = customProperties.firstPizza;
+                    foodObj.isSecondPizza = customProperties.secondPizza;
 
-        //             if(foodObj.isFirstPizza){
-        //                 console.log("this food obj has boolean property firstPizza set to True");
-        //                 console.log("this food obj is the first pizza in the level");
-        //             }
+                    if(foodObj.isFirstPizza){
+                        console.log("this food obj has boolean property firstPizza set to True");
+                        console.log("this food obj is the first pizza in the level");
+                    }
 
-        //             if (foodObj.isSecondPizza){
-        //                 console.log("this food obj has boolean property secondPizza set to True");
-        //                 console.log("this food obj is the second pizza in the level");
-        //             }
+                    if (foodObj.isSecondPizza){
+                        console.log("this food obj has boolean property secondPizza set to True");
+                        console.log("this food obj is the second pizza in the level");
+                    }
                     
-        //             break;
-        //         case 'bean':
-        //             console.log("sprite picked was the bean food item");  
-        //             foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup2');
-        //             break;
-        //         case 'mintIceCream':
-        //             console.log("sprite picked was the mint ice cream food item");
-        //             foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup3');
-        //             break;
-        //         case 'strwbIceCream':
-        //             console.log("sprite picked was the strawberry ice cream food item");
-        //             foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup4');
-        //             break;
-        //         case 'ChVanillaIceCream':
-        //             console.log("sprite picked was the vanilla ice cream food item");
-        //             foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup5');
-        //             break;
-        //         default:
-        //             console.log(`UNKNOWN SPRITE NAME: ${customProperties.spriteName}`)
-        //             return;
-        //     }
+                    break;
+                case 'bean':
+                    console.log("sprite picked was the bean food item");  
+                    foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup2');
+                    break;
+                case 'mintIceCream':
+                    console.log("sprite picked was the mint ice cream food item");
+                    foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup3');
+                    break;
+                case 'strwbIceCream':
+                    console.log("sprite picked was the strawberry ice cream food item");
+                    foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup4');
+                    break;
+                case 'ChVanillaIceCream':
+                    console.log("sprite picked was the vanilla ice cream food item");
+                    foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup5');
+                    break;
+                default:
+                    console.log(`UNKNOWN SPRITE NAME: ${customProperties.spriteName}`)
+                    return;
+            }
 
-        //     // Adjust the sprite's origin to match the Tiled object's position 
-        //     // using 0 as arg will set the sprites position to its top left corner
-        //     // using 0.5 will set the sprites position to its center (more appropriate for the food bean but maybe change if using a different food)
-        //     foodObj.setOrigin(0.5);
+            // Adjust the sprite's origin to match the Tiled object's position 
+            // using 0 as arg will set the sprites position to its top left corner
+            // using 0.5 will set the sprites position to its center (more appropriate for the food bean but maybe change if using a different food)
+            foodObj.setOrigin(0.5);
 
-        //     // more custom properties for the game objects in phaser3
-        //     // useful for identifying id number
-        //     foodObj.tiledID = obj.id;
-        //     // identifying which specific food that the current object is acting as
-        //     foodObj.spriteName = customProperties.spritename;
+            // more custom properties for the game objects in phaser3
+            // useful for identifying id number
+            foodObj.tiledID = obj.id;
+            // identifying which specific food that the current object is acting as
+            foodObj.spriteName = customProperties.spritename;
 
-        //     // enable physics for each food item
-        //     this.physics.add.existing(foodObj);
+            // enable physics for each food item
+            this.physics.add.existing(foodObj);
 
-        //     // add each new food obj to the physics group for collision purposes later!
-        //     this.foodsGroup.add(foodObj);
-        // });
+            // add each new food obj to the physics group for collision purposes later!
+            this.foodsGroup.add(foodObj);
+        });
 
 
 
-        // this.foodsGroup.getChildren().forEach((currFood) => {
-        //     // by enabling physics body for the foods, they can be affected by collisions
-        //     currFood.body.enable = true;
-        //     currFood.body.setSize(100, 100); // adjust collision area of each food
-        //     currFood.setScale(0.18, 0.18); // change this value around, maybe 0.20 or 0.25, see which one works best for all foods
-        // });
+        this.foodsGroup.getChildren().forEach((currFood) => {
+            // by enabling physics body for the foods, they can be affected by collisions
+            currFood.body.enable = true;
+            currFood.body.setSize(100, 100); // adjust collision area of each food
+            currFood.setScale(0.18, 0.18); // change this value around, maybe 0.20 or 0.25, see which one works best for all foods
+        });
 
         // player dino fire breath (obj group) makes up each fire breath that emerges from the blue dino
-        // this.fireBreathGroup = this.physics.add.group({
-        //     classType: Phaser.Physics.Arcade.Sprite,
-        //     allowGravity: false,
-        //     immovable: true
-        // });
+        this.fireBreathGroup = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false,
+            immovable: true
+        });
 
         // actively moving platforms from Tiled
         const platformsObjLayer1= map5.getObjectLayer('platforms1').objects;
@@ -474,34 +466,34 @@ export class Level5 extends Scene {
         })
 
         // this object layer handles all the blocks that hide food inside them (the food is in a separate layer though)
-        // const foodBlocksLayer = map5.getObjectLayer('foodBlock').objects;
-        // this.blocksFoodGroup = this.physics.add.group({
-        //     classType: Phaser.Physics.Arcade.Sprite,
-        //     allowGravity: false,
-        //     immovable: true
-        // });
+        const foodBlocksLayer = map5.getObjectLayer('foodBlocks').objects;
+        this.blocksFoodGroup = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false,
+            immovable: true
+        });
 
         // for each food block, enable physics for them, set origin position and add them into the physics group
-        // foodBlocksLayer.forEach(blockObj => {
-        //     let block = this.physics.add.sprite(blockObj.x, blockObj.y, 'FoodBlockActive');
-        //     // by enabling physics body for the block, they can be affected by collisions
+        foodBlocksLayer.forEach(blockObj => {
+            let block = this.physics.add.sprite(blockObj.x, blockObj.y, 'FoodBlockActive');
+            // by enabling physics body for the block, they can be affected by collisions
 
-        //     // Adjust the sprite's origin POSITION to match the Tiled object's position 
-        //     // using 0 as arg will set the sprites position to its top left corner
-        //     // using 0.5 will set the sprites position to its center
-        //     block.setOrigin(0.5);
+            // Adjust the sprite's origin POSITION to match the Tiled object's position 
+            // using 0 as arg will set the sprites position to its top left corner
+            // using 0.5 will set the sprites position to its center
+            block.setOrigin(0.5);
 
-        //     // created custom properties for the game object
-        //     // first custom property to the sprite object (useful for identifying id number when there are many identical blocks)
-        //     block.tiledID = blockObj.id;
+            // created custom properties for the game object
+            // first custom property to the sprite object (useful for identifying id number when there are many identical blocks)
+            block.tiledID = blockObj.id;
 
-        //     // original y -val position is useful for later when the food block needs to get reset to its original position
-        //     block.initialYPos = block.y;
-        //     //console.log(`the blocks initial y position is at ${block.initialYPos}`);
+            // original y -val position is useful for later when the food block needs to get reset to its original position
+            block.initialYPos = block.y;
+            //console.log(`the blocks initial y position is at ${block.initialYPos}`);
 
-        //     // add each new food BLOCK obj to the physics group for collision purposes later!
-        //     this.blocksFoodGroup.add(block);
-        // });
+            // add each new food BLOCK obj to the physics group for collision purposes later!
+            this.blocksFoodGroup.add(block);
+        });
 
         //the creation of a Physics Sprite and the creation of some animations that it can use.
         /* The sprite was created via the Physics Game Object Factory (this.physics.add) 
@@ -514,8 +506,8 @@ export class Level5 extends Scene {
         // Players starting coordinates
         // 220 - beginning of level
         // 3295 - middle of level
-        // 
-        let playerStartXPos = 4500;
+        // 4500 - end of evel
+        let playerStartXPos = 220;
         let playerStartYPos = 26;
 
         // keep the blue form for the player dino from the end of the previous level (and keep its physics size intact)
@@ -664,24 +656,24 @@ export class Level5 extends Scene {
 
 
         // collider between the player dino and the FOOD block that will get hit to trigger an item to emerge
-        // this.powerUpBlockCollider = this.physics.add.collider(this.playerDino, this.blocksFoodGroup, (player, foodBlocksGroup) => {
-        //     hitBlock(this, player, foodBlocksGroup);
-        // }, null, this);
+        this.powerUpBlockCollider = this.physics.add.collider(this.playerDino, this.blocksFoodGroup, (player, foodBlocksGroup) => {
+            hitBlock(this, player, foodBlocksGroup);
+        }, null, this);
 
         // Add a collider function to handle playerDino and tyrano robot collision
-        // this.physics.add.overlap(this.playerDino, this.enemies, (player, trex) => {
-        //     hitEnemy(this, player, trex);
-        // }, null, this);
+        this.physics.add.overlap(this.playerDino, this.enemies, (player, trex) => {
+            hitEnemy(this, player, trex);
+        }, null, this);
 
         // // collider between playerDino and triceratops robots
-        // this.physics.add.overlap(this.playerDino, this.enemies2, (player, tricera) => {
-        //     hitEnemy(this, player, tricera);
-        // }, null, this);
+        this.physics.add.overlap(this.playerDino, this.enemies2, (player, tricera) => {
+            hitEnemy(this, player, tricera);
+        }, null, this);
 
         // // collider between playerDino and pterosaur robots
-        // this.physics.add.overlap(this.playerDino, this.enemies3, (player, ptero) => {
-        //     hitEnemy(this, player, ptero);
-        // }, null, this);
+        this.physics.add.overlap(this.playerDino, this.enemies3, (player, ptero) => {
+            hitEnemy(this, player, ptero);
+        }, null, this);
         
         // collider between player and the spike objects group
         // this.physics.add.overlap(this.playerDino, this.spikesGroup, (player, spikes) => {
@@ -689,24 +681,24 @@ export class Level5 extends Scene {
         // }, null, this);
 
         // // collider between player and food powerups
-        // this.physics.add.overlap(this.playerDino, this.foodsGroup, (player, food) => {
-        //     touchPowerup(this, player, food);
-        // }, null, this);
+        this.physics.add.overlap(this.playerDino, this.foodsGroup, (player, food) => {
+            touchPowerup(this, player, food);
+        }, null, this);
         
         // // collider between players FIRE BREATH and trex enemies
-        // this.physics.add.overlap(this.fireBreathGroup, this.enemies, (fireBreathGroup, trex) => {
-        //     fireHitsEnemy(this, fireBreathGroup, trex);
-        // }, null, this);
+        this.physics.add.overlap(this.fireBreathGroup, this.enemies, (fireBreathGroup, trex) => {
+            fireHitsEnemy(this, fireBreathGroup, trex);
+        }, null, this);
 
         // // collider between players FIRE BREATH and tricera enemies
-        // this.physics.add.overlap(this.fireBreathGroup, this.enemies2, (fireBreathGroup, tricera) => {
-        //     fireHitsEnemy(this, fireBreathGroup, tricera);
-        // }, null, this);
+        this.physics.add.overlap(this.fireBreathGroup, this.enemies2, (fireBreathGroup, tricera) => {
+            fireHitsEnemy(this, fireBreathGroup, tricera);
+        }, null, this);
 
         // // collider between players FIRE BREATH and pterosaur enemies
-        // this.physics.add.overlap(this.fireBreathGroup, this.enemies3, (fireBreathGroup, pterosaur) => {
-        //     fireHitsEnemy(this, fireBreathGroup, pterosaur);
-        // }, null, this);
+        this.physics.add.overlap(this.fireBreathGroup, this.enemies3, (fireBreathGroup, pterosaur) => {
+            fireHitsEnemy(this, fireBreathGroup, pterosaur);
+        }, null, this);
         
         // collider between player and the 1st type of moving platforms 
         this.physics.add.collider(this.playerDino, this.platformsGroup1, (player, platforms) => {
@@ -829,46 +821,17 @@ export class Level5 extends Scene {
 
         // constantly check that the fireball has left the screen boundaries and destroy it
         // when fireball goes past the left border of the current scrolling camera screen then extinguish it 
-        // this.fireBreathGroup.getChildren().forEach((currFireBall) => {
-        //     if (currFireBall.x < this.cameras.main.worldView.left) {
-        //         currFireBall.destroy();
-        //         console.log("FIRE WAS EXTINGUISHED BECAUSE IT WENT BEYOND THE LEFT BORDER OF THE SCREEN!");
-        //     }
+        this.fireBreathGroup.getChildren().forEach((currFireBall) => {
+            if (currFireBall.x < this.cameras.main.worldView.left) {
+                currFireBall.destroy();
+                console.log("FIRE WAS EXTINGUISHED BECAUSE IT WENT BEYOND THE LEFT BORDER OF THE SCREEN!");
+            }
 
-        //     if (currFireBall.x > this.cameras.main.worldView.right) {
-        //         currFireBall.destroy();
-        //         console.log("FIRE WAS EXTINGUISHED BECAUSE IT WENT BEYOND THE RIGHT BORDER OF THE SCREEN!");
-        //     }
-        // });
-
-        // active time portal swirl animation
-        // this.timePortals.children.iterate(function (portal) {
-        //     // time portal animation will simulate a swirling motion for the player to view
-        //     portal.play('portalSwirl', true);
-        // });
-
-        // let xPositionTimePortal = this.timePortals.getChildren().at(0).x;
-
-        // // this branch is specifically for when the player is nearing the time portal at the end of the level (being careful because the portal is close to the character NPC too)
-        // if ((this.playerDino.x > xPositionTimePortal - 20) && (this.playerDino.x < xPositionTimePortal + 30) && (this.talkedToImportantNPC > 0)) {
-        //     console.log("player is near the time portal...getting ready to trigger teleporation animation!");
-        //     this.playerReachedPortal = true;
-
-
-        //     // after a small delay, send the player to the next level
-        //     this.time.delayedCall(1000, () => {
-        //         // do a final check for determining whether the player should appear in their blue or green form at the start of the next level
-        //         // carry over this flag var val into the next level
-        //         if (this.isTransformed) {
-        //             this.registry.set('isTransformed', true);
-        //         }
-        //         else {
-        //             this.registry.set('isTransformed', false);
-        //         }
-
-        //         this.scene.start('Level4');
-        //     }, [], this);
-        // }
+            if (currFireBall.x > this.cameras.main.worldView.right) {
+                currFireBall.destroy();
+                console.log("FIRE WAS EXTINGUISHED BECAUSE IT WENT BEYOND THE RIGHT BORDER OF THE SCREEN!");
+            }
+        });
 
 
         //  no conversations currently occurring between player or any NPC
@@ -928,7 +891,7 @@ export class Level5 extends Scene {
                 this.input.keyboard.enabled = false;
 
                 // put time delay before resetting conversation
-                this.time.delayedCall(29000, () => {
+                this.time.delayedCall(20000, () => {
                     // reset the bool flag so the conversation can be triggered again later
                     this.activeConversation = false;
 
@@ -948,6 +911,17 @@ export class Level5 extends Scene {
                     this.playerDino.setVelocityX(0);
 
                     this.input.keyboard.enabled = true;
+
+                    // do a final check for determining whether the player should appear in their blue or green form at the start of the next level
+                    // carry over this flag var val into the next level
+                    if (this.isTransformed) {
+                        this.registry.set('isTransformed', true);
+                    }
+                    else {
+                        this.registry.set('isTransformed', false);
+                    }
+
+                    this.scene.start('Level6');
                 }, [], this);
             }
         }

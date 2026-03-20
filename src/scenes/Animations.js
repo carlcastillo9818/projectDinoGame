@@ -121,7 +121,7 @@ export function createAnimations(anims){
             // key - a custom name you set for the specific animation that will play (you can make this name up yourself)
             // frames - use the texture key (ex: dinoWalk) and then set the sprites from the spritesheet to play in the animation
             key: 'alienSpeechPlaying',
-            frames: anims.generateFrameNumbers('alienSpeech', { start: 0, end: 11 }),
+            frames: anims.generateFrameNumbers('alienSpeech', { start: 0, end: 16}),
             frameRate: 1,
             repeat: 0
         });
