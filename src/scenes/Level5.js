@@ -917,6 +917,8 @@ export class Level5 extends Scene {
                 // quick update: I WILL add more speech clouds so I will create separate code blocks to handle each dialogue cloud separately (depending which NPC the player is talking to)
                 // I directly access the dialogue cloud that I want to manipulate (for the corresponding NPC george washington) and trigger the conversation to play
                 // if player is talking to a different npc in the game then I willl check their x position and retrieve a different dialogue cloud to play its animation like I did below
+                
+                console.log(this.dialogueGroup.getChildren().at(0));
 
                 // Start the npc speech dialog animation (when the current loading animation ends)
                 this.dialogueGroup.getChildren().at(0).play('alienSpeechPlaying', true);
