@@ -8,21 +8,6 @@ export function touchMovingPlatformsHorizontal(currScene, playerDino, movingPlat
     }
 }
 
-
-
-
-// export function touchMovingPlatformsVertical(currScene, playerDino, movingPlatform) {
-//     if (playerDino.body.touching.down && movingPlatform.body.touching.up) {
-
-//         playerDino.isOnMovingPlatform = true;
-
-//         // Only carry the player UP, not down
-//         if (movingPlatform.body.deltaY() < 0) {
-//             playerDino.y += movingPlatform.body.deltaY();
-//         }
-//     }
-// }
-
 // this function will increase the high score of the player character by using the registry data manager of phaser3 to get and set values
 export function increaseHighScore(scene, score) {
     console.log(`the registry high score currently stored is : ${scene.registry.get('highScore')}`);
@@ -188,8 +173,8 @@ export function hitBlock(currScene, playerDino, foodBlock){
     // each level  may have food block(s) with unique IDs so those specific IDs have to be mentioned in the conditions below
     // eg: block with ID 147 is the FIRST block in the first level, block with ID 24 is the FIRST block in the second level, etc...
 
-    // FIRST BLOCKS IN EACH LEVEL
-    if (foodBlock.tiledID === 147 || foodBlock.tiledID === 24 || foodBlock.tiledID === 53) {
+    // FIRST BLOCKS IN EACH LEVEL (147 is id for block 1 in lvl 1, 24 is id for block 1 in lvl 2, etc.)
+    if (foodBlock.tiledID === 147 || foodBlock.tiledID === 24 || foodBlock.tiledID === 53 || foodBlock.tiledID === 124) {
         console.log("at the first block");
         if (currScene.firstBlockHit === true) {
             console.log("this particular block was already hit so no effect.");
@@ -286,13 +271,13 @@ export function spawnSpecialPowerup(scene, blockID){
     const childrenOfGroup = scene.foodsGroup.getChildren();
 
     // FIRST block in Level 1,2,3 contains these block IDs
-    if (blockID === 147 || blockID === 24 || blockID === 53) {
+    if (blockID === 147 || blockID === 24 || blockID === 53 || blockID === 124) {
         console.log("will spawn pizza at the first block in levels 1 or 2 or 3");
         
         // go through the list of foods and retrieve the index number for the food that is the FIRST PIZZA item
         pizzaIdx = childrenOfGroup.findIndex(currFood => currFood.isFirstPizza === true);
     }
-    else if (blockID === 152 || blockID === 29 || blockID === 105) {
+    else if (blockID === 152 || blockID === 29 || blockID === 105 || blockID === 123) {
         // second block in Level 1,2,3 contains these block IDs
         console.log("will spawn pizza at the second block in levels 1 or 2 or 3");
 

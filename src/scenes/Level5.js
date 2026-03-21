@@ -675,10 +675,10 @@ export class Level5 extends Scene {
             hitEnemy(this, player, ptero);
         }, null, this);
         
-        // collider between player and the spike objects group
-        // this.physics.add.overlap(this.playerDino, this.spikesGroup, (player, spikes) => {
-        //     touchSpikes(this, player, spikes);
-        // }, null, this);
+        //collider between player and the spike objects group
+        this.physics.add.overlap(this.playerDino, this.spikesGroup, (player, spikes) => {
+            touchSpikes(this, player, spikes);
+        }, null, this);
 
         // // collider between player and food powerups
         this.physics.add.overlap(this.playerDino, this.foodsGroup, (player, food) => {

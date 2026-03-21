@@ -12,6 +12,16 @@ Also if you need more space then use
 AFTER LEVEL IS COMPLETED: Player will start the next level which 
 is a boss fight (Above the UFO, fighting a wide robot type enemy created by the aliens).
 
+3/21/26 playtested the desert level with blue and green dino forms.  made some adjustment to nonmoving platform placements and food placements.
+Enabled all colliders and did a final playtest run to check for collision glitches/bugs, didn't notice any weird issues.  Started level 6 js code file
+, the level 6 will be the BOSS FIGHT 2 so this involves the giant robot boss that the player will fight on top of the UFO.  In Piskel, create
+the top part of the ufo as a long non moving platform that the player will stand on.  Create the monster boss (A giant robot) using piskel as well.
+In Tiled, create object layers for the boss.  The UFO platform will be a tile layer.  There will not be any projectiles (I decided to cut those from the level).
+The boss will go through at least 3 phases of trying to attack the player by stomping on them.  The speed will get faster as the boss's life gets cut down.
+The boss will have a heart meter like the previous boss so all you have to do is reuse that code logic and just change the icon of the boss' face next to the hearts.
+  
+
+
 3/20/26 added food items into the beginning of the desert level to debug and test them out in the environment.  Also added blue food blocks into the level.
 Must enable colliders for the food items to the player, enable collider for player against all enemy types, enable collider for fire breath against enemies,
 enable collider for spikes and player.  Turn off colliders if trying to do a test run in the level. 
