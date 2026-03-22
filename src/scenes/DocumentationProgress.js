@@ -9,8 +9,13 @@ IMPORTANT NOTE TO RANIA: Use a canvas size with dimensions 1000x640 for redrawin
 Also if you need more space then use
 2000x1280 canvas size.
 
-AFTER LEVEL IS COMPLETED: Player will start the next level which 
-is a boss fight (Above the UFO, fighting a wide robot type enemy created by the aliens).
+3/22/26 created spritesheet for my animated blue sky for the next level, in a new program called aesprite (standalone app on my macbook and 
+I also can download it on my windows machine). I imported the spritesheet png into the Tiled app for level 6 (the boss fight above the UFO). 
+Using gemini, I was able to figure out how to make the sky background animated using the Tiled built in animation editor which I had never tried until today.
+I created an object layer in Tiled for the sky background (object layers can be animated unlike image layers) and I proceeded to place the 'tile' which was really
+the first frame of the spritesheet onto the grid then I saw the animation continued to play which means it was a successful setup.  
+Next time, work on creating the top portion of the UFO (the roof) in the new program called AESPRITE and then import it into Tiled and place it in the level.  
+This will be a long non moving platform that the player will stand on to fight the boss.
 
 3/21/26 playtested the desert level with blue and green dino forms.  made some adjustment to nonmoving platform placements and food placements.
 Enabled all colliders and did a final playtest run to check for collision glitches/bugs, didn't notice any weird issues.  Started level 6 js code file
