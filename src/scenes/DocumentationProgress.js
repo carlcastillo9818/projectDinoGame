@@ -9,6 +9,13 @@ IMPORTANT NOTE TO RANIA: Use a canvas size with dimensions 1000x640 for redrawin
 Also if you need more space then use
 2000x1280 canvas size.
 
+3/24 to 3/28 finished all sky, ufo, static platform sprites and added them into proj folder. I also added the animated background spritesheets for the sky and the UFO into the level 6 js file.
+Finally I redid the floor sprite (tile layer in Tiled) in a light green color to make it distinct and not blend in with the bottom black border of the screen.  
+I did a quick test run with the player dino character by moving from left side to the right side of the level.  Everything looks good.  Next time,
+I will begin working on the boss spritesheet (remember its a giant robot) in Aesprite software and then import it into Tiled and place it in the level.  
+I will also work on the animation for the boss as well (idle, attack, death, etc.).
+
+
 3/22/26 created spritesheet for my animated blue sky for the next level, in a new program called aesprite (standalone app on my macbook and 
 I also can download it on my windows machine). I imported the spritesheet png into the Tiled app for level 6 (the boss fight above the UFO). 
 Using gemini, I was able to figure out how to make the sky background animated using the Tiled built in animation editor which I had never tried until today.

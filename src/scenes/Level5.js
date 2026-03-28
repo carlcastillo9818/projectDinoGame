@@ -63,8 +63,8 @@ export class Level5 extends Scene {
             // using 0.5 will set the sprites position to its center
             bunker.setOrigin(0.5);
         });
-        const ufoLayer = map5.getObjectLayer('UFO').objects;
 
+        const ufoLayer = map5.getObjectLayer('UFO').objects;
         // for each object, assign their sprite texture, set origin position, and play animation if it has one 
         ufoLayer.forEach(obj => {
             let ufo;

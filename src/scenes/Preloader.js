@@ -51,7 +51,7 @@ export class Preloader extends Scene
         this.load.image('lvl3bg', 'backgrounds/Level3BGs/nightskybg.png');
         // level 4 doesnt have an image layer background, instead the background is made up of tiles so thats why its skipped here
         this.load.image('lvl5bg', 'backgrounds/Level5BGs/desertBg.png');
-
+        this.load.spritesheet('lvl6bg', 'backgrounds/Level6BGs/animalCloudySkyBossFight2.png', { frameWidth: 1920, frameHeight: 640 });
 
         // all title scene buttons (also may appear in option scene and credits scene)
         this.load.image('goBackButton', 'titleOptionsCreditsMenus/buttons/back button.png');
@@ -264,6 +264,10 @@ export class Preloader extends Scene
         // this.load.image('lowerblocktiles', 'platforms and obstacles/Square Platform Lower.png');
         // this.load.image('upperblocktiles', 'platforms and obstacles/Square Platform Upper.png');
 
+        // lvl 6 (boss fight 2) specific items and backgrounds
+        this.load.spritesheet('bossFightSkyBG', 'backgrounds/Level6BGs/animalCloudySkyBossFight2.png', { frameWidth: 1920, frameHeight: 640 });
+        this.load.spritesheet('UfoExteriorBG', 'backgrounds/Level6BGs/UFOExterior1.png', { frameWidth: 1920, frameHeight: 640 });
+        this.load.image('UfoFloorTiles', 'backgrounds/Level6BGs/UFOfloor1.png');
 
 
         // load in each button image to be used for the button components in the mainmenu js file
@@ -278,6 +282,8 @@ export class Preloader extends Scene
         this.load.tilemapTiledJSON('map3', 'level 3 Tiled files/level3.json');
         this.load.tilemapTiledJSON('map4', 'level 4 Tiled files/level4.json');
         this.load.tilemapTiledJSON('map5', 'level 5 Tiled files/level5.json');
+        this.load.tilemapTiledJSON('map5', 'level 5 Tiled files/level5.json');
+        this.load.tilemapTiledJSON('map6', 'level 6 Tiled files/level6.json');
 
         // load custom font to be used in the levels
         this.load.font('PressStart2P-Regular', 'fonts/press_start_2p/PressStart2P-Regular.ttf');

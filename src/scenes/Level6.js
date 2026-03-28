@@ -1,0 +1,428 @@
+import { Scene } from 'phaser';
+import { createAnimations } from './Animations.js';
+import { touchPowerup, handleSpaceDown, handleSpaceUp, hitBlock, touchSpikes, hitEnemy, shootFireBalls, fireHitsEnemy, isLeftPressed, isRightPressed, touchMovingPlatformsHorizontal } from './utilFunctions.js';
+
+export class Level6 extends Scene {
+    constructor() {
+        super('Level6');
+    }
+
+    create() {
+        // print test statement - delete later
+        console.log('Level6.create');
+        // create tilemap and add tileset imgs to it
+        const map6 = this.make.tilemap({ key: 'map6' });
+
+
+        // // Add the image layer from Tiled to the scene 
+        // let skyBG = this.add.image(0, 0, 'lvl6bg');        
+        // // Adjust the position and size of the background img layer if needed 
+        // skyBG.setPosition(2560, 320);
+
+        // in JS, objects are more like dictionaries/hash maps. 
+        // in python and c++ they'd be instances of classes but here that is not the case
+
+        // array of objects (tilesets in this case) used in the level
+        // args are the name of the tileset in Tiled and then the img name is the name provided in the Preloader.js file
+        const tilesets = [
+            { name: 'UFOfloor1', img: 'UfoFloorTiles' }
+        ];
+
+        // add each tileset image of the array to the tilemap (which makes up the entirety of the level)
+        tilesets.forEach(tileset => {
+            map6.addTilesetImage(tileset.name, tileset.img);
+        }
+        );
+
+        // args for creating tile layer will be the layers name in TILED app followed by the tileset file name, x position, y position
+        const floorLayer = map6.createLayer('floor', 'UFOfloor1', 0, 0);
+        floorLayer.setCollisionByProperty({ collides: true });
+
+        // the animated sky and the animated UFO background layers are object layers in Tiled so import the objects contained within each object layer below.
+        // the object layer names from tiled must be included as the first arg before .objects 
+        const skyAnimatedObjLayer = map6.getObjectLayer('animatedBlueSky').objects.at(0); // get the first object in the sky object layer (there is only one object in this layer which is the animated sky background for the boss fight)
+        // for the single object, assign their sprite texture, set origin position, and play animation if it has one 
+        if (skyAnimatedObjLayer){
+            const skyBG = this.add.sprite(skyAnimatedObjLayer.x, skyAnimatedObjLayer.y, 'bossFightSkyBG');
+            
+            skyBG.play('UfoSkyloop', true);
+            
+            // Adjust the sprite's origin POSITION to match the Tiled object's position 
+            // using 0 as arg will set the sprites position to its top left corner.
+            // using 0.5 will set the sprites position to its center.
+            // Set origin to (0, 1) to match Tiled's coordinate system for objects.
+            // This anchors the sprite at its bottom-left corner, ensuring it sits 
+            // flush with the bottom of the screen (Y=640) and extends upward.
+            skyBG.setOrigin(0,1);
+        }
+
+        const ufoBGObjLayer = map6.getObjectLayer('animatedUFOBg').objects.at(0); // get the first object in the UFO background object layer (there is only one object in this layer which is the animated UFO background for the boss fight)
+        // for the single object, assign their sprite texture, set origin position, and play animation if it has one 
+        if (ufoBGObjLayer){
+            const ufoBG = this.add.sprite(ufoBGObjLayer.x, ufoBGObjLayer.y, 'UfoExteriorBG');
+            
+            ufoBG.play('UfoExteriorBGloop', true);
+            
+            // Adjust the sprite's origin POSITION to match the Tiled object's position 
+            // using 0 as arg will set the sprites position to its top left corner
+            // using 0.5 will set the sprites position to its center
+            ufoBG.setOrigin(0,1);
+        }
+
+
+        // 1. The Sky (Far back)
+
+        // 2. The Background UFO (Middle)
+
+        // 3. The Floor (Front of backgrounds, behind player)
+        floorLayer.setDepth(1);
+
+        // // load in all animations for all spritesheets here (its important to place  these line before all spritesheet objects are loaded in)
+        createAnimations(this.anims);
+
+
+
+        //the creation of a Physics Sprite and the creation of some animations that it can use.
+        /* The sprite was created via the Physics Game Object Factory (this.physics.add) 
+        which means it has a Dynamic Physics body by default. */
+        // 130 (x pos) puts you at beginning of level
+        // when creating a sprite that will be used in create() and other methods then use 'this' to attach it to scene instance
+
+        this.isTransformed = this.registry.get('isTransformed'); // check if the player dino is already transformed from the previous level
+
+        // Players starting coordinates
+        // 220 - beginning of level
+        // 3295 - middle of level
+        // 4500 - end of evel
+        let playerStartXPos = 220;
+        let playerStartYPos = 26;
+
+        // keep the blue form for the player dino from the end of the previous level (and keep its physics size intact)
+        if (this.isTransformed) {
+            this.playerDino = this.physics.add.sprite(playerStartXPos, playerStartYPos, 'dinoBlueWalk');
+            this.playerDino.setSize(50, 70); // original was 263,420 (width and height), I adjusted the physics size to account for the bigger dino size
+        }
+        else {
+            // initialize player dino in the second level as its green form
+            this.playerDino = this.physics.add.sprite(playerStartXPos, playerStartYPos, 'dinoWalk');
+            // setSize - Sets the internal size of this Game Object, as used for frame or physics body creation. (not the sprite image size)
+            this.playerDino.setSize(28, 50); // original was 263,420 (width and height)
+        }
+
+        // 4. The Player (Usually default 0, but let's be safe)
+        this.playerDino.setDepth(10);
+
+        /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions.
+        As we set the game to be 1000 x 600 then the player won't be able to run outside of this area. 
+        It will stop the player from being able to run off the edges of the screen or jump through the top.*/
+        this.playerDino.setCollideWorldBounds(true);
+
+        this.playerDino.body.moves = true; // Ensure player movement is enabled when level starts or when level restarts
+
+        this.playerDino.isDead = false; // flag set to false initially, this will become true when the player is hit by enemy or projectiles
+
+        this.playerDino.isReverting = false; // flag set to false, this will become true  when the player is going from blue form to green form after colliding with enemy projectile
+
+        //Set World Bounds: Define the boundaries of the game world (using the tilemap's width and height).
+        this.physics.world.setBounds(0, 0, map6.widthInPixels, map6.heightInPixels);
+
+        //set the bounds of the main camera to the size of the tilemap's  width and height.
+        this.cameras.main.setBounds(0, 0, map6.widthInPixels, map6.heightInPixels);
+
+        // make camera follow player
+        this.cameras.main.startFollow(this.playerDino);
+
+        console.log(`The height of the player (internal height) ${this.playerDino.displayHeight}`);
+        console.log(`The width of the player  (internal width) ${this.playerDino.displayWidth}`);
+        console.log(`The x position of the player is ${this.playerDino.x}`);
+
+        //setScale - Sets the scale of this Game Object (Vertical and horizontal) 
+        // -- this is like changing the actual sprite size!
+        //this.playerDino.setScale(0.5, 0.5);
+
+        // add collision between the player and the specific layers that were defined above
+        const layersCollidingToPlayer = [floorLayer];
+
+        layersCollidingToPlayer.forEach(currentLayer => {
+            this.physics.add.collider(this.playerDino, currentLayer);
+        });
+
+
+        // left and right LETTER keys (A and D)
+        this.wasd = this.input.keyboard.addKeys({
+            left: Phaser.Input.Keyboard.KeyCodes.A,
+            right: Phaser.Input.Keyboard.KeyCodes.D
+        });
+
+        /**
+         * This populates the cursors object with four properties: up, down, left, right, 
+         * that are all instances of Key objects. Then all we need to do is poll these in 
+         * our update loop.
+         */
+        this.cursors = this.input.keyboard.createCursorKeys();
+        // check for custom keyboard keys (that arent arrow or shift or space by using the code below)
+
+        // for starting conversation with george washington npc
+        this.keyT = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.T);
+
+        // for the fireball projectile
+        this.keyE = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.E);
+
+        //Detect spacebar press and release. Handle events with two custom methods.
+        this.input.keyboard.on('keydown-SPACE', () => handleSpaceDown(this));
+        this.input.keyboard.on('keyup-SPACE', () => handleSpaceUp(this));
+
+        // essential flag vars that handle different conditions relating to jumping, transformation of the player dino,  key input duration, text dialogue
+        this.spaceDownTime = 0; // To track spacebar press duration 
+        this.isJumping = false; // To check if the player is currently jumping
+        this.maxJumpDuration = 500; // Maximum jump duration in milliseconds
+        this.isTransformed = false; // check if the player dino rex is in its blue form (transformed form)
+        this.invincibleDinoState = false; // becomes true (active) when player dino gets hit by an enemy while the player dino is in their blue form, it will allow for the player to be invincible against any sort of damage from enemies (for a limited amount of time then resets to false). 
+
+        // used to track if the player rex dino is in the middle of their 'evolveDino' transform animation 
+        this.isEvolving = false;
+
+        // game project title being displayed on screen (TEMPLATE CODE, DELETE LATER)
+        // this.gameSampleText = this.add.text(0, 580, 'project dino work in progress made by Cranatis', {
+        //     fontFamily: 'Arial Black', fontSize: 38, color: '#ffffff',
+        //     stroke: '#000000', strokeThickness: 8,
+        //     align: 'center'
+        // });
+
+        // this.gameSampleText.setScrollFactor(0);
+
+        // keep gamesample text and world count text scrolling as the player moves through the level (so it appears they follow the player)
+        this.currentWorldCountText = this.add.text(760, 10, `Level 6`, {
+            fontFamily: 'PressStart2P-Regular', fontSize: 25, color: '#ffffff',
+            stroke: '#000000', strokeThickness: 6
+        });
+
+        // keeps the text UI fixed on the screen (object wont scroll with the camera)
+        this.currentWorldCountText.setScrollFactor(0);
+
+        // initialize the high score correctly (to prevent undefined from appearing)
+        if (this.registry.get('highScore') == undefined){
+            this.highScore = 0;
+            this.registry.set('highScore', this.highScore);
+        }
+        else{
+            // the high score integer counter (the number will be whatever the player finished with in level 2, this high score carries over between levels)
+            this.highScore = this.registry.get('highScore');
+        }
+
+        // high score text being displayed on screen
+        this.HighScoreText = this.add.text(10, 10, `High Score\n${this.highScore}`, {
+            fontFamily: 'PressStart2P-Regular', fontSize: 25, color: '#ffffff', 
+            stroke: '#000000', strokeThickness: 6});
+
+        // keep score text fixed on the screen (ignoring camera movement), this means as the player moves through the level, 
+        //the high score text will stay on the top right corner or wherever it was initially placed
+        this.HighScoreText.setScrollFactor(0);
+
+        // flag var that activates when the player and george washington engage in a dialogue but if not talking then it will be set to inactive.
+        this.activeConversation = false;
+
+        // flag var that activates when player has hit the first special block containing food powerup var 
+        this.firstBlockHit = false;
+        // flag var that activates when player has hit the second special block in the level
+        this.secondBlockHit = false;
+
+        // flag var that activates when the player reaches end portal (is in the vicinity of the portal)
+        this.playerReachedPortal = false;
+
+        // this little sample code is for touch controls which can be added later
+        // const jumpButton = this.add.rectangle(700, 500, 100, 100, 0x00ff00)
+        //     .setInteractive()
+        //     .setScrollFactor(0);
+
+        // jumpButton.on('pointerdown', () => {
+        //     handleSpaceDown(this); // reuse your existing jump logic
+        // });
+
+        // fireball related vars, these act as a cooldown timer so the player cannot SPAM fireballs
+        this.fireCooldown = 1000; // milliseconds between shots
+        this.lastFireTime = 0;
+
+        // counter var that is incremented after the player finished a conversation with the current levels important NPC person.
+        // (this is important so the portal doesn't work until this counter is at least 1 indicating the player talked to the NPC at least once to get the coordinates they need)
+        this.talkedToImportantNPC = 0;
+
+        // flag to control the movement of the ACTIVE moving platforms
+        this.freezeMovingPlatforms = false;
+
+
+    }
+
+    update() {
+
+
+        // boss "screen shake" effect , place this where the boss code will cause the boss to stomp down on the ground, 
+        // this will make the player feel the impact of the stomp on their screen
+        // this.cameras.main.shake(250, 0.005);
+        
+        
+        
+        if (this.isEvolving){
+            console.log("player .isEvolving is true!");
+
+            return; // causes any movement or animation logic to be skipped when the player is in the midde of evolving from green to blue dino form
+        }
+
+
+        //UPDATE THIS BLOCK IN THE OTHER PREVIOUS LEVELS 
+        // check if the player is dead before checking for any other player  movements
+        if (this.playerDino.isDead) {
+            console.log("player .isDead is true!");
+            this.playerDino.setVelocityX(0);
+
+            return;
+        }
+
+        // check if the BLUE FORM of the dino is in the middle of reverting to its green dino form
+        if (this.isReverting) {
+            console.log("player isReverting is true!");
+            // freeze horizontal movement only
+            this.playerDino.setVelocityX(0);
+            return;
+        }
+
+        // Ensure the player will stop moving when necessary, such as during collision with enemies or during teleporting portal animation
+        if (!this.playerDino.body.moves) {
+            console.log("player body.moves is false!");
+
+            this.playerDino.setVelocity(0); // Bring velocity to 0, ensuring no more movement 
+            return; // Exit early
+        }
+
+
+        // make sure player is transformed before checking their ability to use the fireball
+        if (this.isTransformed) {
+            console.log("player .isTransformed is true so fireballs can be shot!");
+
+            const now = this.time.now;
+
+            // when blue dino player presses down on a specific key, release fireballs 
+            // cooldown timer is active for fireCooldown (miliseconds between fireball shots) 
+            if (this.keyE.isDown && now - this.lastFireTime >= this.fireCooldown) {
+                console.log("pressing E key on the keyboard to shoot fireball!");
+                shootFireBalls(this);
+                this.lastFireTime = now;
+            }
+        }
+
+        // when the player is jumping, apply the correct jump physics
+        if (this.isJumping) {
+            console.log("player .isJumping is true so now applying correct jump physics!");
+
+            const holdDuration = this.time.now - this.spaceDownTime;
+            /**
+             * Continuously calculates the holdDuration while the spacebar is held down and 
+             * adjusts additionalForce accordingly. 
+             * The Phaser.Math.Clamp function ensures the force doesn't exceed a certain maximum.
+             * 
+             */
+            const additionalForce = Phaser.Math.Clamp(holdDuration * 2, 0, 134); // Adjust multiplier and max force as needed 
+
+            // make sure the jump force doesnt keep increasing forever
+            if (holdDuration < this.maxJumpDuration) {
+                this.playerDino.setVelocityY(-130 - additionalForce); // Apply additional force 
+            } else {
+                this.isJumping = false; // stop applying extra jump force after reaching the max duration, 
+                //the character wont jump anymore
+            }
+
+        }
+
+        // player pressing left ARROW or 'A' letter key
+        if (isLeftPressed(this.cursors, this.wasd)) {
+            // a check to ensure the game knows which direction the player is facing
+            this.playerDino.facing = 'left';
+
+            // moved the former inner branches of code that set the characters velocity  (when running or walking left) and horizontal flipped state
+            this.playerDino.setFlipX(true);
+            const isRunning = this.cursors.shift.isDown;
+            const dinoSpeed = isRunning ? -300 : -200;
+            this.playerDino.setVelocityX(dinoSpeed);
+
+            // ensure player (in green or blue form) isnt in the middle of jumping before allowing for run or walks to the left.
+            if (!this.isJumping && this.playerDino.body.onFloor()) {
+                // blue dino moving left 
+                if (this.isTransformed) {
+                    // blue dino is hit by an enemy so revert to the green dino form
+                    if (this.invincibleDinoState && !isRunning) {
+                        console.log("walking left and hit by enemy...reverting to green form..");
+                        this.playerDino.play('dinoRevertAnim', true);
+                    }
+                    else {
+                        this.playerDino.play('blueLeft', true);
+
+                    }
+                }
+                else {
+                    // green dino moving left 
+                    const dinoAnim = this.cursors.shift.isDown ? 'runLeftGreen' : 'walkLeftGreen';
+                    this.playerDino.play(dinoAnim, true);
+                }
+            }
+
+            // player pressing right ARROW key or 'D' letter key
+        } else if (isRightPressed(this.cursors, this.wasd)) {
+            // a check to ensure the game knows which direction the player is facing
+            this.playerDino.facing = 'right';
+            this.playerDino.setFlipX(false);
+
+            const isRunning = this.cursors.shift.isDown;
+            const dinoSpeed = isRunning ? 300 : 200;
+            this.playerDino.setVelocityX(dinoSpeed);
+
+            // dino isnt jumping and is currently touching a surface of a tile or some boundary (for example , a platform block)
+            if (!this.isJumping && this.playerDino.body.onFloor()) {
+                // blue dino moving right 
+                if (this.isTransformed) {
+                    // blue dino is hit by an enemy so revert to the green dino form
+                    if (this.invincibleDinoState && !isRunning) {
+                        console.log("walking right and hit by enemy...reverting to green form..");
+                        this.playerDino.play('dinoRevertAnim', true);
+                    }
+                    else {
+                        this.playerDino.play('blueRight', true);
+
+                    }
+                }
+                else {
+                    // green dino moving right 
+                    const dinoAnim = this.cursors.shift.isDown ? 'runRightGreen' : 'walkRightGreen';
+                    this.playerDino.play(dinoAnim, true);
+                }
+            }
+        }
+        // No horizontal dino movement input
+        else {
+            // On 2/1/26 I applied this updated version of the else block to levels 1,2 and all other levels up to this point
+
+            // console.log("player body is NOT touching the floor yet....");
+
+            // Always stop horizontal movement
+            this.playerDino.setVelocityX(0);
+
+            // Only run idle logic if ON THE GROUND
+            if (this.playerDino.body.onFloor()) {
+                // console.log("player body is touching the floor");
+
+                if (this.playerReachedPortal) {
+                    // console.log("player is at the time portal so play teleport anim");
+
+                    this.playerDino.anims.stop();
+                    const teleportAnim = this.isTransformed ? 'teleportDino2' : 'teleportDino1';
+                    this.playerDino.play(teleportAnim, true);
+                } else if (!this.isJumping) {
+                    // console.log("player is not at the time portal yet and they're not jumping either so play idle anim");
+                    const idleAnim = this.isTransformed ? 'blueIdle' : 'idle';
+                    this.playerDino.play(idleAnim, true);
+                }
+            }
+        }
+    
+
+    }
+}

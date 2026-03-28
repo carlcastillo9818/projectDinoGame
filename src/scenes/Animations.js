@@ -612,4 +612,22 @@ export function createAnimations(anims){
             repeat: -1
         });
     }
+
+    if (!anims.exists('UfoSkyloop')) {
+        anims.create({
+            key: 'UfoSkyloop',
+            frames: anims.generateFrameNumbers('lvl6bg', { start: 0, end: 14 }),
+            frameRate: 5,
+            repeat: -1
+        });
+    }
+
+    if (!anims.exists('UfoExteriorBGloop')) {
+        anims.create({
+            key: 'UfoExteriorBGloop',
+            frames: anims.generateFrameNumbers('UfoExteriorBG', { start: 0, end: 14 }),
+            frameRate: 2,
+            repeat: -1
+        });
+    }
 }
