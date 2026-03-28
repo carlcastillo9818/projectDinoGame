@@ -25,9 +25,47 @@
          "visible":true,
          "x":0,
          "y":0
+        }, 
+        {
+         "draworder":"topdown",
+         "id":4,
+         "name":"animatedUFOBg",
+         "objects":[
+                {
+                 "gid":16,
+                 "height":640,
+                 "id":3,
+                 "name":"",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":1920,
+                 "x":0,
+                 "y":640
+                }],
+         "opacity":1,
+         "type":"objectgroup",
+         "visible":true,
+         "x":0,
+         "y":0
+        }, 
+        {
+         "compression":"zlib",
+         "data":"eJztzgENAAAIA6A3sX9LW9y5QQISAAAAAD6Z60DZAi\/QACA=",
+         "encoding":"base64",
+         "height":20,
+         "id":5,
+         "name":"floor",
+         "opacity":1,
+         "type":"tilelayer",
+         "visible":true,
+         "width":60,
+         "x":0,
+         "y":0
         }],
- "nextlayerid":4,
- "nextobjectid":3,
+ "nextlayerid":6,
+ "nextobjectid":4,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.0",
@@ -36,6 +74,14 @@
         {
          "firstgid":1,
          "source":"animalCloudySky.tsx"
+        }, 
+        {
+         "firstgid":16,
+         "source":"UFOExterior1.tsx"
+        }, 
+        {
+         "firstgid":31,
+         "source":"UFOFightPlatform.tsx"
         }],
  "tilewidth":32,
  "type":"map",
