@@ -9,6 +9,11 @@ IMPORTANT NOTE TO RANIA: Use a canvas size with dimensions 1000x640 for redrawin
 Also if you need more space then use
 2000x1280 canvas size.
 
+3/29/26 to 4/1/26 Created a prototype in Aesprite to test out an early version of the second boss' animations.  This second boss will be a big robot that will 
+be able to step on the player if they fall on them during their fight atop the UFO.  I also created several tile layers (two animated and one static) in Tiled, 
+which represent the blue sky moving in the background, the exterior rooftop of the UFO, and the platform that the player will be standing on and moving around on 
+during their fight with the robot.
+
 3/24 to 3/28 finished all sky, ufo, static platform sprites and added them into proj folder. I also added the animated background spritesheets for the sky and the UFO into the level 6 js file.
 Finally I redid the floor sprite (tile layer in Tiled) in a light green color to make it distinct and not blend in with the bottom black border of the screen.  
 I did a quick test run with the player dino character by moving from left side to the right side of the level.  Everything looks good.  Next time,
