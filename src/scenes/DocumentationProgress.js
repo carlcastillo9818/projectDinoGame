@@ -9,6 +9,11 @@ IMPORTANT NOTE TO RANIA: Use a canvas size with dimensions 1000x640 for redrawin
 Also if you need more space then use
 2000x1280 canvas size.
 
+4/3/26 to 4/5/26 created 2nd version of the robot boss (idle, jump  spritesheets ) in Aesprite.  Imported the tile layer background from Tiled into the JS file for the level and
+imported the robot boss idle sprite from Aesprite as well.  Did a test run and got the boss idle animation to play correctly while the player is walking through the level.
+Next time work on importing the jump animation for the boss and make the boss actually move its y position to show its active.
+
+
 3/29/26 to 4/1/26 Created a prototype in Aesprite to test out an early version of the second boss' animations.  This second boss will be a big robot that will 
 be able to step on the player if they fall on them during their fight atop the UFO.  I also created several tile layers (two animated and one static) in Tiled, 
 which represent the blue sky moving in the background, the exterior rooftop of the UFO, and the platform that the player will be standing on and moving around on 

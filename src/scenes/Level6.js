@@ -34,10 +34,6 @@ export class Level6 extends Scene {
         }
         );
 
-        // args for creating tile layer will be the layers name in TILED app followed by the tileset file name, x position, y position
-        const floorLayer = map6.createLayer('floor', 'UFOfloor1', 0, 0);
-        floorLayer.setCollisionByProperty({ collides: true });
-
         // the animated sky and the animated UFO background layers are object layers in Tiled so import the objects contained within each object layer below.
         // the object layer names from tiled must be included as the first arg before .objects 
         const skyAnimatedObjLayer = map6.getObjectLayer('animatedBlueSky').objects.at(0); // get the first object in the sky object layer (there is only one object in this layer which is the animated sky background for the boss fight)
@@ -69,13 +65,50 @@ export class Level6 extends Scene {
             ufoBG.setOrigin(0,1);
         }
 
+        // args for creating tile layer will be the layers name in TILED app followed by the tileset file name, x position, y position
+        const floorLayer = map6.createLayer('floor', 'UFOfloor1', 0, 0);
+        floorLayer.setCollisionByProperty({ collides: true });
 
-        // 1. The Sky (Far back)
 
-        // 2. The Background UFO (Middle)
+        const roboBossObjLayer = map6.getObjectLayer('bigRoboBoss').objects.at(0); // get the first object in the Robo Boss object layer (there is only one object in this layer which is the animated Robo Boss for the boss fight)
+        // for the single object, assign their sprite texture, set origin position, and play animation if it has one 
+        if (roboBossObjLayer){
+        
+            // no need for a physics GROUP because the boss is only one enemy, this is different from the robo dino enemies that were encountered and initialized as groups
+            this.roboBoss = this.physics.add.sprite(roboBossObjLayer.x, roboBossObjLayer.y, 'roboBossIdleAnim');
+            this.roboBoss.setCollideWorldBounds(true);
+            // scale of the sprite object itself (size of the sprite image)
+            //this.roboBoss.setScale(0.9, 0.9);
 
-        // 3. The Floor (Front of backgrounds, behind player)
-        floorLayer.setDepth(1);
+            // custom physics size (the internal size or the pink box you see in the debug mode)
+            this.roboBoss.setSize(120, 180); 
+
+            // 2. Adjust the pink box position (x, y) relative to the sprite's top-left
+            // You will need to play with these numbers!
+            this.roboBoss.setOffset(70, 40);
+
+            
+            // turn this off if you want the boss to actually move when hit by a blue fireball from the player 
+            this.roboBoss.setImmovable(true);
+            
+            // console.log(`${this.textures.get('skeletonKingRevealed').getSourceImage()}`);
+
+            // // the spritename for the object in Tiled
+            // this.skeletonBossEnemy.tiledName = enemyObj.properties[0].value;
+            // // id number for the object in tiled
+            // this.skeletonBossEnemy.tiledID = enemyObj.id;
+
+            // make the boss able to collide with the platforms and the red floor in the castle level
+            this.physics.add.collider(this.roboBoss, floorLayer);
+
+            // keep the boss from falling down by disabling gravity
+            this.roboBoss.body.allowGravity = false;
+
+            // play the idle animation for the boss when the level starts
+            this.roboBoss.play('roboBossIdleAnim', true);
+            
+        }
+
 
         // // load in all animations for all spritesheets here (its important to place  these line before all spritesheet objects are loaded in)
         createAnimations(this.anims);

@@ -630,4 +630,14 @@ export function createAnimations(anims){
             repeat: -1
         });
     }
+
+    if (!anims.exists('roboBossIdleAnim')) {
+        anims.create({
+            key: 'roboBossIdleAnim',
+            frames: anims.generateFrameNumbers('roboBossIdle', { start: 0, end: 18 }),
+            frameRate: 7,
+            repeat: -1,
+            yoyo: true
+        });
+    }
 }
