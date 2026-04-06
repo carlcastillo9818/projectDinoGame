@@ -269,6 +269,7 @@ export class Preloader extends Scene
         this.load.spritesheet('UfoExteriorBG', 'backgrounds/Level6BGs/UFOExterior1.png', { frameWidth: 1920, frameHeight: 640 });
         this.load.image('UfoFloorTiles', 'backgrounds/Level6BGs/UFOfloor1.png');
         this.load.spritesheet('roboBossIdle', 'sprites/Characters/BigRoboV2Idle.png', { frameWidth: 256, frameHeight: 256 });
+        this.load.spritesheet('roboBossJump', 'sprites/Characters/BigRoboV2Jump.png', { frameWidth: 256, frameHeight: 256 });
 
 
         // load in each button image to be used for the button components in the mainmenu js file

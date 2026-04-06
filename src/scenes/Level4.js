@@ -257,9 +257,11 @@ export class Level4 extends Scene {
             // play first animation here
             this.skeletonBossEnemy.play('KingAppearState', true);
 
-            // the once event listener and animationcomplete will ensure the skeleton kings idle state plays directly after the king appear anim state has finished
+            // (after a certain amount of time has passed) the once event listener and animationcomplete will ensure the skeleton kings idle state plays directly after the king appear anim state has finished
             this.skeletonBossEnemy.once('animationcomplete-KingAppearState', () => {
-                this.skeletonBossEnemy.play('KingIdleState', true);
+                this.time.delayedCall(3000, () => {
+                    this.skeletonBossEnemy.play('KingIdleState', true);
+                },[],this);
             });
 
         });

@@ -75,45 +75,49 @@ export class Level6 extends Scene {
         if (roboBossObjLayer){
         
             // no need for a physics GROUP because the boss is only one enemy, this is different from the robo dino enemies that were encountered and initialized as groups
-            this.roboBoss = this.physics.add.sprite(roboBossObjLayer.x, roboBossObjLayer.y, 'roboBossIdleAnim');
+            this.roboBoss = this.physics.add.sprite(roboBossObjLayer.x, roboBossObjLayer.y, 'roboBossIdle');
             this.roboBoss.setCollideWorldBounds(true);
             // scale of the sprite object itself (size of the sprite image)
-            //this.roboBoss.setScale(0.9, 0.9);
+            this.roboBoss.setScale(1.5, 1.5);
 
             // custom physics size (the internal size or the pink box you see in the debug mode)
             this.roboBoss.setSize(120, 180); 
 
             // 2. Adjust the pink box position (x, y) relative to the sprite's top-left
-            // You will need to play with these numbers!
             this.roboBoss.setOffset(70, 40);
 
             
             // turn this off if you want the boss to actually move when hit by a blue fireball from the player 
             this.roboBoss.setImmovable(true);
             
-            // console.log(`${this.textures.get('skeletonKingRevealed').getSourceImage()}`);
-
-            // // the spritename for the object in Tiled
-            // this.skeletonBossEnemy.tiledName = enemyObj.properties[0].value;
-            // // id number for the object in tiled
-            // this.skeletonBossEnemy.tiledID = enemyObj.id;
-
-            // make the boss able to collide with the platforms and the red floor in the castle level
-            this.physics.add.collider(this.roboBoss, floorLayer);
+            // make the boss able to collide with the platform in the level. 
+            // this.physics.add.collider(this.roboBoss, floorLayer);
 
             // keep the boss from falling down by disabling gravity
             this.roboBoss.body.allowGravity = false;
 
             // play the idle animation for the boss when the level starts
-            this.roboBoss.play('roboBossIdleAnim', true);
+            this.roboBoss.play('roboBossIdle', true);
+
+            // after a delay of a few seconds, the boss will switch from idle to the JUMP anim while also applying a vertical velocity change.  
+            // after an additional second, stop the boss position at the top of the screen and switch back to the boss' idle anim.
+            this.time.delayedCall(3000, () => {
+                // Create a delayed call: (duration in ms, callback function, arguments, scope)
+                this.roboBoss.play('roboBossJump', true);
+                this.roboBoss.setVelocityY(-220);
+
+                this.time.delayedCall(1000, () => {
+                    this.roboBoss.setVelocityY(0);
+                    this.roboBoss.play('roboBossIdle', true);
+
+                },[],this);
+
+            },[],this);
             
         }
 
-
         // // load in all animations for all spritesheets here (its important to place  these line before all spritesheet objects are loaded in)
         createAnimations(this.anims);
-
-
 
         //the creation of a Physics Sprite and the creation of some animations that it can use.
         /* The sprite was created via the Physics Game Object Factory (this.physics.add) 

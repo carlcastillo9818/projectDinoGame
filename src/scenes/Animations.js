@@ -631,13 +631,22 @@ export function createAnimations(anims){
         });
     }
 
-    if (!anims.exists('roboBossIdleAnim')) {
+    if (!anims.exists('roboBossIdle')) {
         anims.create({
-            key: 'roboBossIdleAnim',
+            key: 'roboBossIdle',
             frames: anims.generateFrameNumbers('roboBossIdle', { start: 0, end: 18 }),
-            frameRate: 7,
+            frameRate: 10,
             repeat: -1,
             yoyo: true
+        });
+    }
+
+    if (!anims.exists('roboBossJump')) {
+        anims.create({
+            key: 'roboBossJump',
+            frames: anims.generateFrameNumbers('roboBossJump', { start: 0, end: 12 }),
+            frameRate: 10,
+            repeat: -1
         });
     }
 }

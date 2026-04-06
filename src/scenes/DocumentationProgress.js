@@ -9,6 +9,11 @@ IMPORTANT NOTE TO RANIA: Use a canvas size with dimensions 1000x640 for redrawin
 Also if you need more space then use
 2000x1280 canvas size.
 
+4/6/26 Imported the jump anim for the boss, added code to make the boss jump after being idle at the beginning of the level, during the jump
+the robo boss stays in the air and waits to decide where it will move to (left or right) then later I will have to work on making the robo
+actually move its x position left or to the right then have it stomp down the ground and make the screen shake upon hitting the ground.
+
+
 4/3/26 to 4/5/26 created 2nd version of the robot boss (idle, jump  spritesheets ) in Aesprite.  Imported the tile layer background from Tiled into the JS file for the level and
 imported the robot boss idle sprite from Aesprite as well.  Did a test run and got the boss idle animation to play correctly while the player is walking through the level.
 Next time work on importing the jump animation for the boss and make the boss actually move its y position to show its active.
