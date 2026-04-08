@@ -1,13 +1,20 @@
 /** 
 * List of essential tasks to complete:
-* Give credit for the font used : https://fonts.google.com/specimen/Press+Start+2P and
-to all sounds used from the Pixabay site/other sites.
+* Give credit for the font used : https://fonts.google.com/specimen/Press+Start+2P and to all sounds used from the Pixabay site/other sites.
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. 
 The music for each level should try to reflect the time era of each level or give the similar vibes.
 
 IMPORTANT NOTE TO RANIA: Use a canvas size with dimensions 1000x640 for redrawing each comic panel that I made originally.  
 Also if you need more space then use
 2000x1280 canvas size.
+
+Next time, work on adding screen shake upon the boss hitting the ground.  
+Also add a hitbox for the stomp attack so that if the player is within the hitbox when the boss stomps down, 
+then the player will take damage and be knocked back.
+
+
+4/8/26 added the ability for the robot to move left or right (randomly) while in the air during its preparation for the stomp attack.  
+Also added the code for the boss to stomp down on the ground.
 
 4/6/26 Imported the jump anim for the boss, added code to make the boss jump after being idle at the beginning of the level, during the jump
 the robo boss stays in the air and waits to decide where it will move to (left or right) then later I will have to work on making the robo
