@@ -8,9 +8,13 @@ IMPORTANT NOTE TO RANIA: Use a canvas size with dimensions 1000x640 for redrawin
 Also if you need more space then use
 2000x1280 canvas size.
 
-Next time, work on adding screen shake upon the boss hitting the ground.  
-Also add a hitbox for the stomp attack so that if the player is within the hitbox when the boss stomps down, 
+For next time:
+add a hitbox for the stomp attack so that if the player is within the hitbox when the boss stomps down, 
 then the player will take damage and be knocked back.
+
+4/10/26 changed the boss rise y velocity value so there is more distance between the boss and the player, allowing for better fight experience,
+I also added a slight shake when the player is touching the floor layer while the boss stomps the floor, the player will shake.  Playtested this level
+several times and modified any velocity values that needed tuning.
 
 
 4/8/26 added the ability for the robot to move left or right (randomly) while in the air during its preparation for the stomp attack.  

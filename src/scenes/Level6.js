@@ -66,8 +66,8 @@ export class Level6 extends Scene {
         }
 
         // args for creating tile layer will be the layers name in TILED app followed by the tileset file name, x position, y position
-        const floorLayer = map6.createLayer('floor', 'UFOfloor1', 0, 0);
-        floorLayer.setCollisionByProperty({ collides: true });
+        this.floorLayer = map6.createLayer('floor', 'UFOfloor1', 0, 0);
+        this.floorLayer.setCollisionByProperty({ collides: true });
 
 
         const roboBossObjLayer = map6.getObjectLayer('bigRoboBoss').objects.at(0); // get the first object in the Robo Boss object layer (there is only one object in this layer which is the animated Robo Boss for the boss fight)
@@ -82,19 +82,15 @@ export class Level6 extends Scene {
             // no need for a physics GROUP because the boss is only one enemy, this is different from the robo dino enemies that were encountered and initialized as groups
             this.roboBoss = this.physics.add.sprite(roboBossObjLayer.x, roboBossObjLayer.y, 'roboBossIdle');
 
-            // this is the y position that the boss will always rise to after its finished stomping on the ground.
-            this.bossFlyingY = roboBossObjLayer.y - 220;
-
-            this.roboBoss.setCollideWorldBounds(true);
 
             // scale of the sprite object itself (size of the sprite image)
             this.roboBoss.setScale(1.5, 1.5);
 
             // custom physics size (the internal size or the pink box you see in the debug mode)
-            this.roboBoss.setSize(120, 180); 
+            this.roboBoss.setSize(140, 200); 
 
             // 2. Adjust the pink box position (x, y) relative to the sprite's top-left
-            this.roboBoss.setOffset(70, 40);
+            this.roboBoss.setOffset(65, 40);
 
             
             // turn this off if you want the boss to actually move when hit by a blue fireball from the player 
@@ -109,9 +105,12 @@ export class Level6 extends Scene {
             // play the idle animation for the boss when the level starts
             this.roboBoss.play('roboBossIdle', true);
 
+            // this is the y position that the boss will always rise to after its finished stomping on the ground.
+            this.bossFlyingY = roboBossObjLayer.y - 520;
+
             // after a delay of a few seconds, the boss will switch from idle to the JUMP anim while also applying a vertical velocity change.  
             // after an additional second, stop the boss position at the top of the screen and switch back to the boss' idle anim.
-            this.time.delayedCall(3000, () => {
+            this.time.delayedCall(1000, () => {
                 this.roboBoss.play('roboBossJump', true);
                 // to ensure the robo boss will rise back to the same height after every stomp, I'm using a tween.  A tween allows for a smooth transition to the desired y position (in this case its bossFlyingY).
                 this.tweens.add({
@@ -190,7 +189,7 @@ export class Level6 extends Scene {
         //this.playerDino.setScale(0.5, 0.5);
 
         // add collision between the player and the specific layers that were defined above
-        const layersCollidingToPlayer = [floorLayer];
+        const layersCollidingToPlayer = [this.floorLayer];
 
         layersCollidingToPlayer.forEach(currentLayer => {
             this.physics.add.collider(this.playerDino, currentLayer);
@@ -202,17 +201,29 @@ export class Level6 extends Scene {
         this specific collider will allow the robot boss to rise back after its finished its current stomp, the boss rises to the sky again then it will switch to its hunt state so it can start following the 
         player again. this will repeat until the boss has been defeated.
         */
-        this.physics.add.collider(this.roboBoss, floorLayer, () => {
-            // Only trigger this if we are currently in the STOMPING state
+        this.physics.add.collider(this.roboBoss, this.floorLayer, () => {
+            // Only trigger this if boss is currently in the STOMPING state
             if (this.currentBossState === "STOMPING") {
-                this.currentBossState = "RECOVERING"; // Temporary state so he doesn't 're-stomp'
+                this.currentBossState = "RECOVERING"; // Temporary state so the boss doesn't 're-stomp'
                 console.log("robo boss hit the ground with a stomp so now its switching to its recovery state");
 
+                // player will shake if they're touching the ground floor layer when the boss stomps the ground.
+                if (this.playerDino.body.blocked.down || this.playerDino.body.touching.down) {
+                    this.tweens.add({
+                        targets: this.playerDino,
+                        x: { from: this.playerDino.x - 6, to: this.playerDino.x + 6 },
+                        y: { from: this.playerDino.y - 4, to: this.playerDino.y + 4 },
+                        duration: 20, 
+                        repeat: 5,    
+                        yoyo: true
+                    });
+                }
+                // reset boss vertical velocity
                 this.roboBoss.setVelocityY(0);
                 this.roboBoss.body.allowGravity = false; // Defy gravity to rise again
                 
-                // 1. Wait on the ground for 1 second (Recovery)
-                this.time.delayedCall(3000, () => {
+                // Wait on the ground for 1 second (Recovery state still active)
+                this.time.delayedCall(1000, () => {
                     this.roboBoss.play('roboBossJump', true);
                     // to ensure the robo boss will rise back to the same height after every stomp, I'm using a tween.  A tween allows for a smooth transition to the desired y position (in this case its bossFlyingY).
                     this.tweens.add({
@@ -331,9 +342,25 @@ export class Level6 extends Scene {
 
         // flag to control the movement of the ACTIVE moving platforms
         this.freezeMovingPlatforms = false;
-
-
     }
+
+    /**
+     * This method will allow the boss to stomp down the player wherever 
+     * they might be within the level and the screen will shake once the boss strikes the ground.
+     */
+    executeStomp() {
+        this.currentBossState = "STOMPING";
+        console.log("Stomp initiated...");
+
+        this.roboBoss.setVelocityX(0); 
+
+        // Small pause for anticipation before the drop
+        this.time.delayedCall(200, () => {
+            this.roboBoss.body.allowGravity = true;
+            this.roboBoss.setVelocityY(800); 
+        }, [], this);
+    }
+
 
     /**
      * This method will handle the AI behaviors such as the boss chasing the player and also the boss attacking the player during the active phase of the boss fight (after the intro sequence is complete).
@@ -356,12 +383,11 @@ export class Level6 extends Scene {
             // apply a smaller buffer of (20px or any value you wish) to prevent boss from jittering
             if (Math.abs(distanceX) > 20){
                 if (distanceX > 0){
-                    this.roboBoss.setVelocityX(100); // move the boss in the 'right' direction
-                    this.roboBoss.setFlipX(true); // flip the boss sprite to face right
+                    this.roboBoss.setVelocityX(250); // move the boss in the 'right' direction
+
                 }
                 else{
-                    this.roboBoss.setVelocityX(-100); // move the boss in the 'left' direction
-                    this.roboBoss.setFlipX(false); // flip the boss sprite to face left
+                    this.roboBoss.setVelocityX(-250); // move the boss in the 'left' direction
                 }
             }
             // when the boss is DIRECTLY ABOVE the player , switch to its 'stomp' phase.
@@ -372,21 +398,6 @@ export class Level6 extends Scene {
         
     }
 
-    /**
-     * This method will allow the boss to stomp down the player wherever they might be within the level and the screen will shake once the boss strikes the ground.
-     */
-    executeStomp(){
-        this.currentBossState = "STOMPING";
-        console.log("stomp mode activated on robo boss...");
-
-        this.roboBoss.setVelocityX(0); // stop horizontal movement of the boss so it can execute the stomp attack
-
-        // wait a short amount of time to give the player time to move away then STOMP the ground.
-        this.time.delayedCall(500, () => {
-            this.roboBoss.body.allowGravity = true;
-            this.roboBoss.setVelocityY(500);
-        }, [], this);
-    }
 
     update() {
 
@@ -394,12 +405,6 @@ export class Level6 extends Scene {
             this.handleBossAI(); // call the method that handles the boss' behavior and attacks in the update loop so that the boss can move around and do attacks during the active phase of the boss fight
         }
 
-
-        // boss "screen shake" effect , place this where the boss code will cause the boss to stomp down on the ground, 
-        // this will make the player feel the impact of the stomp on their screen
-        // this.cameras.main.shake(250, 0.005);
-        
-        
         if (this.isEvolving){
             console.log("player .isEvolving is true!");
 

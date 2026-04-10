@@ -617,7 +617,7 @@ export function createAnimations(anims){
         anims.create({
             key: 'UfoSkyloop',
             frames: anims.generateFrameNumbers('lvl6bg', { start: 0, end: 14 }),
-            frameRate: 5,
+            frameRate: 2,
             repeat: -1
         });
     }
