@@ -173,8 +173,8 @@ export function hitBlock(currScene, playerDino, foodBlock){
     // each level  may have food block(s) with unique IDs so those specific IDs have to be mentioned in the conditions below
     // eg: block with ID 147 is the FIRST block in the first level, block with ID 24 is the FIRST block in the second level, etc...
 
-    // FIRST BLOCKS IN EACH LEVEL (147 is id for block 1 in lvl 1, 24 is id for block 1 in lvl 2, etc.)
-    if (foodBlock.tiledID === 147 || foodBlock.tiledID === 24 || foodBlock.tiledID === 53 || foodBlock.tiledID === 124) {
+    // FIRST BLOCKS IN EACH LEVEL (147 is id for block 1 in lvl 1, 24 is id for block 1 in lvl 2 and lvl 4, 53 is for block 1 in lvl 3, 124 is for block 1 in lvl 5, 7 is for block 1 in lvl 6)
+    if (foodBlock.tiledID === 147 || foodBlock.tiledID === 24 || foodBlock.tiledID === 53 || foodBlock.tiledID === 124 || foodBlock.tiledID === 7) {
         console.log("at the first block");
         if (currScene.firstBlockHit === true) {
             console.log("this particular block was already hit so no effect.");
@@ -270,16 +270,16 @@ export function spawnSpecialPowerup(scene, blockID){
     // you CANNOT use indexOf or findIndex unless you convert to basic array first)
     const childrenOfGroup = scene.foodsGroup.getChildren();
 
-    // FIRST block in Level 1,2,3 contains these block IDs
-    if (blockID === 147 || blockID === 24 || blockID === 53 || blockID === 124) {
-        console.log("will spawn pizza at the first block in levels 1 or 2 or 3");
+    // FIRST BLOCKS IN EACH LEVEL (147 is id for block 1 in lvl 1, 24 is id for block 1 in lvl 2 and lvl 4, 53 is for block 1 in lvl 3, 124 is for block 1 in lvl 5, 7 is for block 1 in lvl 6)
+    if (blockID === 147 || blockID === 24 || blockID === 53 || blockID === 124 || blockID === 7) {
+        console.log("will spawn pizza at the first block");
         
         // go through the list of foods and retrieve the index number for the food that is the FIRST PIZZA item
         pizzaIdx = childrenOfGroup.findIndex(currFood => currFood.isFirstPizza === true);
     }
-    else if (blockID === 152 || blockID === 29 || blockID === 105 || blockID === 123) {
-        // second block in Level 1,2,3 contains these block IDs
-        console.log("will spawn pizza at the second block in levels 1 or 2 or 3");
+    else if (blockID === 152 || blockID === 29 || blockID === 105 || blockID === 123 || blockID === 8) {
+        // second blocks in Levels contains these block IDs
+        console.log("will spawn pizza at the second block");
 
         // get the SECOND PIZZA's index number
         pizzaIdx = childrenOfGroup.findIndex(currFood => currFood.isSecondPizza === true);
@@ -383,7 +383,6 @@ export function touchSpikes(currScene, playerDino){
 
             // make player rise up a little bit  then drop by using velocity and gravity during their death animation
             playerDino.setVelocityY(-275);
-
 
             // make spikes non physical so the player can pass through them and not bounce on them a second time (for any spikes that the player falls on top of)
             passThroughSpikes(currScene);

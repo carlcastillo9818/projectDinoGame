@@ -12,7 +12,6 @@
                  "height":640,
                  "id":4,
                  "name":"",
-                 "opacity":1,
                  "rotation":0,
                  "type":"",
                  "visible":true,
@@ -36,7 +35,6 @@
                  "height":640,
                  "id":5,
                  "name":"",
-                 "opacity":1,
                  "rotation":0,
                  "type":"",
                  "visible":true,
@@ -60,7 +58,6 @@
                  "height":0,
                  "id":6,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "rotation":0,
                  "type":"",
@@ -111,12 +108,128 @@
          "width":60,
          "x":0,
          "y":0
+        }, 
+        {
+         "color":"#55ffff",
+         "draworder":"topdown",
+         "id":11,
+         "name":"powerupBlock",
+         "objects":[
+                {
+                 "height":0,
+                 "id":7,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"collides",
+                         "type":"bool",
+                         "value":true
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":260,
+                 "y":490
+                }, 
+                {
+                 "height":0,
+                 "id":8,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"collides",
+                         "type":"bool",
+                         "value":true
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":1553,
+                 "y":490
+                }],
+         "opacity":1,
+         "type":"objectgroup",
+         "visible":true,
+         "x":0,
+         "y":0
+        }, 
+        {
+         "color":"#ffaa00",
+         "draworder":"topdown",
+         "id":12,
+         "name":"foodItem",
+         "objects":[
+                {
+                 "height":0,
+                 "id":9,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"firstPizza",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"secondPizza",
+                         "type":"bool",
+                         "value":false
+                        }, 
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"pizza"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":260,
+                 "y":490
+                }, 
+                {
+                 "height":0,
+                 "id":11,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"firstPizza",
+                         "type":"bool",
+                         "value":false
+                        }, 
+                        {
+                         "name":"secondPizza",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"pizza"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":1553,
+                 "y":490
+                }],
+         "opacity":1,
+         "type":"objectgroup",
+         "visible":true,
+         "x":0,
+         "y":0
         }],
- "nextlayerid":11,
- "nextobjectid":7,
+ "nextlayerid":13,
+ "nextobjectid":12,
  "orientation":"orthogonal",
  "renderorder":"right-down",
- "tiledversion":"1.12.0",
+ "tiledversion":"1.11.0",
  "tileheight":32,
  "tilesets":[
         {

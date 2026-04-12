@@ -12,6 +12,10 @@ For next time:
 add a hitbox for the stomp attack so that if the player is within the hitbox when the boss stomps down, 
 then the player will take damage and be knocked back.
 
+
+4/12/26  added two blue fruit box powerups for the dino t-rex to pickup in the boss level, added fireball functionality for the dino in the UFO boss level, did a few playtests again
+
+
 4/10/26 changed the boss rise y velocity value so there is more distance between the boss and the player, allowing for better fight experience,
 I also added a slight shake when the player is touching the floor layer while the boss stomps the floor, the player will shake.  Playtested this level
 several times and modified any velocity values that needed tuning.

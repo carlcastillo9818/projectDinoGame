@@ -127,6 +127,116 @@ export class Level6 extends Scene {
             },[],this);
         }
 
+
+        // food powerup object layer from tiled
+        const foodsLayer = map6.getObjectLayer('foodItem');
+        this.foodsGroup = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false,
+            immovable: true
+        });
+
+        // container that has all the objects from the object layer foodItem in the Tiled app
+        foodsLayer.objects.forEach((obj) => {
+            const customProperties = {} // dictionary (map) with key-values for the object properties to be accessed more clearly
+            if (obj.properties) {
+                obj.properties.forEach(prop => {
+                    customProperties[prop.name] = prop.value;
+                    console.log(`${prop.name} --- ${prop.value}`);
+                    // custom property 1 might be spriteName, customProperty 2 might be something else, etc. presented as a dict/hash map
+                })
+            }
+
+            let foodObj; // represents the obj (A food pickup) from the Tiled app which will become a physics sprite
+
+            // use the dictionary above to check if the keys in the key-val pairs match with the literal food names below
+            switch (customProperties.spritename) {
+                case 'pizza':
+                    console.log("sprite picked was the pizza food item");
+                    foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup');
+
+                    // assign the two custom properties for the game object in phaser3
+                    foodObj.isFirstPizza = customProperties.firstPizza;
+                    foodObj.isSecondPizza = customProperties.secondPizza;
+
+                    if (foodObj.isFirstPizza) {
+                        console.log("this food obj has boolean property firstPizza set to True");
+                        console.log("this food obj is the first pizza in the level");
+                    }
+
+                    if (foodObj.isSecondPizza) {
+                        console.log("this food obj has boolean property secondPizza set to True");
+                        console.log("this food obj is the second pizza in the level");
+                    }
+                    break;
+                default:
+                    console.log(`UNKNOWN SPRITE NAME: ${customProperties.spriteName}`)
+                    return;
+            }
+
+            // Adjust the sprite's origin to match the Tiled object's position 
+            // using 0 as arg will set the sprites position to its top left corner
+            // using 0.5 will set the sprites position to its center (more appropriate for the food bean but maybe change if using a different food)
+            foodObj.setOrigin(0.5);
+
+            // more custom properties for the game objects in phaser3
+            // useful for identifying id number
+            foodObj.tiledID = obj.id;
+            // identifying which specific food that the current object is acting as
+            foodObj.spriteName = customProperties.spritename;
+
+            // enable physics for each food item
+            this.physics.add.existing(foodObj);
+
+            // add each new food obj to the physics group for collision purposes later!
+            this.foodsGroup.add(foodObj);
+        });
+
+        this.foodsGroup.getChildren().forEach((currFood) => {
+            // by enabling physics body for the foods, they can be affected by collisions
+            currFood.body.enable = true;
+            currFood.body.setSize(100, 100); // adjust collision area of each food
+            currFood.setScale(0.18, 0.18); // change this value around, maybe 0.20 or 0.25, see which one works best for all foods
+
+
+        });
+
+        // this object layer handles all the blocks that hide food inside them (the food is in a separate layer though)
+        const foodBlocksLayer = map6.getObjectLayer('powerupBlock').objects;
+        this.blocksFoodGroup = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false,
+            immovable: true
+        });
+
+        // for each food block, enable physics for them, set origin position and add them into the physics group
+        foodBlocksLayer.forEach(blockObj => {
+            let block = this.physics.add.sprite(blockObj.x, blockObj.y, 'FoodBlockActive');
+            // by enabling physics body for the block, they can be affected by collisions
+
+            // Adjust the sprite's origin POSITION to match the Tiled object's position 
+            // using 0 as arg will set the sprites position to its top left corner
+            // using 0.5 will set the sprites position to its center
+            block.setOrigin(0.5);
+
+            // created custom properties for the game object
+            // first custom property to the sprite object (useful for identifying id number when there are many identical blocks)
+            block.tiledID = blockObj.id;
+
+            // original y -val position is useful for later when the food block needs to get reset to its original position
+            block.initialYPos = block.y;
+
+            // add each new food BLOCK obj to the physics group for collision purposes later!
+            this.blocksFoodGroup.add(block);
+        });
+
+        // player dino fire breath (obj group) makes up each fire breath that emerges from the blue dino
+        this.fireBreathGroup = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false,
+            immovable: true
+        });
+        
         // // load in all animations for all spritesheets here (its important to place  these line before all spritesheet objects are loaded in)
         createAnimations(this.anims);
 
@@ -238,6 +348,17 @@ export class Level6 extends Scene {
                     });
                 }, [], this);
             }
+        }, null, this);
+
+
+        // collider between the player dino and the FOOD block that will get hit to trigger an item to emerge
+        this.powerUpBlockCollider = this.physics.add.collider(this.playerDino, this.blocksFoodGroup, (player, foodBlocksGroup) => {
+            hitBlock(this, player, foodBlocksGroup);
+        }, null, this);
+
+        // collider between player and food powerups
+        this.physics.add.overlap(this.playerDino, this.foodsGroup, (player, food) => {
+            touchPowerup(this, player, food);
         }, null, this);
 
 
@@ -410,6 +531,20 @@ export class Level6 extends Scene {
 
             return; // causes any movement or animation logic to be skipped when the player is in the midde of evolving from green to blue dino form
         }
+
+        // constantly check that the fireball has left the screen boundaries and destroy it
+        // when fireball goes past the left border of the current scrolling camera screen then extinguish it 
+        this.fireBreathGroup.getChildren().forEach((currFireBall) => {
+            if (currFireBall.x < this.cameras.main.worldView.left) {
+                currFireBall.destroy();
+                console.log("FIRE WAS EXTINGUISHED BECAUSE IT WENT BEYOND THE LEFT BORDER OF THE SCREEN!");
+            }
+
+            if (currFireBall.x > this.cameras.main.worldView.right) {
+                currFireBall.destroy();
+                console.log("FIRE WAS EXTINGUISHED BECAUSE IT WENT BEYOND THE RIGHT BORDER OF THE SCREEN!");
+            }
+        });
 
 
         //UPDATE THIS BLOCK IN THE OTHER PREVIOUS LEVELS 
