@@ -9,9 +9,11 @@ Also if you need more space then use
 2000x1280 canvas size.
 
 For next time:
-add a hitbox for the stomp attack so that if the player is within the hitbox when the boss stomps down, 
-then the player will take damage and be knocked back.
+add code to make the boss take damage and lose health when hit by the blue fireballs from the dino.
+add code to make the boss disappear once all health is lost.
+added code to make the UFO door open once the boss is defeated.
 
+4/18/26 play tested the level after taking a break from a week to readjust to my job schedule again. Added boss health meter with boss mini head icon on the bottom of the screen, 
 
 4/12/26  added two blue fruit box powerups for the dino t-rex to pickup in the boss level, added fireball functionality for the dino in the UFO boss level, did a few playtests again
 

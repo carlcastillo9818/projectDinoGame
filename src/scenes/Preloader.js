@@ -294,6 +294,8 @@ export class Preloader extends Scene
         this.load.spritesheet('bossIcon', 'sprites/Misc/skullBossIcon.png', { frameWidth: 64, frameHeight: 64 });
         this.load.spritesheet('heartIcon', 'sprites/Misc/heartIcons.png', { frameWidth: 64, frameHeight: 64 });
 
+        // ufo robot boss hearts life meter and robo head icon
+        this.load.spritesheet('bossIcon2', 'sprites/Misc/robotBossIcon.png', { frameWidth: 64, frameHeight: 64 });
     }
 
     create ()

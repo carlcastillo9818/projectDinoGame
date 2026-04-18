@@ -33,7 +33,7 @@ export class Level6 extends Scene {
             map6.addTilesetImage(tileset.name, tileset.img);
         }
         );
-
+        
         // the animated sky and the animated UFO background layers are object layers in Tiled so import the objects contained within each object layer below.
         // the object layer names from tiled must be included as the first arg before .objects 
         const skyAnimatedObjLayer = map6.getObjectLayer('animatedBlueSky').objects.at(0); // get the first object in the sky object layer (there is only one object in this layer which is the animated sky background for the boss fight)
@@ -50,6 +50,7 @@ export class Level6 extends Scene {
             // This anchors the sprite at its bottom-left corner, ensuring it sits 
             // flush with the bottom of the screen (Y=640) and extends upward.
             skyBG.setOrigin(0,1);
+            
         }
 
         const ufoBGObjLayer = map6.getObjectLayer('animatedUFOBg').objects.at(0); // get the first object in the UFO background object layer (there is only one object in this layer which is the animated UFO background for the boss fight)
@@ -68,6 +69,9 @@ export class Level6 extends Scene {
         // args for creating tile layer will be the layers name in TILED app followed by the tileset file name, x position, y position
         this.floorLayer = map6.createLayer('floor', 'UFOfloor1', 0, 0);
         this.floorLayer.setCollisionByProperty({ collides: true });
+
+        // load in all animations for all spritesheets here (its important to place  these line before all spritesheet objects are loaded in)
+        createAnimations(this.anims);
 
 
         const roboBossObjLayer = map6.getObjectLayer('bigRoboBoss').objects.at(0); // get the first object in the Robo Boss object layer (there is only one object in this layer which is the animated Robo Boss for the boss fight)
@@ -237,8 +241,37 @@ export class Level6 extends Scene {
             immovable: true
         });
         
-        // // load in all animations for all spritesheets here (its important to place  these line before all spritesheet objects are loaded in)
-        createAnimations(this.anims);
+        const bossSkullIcons = map6.getObjectLayer('roboHeadIcon').objects;
+        bossSkullIcons.forEach(obj => {
+            let icon;
+            // setting the scroll factor so that the sprite ignores camera movement (useful for UI icons or health bars)
+            icon = this.add.sprite(obj.x, obj.y, 'bossIcon2').setScrollFactor(0);
+        });
+
+        // group game object is different from a physics group object(physics would allow collision interaction, overlap checks, and other physics behaviors)
+        this.hearts = this.add.group();
+        const heartIcons = map6.getObjectLayer('heartIcons').objects;
+        heartIcons.forEach(obj => {
+            const customProperties = {} // dictionary (map) with key-values for the object properties to be accessed more clearly
+            if (obj.properties) {
+                obj.properties.forEach(prop => {
+                    customProperties[prop.name] = prop.value;
+                    console.log(`${prop.name} --- ${prop.value}`);
+                    // custom property 1 might be spriteName, customProperty 2 might be something else, etc. presented as a dict/hash map
+                })
+            }
+
+            let heart;
+            heart = this.add.sprite(obj.x, obj.y, 'heartIcon').setScrollFactor(0);
+            // assign the heart number property as the current unique num for the sprite obj 
+            // this will allow each heart to have their own number which can be used to quickly remove them in order later
+            heart.currentNum = customProperties.heartNum;
+
+            // console.log(`hearts current num is ${heart.currentNum}`);
+
+            this.hearts.add(heart);
+        });
+
 
         //the creation of a Physics Sprite and the creation of some animations that it can use.
         /* The sprite was created via the Physics Game Object Factory (this.physics.add) 

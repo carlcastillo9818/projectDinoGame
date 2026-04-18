@@ -382,7 +382,6 @@ export class Level4 extends Scene {
         });
 
 
-        this.load.spritesheet('skullBossIcon', 'sprites/Misc/skullBossIcon.png', { frameWidth: 128, frameHeight: 128 });
 
         const bossSkullIcons = map4.getObjectLayer('skeletonHeadIcon').objects;
         bossSkullIcons.forEach(obj => {
