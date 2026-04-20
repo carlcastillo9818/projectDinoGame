@@ -367,6 +367,8 @@ export class Level6 extends Scene {
                 
                 // Wait on the ground for 1 second (Recovery state still active)
                 this.time.delayedCall(1000, () => {
+                    // CRITICAL CHECK: If the boss died during this 1 second, stop here!
+                    if (this.currentBossState === "DEAD") return;
                     this.roboBoss.play('roboBossJump', true);
                     // to ensure the robo boss will rise back to the same height after every stomp, I'm using a tween.  A tween allows for a smooth transition to the desired y position (in this case its bossFlyingY).
                     this.tweens.add({
@@ -375,6 +377,8 @@ export class Level6 extends Scene {
                         duration: 1000,
                         ease: 'Power1',
                         onComplete: () => {
+                            // CRITICAL CHECK: If the boss died during the flight up, stop here!
+                            if (this.currentBossState === "DEAD") return;
                             this.roboBoss.play('roboBossIdle', true);
                             this.currentBossState = "HUNT"; // Switch back to hunting after recovery
                         }
@@ -394,6 +398,9 @@ export class Level6 extends Scene {
             touchPowerup(this, player, food);
         }, null, this);
 
+        // collision between fireball and skeleton king
+        this.physics.add.collider(this.roboBoss, this.fireBreathGroup, this.fireHitsBoss,
+        null, this);
 
         // left and right LETTER keys (A and D)
         this.wasd = this.input.keyboard.addKeys({
@@ -477,6 +484,9 @@ export class Level6 extends Scene {
         // flag var that activates when the player reaches end portal (is in the vicinity of the portal)
         this.playerReachedPortal = false;
 
+        // becomes true when the boss heart meter has depleted
+        this.deadBoss = false;
+
         // this little sample code is for touch controls which can be added later
         // const jumpButton = this.add.rectangle(700, 500, 100, 100, 0x00ff00)
         //     .setInteractive()
@@ -496,6 +506,24 @@ export class Level6 extends Scene {
 
         // flag to control the movement of the ACTIVE moving platforms
         this.freezeMovingPlatforms = false;
+    }
+
+    /* This function handles what happens when the fireballs collide with the boss 
+    the hearts live counter should go down each time */
+    fireHitsBoss(roboBoss, fireball){
+        fireball.destroy();
+        // reminder
+        // phaser groups can only use .iterate() and .getChildren()
+        // phaser PHYSICS groups can use .forEach() and .iterate()  and .getChildren()
+
+        // get the group of 'children' or items that form the hearts group 
+        const currentHearts = this.hearts.getChildren();
+        if (currentHearts.length > 0){
+            // destroy whichever heart is currently the last one 
+            const lastHeart = currentHearts[currentHearts.length - 1];
+            lastHeart.destroy();
+        }
+ 
     }
 
     /**
@@ -522,7 +550,7 @@ export class Level6 extends Scene {
     handleBossAI(){
 
          // this is a 'guard', if the state of the boss is still in its introduction then exit this function immediately, so the update() method will be 'waiting' pretty much.
-        if (this.currentBossState === "INTRO"){
+        if (this.currentBossState === "INTRO" || this.currentBossState === "DEAD"){
             return;
         }
 
@@ -548,12 +576,52 @@ export class Level6 extends Scene {
             else{
                 this.executeStomp();
             }   
-        }
-        
+        } 
     }
 
 
     update() {
+
+        // change the flag var to be true upon the boss having no more heart points
+        if (!this.deadBoss && this.hearts.getChildren().length === 0){
+            console.log("Boss is finally dead, flag is becoming true, play the death animation here");
+            this.currentBossState = "DEAD";
+
+            // stop the boss 'event' where it was teleporting throughout the level to indicate the battle is done
+            // this.teleportBossEvent.remove();
+            // this.teleportBossEvent = null;
+
+            // stop the boss from moving any further
+            this.roboBoss.body.moves = false;
+
+            // interupt the current anim by playing the death anim and when that finishes , 
+            // then finally delete the boss sprite obj from the game world.
+            // this.skeletonBossEnemy.anims.play('KingDie', false);
+
+            // when you're using .anims.play('KingDie', false) , by setting the second arg (ignoreIfPlaying) to true then dont restart the new animation if its already running
+            // if its false then it will force the new animation to restart even if it's already playing.
+            // the shorter way below will set ignoreIfPlaying to true by default
+            // this.skeletonBossEnemy.play('KingDie');
+
+            // after the death anim has finished playing once then trigger the boss sprite obj to be removed from the scene
+            // this.skeletonBossEnemy.once(
+            //     Phaser.Animations.Events.ANIMATION_COMPLETE,
+            //     (anim) => {
+            //         if (anim.key === 'KingDie'){
+            //             // destroy the boss enemy obj
+            //             this.skeletonBossEnemy.destroy();
+            //         }
+            //     }
+            // );
+        
+
+            // show the portal now that the boss has been destroyed
+            // this.portal.visible = true;
+            // this.portal.play('portalSwirl', true);
+
+            // change the flag to indicate the boss is defeated (so this if block doesnt run again)
+            this.deadBoss = true;
+        }
 
         if (this.roboBoss){
             this.handleBossAI(); // call the method that handles the boss' behavior and attacks in the update loop so that the boss can move around and do attacks during the active phase of the boss fight
@@ -608,7 +676,7 @@ export class Level6 extends Scene {
 
         // make sure player is transformed before checking their ability to use the fireball
         if (this.isTransformed) {
-            console.log("player .isTransformed is true so fireballs can be shot!");
+            // console.log("player .isTransformed is true so fireballs can be shot!");
 
             const now = this.time.now;
 

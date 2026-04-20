@@ -12,6 +12,7 @@
                  "height":640,
                  "id":4,
                  "name":"",
+                 "opacity":1,
                  "rotation":0,
                  "type":"",
                  "visible":true,
@@ -35,6 +36,7 @@
                  "height":640,
                  "id":5,
                  "name":"",
+                 "opacity":1,
                  "rotation":0,
                  "type":"",
                  "visible":true,
@@ -95,6 +97,7 @@
                  "height":0,
                  "id":6,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "rotation":0,
                  "type":"",
@@ -119,6 +122,7 @@
                  "height":0,
                  "id":7,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -131,12 +135,13 @@
                  "visible":true,
                  "width":0,
                  "x":260,
-                 "y":470
+                 "y":430
                 }, 
                 {
                  "height":0,
                  "id":8,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -149,7 +154,7 @@
                  "visible":true,
                  "width":0,
                  "x":1553,
-                 "y":470
+                 "y":430
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -167,6 +172,7 @@
                  "height":0,
                  "id":9,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -189,12 +195,13 @@
                  "visible":true,
                  "width":0,
                  "x":260,
-                 "y":470
+                 "y":430
                 }, 
                 {
                  "height":0,
                  "id":11,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -217,7 +224,7 @@
                  "visible":true,
                  "width":0,
                  "x":1553,
-                 "y":470
+                 "y":430
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -235,6 +242,7 @@
                  "height":0,
                  "id":20,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "rotation":0,
                  "type":"",
@@ -259,6 +267,7 @@
                  "height":0,
                  "id":12,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -277,6 +286,7 @@
                  "height":0,
                  "id":13,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -295,6 +305,7 @@
                  "height":0,
                  "id":14,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -313,6 +324,7 @@
                  "height":0,
                  "id":15,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -331,6 +343,7 @@
                  "height":0,
                  "id":16,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -349,6 +362,7 @@
                  "height":0,
                  "id":17,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -367,6 +381,7 @@
                  "height":0,
                  "id":18,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -385,6 +400,7 @@
                  "height":0,
                  "id":19,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -409,7 +425,7 @@
  "nextobjectid":21,
  "orientation":"orthogonal",
  "renderorder":"right-down",
- "tiledversion":"1.11.0",
+ "tiledversion":"1.12.0",
  "tileheight":32,
  "tilesets":[
         {

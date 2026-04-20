@@ -9,9 +9,11 @@ Also if you need more space then use
 2000x1280 canvas size.
 
 For next time:
-add code to make the boss take damage and lose health when hit by the blue fireballs from the dino.
 add code to make the boss disappear once all health is lost.
 added code to make the UFO door open once the boss is defeated.
+
+4/20/26 add code to make the boss take damage and lose health when hit by the blue fireballs from the dino. also added a new currentBossState === Dead branch to indicate
+the boss can no longer attack or move.  Playtested the results in the level.  
 
 4/18/26 play tested the level after taking a break from a week to readjust to my job schedule again. 
 Added boss health meter with boss mini head icon on the bottom of the screen.
