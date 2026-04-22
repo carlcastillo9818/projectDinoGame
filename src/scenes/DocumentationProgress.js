@@ -12,6 +12,9 @@ For next time:
 add code to make the boss disappear once all health is lost.
 added code to make the UFO door open once the boss is defeated.
 
+4/22 started working on death sprite animation for the big robo boss. once the death spritesheet is finished, I will add it into the level so the boss can play its death animation then it will disappear when its health is gone.
+
+
 4/20/26 add code to make the boss take damage and lose health when hit by the blue fireballs from the dino. also added a new currentBossState === Dead branch to indicate
 the boss can no longer attack or move.  Playtested the results in the level.  
 
