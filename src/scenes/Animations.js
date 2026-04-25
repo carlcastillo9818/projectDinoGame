@@ -649,4 +649,13 @@ export function createAnimations(anims){
             repeat: -1
         });
     }
+
+    if (!anims.exists('roboBossDeath')) {
+        anims.create({
+            key: 'roboBossDeath',
+            frames: anims.generateFrameNumbers('roboBossDeath', { start: 0, end: 29 }),
+            frameRate: 10,
+            repeat: 0
+            });
+    }
 }

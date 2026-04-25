@@ -366,9 +366,17 @@ export class Level6 extends Scene {
                 this.roboBoss.body.allowGravity = false; // Defy gravity to rise again
                 
                 // Wait on the ground for 1 second (Recovery state still active)
-                this.time.delayedCall(1000, () => {
+                this.time.delayedCall(5000, () => {
                     // CRITICAL CHECK: If the boss died during this 1 second, stop here!
-                    if (this.currentBossState === "DEAD") return;
+                    if (this.currentBossState === "DEAD"){
+                        console.log("the boss has ran out of hearts and landed on the floor layer, now playing death anim.")
+                        this.roboBoss.play('roboBossDeath', true);
+                        this.roboBoss.once('animationcomplete-roboBossDeath', () =>{
+                            this.roboBoss.destroy();
+                        });
+                        return;
+                    };
+
                     this.roboBoss.play('roboBossJump', true);
                     // to ensure the robo boss will rise back to the same height after every stomp, I'm using a tween.  A tween allows for a smooth transition to the desired y position (in this case its bossFlyingY).
                     this.tweens.add({

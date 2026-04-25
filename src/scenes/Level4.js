@@ -649,7 +649,7 @@ export class Level4 extends Scene {
                         // console.log("disappear animation finished, now switch to ATTACK anim for skeleton king");
                         shootSkeletonMagicOrbs(this);
                     }
-                })
+                });
 
 
             },

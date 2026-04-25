@@ -9,8 +9,10 @@ Also if you need more space then use
 2000x1280 canvas size.
 
 For next time:
-add code to make the boss disappear once all health is lost.
-added code to make the UFO door open once the boss is defeated.
+
+
+4/25 added robo death spritesheet and animation into code. also added code to make the boss disappear once all health is lost.
+ next time add animation and code to make the UFO door open once the boss is defeated.
 
 4/22 started working on death sprite animation for the big robo boss. once the death spritesheet is finished, I will add it into the level so the boss can play its death animation then it will disappear when its health is gone.
 
