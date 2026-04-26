@@ -658,4 +658,14 @@ export function createAnimations(anims){
             repeat: 0
             });
     }
+
+    if (!anims.exists('openDoor')) {
+        anims.create({
+            key: 'openDoor',
+            frames: anims.generateFrameNumbers('UfoDoor', { start: 0, end: 12 }),
+            frameRate: 3,
+            repeat: 0
+            });
+    }
+
 }

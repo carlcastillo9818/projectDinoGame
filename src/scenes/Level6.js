@@ -132,6 +132,32 @@ export class Level6 extends Scene {
         }
 
 
+        const doorObjLayer = map6.getObjectLayer('secretDoor').objects.at(0); // get the first object in the UFO secret door chute object layer (there is only one object in this layer)
+        // for the single object, assign their sprite texture, set origin position, and play animation if it has one 
+        if (doorObjLayer){
+            this.secretDoor = this.physics.add.sprite(doorObjLayer.x, doorObjLayer.y, 'UfoDoor',0);
+
+            // scale of the sprite object itself (size of the sprite image)
+            this.secretDoor.setScale(1.2, 1.2);
+
+            // custom physics size (the internal size or the pink box you see in the debug mode)
+            this.secretDoor.setSize(96,96); 
+
+            //  Adjust the pink box position (x, y) relative to the sprite's top-left
+            this.secretDoor.setOffset(0,0);
+            
+            this.secretDoor.setImmovable(true);
+            
+
+            // keep the boss from falling down by disabling gravity
+            this.secretDoor.body.allowGravity = false;
+
+
+        }
+
+
+
+
         // food powerup object layer from tiled
         const foodsLayer = map6.getObjectLayer('foodItem');
         this.foodsGroup = this.physics.add.group({
@@ -373,6 +399,8 @@ export class Level6 extends Scene {
                         this.roboBoss.play('roboBossDeath', true);
                         this.roboBoss.once('animationcomplete-roboBossDeath', () =>{
                             this.roboBoss.destroy();
+                            // play the door open animation after boss has been defeated
+                            this.secretDoor.play('openDoor', true);
                         });
                         return;
                     };

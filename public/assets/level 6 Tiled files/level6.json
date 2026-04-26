@@ -420,9 +420,34 @@
          "visible":true,
          "x":0,
          "y":0
+        }, 
+        {
+         "color":"#00f900",
+         "draworder":"topdown",
+         "id":15,
+         "name":"secretDoor",
+         "objects":[
+                {
+                 "height":0,
+                 "id":21,
+                 "name":"",
+                 "opacity":1,
+                 "point":true,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":733.445882573626,
+                 "y":487.340836616019
+                }],
+         "opacity":1,
+         "type":"objectgroup",
+         "visible":true,
+         "x":0,
+         "y":0
         }],
- "nextlayerid":15,
- "nextobjectid":21,
+ "nextlayerid":16,
+ "nextobjectid":22,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.0",
