@@ -149,7 +149,7 @@ export class Level6 extends Scene {
             this.secretDoor.setImmovable(true);
             
 
-            // keep the boss from falling down by disabling gravity
+            // keep the door from falling down by disabling gravity
             this.secretDoor.body.allowGravity = false;
 
 
@@ -366,6 +366,10 @@ export class Level6 extends Scene {
 
 
         // ALL colliders go here (for example, colliders that involve the boss and the player or the boss and the floor)
+        this.physics.add.overlap(this.playerDino, this.secretDoor, (player,door) => {
+            this.hiddenDoorWarp(this, player, door);
+        }, null, this);
+
         /*
         this specific collider will allow the robot boss to rise back after its finished its current stomp, the boss rises to the sky again then it will switch to its hunt state so it can start following the 
         player again. this will repeat until the boss has been defeated.
@@ -542,6 +546,9 @@ export class Level6 extends Scene {
 
         // flag to control the movement of the ACTIVE moving platforms
         this.freezeMovingPlatforms = false;
+
+        // flag to control when the player sprite gets tinted a different color
+        this.allowPlayerToBeTinted = false;
     }
 
     /* This function handles what happens when the fireballs collide with the boss 
@@ -615,8 +622,28 @@ export class Level6 extends Scene {
         } 
     }
 
+    /**
+     *  This method handles the hidden door and how it will respond when the player collides with it.
+     */
+    hiddenDoorWarp(currScene, player, door){
+        console.log("player and door are colliding");
+        this.allowPlayerToBeTinted = true;
+    }
 
     update() {
+
+        // the hiddenDoorWarp method causes the flag to be true so player does get tinted
+        if (this.allowPlayerToBeTinted){
+            console.log("the tinted player flag is true so changing the players color now");
+            this.playerDino.setTint(0xff0000);
+        }
+        else{
+            // when the flag becomes false then the sprites tint is cleared away
+            console.log("the tinted player flag is false so no tinting will be allowed")
+            this.playerDino.clearTint();
+        }
+        // reset the flag when the collision is no longer occurring (by default its a single statement below)
+        this.allowPlayerToBeTinted = false;
 
         // change the flag var to be true upon the boss having no more heart points
         if (!this.deadBoss && this.hearts.getChildren().length === 0){

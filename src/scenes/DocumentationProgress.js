@@ -9,11 +9,14 @@ Also if you need more space then use
 2000x1280 canvas size.
 
 For next time:
-add code to make the player teleport to the next level when they are standing within the secret UFO door compartment.
+
 Since I haven't created the next level yet, just make the game go to the main menu.  Use reference drawing of the MOON
 level (which is the next in-game level) in order to plan out the layout, enemies, and platforms for the next level!
 After the moon level is completed and playtested, you can proceed to the FINAL level of this long development indie game,
 which will end in the scientists underground lab located under the moons surface.
+
+4/28 started to add code to make the player react when stepping inside the hidden door that opens after the boss has been defeated.
+
 
 4/26  added animation and code to make the secret UFO door open once the boss is fully destroyed. 
 
