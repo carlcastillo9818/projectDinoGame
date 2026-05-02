@@ -1072,9 +1072,11 @@ export class Level5 extends Scene {
                 if (this.playerReachedPortal) {
                     // console.log("player is at the time portal so play teleport anim");
 
-                    this.playerDino.anims.stop();
                     const teleportAnim = this.isTransformed ? 'teleportDino2' : 'teleportDino1';
-                    this.playerDino.play(teleportAnim, true);
+                    if (this.playerDino.anims.currentAnim?.key !== teleportAnim) {
+                        this.playerDino.play(teleportAnim, true);
+
+                    }
                 } else if (!this.isJumping) {
                     // console.log("player is not at the time portal yet and they're not jumping either so play idle anim");
                     const idleAnim = this.isTransformed ? 'blueIdle' : 'idle';

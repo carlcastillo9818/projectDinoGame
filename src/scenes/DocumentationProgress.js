@@ -6,21 +6,23 @@ The music for each level should try to reflect the time era of each level or giv
 
 IMPORTANT NOTE TO RANIA: Use a canvas size with dimensions 1000x640 for redrawing each comic panel that I made originally.  
 Also if you need more space then use
-2000x1280 canvas size.
+2000x1280 canvas size. <<====  I've decided she doesnt need to make the comic panels.  We will just focus on finishing the remaining few levels 
+and then adding sound effects and music into the game to finish it this year.
 
 For next time:
-Since I haven't created the next level yet, just make the game go to the main menu.  Use reference drawing of the MOON
-level (which is the next in-game level) in order to plan out the layout, enemies, and platforms for the next level!
-After the moon level is completed and playtested, you can proceed to the FINAL level of this long development indie game,
-which will end in the scientists underground lab located under the moons surface.
+Use reference drawing of the MOON level (which is the next in-game level) in order to plan out the layout, enemies, and platforms for the next level!
+After the moon level is completed and playtested, you can proceed to the final level (evil scientist's underground lab with lava),
 
-4/28 started to add code to make the player react when stepping inside the hidden door that opens after the boss has been defeated.
+5/2/26 playtested the alien ufo boss level and added a complete functionality for the player to 'teleport' into the UFO ship.  The player freezes as the
+teleport animation plays and then after a short delay, the player is sent to the next level (Moon platforming level). 
 
-
-4/26  added animation and code to make the secret UFO door open once the boss is fully destroyed. 
+4/28/26 started to add code to make the player react when stepping inside the hidden door that opens after the boss has been defeated.
 
 
-4/25 added robo death spritesheet and animation into code. also added code to make the boss disappear once all health is lost.
+4/26/26  added animation and code to make the secret UFO door open once the boss is fully destroyed. 
+
+
+4/25/26 added robo death spritesheet and animation into code. also added code to make the boss disappear once all health is lost.
 
 4/22 started working on death sprite animation for the big robo boss. once the death spritesheet is finished, I will add it into the level so the boss can play its death animation then it will disappear when its health is gone.
 

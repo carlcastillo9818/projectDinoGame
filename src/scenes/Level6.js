@@ -311,7 +311,7 @@ export class Level6 extends Scene {
         // 220 - beginning of level
         // 3295 - middle of level
         // 4500 - end of evel
-        let playerStartXPos = 220;
+        let playerStartXPos = 150;
         let playerStartYPos = 26;
 
         // keep the blue form for the player dino from the end of the previous level (and keep its physics size intact)
@@ -522,7 +522,7 @@ export class Level6 extends Scene {
         this.secondBlockHit = false;
 
         // flag var that activates when the player reaches end portal (is in the vicinity of the portal)
-        this.playerReachedPortal = false;
+        this.playerInHiddenDoor = false;
 
         // becomes true when the boss heart meter has depleted
         this.deadBoss = false;
@@ -627,23 +627,39 @@ export class Level6 extends Scene {
      */
     hiddenDoorWarp(currScene, player, door){
         console.log("player and door are colliding");
-        this.allowPlayerToBeTinted = true;
+
+
+        // when the dead boss flag is true then allow for the portal to give the player to ability to teleport to the next level after 10 seconds and when they've been standing near it
+        if (this.deadBoss) {
+            if ((this.playerDino.x < this.secretDoor.x + 105 && this.playerDino.x > this.secretDoor.x - 105) && (this.playerDino.y < this.secretDoor.y + 300 && this.playerDino.y > this.secretDoor.y - 5)) {
+                console.log("the player is within the boundaries of the secret door!!!\nstarting countdown");
+
+                this.playerInHiddenDoor = true;
+
+                // after a small delay, send the player to the next level
+                this.teleportPlayerNextLvl = this.time.addEvent({
+                    delay: 5000, // 5 second delay before teleporting to the next level
+                    callback: () => {
+                        // do a final check for determining whether the player should appear in their blue or green form at the start of the next level
+                        // carry over this flag var val into the next level
+                        if (this.isTransformed) {
+                            this.registry.set('isTransformed', true);
+                        }
+                        else {
+                            this.registry.set('isTransformed', false);
+                        }
+                        this.scene.start('MainMenu');
+
+                    },
+                    callbackScope: this,
+                    loop: false
+                });
+            }
+        }   
+
     }
 
     update() {
-
-        // the hiddenDoorWarp method causes the flag to be true so player does get tinted
-        if (this.allowPlayerToBeTinted){
-            console.log("the tinted player flag is true so changing the players color now");
-            this.playerDino.setTint(0xff0000);
-        }
-        else{
-            // when the flag becomes false then the sprites tint is cleared away
-            console.log("the tinted player flag is false so no tinting will be allowed")
-            this.playerDino.clearTint();
-        }
-        // reset the flag when the collision is no longer occurring (by default its a single statement below)
-        this.allowPlayerToBeTinted = false;
 
         // change the flag var to be true upon the boss having no more heart points
         if (!this.deadBoss && this.hearts.getChildren().length === 0){
@@ -657,34 +673,11 @@ export class Level6 extends Scene {
             // stop the boss from moving any further
             this.roboBoss.body.moves = false;
 
-            // interupt the current anim by playing the death anim and when that finishes , 
-            // then finally delete the boss sprite obj from the game world.
-            // this.skeletonBossEnemy.anims.play('KingDie', false);
-
-            // when you're using .anims.play('KingDie', false) , by setting the second arg (ignoreIfPlaying) to true then dont restart the new animation if its already running
-            // if its false then it will force the new animation to restart even if it's already playing.
-            // the shorter way below will set ignoreIfPlaying to true by default
-            // this.skeletonBossEnemy.play('KingDie');
-
-            // after the death anim has finished playing once then trigger the boss sprite obj to be removed from the scene
-            // this.skeletonBossEnemy.once(
-            //     Phaser.Animations.Events.ANIMATION_COMPLETE,
-            //     (anim) => {
-            //         if (anim.key === 'KingDie'){
-            //             // destroy the boss enemy obj
-            //             this.skeletonBossEnemy.destroy();
-            //         }
-            //     }
-            // );
-        
-
-            // show the portal now that the boss has been destroyed
-            // this.portal.visible = true;
-            // this.portal.play('portalSwirl', true);
 
             // change the flag to indicate the boss is defeated (so this if block doesnt run again)
             this.deadBoss = true;
         }
+
 
         if (this.roboBoss){
             this.handleBossAI(); // call the method that handles the boss' behavior and attacks in the update loop so that the boss can move around and do attacks during the active phase of the boss fight
@@ -850,13 +843,14 @@ export class Level6 extends Scene {
             // Only run idle logic if ON THE GROUND
             if (this.playerDino.body.onFloor()) {
                 // console.log("player body is touching the floor");
-
-                if (this.playerReachedPortal) {
-                    // console.log("player is at the time portal so play teleport anim");
-
-                    this.playerDino.anims.stop();
+                if (this.playerInHiddenDoor) {
                     const teleportAnim = this.isTransformed ? 'teleportDino2' : 'teleportDino1';
-                    this.playerDino.play(teleportAnim, true);
+                    if (this.playerDino.anims.currentAnim?.key !== teleportAnim) {
+                        this.playerDino.play(teleportAnim, true);
+                        this.playerDino.body.moves = false; // move this line around if its causing problems next time you playtest this level and reach the end where the player goes into the hidden door entrance
+                        // reset flag var to false when player leaves the hidden entrance door area 
+                        this.playerInHiddenDoor = false;
+                    }
                 } else if (!this.isJumping) {
                     // console.log("player is not at the time portal yet and they're not jumping either so play idle anim");
                     const idleAnim = this.isTransformed ? 'blueIdle' : 'idle';
