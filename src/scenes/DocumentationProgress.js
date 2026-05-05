@@ -6,12 +6,15 @@ The music for each level should try to reflect the time era of each level or giv
 
 IMPORTANT NOTE TO RANIA: Use a canvas size with dimensions 1000x640 for redrawing each comic panel that I made originally.  
 Also if you need more space then use
-2000x1280 canvas size. <<====  I've decided she doesnt need to make the comic panels.  We will just focus on finishing the remaining few levels 
+2000x1280 canvas size. <<====  
+I've decided she doesnt need to make the comic panels.  We will just focus on finishing the remaining few levels 
 and then adding sound effects and music into the game to finish it this year.
 
 For next time:
 Use reference drawing of the MOON level (which is the next in-game level) in order to plan out the layout, enemies, and platforms for the next level!
 After the moon level is completed and playtested, you can proceed to the final level (evil scientist's underground lab with lava),
+
+5/5/26 started creating the revised floor sprite for the UFO boss level as well as the moon floor texture sprite all within Aesprite pixel art program.
 
 5/2/26 playtested the alien ufo boss level and added a complete functionality for the player to 'teleport' into the UFO ship.  The player freezes as the
 teleport animation plays and then after a short delay, the player is sent to the next level (Moon platforming level). 
