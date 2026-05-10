@@ -267,7 +267,7 @@ export class Preloader extends Scene
         // lvl 6 (boss fight 2) specific items, character, backgrounds
         this.load.spritesheet('bossFightSkyBG', 'backgrounds/Level6BGs/animalCloudySkyBossFight2.png', { frameWidth: 1920, frameHeight: 640 });
         this.load.spritesheet('UfoExteriorBG', 'backgrounds/Level6BGs/UFOExterior1.png', { frameWidth: 1920, frameHeight: 640 });
-        this.load.image('UfoFloorTiles', 'backgrounds/Level6BGs/UFOfloor1.png');
+        this.load.spritesheet('UfoFloorTiles', 'backgrounds/Level6BGs/UFOFloor2.png', { frameWidth: 32, frameHeight: 32 });
         this.load.spritesheet('roboBossIdle', 'sprites/Characters/BigRoboV2Idle.png', { frameWidth: 256, frameHeight: 256 });
         this.load.spritesheet('roboBossJump', 'sprites/Characters/BigRoboV2Jump.png', { frameWidth: 256, frameHeight: 256 });
         this.load.spritesheet('roboBossDeath', 'sprites/Characters/BigRoboV2Death.png', { frameWidth: 256, frameHeight: 256 });

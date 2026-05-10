@@ -14,6 +14,11 @@ For next time:
 Use reference drawing of the MOON level (which is the next in-game level) in order to plan out the layout, enemies, and platforms for the next level!
 After the moon level is completed and playtested, you can proceed to the final level (evil scientist's underground lab with lava),
 
+5/10/26 back after a hiatus due to RL stuff.  Worked on new moon level in Aesprite and Tiled. Also created a new floor sprite that I placed in the UFO level.
+I did a test run and adjusted the hearts layout in the UFO boss level.  Finally, I adjusted the size of the moon background and also imported moon floor sprites
+into the moon platforming level. Next time, work on creating the level 7 js file in vs code and start importing the tile and object layers from Tiled.  
+
+
 5/5/26 started creating the revised floor sprite for the UFO boss level as well as the moon floor texture sprite all within Aesprite pixel art program.
 
 5/2/26 playtested the alien ufo boss level and added a complete functionality for the player to 'teleport' into the UFO ship.  The player freezes as the

@@ -25,7 +25,7 @@ export class Level6 extends Scene {
         // array of objects (tilesets in this case) used in the level
         // args are the name of the tileset in Tiled and then the img name is the name provided in the Preloader.js file
         const tilesets = [
-            { name: 'UFOfloor1', img: 'UfoFloorTiles' }
+            { name: 'UFOFloor2', img: 'UfoFloorTiles' }
         ];
 
         // add each tileset image of the array to the tilemap (which makes up the entirety of the level)
@@ -67,69 +67,11 @@ export class Level6 extends Scene {
         }
 
         // args for creating tile layer will be the layers name in TILED app followed by the tileset file name, x position, y position
-        this.floorLayer = map6.createLayer('floor', 'UFOfloor1', 0, 0);
+        this.floorLayer = map6.createLayer('floor', 'UFOFloor2', 0, 0);
         this.floorLayer.setCollisionByProperty({ collides: true });
 
         // load in all animations for all spritesheets here (its important to place  these line before all spritesheet objects are loaded in)
         createAnimations(this.anims);
-
-
-        const roboBossObjLayer = map6.getObjectLayer('bigRoboBoss').objects.at(0); // get the first object in the Robo Boss object layer (there is only one object in this layer which is the animated Robo Boss for the boss fight)
-        // for the single object, assign their sprite texture, set origin position, and play animation if it has one 
-        if (roboBossObjLayer){
-            /*
-             this is a string var that will keep track of the current state of the boss (for example, 
-             whether the boss is in its intro sequence or if the boss is in its active attack phase where it can move around and do attacks)
-            */
-            this.currentBossState = "INTRO"; 
-
-            // no need for a physics GROUP because the boss is only one enemy, this is different from the robo dino enemies that were encountered and initialized as groups
-            this.roboBoss = this.physics.add.sprite(roboBossObjLayer.x, roboBossObjLayer.y, 'roboBossIdle');
-
-
-            // scale of the sprite object itself (size of the sprite image)
-            this.roboBoss.setScale(1.5, 1.5);
-
-            // custom physics size (the internal size or the pink box you see in the debug mode)
-            this.roboBoss.setSize(140, 200); 
-
-            // 2. Adjust the pink box position (x, y) relative to the sprite's top-left
-            this.roboBoss.setOffset(65, 40);
-
-            
-            // turn this off if you want the boss to actually move when hit by a blue fireball from the player 
-            this.roboBoss.setImmovable(true);
-            
-            // make the boss able to collide with the platform in the level. 
-            // this.physics.add.collider(this.roboBoss, floorLayer);
-
-            // keep the boss from falling down by disabling gravity
-            this.roboBoss.body.allowGravity = false;
-
-            // play the idle animation for the boss when the level starts
-            this.roboBoss.play('roboBossIdle', true);
-
-            // this is the y position that the boss will always rise to after its finished stomping on the ground.
-            this.bossFlyingY = roboBossObjLayer.y - 520;
-
-            // after a delay of a few seconds, the boss will switch from idle to the JUMP anim while also applying a vertical velocity change.  
-            // after an additional second, stop the boss position at the top of the screen and switch back to the boss' idle anim.
-            this.time.delayedCall(1000, () => {
-                this.roboBoss.play('roboBossJump', true);
-                // to ensure the robo boss will rise back to the same height after every stomp, I'm using a tween.  A tween allows for a smooth transition to the desired y position (in this case its bossFlyingY).
-                this.tweens.add({
-                    targets: this.roboBoss,
-                    y: this.bossFlyingY,
-                    duration: 1000,
-                    ease: 'Power1',
-                    onComplete: () => {
-                        this.roboBoss.play('roboBossIdle', true);
-                        this.currentBossState = "HUNT"; // Switch to hunting state after intro sequence is complete
-                    }
-                });
-
-            },[],this);
-        }
 
 
         const doorObjLayer = map6.getObjectLayer('secretDoor').objects.at(0); // get the first object in the UFO secret door chute object layer (there is only one object in this layer)
@@ -157,6 +99,64 @@ export class Level6 extends Scene {
 
 
 
+
+
+        const roboBossObjLayer = map6.getObjectLayer('bigRoboBoss').objects.at(0); // get the first object in the Robo Boss object layer (there is only one object in this layer which is the animated Robo Boss for the boss fight)
+        // for the single object, assign their sprite texture, set origin position, and play animation if it has one 
+        if (roboBossObjLayer) {
+            /*
+             this is a string var that will keep track of the current state of the boss (for example, 
+             whether the boss is in its intro sequence or if the boss is in its active attack phase where it can move around and do attacks)
+            */
+            this.currentBossState = "INTRO";
+
+            // no need for a physics GROUP because the boss is only one enemy, this is different from the robo dino enemies that were encountered and initialized as groups
+            this.roboBoss = this.physics.add.sprite(roboBossObjLayer.x, roboBossObjLayer.y, 'roboBossIdle');
+
+
+            // scale of the sprite object itself (size of the sprite image)
+            this.roboBoss.setScale(1.5, 1.5);
+
+            // custom physics size (the internal size or the pink box you see in the debug mode)
+            this.roboBoss.setSize(140, 200);
+
+            // 2. Adjust the pink box position (x, y) relative to the sprite's top-left
+            this.roboBoss.setOffset(65, 40);
+
+
+            // turn this off if you want the boss to actually move when hit by a blue fireball from the player 
+            this.roboBoss.setImmovable(true);
+
+            // make the boss able to collide with the platform in the level. 
+            // this.physics.add.collider(this.roboBoss, this.floorLayer);
+
+            // keep the boss from falling down by disabling gravity
+            this.roboBoss.body.allowGravity = false;
+
+            // play the idle animation for the boss when the level starts
+            this.roboBoss.play('roboBossIdle', true);
+
+            // this is the y position that the boss will always rise to after its finished stomping on the ground.
+            this.bossFlyingY = roboBossObjLayer.y - 520;
+
+            // after a delay of a few seconds, the boss will switch from idle to the JUMP anim while also applying a vertical velocity change.  
+            // after an additional second, stop the boss position at the top of the screen and switch back to the boss' idle anim.
+            this.time.delayedCall(1000, () => {
+                this.roboBoss.play('roboBossJump', true);
+                // to ensure the robo boss will rise back to the same height after every stomp, I'm using a tween.  A tween allows for a smooth transition to the desired y position (in this case its bossFlyingY).
+                this.tweens.add({
+                    targets: this.roboBoss,
+                    y: this.bossFlyingY,
+                    duration: 1000,
+                    ease: 'Power1',
+                    onComplete: () => {
+                        this.roboBoss.play('roboBossIdle', true);
+                        this.currentBossState = "HUNT"; // Switch to hunting state after intro sequence is complete
+                    }
+                });
+
+            }, [], this);
+        }
 
         // food powerup object layer from tiled
         const foodsLayer = map6.getObjectLayer('foodItem');
@@ -312,7 +312,7 @@ export class Level6 extends Scene {
         // 3295 - middle of level
         // 4500 - end of evel
         let playerStartXPos = 150;
-        let playerStartYPos = 26;
+        let playerStartYPos = 550;
 
         // keep the blue form for the player dino from the end of the previous level (and keep its physics size intact)
         if (this.isTransformed) {
@@ -582,7 +582,7 @@ export class Level6 extends Scene {
         // Small pause for anticipation before the drop
         this.time.delayedCall(200, () => {
             this.roboBoss.body.allowGravity = true;
-            this.roboBoss.setVelocityY(800); 
+            this.roboBoss.setVelocityY(750); 
         }, [], this);
     }
 
