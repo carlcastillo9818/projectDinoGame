@@ -52,6 +52,7 @@ export class Preloader extends Scene
         // level 4 doesnt have an image layer background, instead the background is made up of tiles so thats why its skipped here
         this.load.image('lvl5bg', 'backgrounds/Level5BGs/desertBg.png');
         this.load.spritesheet('lvl6bg', 'backgrounds/Level6BGs/animalCloudySkyBossFight2.png', { frameWidth: 1920, frameHeight: 640 });
+        this.load.image('lvl7bg', 'backgrounds/Level7BGs/moonMountains.png');
 
         // all title scene buttons (also may appear in option scene and credits scene)
         this.load.image('goBackButton', 'titleOptionsCreditsMenus/buttons/back button.png');
@@ -273,6 +274,9 @@ export class Preloader extends Scene
         this.load.spritesheet('roboBossDeath', 'sprites/Characters/BigRoboV2Death.png', { frameWidth: 256, frameHeight: 256 });
         this.load.spritesheet('UfoDoor', 'backgrounds/Level6BGs/UFOSecretDoor.png', { frameWidth: 96, frameHeight: 96 });
 
+        // lvl 7 (moon platforming lvl) specific sprites
+        this.load.spritesheet('moonTiles', 'backgrounds/Level7BGs/moonSurface.png', {frameWidth:32, frameHeight:32});
+
 
         // load in each button image to be used for the button components in the mainmenu js file
         this.load.spritesheet('button1', 'sprites/Misc/MenuButton1.png', { frameWidth: 512, frameHeight: 512 });
@@ -288,14 +292,14 @@ export class Preloader extends Scene
         this.load.tilemapTiledJSON('map5', 'level 5 Tiled files/level5.json');
         this.load.tilemapTiledJSON('map5', 'level 5 Tiled files/level5.json');
         this.load.tilemapTiledJSON('map6', 'level 6 Tiled files/level6.json');
+        this.load.tilemapTiledJSON('map7', 'level 7 Tiled files/level7.json');
 
         // load custom font to be used in the levels
         this.load.font('PressStart2P-Regular', 'fonts/press_start_2p/PressStart2P-Regular.ttf');
 
-        // skeleton boss hearts life meter and skull head icon
+        // each boss fight's hearts meter and boss icons
         this.load.spritesheet('bossIcon', 'sprites/Misc/skullBossIcon.png', { frameWidth: 64, frameHeight: 64 });
         this.load.spritesheet('heartIcon', 'sprites/Misc/heartIcons.png', { frameWidth: 64, frameHeight: 64 });
-
         // ufo robot boss hearts life meter and robo head icon
         this.load.spritesheet('bossIcon2', 'sprites/Misc/robotBossIcon.png', { frameWidth: 64, frameHeight: 64 });
     }

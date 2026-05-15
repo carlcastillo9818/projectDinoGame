@@ -11,8 +11,14 @@ I've decided she doesnt need to make the comic panels.  We will just focus on fi
 and then adding sound effects and music into the game to finish it this year.
 
 For next time:
-Use reference drawing of the MOON level (which is the next in-game level) in order to plan out the layout, enemies, and platforms for the next level!
 After the moon level is completed and playtested, you can proceed to the final level (evil scientist's underground lab with lava),
+
+5/15/26
+Created the level 7 moon platforming file, I playtested the main character running through the level with moon platforms and outerspace background 
+both present and working correctly.  Next steps are to add food pickups, blue blocks, enemies, moving platforms, and the astronaut npc at the end
+of the level.
+
+Use reference drawing of the MOON level (which is the next in-game level) in order to plan out the layout, enemies, and platforms for the next level!
 
 5/10/26 back after a hiatus due to RL stuff.  Worked on new moon level in Aesprite and Tiled. Also created a new floor sprite that I placed in the UFO level.
 I did a test run and adjusted the hearts layout in the UFO boss level.  Finally, I adjusted the size of the moon background and also imported moon floor sprites
