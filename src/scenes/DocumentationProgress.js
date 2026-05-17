@@ -10,7 +10,11 @@ We will just focus on finishing the remaining few levels
 and then adding sound effects and music into the game to finish it this year.
 
 For next time:
+Next time add more spikes and platforms as needed and also add the flying robot enemies to the level and also add the astronaut NPC at the end of the level.  
 After the moon level is completed and playtested, you can proceed to the final level (evil scientist's underground lab with lava),
+
+5/17/26  Added several spike obstacles, fruit blocks, moving platforms to the moon level.  Did a playtest and arranged different layouts for the platforms
+and spikes to ensure consistent platforming experience.  Also enabled a gravity change in the moon level to make the player jump higher and fall slower.
 
 5/15/26
 Created the level 7 moon platforming file, I playtested the main character running through the level with moon platforms and outerspace background 

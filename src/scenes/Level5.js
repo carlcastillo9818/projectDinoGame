@@ -1200,7 +1200,6 @@ export class Level5 extends Scene {
         });
 
         if (!this.freezeMovingPlatforms){
-
             // update the first group of platforms constantly (moving them in any given direction)
             this.platformsGroup1.children.iterate(function (platform) {
                 // this block handles the first moving platform near the beginning of the level

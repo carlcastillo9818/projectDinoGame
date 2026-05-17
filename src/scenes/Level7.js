@@ -51,94 +51,94 @@ export class Level7 extends Scene {
         // });
         
         // food powerup object layer from tiled
-        // const foodsLayer = map7.getObjectLayer('foodItems');
-        // this.foodsGroup = this.physics.add.group({
-        //     classType: Phaser.Physics.Arcade.Sprite,
-        //     allowGravity: false,
-        //     immovable: true
-        // });
+        const foodsLayer = map7.getObjectLayer('foodItems');
+        this.foodsGroup = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false,
+            immovable: true
+        });
 
         // container that has all the objects from the object layer FoodItems in the Tiled app
-        // foodsLayer.objects.forEach((obj) => {
-        //     const customProperties = {} // dictionary (map) with key-values for the object properties to be accessed more clearly
-        //     if (obj.properties){
-        //         obj.properties.forEach(prop => {
-        //             customProperties[prop.name] = prop.value;
-        //             console.log(`${prop.name} --- ${prop.value}`);
-        //             // custom property 1 might be spriteName, customProperty 2 might be something else, etc. presented as a dict/hash map
-        //         })
-        //     }
+        foodsLayer.objects.forEach((obj) => {
+            const customProperties = {} // dictionary (map) with key-values for the object properties to be accessed more clearly
+            if (obj.properties){
+                obj.properties.forEach(prop => {
+                    customProperties[prop.name] = prop.value;
+                    console.log(`${prop.name} --- ${prop.value}`);
+                    // custom property 1 might be spriteName, customProperty 2 might be something else, etc. presented as a dict/hash map
+                })
+            }
 
-        //     let foodObj; // represents the obj (A food pickup) from the Tiled app which will become a physics sprite
+            let foodObj; // represents the obj (A food pickup) from the Tiled app which will become a physics sprite
 
-        //     // use the dictionary above to check if the keys in the key-val pairs match with the literal food names below
-        //     switch (customProperties.spritename){
-        //         case 'pizza':
-        //             console.log("sprite picked was the pizza food item");
-        //             foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup');
+            // use the dictionary above to check if the keys in the key-val pairs match with the literal food names below
+            switch (customProperties.spritename){
+                case 'pizza':
+                    console.log("sprite picked was the pizza food item");
+                    foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup');
                     
-        //             // assign the two custom properties for the game object in phaser3
-        //             foodObj.isFirstPizza = customProperties.firstPizza;
-        //             foodObj.isSecondPizza = customProperties.secondPizza;
+                    // assign the two custom properties for the game object in phaser3
+                    foodObj.isFirstPizza = customProperties.firstPizza;
+                    foodObj.isSecondPizza = customProperties.secondPizza;
 
-        //             if(foodObj.isFirstPizza){
-        //                 console.log("this food obj has boolean property firstPizza set to True");
-        //                 console.log("this food obj is the first pizza in the level");
-        //             }
+                    if(foodObj.isFirstPizza){
+                        console.log("this food obj has boolean property firstPizza set to True");
+                        console.log("this food obj is the first pizza in the level");
+                    }
 
-        //             if (foodObj.isSecondPizza){
-        //                 console.log("this food obj has boolean property secondPizza set to True");
-        //                 console.log("this food obj is the second pizza in the level");
-        //             }
+                    if (foodObj.isSecondPizza){
+                        console.log("this food obj has boolean property secondPizza set to True");
+                        console.log("this food obj is the second pizza in the level");
+                    }
                     
-        //             break;
-        //         case 'bean':
-        //             console.log("sprite picked was the bean food item");  
-        //             foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup2');
-        //             break;
-        //         case 'mintIceCream':
-        //             console.log("sprite picked was the mint ice cream food item");
-        //             foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup3');
-        //             break;
-        //         case 'strwbIceCream':
-        //             console.log("sprite picked was the strawberry ice cream food item");
-        //             foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup4');
-        //             break;
-        //         case 'ChVanillaIceCream':
-        //             console.log("sprite picked was the vanilla ice cream food item");
-        //             foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup5');
-        //             break;
-        //         default:
-        //             console.log(`UNKNOWN SPRITE NAME: ${customProperties.spriteName}`)
-        //             return;
-        //     }
+                    break;
+                case 'bean':
+                    console.log("sprite picked was the bean food item");  
+                    foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup2');
+                    break;
+                case 'mintIceCream':
+                    console.log("sprite picked was the mint ice cream food item");
+                    foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup3');
+                    break;
+                case 'strwbIceCream':
+                    console.log("sprite picked was the strawberry ice cream food item");
+                    foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup4');
+                    break;
+                case 'ChVanillaIceCream':
+                    console.log("sprite picked was the vanilla ice cream food item");
+                    foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup5');
+                    break;
+                default:
+                    console.log(`UNKNOWN SPRITE NAME: ${customProperties.spriteName}`)
+                    return;
+            }
 
-        //     // Adjust the sprite's origin to match the Tiled object's position 
-        //     // using 0 as arg will set the sprites position to its top left corner
-        //     // using 0.5 will set the sprites position to its center (more appropriate for the food bean but maybe change if using a different food)
-        //     foodObj.setOrigin(0.5);
+            // Adjust the sprite's origin to match the Tiled object's position 
+            // using 0 as arg will set the sprites position to its top left corner
+            // using 0.5 will set the sprites position to its center (more appropriate for the food bean but maybe change if using a different food)
+            foodObj.setOrigin(0.5);
 
-        //     // more custom properties for the game objects in phaser3
-        //     // useful for identifying id number
-        //     foodObj.tiledID = obj.id;
-        //     // identifying which specific food that the current object is acting as
-        //     foodObj.spriteName = customProperties.spritename;
+            // more custom properties for the game objects in phaser3
+            // useful for identifying id number
+            foodObj.tiledID = obj.id;
+            // identifying which specific food that the current object is acting as
+            foodObj.spriteName = customProperties.spritename;
 
-        //     // enable physics for each food item
-        //     this.physics.add.existing(foodObj);
+            // enable physics for each food item
+            this.physics.add.existing(foodObj);
 
-        //     // add each new food obj to the physics group for collision purposes later!
-        //     this.foodsGroup.add(foodObj);
-        // });
+            // add each new food obj to the physics group for collision purposes later!
+            this.foodsGroup.add(foodObj);
+        });
 
 
 
-        // this.foodsGroup.getChildren().forEach((currFood) => {
-        //     // by enabling physics body for the foods, they can be affected by collisions
-        //     currFood.body.enable = true;
-        //     currFood.body.setSize(100, 100); // adjust collision area of each food
-        //     currFood.setScale(0.18, 0.18); // change this value around, maybe 0.20 or 0.25, see which one works best for all foods
-        // });
+        this.foodsGroup.getChildren().forEach((currFood) => {
+            // by enabling physics body for the foods, they can be affected by collisions
+            currFood.body.enable = true;
+            currFood.body.setSize(100, 100); // adjust collision area of each food
+            currFood.setScale(0.18, 0.18); // change this value around, maybe 0.20 or 0.25, see which one works best for all foods
+        });
 
         // player dino fire breath (obj group) makes up each fire breath that emerges from the blue dino
         this.fireBreathGroup = this.physics.add.group({
@@ -147,146 +147,143 @@ export class Level7 extends Scene {
             immovable: true
         });
 
-        // actively moving platforms from Tiled
-        // const platformsObjLayer1= map7.getObjectLayer('platforms1').objects;
+        // actively moving platforms from Tiled (HORIZONTAL DIRECTION ONLY)
+        const platformsObjLayer1= map7.getObjectLayer('platforms1').objects;
 
         // the physics group that all moving platforms (Type 1) will be added into
-        // this.platformsGroup1 = this.physics.add.group({
-        //     classType: Phaser.Physics.Arcade.Sprite
-        // });
+        this.platformsGroup1 = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite
+        });
 
-        // pterosaur robot npc loop code that sets physics properties for each ptero.  
-        // platformsObjLayer1.forEach(platformObj => {
-        //     // moving platform block
-        //     const platBlock = this.platformsGroup1.create(platformObj.x, platformObj.y, 'upperblocktiles');
-        //     platBlock.setCollideWorldBounds(true);
-        //     // custom physics size (the internal size or the pink box you see in the debug mode)
-        //     platBlock.setSize(50, 50);
+        // loop code that sets physics properties for each platform in the first platform group  
+        platformsObjLayer1.forEach(platformObj => {
+            // moving platform block
+            const platBlock = this.platformsGroup1.create(platformObj.x, platformObj.y, 'upperblocktiles');
+            platBlock.setCollideWorldBounds(true);
+            // custom physics size (the internal size or the pink box you see in the debug mode)
+            platBlock.setSize(50, 50);
 
-        //     // custom string property 'tiledName' for the platform object in tiled
-        //     platBlock.tiledName = platformObj.properties[0].value;
+            // custom string property 'tiledName' for the platform object in tiled
+            platBlock.tiledName = platformObj.properties[0].value;
 
-        //     // the number id property (built in to every object in the object layer in Tiled)
-        //     platBlock.tiledID = platformObj.id;
+            // the number id property (built in to every object in the object layer in Tiled)
+            platBlock.tiledID = platformObj.id;
 
-        //     //  note: you can use the platformObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
-        //     // the spritename for the object in Tiled
-        //     // enemy.tiledName = enemyObj.properties[0].value;
-        //     // id number for the object in tiled
-        //     // enemy.tiledID = enemyObj.id; 
+            //  note: you can use the platformObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
+            // the spritename for the object in Tiled
+            // enemy.tiledName = enemyObj.properties[0].value;
+            // id number for the object in tiled
+            // enemy.tiledID = enemyObj.id; 
             
-        //     /**
-        //     This property determines whether the body is affected by world gravity. Setting it to false means the body will ignore gravity.
-        //      */
-        //     platBlock.body.allowGravity = false;
-        //     platBlock.body.immovable = true;
+            /**
+            This property determines whether the body is affected by world gravity. Setting it to false means the body will ignore gravity.
+             */
+            platBlock.body.allowGravity = false;
+            platBlock.body.immovable = true;
 
-        //     platBlock.customSpeed = 100;
-        //     platBlock.setVelocityX(platBlock.customSpeed); // must set the x velocity for these moving platforms that will be moving left and right (not the x position) 
-
-        //     // enemy.play('robotpterosright', true);
-        // });
+            platBlock.customSpeed = 100;
+            platBlock.setVelocityX(platBlock.customSpeed); // must set the x velocity for these moving platforms that will be moving left and right (not the x position) 
+        });
 
         // actively moving platforms from Tiled
-        // const platformsObjLayer2 = map7.getObjectLayer('platforms2').objects;
+        const platformsObjLayer2 = map7.getObjectLayer('platforms2').objects;
 
-        // the physics group that all moving platforms (Type 1) will be added into
-        // this.platformsGroup2 = this.physics.add.group({
-        //     classType: Phaser.Physics.Arcade.Sprite
-        // });
+        // the physics group that all moving platforms (Type 2) will be added into
+        this.platformsGroup2 = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite
+        });
 
-        // pterosaur robot npc loop code that sets physics properties for each ptero.  
-        // platformsObjLayer2.forEach(platformObj => {
-        //     // moving platform block
-        //     const platBlock = this.platformsGroup2.create(platformObj.x, platformObj.y, 'lowerblocktiles');
-        //     platBlock.setCollideWorldBounds(true);
-        //     // custom physics size (the internal size or the pink box you see in the debug mode)
-        //     platBlock.setSize(50, 50);
+        // loop code that sets physics properties for each platform in the second platform group  
+        platformsObjLayer2.forEach(platformObj => {
+            // moving platform block
+            const platBlock = this.platformsGroup2.create(platformObj.x, platformObj.y, 'lowerblocktiles');
+            platBlock.setCollideWorldBounds(true);
+            // custom physics size (the internal size or the pink box you see in the debug mode)
+            platBlock.setSize(50, 50);
 
-        //     // custom string property 'tiledName' for the platform object in tiled
-        //     platBlock.tiledName = platformObj.properties[0].value;
+            // custom string property 'tiledName' for the platform object in tiled
+            platBlock.tiledName = platformObj.properties[0].value;
 
-        //     // the number id property (built in to every object in the object layer in Tiled)
-        //     platBlock.tiledID = platformObj.id;
+            // the number id property (built in to every object in the object layer in Tiled)
+            platBlock.tiledID = platformObj.id;
 
-        //     //  note: you can use the platformObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
-        //     // the spritename for the object in Tiled
-        //     // enemy.tiledName = enemyObj.properties[0].value;
-        //     // id number for the object in tiled
-        //     // enemy.tiledID = enemyObj.id; 
+            //  note: you can use the platformObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
+            // the spritename for the object in Tiled
+            // enemy.tiledName = enemyObj.properties[0].value;
+            // id number for the object in tiled
+            // enemy.tiledID = enemyObj.id; 
 
-        //     /**
-        //     This property determines whether the body is affected by world gravity. Setting it to false means the body will ignore gravity.
-        //      */
-        //     platBlock.body.allowGravity = false;
-        //     platBlock.body.immovable = true;
+            /**
+            This property determines whether the body is affected by world gravity. Setting it to false means the body will ignore gravity.
+             */
+            platBlock.body.allowGravity = false;
+            platBlock.body.immovable = true;
 
-        //     platBlock.customSpeed = 100;
-        //     platBlock.setVelocityY(platBlock.customSpeed); // must set the x velocity for these moving platforms that will be moving left and right (not the x position) 
+            platBlock.customSpeed = 100;
+            platBlock.setVelocityY(platBlock.customSpeed); // must set the x velocity for these moving platforms that will be moving left and right (not the x position) 
 
-        //     // enemy.play('robotpterosright', true);
-        // });
+        });
 
 
         // spike object layer from tiled
         // import the three different type of spike platforms as objects in phaser3
-        // const spikesLayer = map7.getObjectLayer('spikeObstacles');
-        // // the physics group that all spikes will be added into
-        // this.spikesGroup = this.physics.add.group({
-        //     classType: Phaser.Physics.Arcade.Sprite,
-        //     allowGravity: false, // disable gravity for all STATIC spike objects in this group
-        //     immovable: true
-        // });
+        const spikesLayer = map7.getObjectLayer('spikeObstacles');
+        // the physics group that all spikes will be added into
+        this.spikesGroup = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false, // disable gravity for all STATIC spike objects in this group
+            immovable: true
+        });
 
 
         // define each spike object with different spike png sprite images
-        // spikesLayer.objects.forEach((obj) => {
-        //     let spikeObj;
-        //     if (obj.properties[0].value === 'spikeBlock') {
-        //         //console.log("sprite picked was the spike block!");
-        //         spikeObj = this.add.sprite(obj.x, obj.y, 'spikes1');
-        //         spikeObj.name = "spikeSquares"; // giving a custom name to the sprite object will make it easier to retrieve for operations later
+        spikesLayer.objects.forEach((obj) => {
+            let spikeObj;
+            if (obj.properties[0].value === 'spikeBlock') {
+                //console.log("sprite picked was the spike block!");
+                spikeObj = this.add.sprite(obj.x, obj.y, 'spikes1');
+                spikeObj.name = "spikeSquares"; // giving a custom name to the sprite object will make it easier to retrieve for operations later
 
-        //     }
-        //     else if (obj.properties[0].value === 'spikeField2') {
-        //         //console.log("sprite picked was the spike field (multiple spikes in a single row) !");
-        //         spikeObj = this.add.sprite(obj.x, obj.y, 'spikes4');
-        //         spikeObj.name = "groundSpikes"; // giving a custom name to the sprite object will make it easier to retrieve for operations later
+            }
+            else if (obj.properties[0].value === 'spikeField2') {
+                //console.log("sprite picked was the spike field (multiple spikes in a single row) !");
+                spikeObj = this.add.sprite(obj.x, obj.y, 'spikes4');
+                spikeObj.name = "groundSpikes"; // giving a custom name to the sprite object will make it easier to retrieve for operations later
 
-        //     }
-        //     else if (obj.properties[0].value === 'spikeField') {
-        //         //console.log("sprite picked was the spike ceiling (multiple spikes upside down) !");
-        //         spikeObj = this.add.sprite(obj.x, obj.y, 'spikes3');
-        //         spikeObj.name = "ceilingSpikes"; // giving a custom name to the sprite object will make it easier to retrieve for operations later
+            }
+            else if (obj.properties[0].value === 'spikeField') {
+                //console.log("sprite picked was the spike ceiling (multiple spikes upside down) !");
+                spikeObj = this.add.sprite(obj.x, obj.y, 'spikes3');
+                spikeObj.name = "ceilingSpikes"; // giving a custom name to the sprite object will make it easier to retrieve for operations later
 
-        //     }
+            }
 
-        //     // Adjust the sprite's origin to match the object's position 
-        //     spikeObj.setOrigin(0);
+            // Adjust the sprite's origin to match the object's position 
+            spikeObj.setOrigin(0);
 
-        //     // enable physics for each spike obj
-        //     this.physics.add.existing(spikeObj);
+            // enable physics for each spike obj
+            this.physics.add.existing(spikeObj);
 
-        //     // add each new spike obj to the physics group for collision purposes later!
-        //     this.spikesGroup.add(spikeObj);
+            // add each new spike obj to the physics group for collision purposes later!
+            this.spikesGroup.add(spikeObj);
 
-        // });
+        });
 
-        // this.spikesGroup.getChildren().forEach((currSpike) => {
-        //     // by enabling physics body for the spikes, they can be affected by collisions
-        //     currSpike.body.enable = true;
-        //     // check that the spikes on the ceiling have their collision boxes adjusted to a custom size
-        //     if (currSpike.name === 'spikeSquares') {
-        //         currSpike.body.setSize(64, 64);
-        //     }
-        //     else if (currSpike.name === 'groundSpikes') {
-        //         currSpike.body.setSize(355, 64);
-        //         currSpike.body.setOffset(0,20);
-        //     }
-        //     else if (currSpike.name === 'ceilingSpikes') {
-        //         currSpike.body.setSize(432, 93);
-        //     }
-        // });
+        this.spikesGroup.getChildren().forEach((currSpike) => {
+            // by enabling physics body for the spikes, they can be affected by collisions
+            currSpike.body.enable = true;
+            // check that the spikes on the ceiling have their collision boxes adjusted to a custom size
+            if (currSpike.name === 'spikeSquares') {
+                currSpike.body.setSize(64, 64);
+            }
+            else if (currSpike.name === 'groundSpikes') {
+                currSpike.body.setSize(355, 64);
+                currSpike.body.setOffset(0,20);
+            }
+            else if (currSpike.name === 'ceilingSpikes') {
+                currSpike.body.setSize(432, 93);
+            }
+        });
 
         // const alienNpcObjLayer = map7.getObjectLayer('alienNPC');
         // this.alienNPCGroup = this.physics.add.group({
@@ -397,7 +394,7 @@ export class Level7 extends Scene {
         // 220 - beginning of level
         // 3295 - middle of level
         // 4500 - end of evel
-        let playerStartXPos = 220;
+        let playerStartXPos = 1200;
         let playerStartYPos = 26;
 
         // keep the blue form for the player dino from the end of the previous level (and keep its physics size intact)
@@ -416,6 +413,10 @@ export class Level7 extends Scene {
         As we set the game to be 1000 x 600 then the player won't be able to run outside of this area. 
         It will stop the player from being able to run off the edges of the screen or jump through the top.*/
         this.playerDino.setCollideWorldBounds(true);
+
+        // Make world gravity like the moon gravity - remember to reset this to 1000 (earth default) in the next level (lava level)
+        this.physics.world.gravity.y = 200;
+        this.playerDino.body.setGravity(0, 0);
 
         this.playerDino.body.moves = true; // Ensure player movement is enabled when level starts or when level restarts
 
@@ -449,107 +450,48 @@ export class Level7 extends Scene {
             this.physics.add.collider(this.playerDino, currentLayer);
         });
 
-        // this object layer handles all the ROBOT TYRANOUSAURUS sprites.
-        // const trexObjectLayer = map7.getObjectLayer('RobotTyranoNPCs');
-        // // this var holds an array of all objects in the object layer
-        // const roboTrexObjects = trexObjectLayer.objects.filter(obj => obj.properties.some(prop => prop.name === 'spritename' && prop.value === 'trex'));
-        // // enemies is a group of physics sprites
-        // this.enemies = this.physics.add.group({
-        //     classType: Phaser.Physics.Arcade.Sprite
-        // });
 
-        // // for each enemy in the array, spawn them in using the coordinates of each spawn point marker in the Tiled app
-        // // , then set properties such as collision, scale, and animation play.
-        // //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
-        // // tyrano robot npc loop code
-        // roboTrexObjects.forEach(enemyObj => {
-        //     const enemy = this.enemies.create(enemyObj.x, enemyObj.y, 'roboTyrano');
-        //     enemy.setCollideWorldBounds(true);
+        // for each enemy in the array, spawn them in using the coordinates of each spawn point marker in the Tiled app
+        // , then set properties such as collision, scale, and animation play.
+        //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
 
-        //     enemy.setScale(0.9, 0.9);
-        //     // custom physics size (the internal size or the pink box you see in the debug mode)
-        //     enemy.setSize(50, 50);
+        // this object layer handles all the ROBOT PTEROSAUR sprites.
+        const pterosaurObjectLayer = map7.getObjectLayer('RobotPterosNPCs');
+        const roboPteroObjects = pterosaurObjectLayer.objects.filter(obj => obj.properties.some(prop => prop.name === 'spritename' && prop.value === 'pteros'));
+        this.enemies3 = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite
 
-        //     // the spritename for the object in Tiled
-        //     enemy.tiledName = enemyObj.properties[0].value;
-        //     // id number for the object in tiled
-        //     enemy.tiledID = enemyObj.id;
-        //     this.physics.add.collider(enemy, desertFloorLayer);
-        //     this.physics.add.collider(enemy, spikesLayer);
-
-        //     enemy.direction = 1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
-        //     enemy.play('robotrexright', true);
-        // });
-
-
-
-        // this object layer handles all the ROBOT TRICERATOPS sprites .
-        // const triceraObjectLayer = map7.getObjectLayer('RobotTriceraNPCs');
-        // const roboTriceraObjects = triceraObjectLayer.objects.filter(obj => obj.properties.some(prop => prop.name === 'spritename' && prop.value === 'tcera'));
-        // this.enemies2 = this.physics.add.group({
-        //     classType: Phaser.Physics.Arcade.Sprite
-        // });
-
-
-        // triceratops robot npc loop code
-        // roboTriceraObjects.forEach(enemyObj => {
-        //     const enemy = this.enemies2.create(enemyObj.x, enemyObj.y, 'roboTricera');
-        //     enemy.setCollideWorldBounds(true);
-
-        //     // custom scale (for the image)
-        //     enemy.setScale(0.5, 0.5);
-        //     // custom physics size (the internal size or the pink box you see in the debug mode)
-        //     enemy.setSize(100, 100);
-
-        //     //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
-        //     // the spritename for the object in Tiled
-        //     enemy.tiledName = enemyObj.properties[0].value;
-        //     // id number for the object in tiled
-        //     enemy.tiledID = enemyObj.id;
-        //     this.physics.add.collider(enemy, desertFloorLayer);
-        //     this.physics.add.collider(enemy, spikesLayer);
-        //     enemy.direction = -1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
-        //     enemy.play('robotriceraleft', true);
-        // });
-
-
-        // this object layer handles all the ROBOT TRICERATOPS sprites.
-        // const pterosaurObjectLayer = map7.getObjectLayer('RobotPterosNPCs');
-        // const roboPteroObjects = pterosaurObjectLayer.objects.filter(obj => obj.properties.some(prop => prop.name === 'spritename' && prop.value === 'pteros'));
-        // this.enemies3 = this.physics.add.group({
-        //     classType: Phaser.Physics.Arcade.Sprite
-
-        // });
+        });
 
 
         // pterosaur robot npc loop code that sets physics properties for each ptero.  
-        // roboPteroObjects.forEach(enemyObj => {
-        //     const enemy = this.enemies3.create(enemyObj.x, enemyObj.y, 'roboPteras');
-        //     enemy.setCollideWorldBounds(true);
-        //     //enemy.setScale(0.24, 0.24);
-        //     // custom physics size (the internal size or the pink box you see in the debug mode)
-        //     enemy.setSize(50, 50);
-        //     // offset to fix the position of the collision box for this enemy type
-        //     enemy.setOffset(50, 50);
+        roboPteroObjects.forEach(enemyObj => {
+            const enemy = this.enemies3.create(enemyObj.x, enemyObj.y, 'roboPteras');
+            enemy.setCollideWorldBounds(true);
+            //enemy.setScale(0.24, 0.24);
+            // custom physics size (the internal size or the pink box you see in the debug mode)
+            enemy.setSize(50, 50);
+            // offset to fix the position of the collision box for this enemy type
+            enemy.setOffset(50, 50);
 
-        //     //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
-        //     // the spritename for the object in Tiled
-        //     enemy.tiledName = enemyObj.properties[0].value;
-        //     // id number for the object in tiled
-        //     enemy.tiledID = enemyObj.id;
-        //     enemy.direction = -1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
-        //     /**
-        //     This property determines whether the body is affected by world gravity. Setting it to false means the body will ignore gravity.
-        //      */
-        //     enemy.body.allowGravity = false;
-        //     enemy.play('robotpterosright', true);
-        // });
+            //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
+            // the spritename for the object in Tiled
+            enemy.tiledName = enemyObj.properties[0].value;
+            // id number for the object in tiled
+            enemy.tiledID = enemyObj.id;
+            enemy.direction = -1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
+            /**
+            This property determines whether the body is affected by world gravity. Setting it to false means the body will ignore gravity.
+             */
+            enemy.body.allowGravity = false;
+            enemy.play('robotpterosright', true);
+        });
 
 
         // collider between the player dino and the FOOD block that will get hit to trigger an item to emerge
-        // this.powerUpBlockCollider = this.physics.add.collider(this.playerDino, this.blocksFoodGroup, (player, foodBlocksGroup) => {
-        //     hitBlock(this, player, foodBlocksGroup);
-        // }, null, this);
+        this.powerUpBlockCollider = this.physics.add.collider(this.playerDino, this.blocksFoodGroup, (player, foodBlocksGroup) => {
+            hitBlock(this, player, foodBlocksGroup);
+        }, null, this);
 
         // // Add a collider function to handle playerDino and tyrano robot collision
         // this.physics.add.overlap(this.playerDino, this.enemies, (player, trex) => {
@@ -571,34 +513,25 @@ export class Level7 extends Scene {
         //     touchSpikes(this, player, spikes);
         // }, null, this);
 
-        // // // collider between player and food powerups
-        // this.physics.add.overlap(this.playerDino, this.foodsGroup, (player, food) => {
-        //     touchPowerup(this, player, food);
-        // }, null, this);
+        // // collider between player and food powerups
+        this.physics.add.overlap(this.playerDino, this.foodsGroup, (player, food) => {
+            touchPowerup(this, player, food);
+        }, null, this);
         
-        // // // collider between players FIRE BREATH and trex enemies
-        // this.physics.add.overlap(this.fireBreathGroup, this.enemies, (fireBreathGroup, trex) => {
-        //     fireHitsEnemy(this, fireBreathGroup, trex);
-        // }, null, this);
-
-        // // // collider between players FIRE BREATH and tricera enemies
-        // this.physics.add.overlap(this.fireBreathGroup, this.enemies2, (fireBreathGroup, tricera) => {
-        //     fireHitsEnemy(this, fireBreathGroup, tricera);
-        // }, null, this);
 
         // // // collider between players FIRE BREATH and pterosaur enemies
-        // this.physics.add.overlap(this.fireBreathGroup, this.enemies3, (fireBreathGroup, pterosaur) => {
-        //     fireHitsEnemy(this, fireBreathGroup, pterosaur);
-        // }, null, this);
+        this.physics.add.overlap(this.fireBreathGroup, this.enemies3, (fireBreathGroup, pterosaur) => {
+            fireHitsEnemy(this, fireBreathGroup, pterosaur);
+        }, null, this);
         
         // // collider between player and the 1st type of moving platforms 
-        // this.physics.add.collider(this.playerDino, this.platformsGroup1, (player, platforms) => {
-        //     touchMovingPlatformsHorizontal(this, player, platforms);
-        // }, null, this);
+        this.physics.add.collider(this.playerDino, this.platformsGroup1, (player, platforms) => {
+            touchMovingPlatformsHorizontal(this, player, platforms);
+        }, null, this);
 
         // collider between player and the 2nd type of moving platforms 
         // don't need to add the callback function (touchMovingPlatforms) as a third arg, leave blank since its working without it.
-        // this.physics.add.collider(this.playerDino, this.platformsGroup2);
+        this.physics.add.collider(this.playerDino, this.platformsGroup2);
         
         // left and right LETTER keys (A and D)
         this.wasd = this.input.keyboard.addKeys({
@@ -704,6 +637,10 @@ export class Level7 extends Scene {
     }
 
     update() {
+        console.log(`Y value ${this.playerDino.y}`); // delete this later, this is just to check the player's y position for debugging purposes
+        console.log(`X value ${this.playerDino.x}`); // delete this later, this is just to check the player's x position for debugging purposes
+
+
         if (this.isEvolving){
             console.log("player .isEvolving is true!");
 
@@ -712,17 +649,17 @@ export class Level7 extends Scene {
 
         // constantly check that the fireball has left the screen boundaries and destroy it
         // when fireball goes past the left border of the current scrolling camera screen then extinguish it 
-        // this.fireBreathGroup.getChildren().forEach((currFireBall) => {
-        //     if (currFireBall.x < this.cameras.main.worldView.left) {
-        //         currFireBall.destroy();
-        //         console.log("FIRE WAS EXTINGUISHED BECAUSE IT WENT BEYOND THE LEFT BORDER OF THE SCREEN!");
-        //     }
+        this.fireBreathGroup.getChildren().forEach((currFireBall) => {
+            if (currFireBall.x < this.cameras.main.worldView.left) {
+                currFireBall.destroy();
+                console.log("FIRE WAS EXTINGUISHED BECAUSE IT WENT BEYOND THE LEFT BORDER OF THE SCREEN!");
+            }
 
-        //     if (currFireBall.x > this.cameras.main.worldView.right) {
-        //         currFireBall.destroy();
-        //         console.log("FIRE WAS EXTINGUISHED BECAUSE IT WENT BEYOND THE RIGHT BORDER OF THE SCREEN!");
-        //     }
-        // });
+            if (currFireBall.x > this.cameras.main.worldView.right) {
+                currFireBall.destroy();
+                console.log("FIRE WAS EXTINGUISHED BECAUSE IT WENT BEYOND THE RIGHT BORDER OF THE SCREEN!");
+            }
+        });
 
 
         //  no conversations currently occurring between player or any NPC
@@ -976,7 +913,131 @@ export class Level7 extends Scene {
             }
         }
 
-    
+
+        // update the enemy robot pterosaur position (constantly)
+        this.enemies3.children.iterate(function (enemy) {
+            if (!enemy.body.moves) {
+                enemy.setVelocity(0); // bring velocity to 0, ensuring no more movement 
+                return; // exit early
+            }
+
+            // initially each robo pterosaur enemy will move in the right direction
+            let numberOfSteps = 2; // could be set to 10,20,etc. to make the dinosaur move faster
+
+            // x position will get updated in the correct direction each time
+            enemy.x += numberOfSteps * enemy.direction;
+
+            // this block handles the first pterosaur 
+            if (enemy.tiledID == 27) {
+                // when the robo reaches the right boundary then reverse its direction to the left
+                if (enemy.x >= 2200) {
+                    enemy.direction = -1;
+                    enemy.setFlipX(false);
+                    enemy.play('robotpterosleft', true);
+                }
+                // when robo reaches the left boundary then reverse its direction to the right
+                else if (enemy.x <= 1800) {
+                    enemy.direction = 1;
+                    enemy.setFlipX(true);
+                    enemy.play('robotpterosright', true);
+
+                }
+            }
+            else if (enemy.tiledID == 83) {
+                // this block will handle the SECOND robot pterosaur 
+                if (enemy.x >= 4650) {
+                    enemy.direction = -1;
+                    enemy.setFlipX(false);
+                    enemy.play('robotpterosleft', true);
+                }
+                else if (enemy.x <= 4400) {
+                    enemy.direction = 1;
+                    enemy.setFlipX(true);
+                    enemy.play('robotpterosright', true);
+                }
+            }
+        });
+
+
+        if (!this.freezeMovingPlatforms) {
+            // update the first group of platforms constantly (moving them in any given direction)
+            this.platformsGroup1.children.iterate(function (platform) {
+                // this block handles the first moving platform near the beginning of the level
+                if (platform.tiledName == "1") {
+
+                    // when the moving platform block reaches the right boundary then reverse its speed and direction  to the left
+                    if (platform.x >= 2200) {
+                        platform.setVelocityX(-platform.customSpeed);
+                    }
+                    // when moving platform block reaches the left boundary then reverse its speed and direction to the right
+                    else if (platform.x <= 1900) {
+                        platform.setVelocityX(platform.customSpeed);
+
+                    }
+                }
+                else if (platform.tiledName == "2") {
+                    // the SECOND moving platform block
+                    if (platform.x >= 3000) {
+                        platform.setVelocityX(-platform.customSpeed);
+                    }
+                    else if (platform.x <= 2750) {
+                        platform.setVelocityX(platform.customSpeed);
+                    }
+                }
+                else if (platform.tiledName == "3") {
+                    if (platform.x >= 2500) {
+                        platform.setVelocityX(-platform.customSpeed);
+                    }
+                    else if (platform.x <= 2200) {
+                        platform.setVelocityX(platform.customSpeed);
+                    }
+                }
+                else if (platform.tiledName == "4") {
+                    if (platform.x >= 3990) {
+                        platform.setVelocityX(-platform.customSpeed);
+                    }
+                    else if (platform.x <= 3660) {
+                        platform.setVelocityX(platform.customSpeed);
+                    }
+                }
+            });
+
+            // update the second group of platforms constantly (moving them in any given direction)
+            this.platformsGroup2.children.iterate((platform) => {
+                // this block handles the vertical moving block that goes up between 200 and 520 y coordinates (can be duplicate blocks or just one block)
+                if (platform.tiledName == "1") {
+                    // when the moving platform block reaches the bottom boundary then reverse its direction to go up
+                    if (platform.y >= 500) {
+                        platform.setVelocityY(-platform.customSpeed);
+                    }
+                    // when moving platform block reaches the top boundary then reverse its direction to go down
+                    else if (platform.y <= 300) {
+                        console.log("reached highest point...going down now");
+
+                        // --- PROXIMITY CHECK ---
+                        const playerBottom = this.playerDino.y + this.playerDino.body.height / 2;
+                        const platformTop = platform.y - platform.body.height / 2;
+
+                        // this custom algorithm will check the players proximity to the platform block.
+                        // the flag is true when the player is directly on top of the block when its reached its highest Y position
+                        // A smaller tolerance means the player must be almost perfectly aligned with the platform top.
+                        // A larger tolerance gives a little wiggle room for tiny sub‑pixel offsets, rounding differences, or animation shifts
+                        const tolerance = 8;
+                        const isStandingOnPlatform =
+                            Math.abs(playerBottom - platformTop) < tolerance &&
+                            this.playerDino.x > platform.x - platform.body.width / 2 &&
+                            this.playerDino.x < platform.x + platform.body.width / 2;
+
+                        if (isStandingOnPlatform) {
+                            console.log("currently standing on vertical platform at its highest point so STOP PLAYER FROM BOUNCING THIS MOMENT");
+                            this.playerDino.body.velocity.y = platform.body.velocity.y;
+                        }
+
+                        platform.setVelocityY(platform.customSpeed);
+                    }
+                }
+            });
+        }
 
     }
 }

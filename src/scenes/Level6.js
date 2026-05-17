@@ -438,7 +438,7 @@ export class Level6 extends Scene {
             touchPowerup(this, player, food);
         }, null, this);
 
-        // collision between fireball and skeleton king
+        // collision between fireball and boss enemy
         this.physics.add.collider(this.roboBoss, this.fireBreathGroup, this.fireHitsBoss,
         null, this);
 

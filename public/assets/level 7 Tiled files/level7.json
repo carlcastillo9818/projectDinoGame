@@ -5,8 +5,6 @@
         {
          "id":3,
          "image":"..\/backgrounds\/Level7BGs\/moonMountains.png",
-         "imageheight":640,
-         "imagewidth":5120,
          "name":"moonBackground",
          "opacity":1,
          "type":"imagelayer",
@@ -54,216 +52,193 @@
                  "height":0,
                  "id":1,
                  "name":"",
-                 "opacity":1,
                  "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"spikeField"
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":646.356525319061,
-                 "y":187.319884726225
+                 "x":679.356525319061,
+                 "y":45
                 }, 
                 {
                  "height":0,
                  "id":2,
                  "name":"",
-                 "opacity":1,
                  "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"spikeField2"
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":741.045697818032,
-                 "y":113.215314944422
+                 "x":615.045697818032,
+                 "y":560
                 }, 
                 {
                  "height":0,
                  "id":3,
                  "name":"",
-                 "opacity":1,
                  "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"spikeField"
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":913.95636064224,
-                 "y":92.630712227254
-                }, 
-                {
-                 "height":0,
-                 "id":4,
-                 "name":"",
-                 "opacity":1,
-                 "point":true,
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":0,
-                 "x":1049.81473857555,
-                 "y":86.4553314121037
-                }, 
-                {
-                 "height":0,
-                 "id":5,
-                 "name":"",
-                 "opacity":1,
-                 "point":true,
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":0,
-                 "x":1224.78386167147,
-                 "y":94.6891724989708
-                }, 
-                {
-                 "height":0,
-                 "id":6,
-                 "name":"",
-                 "opacity":1,
-                 "point":true,
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":0,
-                 "x":687.525730753396,
-                 "y":572.251955537258
-                }, 
-                {
-                 "height":0,
-                 "id":7,
-                 "name":"",
-                 "opacity":1,
-                 "point":true,
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":0,
-                 "x":837.79333058872,
-                 "y":615.47962124331
-                }, 
-                {
-                 "height":0,
-                 "id":8,
-                 "name":"",
-                 "opacity":1,
-                 "point":true,
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":0,
-                 "x":1033.34705640181,
-                 "y":623.713462330177
-                }, 
-                {
-                 "height":0,
-                 "id":9,
-                 "name":"",
-                 "opacity":1,
-                 "point":true,
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":0,
-                 "x":1265.9530671058,
-                 "y":605.187319884726
+                 "x":1149,
+                 "y":45
                 }, 
                 {
                  "height":0,
                  "id":10,
                  "name":"",
-                 "opacity":1,
                  "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"spikeBlock"
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":1941.1280362289,
-                 "y":615.47962124331
+                 "x":2057,
+                 "y":447
                 }, 
                 {
                  "height":0,
                  "id":11,
                  "name":"",
-                 "opacity":1,
                  "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"spikeBlock"
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":2171.67558666118,
-                 "y":607.245780156443
+                 "x":2057,
+                 "y":262
                 }, 
                 {
                  "height":0,
                  "id":12,
                  "name":"",
-                 "opacity":1,
                  "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"spikeBlock"
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":2058.46027171676,
+                 "x":2057,
                  "y":92.630712227254
                 }, 
                 {
                  "height":0,
                  "id":13,
                  "name":"",
-                 "opacity":1,
                  "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"spikeBlock"
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":2050.22643062989,
-                 "y":197.612186084809
+                 "x":2057,
+                 "y":520
                 }, 
                 {
                  "height":0,
                  "id":14,
                  "name":"",
-                 "opacity":1,
                  "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"spikeBlock"
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":2669.82297241663,
-                 "y":605.187319884726
+                 "x":2649,
+                 "y":300.187319884726
                 }, 
                 {
                  "height":0,
                  "id":15,
                  "name":"",
-                 "opacity":1,
                  "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"spikeBlock"
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":2840.67517496912,
-                 "y":448.744339234253
+                 "x":2876.67517496912,
+                 "y":300.744339234253
                 }, 
                 {
                  "height":0,
                  "id":16,
                  "name":"",
-                 "opacity":1,
                  "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"spikeBlock"
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":2995.05969534788,
-                 "y":296.418279127213
+                 "x":2946.05969534788,
+                 "y":229.418279127213
                 }, 
                 {
                  "height":0,
                  "id":17,
                  "name":"",
-                 "opacity":1,
                  "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"spikeBlock"
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
@@ -273,23 +248,15 @@
                 }, 
                 {
                  "height":0,
-                 "id":18,
-                 "name":"",
-                 "opacity":1,
-                 "point":true,
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":0,
-                 "x":2700.69987649238,
-                 "y":265.541375051462
-                }, 
-                {
-                 "height":0,
                  "id":19,
                  "name":"",
-                 "opacity":1,
                  "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"spikeBlock"
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
@@ -301,8 +268,13 @@
                  "height":0,
                  "id":20,
                  "name":"",
-                 "opacity":1,
                  "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"spikeBlock"
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
@@ -314,8 +286,13 @@
                  "height":0,
                  "id":21,
                  "name":"",
-                 "opacity":1,
                  "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"spikeBlock"
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
@@ -327,8 +304,13 @@
                  "height":0,
                  "id":22,
                  "name":"",
-                 "opacity":1,
                  "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"spikeBlock"
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
@@ -340,8 +322,13 @@
                  "height":0,
                  "id":23,
                  "name":"",
-                 "opacity":1,
                  "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"spikeBlock"
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
@@ -353,8 +340,13 @@
                  "height":0,
                  "id":24,
                  "name":"",
-                 "opacity":1,
                  "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"spikeBlock"
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
@@ -366,8 +358,13 @@
                  "height":0,
                  "id":25,
                  "name":"",
-                 "opacity":1,
                  "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"spikeBlock"
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
@@ -376,17 +373,376 @@
                  "y":609.30424042816
                 }, 
                 {
-                 "height":0,
-                 "id":30,
+                 "height":61.3333,
+                 "id":35,
                  "name":"",
-                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"spikeBlock"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":50,
+                 "x":600,
+                 "y":170.33335
+                }, 
+                {
+                 "height":61.3333,
+                 "id":38,
+                 "name":"",
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"spikeBlock"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":50,
+                 "x":601,
+                 "y":354.33335
+                }, 
+                {
+                 "height":0,
+                 "id":39,
+                 "name":"",
                  "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"spikeField2"
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":2855.08439687114,
-                 "y":150.267599835323
+                 "x":1036,
+                 "y":560
+                }, 
+                {
+                 "height":0,
+                 "id":45,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"spikeField2"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":1889,
+                 "y":593
+                }, 
+                {
+                 "height":0,
+                 "id":46,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"spikeBlock"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":2168,
+                 "y":520
+                }, 
+                {
+                 "height":0,
+                 "id":47,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"spikeBlock"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":1952,
+                 "y":520
+                }, 
+                {
+                 "height":0,
+                 "id":48,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"spikeBlock"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":1972,
+                 "y":262
+                }, 
+                {
+                 "height":0,
+                 "id":49,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"spikeBlock"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":2140,
+                 "y":262
+                }, 
+                {
+                 "height":0,
+                 "id":51,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"spikeBlock"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":1952,
+                 "y":447
+                }, 
+                {
+                 "height":0,
+                 "id":52,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"spikeBlock"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":2168,
+                 "y":447
+                }, 
+                {
+                 "height":0,
+                 "id":54,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"spikeField"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":2649,
+                 "y":21
+                }, 
+                {
+                 "height":0,
+                 "id":55,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"spikeBlock"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":2651,
+                 "y":454
+                }, 
+                {
+                 "height":0,
+                 "id":56,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"spikeBlock"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":2649,
+                 "y":521
+                }, 
+                {
+                 "height":0,
+                 "id":57,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"spikeBlock"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":2649,
+                 "y":378
+                }, 
+                {
+                 "height":0,
+                 "id":58,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"spikeBlock"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":2649,
+                 "y":614
+                }, 
+                {
+                 "height":0,
+                 "id":60,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"spikeBlock"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":2843,
+                 "y":378
+                }, 
+                {
+                 "height":0,
+                 "id":61,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"spikeBlock"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":2948,
+                 "y":167
+                }],
+         "opacity":1,
+         "type":"objectgroup",
+         "visible":true,
+         "x":0,
+         "y":0
+        }, 
+        {
+         "color":"#55ff00",
+         "draworder":"topdown",
+         "id":6,
+         "name":"foodItems",
+         "objects":[
+                {
+                 "height":0,
+                 "id":31,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"firstPizza",
+                         "type":"bool",
+                         "value":false
+                        }, 
+                        {
+                         "name":"secondPizza",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"pizza"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":2415,
+                 "y":406
+                }, 
+                {
+                 "height":0,
+                 "id":34,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"firstPizza",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"secondPizza",
+                         "type":"bool",
+                         "value":false
+                        }, 
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"pizza"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":1681,
+                 "y":406
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -404,14 +760,37 @@
                  "height":0,
                  "id":26,
                  "name":"",
-                 "opacity":1,
                  "point":true,
+                 "properties":[
+                        {
+                         "name":"collides",
+                         "type":"bool",
+                         "value":true
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":1669.41128036229,
-                 "y":395.224372169617
+                 "x":1681,
+                 "y":406
+                }, 
+                {
+                 "height":0,
+                 "id":33,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"collides",
+                         "type":"bool",
+                         "value":true
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":2415,
+                 "y":406
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -420,21 +799,47 @@
          "y":0
         }, 
         {
-         "draworder":"topdown",
-         "id":6,
-         "name":"foodItems",
-         "objects":[],
-         "opacity":1,
-         "type":"objectgroup",
-         "visible":true,
-         "x":0,
-         "y":0
-        }, 
-        {
+         "color":"#aaff00",
          "draworder":"topdown",
          "id":7,
          "name":"platforms1",
-         "objects":[],
+         "objects":[
+                {
+                 "height":0,
+                 "id":40,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"1"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":2089,
+                 "y":205
+                }, 
+                {
+                 "height":0,
+                 "id":59,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"2"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":2702,
+                 "y":620
+                }],
          "opacity":1,
          "type":"objectgroup",
          "visible":true,
@@ -442,10 +847,29 @@
          "y":0
         }, 
         {
+         "color":"#aa00ff",
          "draworder":"topdown",
-         "id":8,
-         "name":"RobotTriceraNPCs",
-         "objects":[],
+         "id":10,
+         "name":"platforms2",
+         "objects":[
+                {
+                 "height":0,
+                 "id":44,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"1"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":961,
+                 "y":555
+                }],
          "opacity":1,
          "type":"objectgroup",
          "visible":true,
@@ -462,40 +886,19 @@
                  "height":0,
                  "id":27,
                  "name":"",
-                 "opacity":1,
                  "point":true,
+                 "properties":[
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"pteros"
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":2068.75257307534,
-                 "y":372.581309180733
-                }, 
-                {
-                 "height":0,
-                 "id":28,
-                 "name":"",
-                 "opacity":1,
-                 "point":true,
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":0,
-                 "x":3616.71469740634,
-                 "y":432.276657060518
-                }, 
-                {
-                 "height":0,
-                 "id":29,
-                 "name":"",
-                 "opacity":1,
-                 "point":true,
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":0,
-                 "x":4223.96047756278,
-                 "y":247.015232606011
+                 "x":2057.75257307534,
+                 "y":352.581309180733
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -503,11 +906,11 @@
          "x":0,
          "y":0
         }],
- "nextlayerid":10,
- "nextobjectid":31,
+ "nextlayerid":11,
+ "nextobjectid":63,
  "orientation":"orthogonal",
  "renderorder":"right-down",
- "tiledversion":"1.12.0",
+ "tiledversion":"1.11.0",
  "tileheight":32,
  "tilesets":[
         {
