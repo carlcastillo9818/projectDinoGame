@@ -13,6 +13,9 @@ For next time:
 Next time add more spikes and platforms as needed and also add the flying robot enemies to the level and also add the astronaut NPC at the end of the level.  
 After the moon level is completed and playtested, you can proceed to the final level (evil scientist's underground lab with lava),
 
+5/20/26 added food items like the ice creams and the bean foods (already added pizzas during last session) throughout the moon level
+and continued playtesting the level with different spike layouts
+
 5/17/26  Added several spike obstacles, fruit blocks, moving platforms to the moon level.  Did a playtest and arranged different layouts for the platforms
 and spikes to ensure consistent platforming experience.  Also enabled a gravity change in the moon level to make the player jump higher and fall slower.
 
