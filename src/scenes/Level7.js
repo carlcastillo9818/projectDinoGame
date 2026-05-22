@@ -258,6 +258,14 @@ export class Level7 extends Scene {
 
             }
 
+            // the number id property (built in to every object in the object layer in Tiled)
+            spikeObj.tiledID = obj.id;
+
+            // certain spike objects will be turned invisible depending on their tiled ID, this will be useful to scatter invisible spikes in the moon level to prevent the player from going around visible spikes using the empty pits on the ground
+            if (spikeObj.tiledID === 82){
+                spikeObj.visible = false;
+            }
+
             // Adjust the sprite's origin to match the object's position 
             spikeObj.setOrigin(0);
 
@@ -394,7 +402,7 @@ export class Level7 extends Scene {
         // 220 - beginning of level
         // 3295 - middle of level
         // 4500 - end of evel
-        let playerStartXPos = 1200;
+        let playerStartXPos = 220;
         let playerStartYPos = 26;
 
         // keep the blue form for the player dino from the end of the previous level (and keep its physics size intact)
@@ -415,7 +423,7 @@ export class Level7 extends Scene {
         this.playerDino.setCollideWorldBounds(true);
 
         // Make world gravity like the moon gravity - remember to reset this to 1000 (earth default) in the next level (lava level)
-        this.physics.world.gravity.y = 200;
+        this.physics.world.gravity.y = 250;
         this.playerDino.body.setGravity(0, 0);
 
         this.playerDino.body.moves = true; // Ensure player movement is enabled when level starts or when level restarts
@@ -943,14 +951,14 @@ export class Level7 extends Scene {
 
                 }
             }
-            else if (enemy.tiledID == 83) {
-                // this block will handle the SECOND robot pterosaur 
-                if (enemy.x >= 4650) {
+            else if (enemy.tiledID == 80 || enemy.tiledID == 81) {
+                // this block will handle the SECOND and THIRD robot pterosaur (in this moon level they are both following same flight pattern)
+                if (enemy.x >= 4264) {
                     enemy.direction = -1;
                     enemy.setFlipX(false);
                     enemy.play('robotpterosleft', true);
                 }
-                else if (enemy.x <= 4400) {
+                else if (enemy.x <= 3800) {
                     enemy.direction = 1;
                     enemy.setFlipX(true);
                     enemy.play('robotpterosright', true);

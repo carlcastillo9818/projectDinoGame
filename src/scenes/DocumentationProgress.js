@@ -10,8 +10,12 @@ We will just focus on finishing the remaining few levels
 and then adding sound effects and music into the game to finish it this year.
 
 For next time:
-Next time add more spikes and platforms as needed and also add the flying robot enemies to the level and also add the astronaut NPC at the end of the level.  
+Next time work on creating the sprite in Aesprite for astronaut NPC Ruthy then add the astronaut NPC at the end of the level.  
 After the moon level is completed and playtested, you can proceed to the final level (evil scientist's underground lab with lava),
+
+5/22/26 worked on rearranging different sprite objects throughout the moon level (foods, spikes, enemies) placements. 
+Also I started adding INVISIBLE spike objects in the empty spots of the level pits so that way the player will die if 
+they try to take shortcuts to skip or get around the actual visible spikes or platforms.
 
 5/20/26 added food items like the ice creams and the bean foods (already added pizzas during last session) throughout the moon level
 and continued playtesting the level with different spike layouts
