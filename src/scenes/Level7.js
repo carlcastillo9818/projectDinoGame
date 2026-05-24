@@ -262,7 +262,7 @@ export class Level7 extends Scene {
             spikeObj.tiledID = obj.id;
 
             // certain spike objects will be turned invisible depending on their tiled ID, this will be useful to scatter invisible spikes in the moon level to prevent the player from going around visible spikes using the empty pits on the ground
-            if (spikeObj.tiledID === 82){
+            if (spikeObj.tiledID === 82 || spikeObj.tiledID === 83 || spikeObj.tiledID === 84 || spikeObj.tiledID === 85 || spikeObj.tiledID === 86 || spikeObj.tiledID === 87 || spikeObj.tiledID === 88 || spikeObj.tiledID === 89 || spikeObj.tiledID === 90 || spikeObj.tiledID === 91){
                 spikeObj.visible = false;
             }
 
@@ -402,7 +402,7 @@ export class Level7 extends Scene {
         // 220 - beginning of level
         // 3295 - middle of level
         // 4500 - end of evel
-        let playerStartXPos = 220;
+        let playerStartXPos = 3200;
         let playerStartYPos = 26;
 
         // keep the blue form for the player dino from the end of the previous level (and keep its physics size intact)

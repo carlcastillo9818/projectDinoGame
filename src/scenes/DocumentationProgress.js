@@ -13,6 +13,12 @@ For next time:
 Next time work on creating the sprite in Aesprite for astronaut NPC Ruthy then add the astronaut NPC at the end of the level.  
 After the moon level is completed and playtested, you can proceed to the final level (evil scientist's underground lab with lava),
 
+5/24/26 rearranged spikes in the moon level as well as the layout of the floor tiles and platforms and flying enemies.
+Playtested the level several times to check gravity level and then created the object layer for the astronaut NPC at the end of the level
+in the Tiled app.  I also created the outline for the character astronaut sprite in the Aesprite app.  I need to start filling in
+the astronaut sprite by using the reference drawing. Then place the sprite image within the level itself and check that the
+player can interact with the astronaut.
+
 5/22/26 worked on rearranging different sprite objects throughout the moon level (foods, spikes, enemies) placements. 
 Also I started adding INVISIBLE spike objects in the empty spots of the level pits so that way the player will die if 
 they try to take shortcuts to skip or get around the actual visible spikes or platforms.
