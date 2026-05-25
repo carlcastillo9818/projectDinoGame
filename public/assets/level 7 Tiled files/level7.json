@@ -44,41 +44,6 @@
          "y":0
         }, 
         {
-         "color":"#55aaff",
-         "draworder":"topdown",
-         "id":11,
-         "name":"astronautNPC",
-         "objects":[
-                {
-                 "height":0,
-                 "id":101,
-                 "name":"",
-                 "point":true,
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":0,
-                 "x":4980,
-                 "y":375
-                }, 
-                {
-                 "height":0,
-                 "id":102,
-                 "name":"",
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":0,
-                 "x":2476,
-                 "y":-630
-                }],
-         "opacity":1,
-         "type":"objectgroup",
-         "visible":true,
-         "x":0,
-         "y":0
-        }, 
-        {
          "draworder":"topdown",
          "id":4,
          "name":"spikeObstacles",
@@ -1382,9 +1347,68 @@
          "visible":true,
          "x":0,
          "y":0
+        }, 
+        {
+         "color":"#55aaff",
+         "draworder":"topdown",
+         "id":11,
+         "name":"astronautNPC",
+         "objects":[
+                {
+                 "height":0,
+                 "id":101,
+                 "name":"",
+                 "point":true,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":4980,
+                 "y":375
+                }, 
+                {
+                 "height":0,
+                 "id":102,
+                 "name":"",
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":2476,
+                 "y":-630
+                }],
+         "opacity":1,
+         "type":"objectgroup",
+         "visible":true,
+         "x":0,
+         "y":0
+        }, 
+        {
+         "color":"#ffffff",
+         "draworder":"topdown",
+         "id":12,
+         "name":"DialogueClouds",
+         "objects":[
+                {
+                 "height":0,
+                 "id":103,
+                 "name":"",
+                 "point":true,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":4914,
+                 "y":212
+                }],
+         "opacity":1,
+         "type":"objectgroup",
+         "visible":true,
+         "x":0,
+         "y":0
         }],
- "nextlayerid":12,
- "nextobjectid":103,
+ "nextlayerid":13,
+ "nextobjectid":105,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.0",
