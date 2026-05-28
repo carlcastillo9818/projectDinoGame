@@ -44,6 +44,7 @@ export function createAnimations(anims){
         });
     }
 
+    // upside down speech idle
     if (!anims.exists('upsideDownSpeechIdle')) {
         anims.create({
             //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default

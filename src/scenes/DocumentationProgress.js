@@ -10,8 +10,16 @@ We will just focus on finishing the remaining few levels
 and then adding sound effects and music into the game to finish it this year.
 
 For next time:
-Next time work on creating the sprite in Aesprite for astronaut NPC Ruthy then add the astronaut NPC at the end of the level.  
+Work on creating the unique conversation dialogue text that the astronaut will say to the player
+when the player presses the T key to begin conversation.  This will have to be done in Piskel because
+I created my original template there and it will be easier to copy over the alphabet letters between piskel files 
+as opposed to remaking everything in Aesprite.  
+
 After the moon level is completed and playtested, you can proceed to the final level (evil scientist's underground lab with lava),
+
+5/26/26 to 5/28/26 I imported the astronaut NPC sprite from Aesprite into the moon level.  I also added in
+an idle dialog cloud sprite above the astronauts head when the player is not talking to the NPC.
+
 
 5/24/26 rearranged spikes in the moon level as well as the layout of the floor tiles and platforms and flying enemies.
 Playtested the level several times to check gravity level and then created the object layer for the astronaut NPC at the end of the level
