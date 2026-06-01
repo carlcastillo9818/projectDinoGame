@@ -276,7 +276,8 @@ export class Preloader extends Scene
 
         // lvl 7 (moon platforming lvl) specific sprites
         this.load.spritesheet('moonTiles', 'backgrounds/Level7BGs/moonSurface.png', {frameWidth:32, frameHeight:32});
-
+        this.load.spritesheet('astronautRuthy', 'sprites/Characters/RuthyAstronautIdle.png', { frameWidth: 32, frameHeight: 32 });
+        this.load.spritesheet('astronautRuthy2', 'sprites/Characters/RuthyAstronautIdle2.png', { frameWidth: 160, frameHeight: 160 });
 
         // load in each button image to be used for the button components in the mainmenu js file
         this.load.spritesheet('button1', 'sprites/Misc/MenuButton1.png', { frameWidth: 512, frameHeight: 512 });

@@ -293,72 +293,48 @@ export class Level7 extends Scene {
             }
         });
 
-        // const alienNpcObjLayer = map7.getObjectLayer('alienNPC');
-        // this.alienNPCGroup = this.physics.add.group({
-        //     classType: Phaser.Physics.Arcade.Sprite,
-        //     allowGravity: false,
-        //     immovable: true
-        // });
+        const astronautObjLayer = map7.getObjectLayer('astronautNPC').objects.at(0); // get the first object in the object layer (there is only one object in this layer)
+        // for the single sprite object, assign their sprite texture, set origin position, and play animation if it has one 
+        if (astronautObjLayer){
+            this.astronaut = this.physics.add.sprite(astronautObjLayer.x, astronautObjLayer.y, 'astronautRuthy2',0);
 
-        // alienNpcObjLayer.objects.forEach((object) => {
-        //     let alien;
+            // custom property (identifying which specific type of npc that the current sprite is)
+            this.astronaut.spriteName = astronautObjLayer.properties[0].value; // ie: ' astronaut' is the sprite name in this case
 
-        //     if (object.properties[0].value === 'alien') {
-        //         alien = this.add.sprite(object.x, object.y, 'UFOAlien');
-        //     }
+            // Adjust the sprite's origin point to match the sprite's position 
+            this.astronaut.setOrigin(0.5);
+            
+            this.astronaut.setScale(0.7, 0.7);
 
-        //     // Adjust the object's origin point to match the object's position 
-        //     alien.setOrigin(0.5);
-
-        //     // created two custom properties for the game object
-        //     // custom property (identifying which specific human npc that the current object is)
-        //     alien.spriteName = object.properties[0].value;
-
-        //     console.log(`current sprite loading in is ${alien.spriteName}`); // delete these console log debug statements later
-
-        //     // enable physics for each human item
-        //     this.physics.add.existing(alien);
-
-        //     // add each new human obj to the physics group for collision purposes later!
-        //     this.alienNPCGroup.add(alien);
-        // });
-
+            // do not let the sprite be moved by anything in the level
+            this.astronaut.setImmovable(true);
+            
+            // keep the sprite from falling down by disabling gravity
+            this.astronaut.body.allowGravity = false;
+        }
 
         // speech bubble for george washington sprite has its own object layer here (in case there's a need for multiple bubbles or just one)
-        // const dialogueLayer = map7.getObjectLayer('DialogueClouds');
-        // // the dialogue speech bubble physics group exists too
-        // this.dialogueGroup = this.physics.add.group({
-        //     classType: Phaser.Physics.Arcade.Sprite,
-        //     allowGravity: false,
-        //     immovable: true,
+        const cloudDialogObjLayer = map7.getObjectLayer('DialogueClouds').objects.at(0); // first and only cloud object in the dialogue cloud object layer
 
-        // });
+        if (cloudDialogObjLayer){
+            this.cloudDialog = this.physics.add.sprite(cloudDialogObjLayer.x, cloudDialogObjLayer.y, 'speechBubble', 0);
+            
+            // custom property (identifying which specific type of cloud that the current sprite is)
+            this.cloudDialog.spriteName = cloudDialogObjLayer.properties[0].value; // ie: 'cloud1' or 'cloud2' or etc.
+            console.log(`CLOUD sprites: current sprite loading in is ${this.cloudDialog.spriteName}`); // delete these console log debug statements later
 
-        // add the speech cloud object layer from tiled into phaser3 and activate physics properties for it
-        // dialogueLayer.objects.forEach((tiledCloudObj) => {
-        //     let cloudSprite;
-        //     if (tiledCloudObj.properties[0].value === 'cloud1') {
-        //         cloudSprite = this.add.sprite(tiledCloudObj.x, tiledCloudObj.y, 'lowSpeechBubble');
-        //         console.log("sprite picked was the cloud1 sprite");
-        //     }
+            // Adjust the sprite's origin to match the Tiled object's position 
+            // using 0 as arg will set the sprites position to its top left corner
+            // using 0.5 will set the sprites position to its center (decide based on which one looks better to you)
+            this.cloudDialog.setOrigin(0.5);
 
-        //     // Adjust the sprite's origin to match the Tiled object's position 
-        //     // using 0 as arg will set the sprites position to its top left corner
-        //     // using 0.5 will set the sprites position to its center (decide based on which one looks better to you)
-        //     cloudSprite.setOrigin(0.5);
+            // do not let the sprite be moved by anything in the level
+            this.cloudDialog.setImmovable(true);
+            
+            // keep the sprite from falling down by disabling gravity
+            this.cloudDialog.body.allowGravity = false;
+        }
 
-        //     // created two custom properties for the game object
-        //     // custom property (identifying which specific cloud bubble that the current object is)
-        //     cloudSprite.spriteName = tiledCloudObj.properties[0].value;
-
-        //     console.log(`CLOUD sprites: current sprite loading in is ${cloudSprite.spriteName}`); // delete these console log debug statements later
-
-        //     // enable physics for each human item
-        //     this.physics.add.existing(cloudSprite);
-
-        //     // add each new dialogue cloud obj to the physics group
-        //     this.dialogueGroup.add(cloudSprite);
-        // })
 
         // this object layer handles all the blocks that hide food inside them (the food is in a separate layer though)
         const foodBlocksLayer = map7.getObjectLayer('foodBlocks').objects;
@@ -645,6 +621,13 @@ export class Level7 extends Scene {
     }
 
     update() {
+        //  no conversations currently occurring between player or any NPC
+        if (!this.activeConversation) {
+            console.log("not in active conversation right now.......");
+            // Start the idle speech (...) animation
+            this.cloudDialog.play('speechLoading', true);
+        }
+
         console.log(`Y value ${this.playerDino.y}`); // delete this later, this is just to check the player's y position for debugging purposes
         console.log(`X value ${this.playerDino.x}`); // delete this later, this is just to check the player's x position for debugging purposes
 
