@@ -313,6 +313,8 @@ export class Level7 extends Scene {
             this.astronaut.body.allowGravity = false;
         }
 
+
+        
         // speech bubble for george washington sprite has its own object layer here (in case there's a need for multiple bubbles or just one)
         const cloudDialogObjLayer = map7.getObjectLayer('DialogueClouds').objects.at(0); // first and only cloud object in the dialogue cloud object layer
 
@@ -588,7 +590,7 @@ export class Level7 extends Scene {
         //the high score text will stay on the top right corner or wherever it was initially placed
         this.HighScoreText.setScrollFactor(0);
 
-        // flag var that activates when the player and george washington engage in a dialogue but if not talking then it will be set to inactive.
+        // flag var that activates when the player and the NPC engage in a dialogue but if not talking then it will be set to inactive.
         this.activeConversation = false;
 
         // flag var that activates when player has hit the first special block containing food powerup var 
@@ -628,8 +630,8 @@ export class Level7 extends Scene {
             this.cloudDialog.play('speechLoading', true);
         }
 
-        console.log(`Y value ${this.playerDino.y}`); // delete this later, this is just to check the player's y position for debugging purposes
-        console.log(`X value ${this.playerDino.x}`); // delete this later, this is just to check the player's x position for debugging purposes
+        // console.log(`Y value ${this.playerDino.y}`); // delete this later, this is just to check the player's y position for debugging purposes
+        // console.log(`X value ${this.playerDino.x}`); // delete this later, this is just to check the player's x position for debugging purposes
 
 
         if (this.isEvolving){
@@ -653,97 +655,79 @@ export class Level7 extends Scene {
         });
 
 
-        //  no conversations currently occurring between player or any NPC
-        // if (!this.activeConversation) {
-        //     //console.log("not in active conversation right now.......");
-        //     // I made a group (array) of dialogue speech clouds but in reality only one NPC will be talking (so only one speech cloud currently exists in dialogueGroup)
-        //     // if I decide to add more speech clouds throughout the game then I will modify the group code to accomodate each dialogue cloud separately
-        //     this.dialogueGroup.children.iterate(function (speechCloud) {
-        //         // Start the idle speech (...) animation
-        //         speechCloud.play('upsideDownSpeechIdle', true);
 
 
-        //     });
-        // }
 
+        /* detect if player has gotten within a certain distance of certain npcs (using their x coordinate val),
+        when they're close enough then a button prompt will appear that will allow the player to trigger
+        a conversation with the NPC. */
+        let astronautPosition = this.astronaut.x;
 
-        // /* detect if player has gotten within a certain distance of certain npcs (using their x coordinate val),
-        // when they're close enough then a button prompt will appear that will allow the player to trigger
-        // a conversation with the NPC. */
-        // let xPositionAlienNPC = this.alienNPCGroup.getChildren().at(0).x;
-
-        // // different branches, the first one is for when player is in the vicinity of the npc
-        // if ((this.playerDino.x > xPositionAlienNPC - 100) && (this.playerDino.x < xPositionAlienNPC + 100) && (this.playerDino.body.velocity.x === 0 && this.playerDino.body.velocity.y === 0)) {
-        //     console.log("player is near the alien, ready to talk...");
+        // different branches, the first one is for when player is in the vicinity of the npc and the player is not moving.
+        if ((this.playerDino.x > astronautPosition - 100) && (this.playerDino.x < astronautPosition + 100) && (this.playerDino.body.velocity.x === 0 && this.playerDino.body.velocity.y === 0)) {
+            console.log("player is near the alien, ready to talk...");
         
-        //     // detect the T key is being pressed down so the conversation between player and NPC can begin
-        //     if (Phaser.Input.Keyboard.JustDown(this.keyT)) {
-        //         console.log("player has pressed the T key, beginning conversation with the alien npc..");
-                
-        //         // freeze all moving platforms by using the flag here
-        //         this.freezeMovingPlatforms = true;
+            // detect the T key is being pressed down so the conversation between player and NPC can begin
+            if (Phaser.Input.Keyboard.JustDown(this.keyT)) {
+                //  a conversation has started with the NPC and player
+                console.log("player has pressed the T key, beginning conversation with the alien npc..");
+                console.log(this.cloudDialog);
 
-        //         // stop all platform groups moving motion immediately
-        //         this.platformsGroup1.children.iterate(p => p.setVelocity(0, 0));
-        //         this.platformsGroup2.children.iterate(p => p.setVelocity(0, 0));
+                // freeze all moving platforms by using the flag here
+                this.freezeMovingPlatforms = true;
 
-        //         // setting this flag to be active means the speech cloud won't show the small dots on screen anymore 
-        //         this.activeConversation = true;
+                // stop all platform groups moving motion immediately
+                this.platformsGroup1.children.iterate(p => p.setVelocity(0, 0));
+                this.platformsGroup2.children.iterate(p => p.setVelocity(0, 0));
 
-        //         // increase this unique counter (by making it 1 then the portal to the next level should work, otherwise while its 0 the portal will not teleport the player to the next level , the player HAS to talk to the important npc at least once to proceed)
-        //         this.talkedToImportantNPC += 1;
+                // setting this flag to be active means the speech cloud won't show the small dots on screen anymore 
+                this.activeConversation = true;
 
-        //         //  a conversation has started with the NPC and player
-        //         console.log("yes you are in active conversation right now.......");
+                // increase this unique counter (by making it 1 then the portal to the next level should work, otherwise while its 0 the portal will not teleport the player to the next level , the player HAS to talk to the important npc at least once to proceed)
+                this.talkedToImportantNPC += 1;
 
-        //         // quick update: I WILL add more speech clouds so I will create separate code blocks to handle each dialogue cloud separately (depending which NPC the player is talking to)
-        //         // I directly access the dialogue cloud that I want to manipulate (for the corresponding NPC george washington) and trigger the conversation to play
-        //         // if player is talking to a different npc in the game then I willl check their x position and retrieve a different dialogue cloud to play its animation like I did below
-                
-        //         console.log(this.dialogueGroup.getChildren().at(0));
+                // Start the npc speech dialog animation (when the current loading animation ends)
+                this.cloudDialog.play('astronautSpeechPlaying', true);
 
-        //         // Start the npc speech dialog animation (when the current loading animation ends)
-        //         this.dialogueGroup.getChildren().at(0).play('alienSpeechPlaying', true);
+                // optional: disable player movement and keyboard access until the conversation is finished (to prevent the player from ditching the npc as they're talking)
+                this.playerDino.body.moves = false;
+                this.input.keyboard.enabled = false;
 
-        //         // optional: disable player movement and keyboard access until the conversation is finished (to prevent the player from ditching the npc as they're talking)
-        //         this.playerDino.body.moves = false;
-        //         this.input.keyboard.enabled = false;
+                // put time delay before resetting conversation
+                this.time.delayedCall(20000, () => {
+                    // reset the bool flag so the conversation can be triggered again later
+                    this.activeConversation = false;
 
-        //         // put time delay before resetting conversation
-        //         this.time.delayedCall(20000, () => {
-        //             // reset the bool flag so the conversation can be triggered again later
-        //             this.activeConversation = false;
+                    // freeze all moving platforms by using the flag here
+                    this.freezeMovingPlatforms = false;
 
-        //             // freeze all moving platforms by using the flag here
-        //             this.freezeMovingPlatforms = false;
+                    // restore both platform group's movement
+                    this.platformsGroup1.children.iterate(p => {
+                        if (p.customSpeed) p.setVelocityX(p.customSpeed);
+                    });
+                    this.platformsGroup2.children.iterate(p => {
+                        if (p.customSpeed) p.setVelocityY(p.customSpeed);
+                    });
 
-        //             // restore both platform group's movement
-        //             this.platformsGroup1.children.iterate(p => {
-        //                 if (p.customSpeed) p.setVelocityX(p.customSpeed);
-        //             });
-        //             this.platformsGroup2.children.iterate(p => {
-        //                 if (p.customSpeed) p.setVelocityY(p.customSpeed);
-        //             });
+                    //allow the player to move again, and enable full keyboard for player use again
+                    this.playerDino.body.moves = true;
+                    this.playerDino.setVelocityX(0);
 
-        //             //allow the player to move again, and enable full keyboard for player use again
-        //             this.playerDino.body.moves = true;
-        //             this.playerDino.setVelocityX(0);
+                    this.input.keyboard.enabled = true;
 
-        //             this.input.keyboard.enabled = true;
+                    // do a final check for determining whether the player should appear in their blue or green form at the start of the next level
+                    // carry over this flag var val into the next level
+                    if (this.isTransformed) {
+                        this.registry.set('isTransformed', true);
+                    }
+                    else {
+                        this.registry.set('isTransformed', false);
+                    }
 
-        //             // do a final check for determining whether the player should appear in their blue or green form at the start of the next level
-        //             // carry over this flag var val into the next level
-        //             if (this.isTransformed) {
-        //                 this.registry.set('isTransformed', true);
-        //             }
-        //             else {
-        //                 this.registry.set('isTransformed', false);
-        //             }
-
-        //             this.scene.start('Level6');
-        //         }, [], this);
-        //     }
-        // }
+                    // this.scene.start('Level6');
+                }, [], this);
+            }
+        }
 
 
         

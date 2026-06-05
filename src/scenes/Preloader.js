@@ -112,6 +112,9 @@ export class Preloader extends Scene
         // dialog sprite for the alien named Alpha, in the desert level
         this.load.spritesheet('alienSpeech', 'sprites/Misc/alienDialogue5.png', { frameWidth: 256, frameHeight: 256 });
         
+        // dialog sprite for the astronaut, in the moon space level
+        this.load.spritesheet('astronautSpeech', 'sprites/Misc/ruthyQuoteV5.png', { frameWidth: 256, frameHeight: 256 });
+        
         
         // horse npcs
         this.load.image('horseImg1', 'sprites/Characters/Horse 1.png');

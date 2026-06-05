@@ -10,12 +10,17 @@ We will just focus on finishing the remaining few levels
 and then adding sound effects and music into the game to finish it this year.
 
 For next time:
-Work on creating the unique conversation dialogue text that the astronaut will say to the player
-when the player presses the T key to begin conversation.  This will have to be done in Piskel because
-I created my original template there and it will be easier to copy over the alphabet letters between piskel files 
-as opposed to remaking everything in Aesprite.  
+Create a hole sprite that will appear next to the NPC astronaut, it will contain the same functionality as a "portal" , allowing the player
+to proceed into the next level (final boss lava level trial).
 
-After the moon level is completed and playtested, you can proceed to the final level (evil scientist's underground lab with lava),
+Then do a full test run of the moon level with ALL collisions enabled (spikes, platforms, enemies, food items) and make note of any glitches or bugs that may
+appear.
+
+
+6/1/26 to 6/5/26 I started working on and completed the dialog sprite.  This dialog is for the astronaut to say to the player at the
+end of the moon level.  I imported the dialog cloud as an object from Tiled into the code file. I triggered the dialog to appear
+when the player presses the specific key on their keyboard and then did a few test runs of the level to confirm it worked.  
+
 
 5/26/26 to 5/28/26 I imported the astronaut NPC sprite from Aesprite into the moon level.  I also added in
 an idle dialog cloud sprite above the astronauts head when the player is not talking to the NPC.
