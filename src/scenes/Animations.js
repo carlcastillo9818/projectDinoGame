@@ -683,4 +683,12 @@ export function createAnimations(anims){
             });
     }
 
+    if (!anims.exists('digMoonFloor')) {
+        anims.create({
+            key: 'digMoonFloor',
+            frames: anims.generateFrameNumbers('moonDigging2', { start: 0, end: 17}),
+            frameRate: 3,
+            repeat: 0
+        });
+    }
 }

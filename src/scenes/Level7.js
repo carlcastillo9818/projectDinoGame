@@ -241,6 +241,9 @@ export class Level7 extends Scene {
             let spikeObj;
             if (obj.properties[0].value === 'spikeBlock') {
                 //console.log("sprite picked was the spike block!");
+                // you can also do this -> spikeObj = this.spikesGroup.create(obj.x, obj.y, 'spikes1'); to skip this.add.sprite() AND
+                // this.physics.add() 
+                // AND this.physics.add.existing(spikeObj);
                 spikeObj = this.add.sprite(obj.x, obj.y, 'spikes1');
                 spikeObj.name = "spikeSquares"; // giving a custom name to the sprite object will make it easier to retrieve for operations later
 
@@ -314,8 +317,7 @@ export class Level7 extends Scene {
         }
 
 
-        
-        // speech bubble for george washington sprite has its own object layer here (in case there's a need for multiple bubbles or just one)
+        // speech bubble that appears near the NPC sprite has its own object layer here (in case there's a need for multiple bubbles or just one)
         const cloudDialogObjLayer = map7.getObjectLayer('DialogueClouds').objects.at(0); // first and only cloud object in the dialogue cloud object layer
 
         if (cloudDialogObjLayer){
@@ -336,6 +338,33 @@ export class Level7 extends Scene {
             // keep the sprite from falling down by disabling gravity
             this.cloudDialog.body.allowGravity = false;
         }
+
+        const moonDiggingBlocks = map7.getObjectLayer('moonFloorDigging');
+        this.digBlocks = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false,
+            immovable: true
+        });
+
+        // for each moon block in the object layer, add to physics sprite group so all of them can be adjusted, set origin position and add spritename alias
+        moonDiggingBlocks.objects.forEach(blockObj => {
+            let block = this.digBlocks.create(blockObj.x, blockObj.y, 'moonDigging2');
+            // by enabling physics body for the block, they can be affected by collisions
+
+            block.setCollideWorldBounds(true);
+            // Adjust the sprite's origin POSITION to match the Tiled object's position 
+            // using 0 as arg will set the sprites position to its top left corner
+            // using 0.5 will set the sprites position to its center
+            block.setOrigin(0.5);
+
+            // created custom properties for the game object
+            // first custom property to the sprite object
+            block.spriteName = blockObj.properties[0].value; // ie: ' digSpot' is the sprite name in this case
+
+            // the number id property (built in to every object in the object layer in Tiled)
+            block.tiledID = blockObj.id;
+
+        });
 
 
         // this object layer handles all the blocks that hide food inside them (the food is in a separate layer though)
@@ -380,7 +409,7 @@ export class Level7 extends Scene {
         // 220 - beginning of level
         // 3295 - middle of level
         // 4500 - end of evel
-        let playerStartXPos = 3200;
+        let playerStartXPos = 4500;
         let playerStartYPos = 26;
 
         // keep the blue form for the player dino from the end of the previous level (and keep its physics size intact)
@@ -519,6 +548,9 @@ export class Level7 extends Scene {
         // don't need to add the callback function (touchMovingPlatforms) as a third arg, leave blank since its working without it.
         this.physics.add.collider(this.playerDino, this.platformsGroup2);
         
+        // collider between the player and the temporary moon digging blocks (the blocks that get destroyed when the player finishes talking to the NPC at the end of the level)
+        this.tempCollider = this.physics.add.collider(this.playerDino, this.digBlocks);
+
         // left and right LETTER keys (A and D)
         this.wasd = this.input.keyboard.addKeys({
             left: Phaser.Input.Keyboard.KeyCodes.A,
@@ -620,6 +652,52 @@ export class Level7 extends Scene {
 
         // flag to control the movement of the ACTIVE moving platforms
         this.freezeMovingPlatforms = false;
+
+        this.exitX = 4865;
+        this.exitY = 650;
+        this.exitWidth = 32;
+        this.exitHeight = 32;
+
+        //the portion of the level that will allow passage into the next level (after having talked to the NPC, the hole passageway is opened so the player jumps down a hole )
+        this.levelExitZone = this.add.zone(this.exitX, this.exitY, this.exitWidth, this.exitHeight);
+        this.physics.add.existing(this.levelExitZone);
+        this.levelExitZone.body.setAllowGravity(false);
+        this.levelExitZone.body.setImmovable(true);
+
+        // this overlap will detect when the player has reached the exit zone and start up the next level. 
+        this.physics.add.overlap(this.playerDino, this.levelExitZone, () => {
+            console.log("Player reached the hole — next level!");
+            this.scene.start('Level1');
+            // Put LEVEL 9 here, but for now I'm just restarting level 1 to test the portal functionality works after talking to the NPC and destroying the moon blocks.
+        });
+
+
+    }
+
+    // this function allows for the sprites within the Moon Floor DIG group to play their destroy animation one after another and also delete the sprite after its animation is done, 
+    // this is used for the moon blocks that get destroyed at the end of the level after talking to the NPC.
+    playSequentialDestroy(group) {
+        const sprites = group.getChildren(); // collect all the sprites from the object layer group into an array.
+        let index = 0;
+
+        // define the arrow function (no name function) will cycle through every sprite until the index reaches the end of the array. 
+        const playNext = () => {
+            if (index >= sprites.length) return;
+
+            const sprite = sprites[index];
+            index++;
+
+            // play the current sprites dig animation
+            sprite.play('digMoonFloor', true);
+
+            // wait until the current animation is finished then repeat this event-driven recursion for the next sprite in the array.
+            sprite.once(Phaser.Animations.Events.ANIMATION_COMPLETE, () => {
+                playNext();
+            });
+        };
+
+        // call the arrow function here to start the sequence of playing the destroy animation for each sprite in order, one after another.
+        playNext();
     }
 
     update() {
@@ -630,8 +708,8 @@ export class Level7 extends Scene {
             this.cloudDialog.play('speechLoading', true);
         }
 
-        // console.log(`Y value ${this.playerDino.y}`); // delete this later, this is just to check the player's y position for debugging purposes
-        // console.log(`X value ${this.playerDino.x}`); // delete this later, this is just to check the player's x position for debugging purposes
+        console.log(`Y value ${this.playerDino.y}`); // delete this later, this is just to check the player's y position for debugging purposes
+        console.log(`X value ${this.playerDino.x}`); // delete this later, this is just to check the player's x position for debugging purposes
 
 
         if (this.isEvolving){
@@ -665,12 +743,12 @@ export class Level7 extends Scene {
 
         // different branches, the first one is for when player is in the vicinity of the npc and the player is not moving.
         if ((this.playerDino.x > astronautPosition - 100) && (this.playerDino.x < astronautPosition + 100) && (this.playerDino.body.velocity.x === 0 && this.playerDino.body.velocity.y === 0)) {
-            console.log("player is near the alien, ready to talk...");
+            console.log("player is near the NPC.");
         
             // detect the T key is being pressed down so the conversation between player and NPC can begin
             if (Phaser.Input.Keyboard.JustDown(this.keyT)) {
                 //  a conversation has started with the NPC and player
-                console.log("player has pressed the T key, beginning conversation with the alien npc..");
+                console.log("player has pressed the T key, beginning conversation with the npc..");
                 console.log(this.cloudDialog);
 
                 // freeze all moving platforms by using the flag here
@@ -692,6 +770,9 @@ export class Level7 extends Scene {
                 // optional: disable player movement and keyboard access until the conversation is finished (to prevent the player from ditching the npc as they're talking)
                 this.playerDino.body.moves = false;
                 this.input.keyboard.enabled = false;
+
+                // start playing dig animation sequence for each moon floor dig block(to make it look like the astronaut npc is digging the moon blocks after talking to the player).
+                this.playSequentialDestroy(this.digBlocks);
 
                 // put time delay before resetting conversation
                 this.time.delayedCall(20000, () => {
@@ -723,6 +804,11 @@ export class Level7 extends Scene {
                     else {
                         this.registry.set('isTransformed', false);
                     }
+                    
+                    // disable the collider between the player and the moon digging blocks so the player can fall through them (to make it look like the astronaut npc is digging the moon blocks after talking to the player).
+                    this.tempCollider.active = false;
+
+
 
                     // this.scene.start('Level6');
                 }, [], this);

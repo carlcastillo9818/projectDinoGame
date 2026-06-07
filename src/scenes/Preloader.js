@@ -281,6 +281,8 @@ export class Preloader extends Scene
         this.load.spritesheet('moonTiles', 'backgrounds/Level7BGs/moonSurface.png', {frameWidth:32, frameHeight:32});
         this.load.spritesheet('astronautRuthy', 'sprites/Characters/RuthyAstronautIdle.png', { frameWidth: 32, frameHeight: 32 });
         this.load.spritesheet('astronautRuthy2', 'sprites/Characters/RuthyAstronautIdle2.png', { frameWidth: 160, frameHeight: 160 });
+        this.load.spritesheet('moonDigging', 'backgrounds/Level7BGs/MoonFloorDigging.png', { frameWidth: 32, frameHeight: 32 });
+        this.load.spritesheet('moonDigging2', 'backgrounds/Level7BGs/MoonFloorDigging2.png', { frameWidth: 64, frameHeight: 64 });
 
         // load in each button image to be used for the button components in the mainmenu js file
         this.load.spritesheet('button1', 'sprites/Misc/MenuButton1.png', { frameWidth: 512, frameHeight: 512 });

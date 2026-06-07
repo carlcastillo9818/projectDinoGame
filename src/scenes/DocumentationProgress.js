@@ -10,11 +10,25 @@ We will just focus on finishing the remaining few levels
 and then adding sound effects and music into the game to finish it this year.
 
 For next time:
-Create a hole sprite that will appear next to the NPC astronaut, it will contain the same functionality as a "portal" , allowing the player
-to proceed into the next level (final boss lava level trial).
+Do a full test run of the moon level with ALL collisions enabled (spikes, platforms, enemies, food items) and make note of any glitches or bugs that may
+appear.  After the test runs, start working on the FINAL boss level.  
 
-Then do a full test run of the moon level with ALL collisions enabled (spikes, platforms, enemies, food items) and make note of any glitches or bugs that may
-appear.
+I'm going to have the player fall down from the top of the level and the first part of the boss stage will require the player to fend off
+multiple groups of robo dino enemies in waves.  There will be a countdown on the screen and if the player can survive for that amount of time then
+
+The second stage will involve the player having to guess which COLOR BOX the boss is hiding in.  The boxes insides will be covered up BUT the player will be able to see
+the boss running through 'tunnels' that are connected to the boxes, so the player can try to track the boss' movement through the tunnels and make an educated guess on which box the boss is hiding in.
+Sometimes the boss will do a fake left or right run move into a tunnel but then come back out and hide in the same box, so the player has to be careful and not just track the boss' movement but also try to 
+read the boss' behavior to see if he's doing a fake move or not.
+
+On each successful guess, the boss will be temporarily electrocuted, burned, frozen, and crushed (each box will have a different effect on the boss) and the boss will lose health.  
+The player wins when the boss' health is completely gone.  If the player loses, then they will be sent back to the beginning of the boss level (fighting hordes of enemies again).
+
+
+6/7/26 I added the functionality for the dialog to trigger when the player is near the astronaut NPC sprite ruthy in the moon level.  I also added
+new moon blocks that disappear when the dialog is taking place, to imply the dog astronaut dug up the blocks and then a pit appears.
+The player can fall down the pit which triggers a Zone game object (in the create() method) and overlap that allows the player to
+immediately proceed to the next level (the final boss level).
 
 
 6/1/26 to 6/5/26 I started working on and completed the dialog sprite.  This dialog is for the astronaut to say to the player at the
