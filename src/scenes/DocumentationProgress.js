@@ -24,7 +24,7 @@ read the boss' behavior to see if he's doing a fake move or not.
 On each successful guess, the boss will be temporarily electrocuted, burned, frozen, and crushed (each box will have a different effect on the boss) and the boss will lose health.  
 The player wins when the boss' health is completely gone.  If the player loses, then they will be sent back to the beginning of the boss level (fighting hordes of enemies again).
 
-
+===============================================================================================================================================================================================
 6/7/26 I added the functionality for the dialog to trigger when the player is near the astronaut NPC sprite ruthy in the moon level.  I also added
 new moon blocks that disappear when the dialog is taking place, to imply the dog astronaut dug up the blocks and then a pit appears.
 The player can fall down the pit which triggers a Zone game object (in the create() method) and overlap that allows the player to
