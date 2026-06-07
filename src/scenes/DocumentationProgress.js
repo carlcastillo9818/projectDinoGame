@@ -14,9 +14,10 @@ Do a full test run of the moon level with ALL collisions enabled (spikes, platfo
 appear.  After the test runs, start working on the FINAL boss level.  
 
 I'm going to have the player fall down from the top of the level and the first part of the boss stage will require the player to fend off
-multiple groups of robo dino enemies in waves.  There will be a countdown on the screen and if the player can survive for that amount of time then
+multiple groups of robo dino enemies in waves. The enemies will spawn in from tubes on the left and right side of the screen repeatedly.
+There will be a countdown on the screen and if the player can survive for that amount of time (without dying) then the player can proceed to the next stage of the boss fight.  If the player dies, then they will have to start over from the beginning of the level.
 
-The second stage will involve the player having to guess which COLOR BOX the boss is hiding in.  The boxes insides will be covered up BUT the player will be able to see
+The second part will involve the player having to guess which COLOR BOX the boss is hiding in.  The boxes insides will be covered up BUT the player will be able to see
 the boss running through 'tunnels' that are connected to the boxes, so the player can try to track the boss' movement through the tunnels and make an educated guess on which box the boss is hiding in.
 Sometimes the boss will do a fake left or right run move into a tunnel but then come back out and hide in the same box, so the player has to be careful and not just track the boss' movement but also try to 
 read the boss' behavior to see if he's doing a fake move or not.
