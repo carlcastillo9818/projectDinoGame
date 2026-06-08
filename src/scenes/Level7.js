@@ -409,8 +409,8 @@ export class Level7 extends Scene {
         // 220 - beginning of level
         // 3295 - middle of level
         // 4500 - end of evel
-        let playerStartXPos = 4500;
-        let playerStartYPos = 26;
+        let playerStartXPos = 80;
+        let playerStartYPos = 520;
 
         // keep the blue form for the player dino from the end of the previous level (and keep its physics size intact)
         if (this.isTransformed) {
@@ -502,31 +502,20 @@ export class Level7 extends Scene {
             enemy.play('robotpterosright', true);
         });
 
-
         // collider between the player dino and the FOOD block that will get hit to trigger an item to emerge
         this.powerUpBlockCollider = this.physics.add.collider(this.playerDino, this.blocksFoodGroup, (player, foodBlocksGroup) => {
             hitBlock(this, player, foodBlocksGroup);
         }, null, this);
 
-        // // Add a collider function to handle playerDino and tyrano robot collision
-        // this.physics.add.overlap(this.playerDino, this.enemies, (player, trex) => {
-        //     hitEnemy(this, player, trex);
-        // }, null, this);
-
-        // // // collider between playerDino and triceratops robots
-        // this.physics.add.overlap(this.playerDino, this.enemies2, (player, tricera) => {
-        //     hitEnemy(this, player, tricera);
-        // }, null, this);
-
-        // // // collider between playerDino and pterosaur robots
-        // this.physics.add.overlap(this.playerDino, this.enemies3, (player, ptero) => {
-        //     hitEnemy(this, player, ptero);
-        // }, null, this);
+        // // collider between playerDino and pterosaur robots
+        this.physics.add.overlap(this.playerDino, this.enemies3, (player, ptero) => {
+            hitEnemy(this, player, ptero);
+        }, null, this);
         
-        // //collider between player and the spike objects group
-        // this.physics.add.overlap(this.playerDino, this.spikesGroup, (player, spikes) => {
-        //     touchSpikes(this, player, spikes);
-        // }, null, this);
+        //collider between player and the spike objects group
+        this.physics.add.overlap(this.playerDino, this.spikesGroup, (player, spikes) => {
+            touchSpikes(this, player, spikes);
+        }, null, this);
 
         // // collider between player and food powerups
         this.physics.add.overlap(this.playerDino, this.foodsGroup, (player, food) => {

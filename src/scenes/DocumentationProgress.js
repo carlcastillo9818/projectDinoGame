@@ -11,8 +11,9 @@ and then adding sound effects and music into the game to finish it this year.
 
 For next time:
 Do a full test run of the moon level with ALL collisions enabled (spikes, platforms, enemies, food items) and make note of any glitches or bugs that may
-appear.  After the test runs, start working on the FINAL boss level.  
-
+appear.  
+===============================================================================================================================================================================================
+After the test runs, start working on the FINAL boss level.  
 I'm going to have the player fall down from the top of the level and the first part of the boss stage will require the player to fend off
 multiple groups of robo dino enemies in waves. The enemies will spawn in from tubes on the left and right side of the screen repeatedly.
 There will be a countdown on the screen and if the player can survive for that amount of time (without dying) then the player can proceed to the next stage of the boss fight.  If the player dies, then they will have to start over from the beginning of the level.
