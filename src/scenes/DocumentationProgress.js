@@ -10,8 +10,6 @@ We will just focus on finishing the remaining few levels
 and then adding sound effects and music into the game to finish it this year.
 
 For next time:
-Do a full test run of the moon level with ALL collisions enabled (spikes, platforms, enemies, food items) and make note of any glitches or bugs that may
-appear.  
 ===============================================================================================================================================================================================
 After the test runs, start working on the FINAL boss level.  
 I'm going to have the player fall down from the top of the level and the first part of the boss stage will require the player to fend off
@@ -27,6 +25,12 @@ On each successful guess, the boss will be temporarily electrocuted, burned, fro
 The player wins when the boss' health is completely gone.  If the player loses, then they will be sent back to the beginning of the boss level (fighting hordes of enemies again).
 
 ===============================================================================================================================================================================================
+6/8/26 started creating various sprites (background, cannons, and blue platform bridge) for final level LAVA level in Aesprite and imported the image layer background into Tiled for the final level.
+I completed a test run of the moon level and its working as I want it so I will move onto the final level which is focused in a lava environment
+in the evil scientists laboratory.  Read directions above for how each portion of the final stage will work.
+
+
+
 6/7/26 I added the functionality for the dialog to trigger when the player is near the astronaut NPC sprite ruthy in the moon level.  I also added
 new moon blocks that disappear when the dialog is taking place, to imply the dog astronaut dug up the blocks and then a pit appears.
 The player can fall down the pit which triggers a Zone game object (in the create() method) and overlap that allows the player to
