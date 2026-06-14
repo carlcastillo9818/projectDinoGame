@@ -11,7 +11,8 @@ and then adding sound effects and music into the game to finish it this year.
 
 For next time:
 ===============================================================================================================================================================================================
-After the test runs, start working on the FINAL boss level.  
+Next step is to add the cannons (tubes) that shoot the enemies into the level and I also need to add the robot dino enemies as well.
+
 I'm going to have the player fall down from the top of the level and the first part of the boss stage will require the player to fend off
 multiple groups of robo dino enemies in waves. The enemies will spawn in from tubes on the left and right side of the screen repeatedly.
 There will be a countdown on the screen and if the player can survive for that amount of time (without dying) then the player can proceed to the next stage of the boss fight.  If the player dies, then they will have to start over from the beginning of the level.
@@ -25,6 +26,13 @@ On each successful guess, the boss will be temporarily electrocuted, burned, fro
 The player wins when the boss' health is completely gone.  If the player loses, then they will be sent back to the beginning of the boss level (fighting hordes of enemies again).
 
 ===============================================================================================================================================================================================
+6/10/26 to 6/14/26 Over the past few days, I have added the bottom lava tiles into the level code js file as well as a basic blue bridge platform block for the player to stand on.
+I also made changes to the camera system so the camera is not following the player, its only going to show the entirety of the level and I adjusted the size
+of the level background so it scales with the game window size properly.  I also added a custom animation to the lava tiles so they look like they're flowing
+like real lava.  I did a test run of the dino standing on the blue blocks above the lava and it looks like its working properly.  
+
+
+
 6/8/26 started creating various sprites (background, cannons, and blue platform bridge) for final level LAVA level in Aesprite and imported the image layer background into Tiled for the final level.
 I completed a test run of the moon level and its working as I want it so I will move onto the final level which is focused in a lava environment
 in the evil scientists laboratory.  Read directions above for how each portion of the final stage will work.

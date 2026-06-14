@@ -244,19 +244,19 @@ export class Level7 extends Scene {
                 // you can also do this -> spikeObj = this.spikesGroup.create(obj.x, obj.y, 'spikes1'); to skip this.add.sprite() AND
                 // this.physics.add() 
                 // AND this.physics.add.existing(spikeObj);
-                spikeObj = this.add.sprite(obj.x, obj.y, 'spikes1');
+                spikeObj = this.spikesGroup.create(obj.x, obj.y, 'spikes1');
                 spikeObj.name = "spikeSquares"; // giving a custom name to the sprite object will make it easier to retrieve for operations later
 
             }
             else if (obj.properties[0].value === 'spikeField2') {
                 //console.log("sprite picked was the spike field (multiple spikes in a single row) !");
-                spikeObj = this.add.sprite(obj.x, obj.y, 'spikes4');
+                spikeObj = this.spikesGroup.create(obj.x, obj.y, 'spikes4');
                 spikeObj.name = "groundSpikes"; // giving a custom name to the sprite object will make it easier to retrieve for operations later
 
             }
             else if (obj.properties[0].value === 'spikeField') {
                 //console.log("sprite picked was the spike ceiling (multiple spikes upside down) !");
-                spikeObj = this.add.sprite(obj.x, obj.y, 'spikes3');
+                spikeObj = this.spikesGroup.create(obj.x, obj.y, 'spikes3');
                 spikeObj.name = "ceilingSpikes"; // giving a custom name to the sprite object will make it easier to retrieve for operations later
 
             }
@@ -272,11 +272,11 @@ export class Level7 extends Scene {
             // Adjust the sprite's origin to match the object's position 
             spikeObj.setOrigin(0);
 
-            // enable physics for each spike obj
-            this.physics.add.existing(spikeObj);
+            // // enable physics for each spike obj
+            // this.physics.add.existing(spikeObj);
 
-            // add each new spike obj to the physics group for collision purposes later!
-            this.spikesGroup.add(spikeObj);
+            // // add each new spike obj to the physics group for collision purposes later!
+            // this.spikesGroup.add(spikeObj);
 
         });
 

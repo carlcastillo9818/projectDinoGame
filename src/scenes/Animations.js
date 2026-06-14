@@ -691,4 +691,13 @@ export function createAnimations(anims){
             repeat: 0
         });
     }
+
+    if (!anims.exists('lavaFlow')) {
+        anims.create({
+            key: 'lavaFlow',
+            frames: anims.generateFrameNumbers('lavaTile', { start: 0, end: 5 }),
+            frameRate: 3,
+            repeat: -1
+        });
+    }
 }
