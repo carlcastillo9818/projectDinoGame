@@ -26,6 +26,13 @@ On each successful guess, the boss will be temporarily electrocuted, burned, fro
 The player wins when the boss' health is completely gone.  If the player loses, then they will be sent back to the beginning of the boss level (fighting hordes of enemies again).
 
 ===============================================================================================================================================================================================
+6/17/26 worked on merging the cannon launchers code into a single cannon physics group, fixing their positions and physics bodies to match my original vision for the level layout.  I need to next include
+Next time, I need to start adding in at least one of the enemies groups and have them spawn out of the cannons at a specific time interval.  
+
+6/15/26 started placement of cannons in the final boss level (prelude) at a 45 degree angle on each side of the screen.  
+Need to merge the code for both cannons to be in a single physics group.
+Then after that, I need to add enemies that spawn out of the cannons. check google gemini conversation for an example of how to do those things.
+
 6/10/26 to 6/14/26 Over the past few days, I have added the bottom lava tiles into the level code js file as well as a basic blue bridge platform block for the player to stand on.
 I also made changes to the camera system so the camera is not following the player, its only going to show the entirety of the level and I adjusted the size
 of the level background so it scales with the game window size properly.  I also added a custom animation to the lava tiles so they look like they're flowing

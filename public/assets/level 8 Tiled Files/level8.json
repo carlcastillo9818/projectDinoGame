@@ -23,41 +23,93 @@
                 {
                  "gid":7,
                  "height":32,
-                 "id":59,
+                 "id":62,
                  "name":"",
                  "opacity":1,
                  "rotation":0,
                  "type":"",
                  "visible":true,
-                 "width":320,
-                 "x":352,
-                 "y":512
-                }, 
-                {
-                 "gid":7,
-                 "height":32,
-                 "id":60,
-                 "name":"",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":320,
-                 "x":544,
-                 "y":512
-                }, 
-                {
-                 "gid":7,
-                 "height":32,
-                 "id":61,
-                 "name":"",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":320,
+                 "width":96,
                  "x":160,
-                 "y":512
+                 "y":448
+                }, 
+                {
+                 "gid":7,
+                 "height":32,
+                 "id":63,
+                 "name":"",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":96,
+                 "x":256,
+                 "y":448
+                }, 
+                {
+                 "gid":7,
+                 "height":32,
+                 "id":64,
+                 "name":"",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":96,
+                 "x":352,
+                 "y":448
+                }, 
+                {
+                 "gid":7,
+                 "height":32,
+                 "id":65,
+                 "name":"",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":96,
+                 "x":448,
+                 "y":448
+                }, 
+                {
+                 "gid":7,
+                 "height":32,
+                 "id":66,
+                 "name":"",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":96,
+                 "x":544,
+                 "y":448
+                }, 
+                {
+                 "gid":7,
+                 "height":32,
+                 "id":67,
+                 "name":"",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":96,
+                 "x":640,
+                 "y":448
+                }, 
+                {
+                 "gid":7,
+                 "height":32,
+                 "id":68,
+                 "name":"",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":96,
+                 "x":736,
+                 "y":448
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -242,36 +294,49 @@
          "y":0
         }, 
         {
-         "color":"#fffb00",
+         "color":"#8fd908",
          "draworder":"topdown",
-         "id":6,
-         "name":"leftCannon",
+         "id":14,
+         "name":"cannons",
          "objects":[
                 {
                  "height":0,
-                 "id":29,
+                 "id":70,
                  "name":"",
                  "opacity":1,
                  "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"leftCannon"
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":64,
+                 "x":0,
+                 "y":352
+                }, 
+                {
+                 "height":0,
+                 "id":71,
+                 "name":"",
+                 "opacity":1,
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"rightCannon"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":992,
                  "y":352
                 }],
-         "opacity":1,
-         "type":"objectgroup",
-         "visible":true,
-         "x":0,
-         "y":0
-        }, 
-        {
-         "color":"#00f900",
-         "draworder":"topdown",
-         "id":7,
-         "name":"rightCannon",
-         "objects":[],
          "opacity":1,
          "type":"objectgroup",
          "visible":true,
@@ -311,8 +376,8 @@
          "x":0,
          "y":0
         }],
- "nextlayerid":14,
- "nextobjectid":62,
+ "nextlayerid":15,
+ "nextobjectid":72,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.0",
@@ -363,15 +428,21 @@
         {
          "columns":1,
          "firstgid":7,
+         "grid":
+            {
+             "height":32,
+             "orientation":"orthogonal",
+             "width":320
+            },
          "image":"..\/backgrounds\/Level8BGs\/BluePlatformStriped.png",
          "imageheight":32,
-         "imagewidth":320,
+         "imagewidth":96,
          "margin":0,
          "name":"BluePlatformStriped",
          "spacing":0,
          "tilecount":1,
          "tileheight":32,
-         "tilewidth":320
+         "tilewidth":96
         }],
  "tilewidth":32,
  "type":"map",

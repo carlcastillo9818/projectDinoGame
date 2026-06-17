@@ -25,6 +25,8 @@ export class Level8 extends Scene {
         // No zooms, no centerOn math, no Math.min/max needed!
         // The level will naturally fill the browser screen perfectly with crisp pixel art.
 
+        // // load in all animations for all spritesheets here (its important to place  these line before all spritesheet objects are loaded in)
+        createAnimations(this.anims);
 
         // in JS, objects are more like dictionaries/hash maps. 
         // in python and c++ they'd be instances of classes but here that is not the case
@@ -75,8 +77,50 @@ export class Level8 extends Scene {
 
         });
 
-        // // load in all animations for all spritesheets here (its important to place  these line before all spritesheet objects are loaded in)
-        createAnimations(this.anims);
+
+
+        // the animated lava tiles are object layers in Tiled so import the objects contained within each object layer below.
+        // the object layer names from tiled must be included as the first arg before .objects 
+        const cannonLaunchers = map8.getObjectLayer('cannons').objects;
+        // the physics group that all objects will be added into
+        this.cannonGroup = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false, // disable gravity for all STATIC  objects in this group
+            immovable: true
+        });
+
+        cannonLaunchers.forEach(obj => {
+            let cannonType; // the var that holds the string name of the cannon type to be used for the sprite img key.
+            let cannonAngle; // the var that holds the angle of the cannon
+            let cannonOffsetX;
+            let cannonOffsetY;
+            // assign the correct string values for the cannon vars using the Tiled objects custom property (properties[0].value) then based on that string, assign the correct angle num value
+            switch (obj.properties[0].value){
+                case 'leftCannon':
+                    cannonType = "yellowCannon";
+                    cannonAngle = -45;
+                    cannonOffsetX = -80;
+                    cannonOffsetY = 10;
+                    break;
+                case 'rightCannon':
+                    cannonType = "greenCannon";
+                    cannonAngle = 45;
+                    cannonOffsetX = 90;
+                    cannonOffsetY = 10;
+                    break;
+            }
+            
+
+            // apply the chosen cannon type and angles to the cannon sprite being created and added to the physics group cannonGroup
+            let cannon = this.cannonGroup.create(obj.x, obj.y, cannonType);
+            cannon.setAngle(cannonAngle);
+            cannon.setImmovable(true); // make the cannon immovable so it doesn't get knocked back when shooting projectiles
+            cannon.body.allowGravity = false; // make the cannon unaffected by gravity so it doesn't fall down
+            cannon.body.setOffset(cannonOffsetX, cannonOffsetY); // adjust the position of the physics body away from the screen (to prevent the player from camping on top of the cannons and never getting hit)
+            cannon.tiledName = obj.properties[0].value; // custom property from Tiled to identify the cannon (left or right) so that the cannon and projectiles are spawned in correct positions and angles
+             
+        });
+
 
 
         // moonFloorLayer.renderDebug(this.add.graphics(), {
@@ -399,8 +443,8 @@ export class Level8 extends Scene {
         // 220 - beginning of level
         // 3295 - middle of level
         // 4500 - end of evel
-        let playerStartXPos = 80;
-        let playerStartYPos = 320;
+        let playerStartXPos = 500;
+        let playerStartYPos = 100;
 
         // keep the blue form for the player dino from the end of the previous level (and keep its physics size intact)
         if (this.isTransformed) {
@@ -446,7 +490,7 @@ export class Level8 extends Scene {
         // const layersCollidingToPlayer = [grasslayer,platformsLayer,htpflayer];
         // const layersCollidingToPlayer = [moonFloorLayer, nonMovingPlatformsLayer];
         // const layersCollidingToPlayer = [moonFloorLayer];
-        const layersCollidingToPlayer = [this.bridgeGroup];
+        const layersCollidingToPlayer = [this.bridgeGroup, this.cannonGroup];
 
         layersCollidingToPlayer.forEach(currentLayer => {
             this.physics.add.collider(this.playerDino, currentLayer);
