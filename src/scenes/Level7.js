@@ -409,7 +409,7 @@ export class Level7 extends Scene {
         // 220 - beginning of level
         // 3295 - middle of level
         // 4500 - end of evel
-        let playerStartXPos = 80;
+        let playerStartXPos = 100;
         let playerStartYPos = 520;
 
         // keep the blue form for the player dino from the end of the previous level (and keep its physics size intact)
@@ -499,7 +499,7 @@ export class Level7 extends Scene {
             This property determines whether the body is affected by world gravity. Setting it to false means the body will ignore gravity.
              */
             enemy.body.allowGravity = false;
-            enemy.play('robotpterosright', true);
+            enemy.play('robotpteroswalk', true);
         });
 
         // collider between the player dino and the FOOD block that will get hit to trigger an item to emerge
@@ -523,12 +523,12 @@ export class Level7 extends Scene {
         }, null, this);
         
 
-        // // // collider between players FIRE BREATH and pterosaur enemies
+        //collider between players FIRE BREATH and pterosaur enemies
         this.physics.add.overlap(this.fireBreathGroup, this.enemies3, (fireBreathGroup, pterosaur) => {
             fireHitsEnemy(this, fireBreathGroup, pterosaur);
         }, null, this);
         
-        // // collider between player and the 1st type of moving platforms 
+        // collider between player and the 1st type of moving platforms 
         this.physics.add.collider(this.playerDino, this.platformsGroup1, (player, platforms) => {
             touchMovingPlatformsHorizontal(this, player, platforms);
         }, null, this);
@@ -983,13 +983,13 @@ export class Level7 extends Scene {
                 if (enemy.x >= 2200) {
                     enemy.direction = -1;
                     enemy.setFlipX(false);
-                    enemy.play('robotpterosleft', true);
+                    enemy.play('robotpteroswalk', true);
                 }
                 // when robo reaches the left boundary then reverse its direction to the right
                 else if (enemy.x <= 1800) {
                     enemy.direction = 1;
                     enemy.setFlipX(true);
-                    enemy.play('robotpterosright', true);
+                    enemy.play('robotpteroswalk', true);
 
                 }
             }
@@ -998,12 +998,12 @@ export class Level7 extends Scene {
                 if (enemy.x >= 4264) {
                     enemy.direction = -1;
                     enemy.setFlipX(false);
-                    enemy.play('robotpterosleft', true);
+                    enemy.play('robotpteroswalk', true);
                 }
                 else if (enemy.x <= 3800) {
                     enemy.direction = 1;
                     enemy.setFlipX(true);
-                    enemy.play('robotpterosright', true);
+                    enemy.play('robotpteroswalk', true);
                 }
             }
         });

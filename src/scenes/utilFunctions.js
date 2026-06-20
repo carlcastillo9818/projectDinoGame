@@ -516,7 +516,8 @@ export function stopAllMovement(scene) {
     scene.playerDino.setVelocity(0);
 
     // Stop all enemies movement
-    let enemyGroups = [scene.enemies, scene.enemies2, scene.enemies3];
+    // the filter condition ensures that only enemy groups that actually exist will be cycled through (to prevent the game from crashing if certain enemy groups are not included in certain levels like the moon level for example)
+    let enemyGroups = [scene.enemies, scene.enemies2, scene.enemies3].filter(group => group);
 
     // cycle through all physics arcade enemy sprite groups and stop them from moving
     enemyGroups.forEach(currentEnemy => {

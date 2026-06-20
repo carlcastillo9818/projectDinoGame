@@ -77,17 +77,30 @@ export class Level8 extends Scene {
 
         });
 
+        // TEST CODE BLOCKS BELOW, DELETE LATER IF YOU DONT NEED THEM (THIS.ENEMIES AND THIS.CANNONPROJECTILES GROUPS)
+        // the enemies that roam on the bridge platform within the level (these are the projectiles that will become roaming enemies upon landing on the bridge platform)
+        this.robotArmyEnemies = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false
+        });
 
+        // Cannon projectile sprites (robot enemies) to be 'shot out' of the cannons group sprites ---
+        this.cannonProjectiles = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: true,
+            collideWorldBounds: false
+        });
 
-        // the animated lava tiles are object layers in Tiled so import the objects contained within each object layer below.
-        // the object layer names from tiled must be included as the first arg before .objects 
-        const cannonLaunchers = map8.getObjectLayer('cannons').objects;
-        // the physics group that all objects will be added into
+        // the cannon sprites (left and right, two only)
         this.cannonGroup = this.physics.add.group({
             classType: Phaser.Physics.Arcade.Sprite,
             allowGravity: false, // disable gravity for all STATIC  objects in this group
             immovable: true
         });
+
+        // the sprites are in an object layer in Tiled so import the objects contained within each object layer below.
+        // the object layer names from tiled must be included as the first arg before .objects 
+        const cannonLaunchers = map8.getObjectLayer('cannons').objects;
 
         cannonLaunchers.forEach(obj => {
             let cannonType; // the var that holds the string name of the cannon type to be used for the sprite img key.
@@ -104,7 +117,7 @@ export class Level8 extends Scene {
                     break;
                 case 'rightCannon':
                     cannonType = "greenCannon";
-                    cannonAngle = 45;
+                    cannonAngle = -135;
                     cannonOffsetX = 90;
                     cannonOffsetY = 10;
                     break;
@@ -113,16 +126,36 @@ export class Level8 extends Scene {
 
             // apply the chosen cannon type and angles to the cannon sprite being created and added to the physics group cannonGroup
             let cannon = this.cannonGroup.create(obj.x, obj.y, cannonType);
+            cannon.setDepth(20);   // cannon always in front (frontmost layer in phaser3)
             cannon.setAngle(cannonAngle);
             cannon.setImmovable(true); // make the cannon immovable so it doesn't get knocked back when shooting projectiles
             cannon.body.allowGravity = false; // make the cannon unaffected by gravity so it doesn't fall down
             cannon.body.setOffset(cannonOffsetX, cannonOffsetY); // adjust the position of the physics body away from the screen (to prevent the player from camping on top of the cannons and never getting hit)
             cannon.tiledName = obj.properties[0].value; // custom property from Tiled to identify the cannon (left or right) so that the cannon and projectiles are spawned in correct positions and angles
-             
+            cannon.fireDir = (cannon.tiledName === 'leftCannon') ? 1 : -1; // (TEST CODE), DELETE LATER,custom property to determine the direction of fire for the cannon projectiles, -1 for left and 1 for right
+            
+            // FIRE EVERY N SECONDS (TEST CODE), DELETE LATER
+            this.time.addEvent({
+                delay: 5000,
+                callback: () => this.fireCannon(cannon),
+                loop: true
+            });
         });
 
 
+        // --- COLLISION: PROJECTILE LANDS ON PLATFORM ---
+        this.physics.add.collider(
+            this.cannonProjectiles,
+            this.bridgeGroup,
+            (proj, platform) => this.activateRoamingEnemy(proj)
+        );
 
+        // The lookup table which will be useful to indicate which direction the default spritesheets are facing (left -1 or right 1) 
+        this.dinoDefaultFacing = {
+            robotrexwalk: 1,
+            robotpteroswalk: -1,
+            robotricerawalk: -1
+        };
         // moonFloorLayer.renderDebug(this.add.graphics(), {
         //     tileColor: null,
         //     collidingTileColor: new Phaser.Display.Color(255, 0, 0, 100),
@@ -226,82 +259,6 @@ export class Level8 extends Scene {
             immovable: true
         });
 
-        // actively moving platforms from Tiled (HORIZONTAL DIRECTION ONLY)
-        // const platformsObjLayer1= map8.getObjectLayer('platforms1').objects;
-
-        // the physics group that all moving platforms (Type 1) will be added into
-        // this.platformsGroup1 = this.physics.add.group({
-        //     classType: Phaser.Physics.Arcade.Sprite
-        // });
-
-        // loop code that sets physics properties for each platform in the first platform group  
-        // platformsObjLayer1.forEach(platformObj => {
-        //     // moving platform block
-        //     const platBlock = this.platformsGroup1.create(platformObj.x, platformObj.y, 'upperblocktiles');
-        //     platBlock.setCollideWorldBounds(true);
-        //     // custom physics size (the internal size or the pink box you see in the debug mode)
-        //     platBlock.setSize(50, 50);
-
-        //     // custom string property 'tiledName' for the platform object in tiled
-        //     platBlock.tiledName = platformObj.properties[0].value;
-
-        //     // the number id property (built in to every object in the object layer in Tiled)
-        //     platBlock.tiledID = platformObj.id;
-
-        //     //  note: you can use the platformObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
-        //     // the spritename for the object in Tiled
-        //     // enemy.tiledName = enemyObj.properties[0].value;
-        //     // id number for the object in tiled
-        //     // enemy.tiledID = enemyObj.id; 
-            
-        //     /**
-        //     This property determines whether the body is affected by world gravity. Setting it to false means the body will ignore gravity.
-        //      */
-        //     platBlock.body.allowGravity = false;
-        //     platBlock.body.immovable = true;
-
-        //     platBlock.customSpeed = 100;
-        //     platBlock.setVelocityX(platBlock.customSpeed); // must set the x velocity for these moving platforms that will be moving left and right (not the x position) 
-        // });
-
-        // actively moving platforms from Tiled
-        // const platformsObjLayer2 = map8.getObjectLayer('platforms2').objects;
-
-        // the physics group that all moving platforms (Type 2) will be added into
-        // this.platformsGroup2 = this.physics.add.group({
-        //     classType: Phaser.Physics.Arcade.Sprite
-        // });
-
-        // // loop code that sets physics properties for each platform in the second platform group  
-        // platformsObjLayer2.forEach(platformObj => {
-        //     // moving platform block
-        //     const platBlock = this.platformsGroup2.create(platformObj.x, platformObj.y, 'lowerblocktiles');
-        //     platBlock.setCollideWorldBounds(true);
-        //     // custom physics size (the internal size or the pink box you see in the debug mode)
-        //     platBlock.setSize(50, 50);
-
-        //     // custom string property 'tiledName' for the platform object in tiled
-        //     platBlock.tiledName = platformObj.properties[0].value;
-
-        //     // the number id property (built in to every object in the object layer in Tiled)
-        //     platBlock.tiledID = platformObj.id;
-
-        //     //  note: you can use the platformObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
-        //     // the spritename for the object in Tiled
-        //     // enemy.tiledName = enemyObj.properties[0].value;
-        //     // id number for the object in tiled
-        //     // enemy.tiledID = enemyObj.id; 
-
-        //     /**
-        //     This property determines whether the body is affected by world gravity. Setting it to false means the body will ignore gravity.
-        //      */
-        //     platBlock.body.allowGravity = false;
-        //     platBlock.body.immovable = true;
-
-        //     platBlock.customSpeed = 100;
-        //     platBlock.setVelocityY(platBlock.customSpeed); // must set the x velocity for these moving platforms that will be moving left and right (not the x position) 
-
-        // });
 
         // this object layer handles all the blocks that hide food inside them (the food is in a separate layer though)
         const foodBlocksLayer = map8.getObjectLayer('foodBlocks').objects;
@@ -338,97 +295,90 @@ export class Level8 extends Scene {
         // , then set properties such as collision, scale, and animation play.
         //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
 
-                // this object layer handles all the ROBOT TYRANOUSAURUS sprites.
-        const trexObjectLayer = map8.getObjectLayer('robotTyranoNPCs').objects;
-        // // this var holds an array of all objects in the object layer
-        // enemies is a group of physics sprites
-        this.enemies = this.physics.add.group({
-            classType: Phaser.Physics.Arcade.Sprite
-        });
 
         // for each enemy in the array, spawn them in using the coordinates of each spawn point marker in the Tiled app
         // , then set properties such as collision, scale, and animation play.
         //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
         // tyrano robot npc loop code
-        trexObjectLayer.forEach(enemyObj => {
-            const enemy = this.enemies.create(enemyObj.x, enemyObj.y, 'roboTyrano');
-            enemy.setCollideWorldBounds(true);
+        // trexObjectLayer.forEach(enemyObj => {
+        //     const enemy = this.enemies.create(enemyObj.x, enemyObj.y, 'roboTyrano');
+        //     enemy.setCollideWorldBounds(true);
 
-            enemy.setScale(0.9, 0.9);
-            // custom physics size (the internal size or the pink box you see in the debug mode)
-            enemy.setSize(50, 50);
+        //     enemy.setScale(0.9, 0.9);
+        //     // custom physics size (the internal size or the pink box you see in the debug mode)
+        //     enemy.setSize(50, 50);
 
-            // the spritename for the object in Tiled
-            enemy.tiledName = enemyObj.properties[0].value;
-            // id number for the object in tiled
-            enemy.tiledID = enemyObj.id;
+        //     // the spritename for the object in Tiled
+        //     enemy.tiledName = enemyObj.properties[0].value;
+        //     // id number for the object in tiled
+        //     enemy.tiledID = enemyObj.id;
 
-            enemy.direction = 1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
+        //     enemy.direction = 1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
             
-            // This property determines whether the body is affected by world gravity. Setting it to false means the body will ignore gravity.
-            enemy.body.allowGravity = false;
+        //     // This property determines whether the body is affected by world gravity. Setting it to false means the body will ignore gravity.
+        //     enemy.body.allowGravity = false;
 
-            enemy.play('robotrexright', true);
-        });
-
-
-
-        // this object layer handles all the ROBOT TRICERATOPS sprites .
-        const triceraObjectLayer = map8.getObjectLayer('robotTriceraNPCs').objects;
-        this.enemies2 = this.physics.add.group({
-            classType: Phaser.Physics.Arcade.Sprite
-        });
+        //     enemy.play('robotrexright', true);
+        // });
 
 
-        // triceratops robot npc loop code
-        triceraObjectLayer.forEach(enemyObj => {
-            const enemy = this.enemies2.create(enemyObj.x, enemyObj.y, 'roboTricera');
-            enemy.setCollideWorldBounds(true);
 
-            // custom scale (for the image)
-            enemy.setScale(0.5, 0.5);
-            // custom physics size (the internal size or the pink box you see in the debug mode)
-            enemy.setSize(100, 100);
-
-            //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
-            // the spritename for the object in Tiled
-            enemy.tiledName = enemyObj.properties[0].value;
-            // id number for the object in tiled
-            enemy.tiledID = enemyObj.id;
-            enemy.direction = -1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
-            // This property determines whether the body is affected by world gravity. Setting it to false means the body will ignore gravity.
-            enemy.body.allowGravity = false;
-            enemy.play('robotriceraleft', true);
-        });
+        // // this object layer handles all the ROBOT TRICERATOPS sprites .
+        // const triceraObjectLayer = map8.getObjectLayer('robotTriceraNPCs').objects;
+        // this.enemies2 = this.physics.add.group({
+        //     classType: Phaser.Physics.Arcade.Sprite
+        // });
 
 
-        // this object layer handles all the ROBOT PTEROSAUR sprites.
-        const pterosaurObjectLayer = map8.getObjectLayer('robotPterosNPCs').objects;
-        this.enemies3 = this.physics.add.group({
-            classType: Phaser.Physics.Arcade.Sprite
+        // // triceratops robot npc loop code
+        // triceraObjectLayer.forEach(enemyObj => {
+        //     const enemy = this.enemies2.create(enemyObj.x, enemyObj.y, 'roboTricera');
+        //     enemy.setCollideWorldBounds(true);
 
-        });
+        //     // custom scale (for the image)
+        //     enemy.setScale(0.5, 0.5);
+        //     // custom physics size (the internal size or the pink box you see in the debug mode)
+        //     enemy.setSize(100, 100);
 
-        // pterosaur robot npc loop code that sets physics properties for each ptero.  
-        pterosaurObjectLayer.forEach(enemyObj => {
-            const enemy = this.enemies3.create(enemyObj.x, enemyObj.y, 'roboPteras');
-            enemy.setCollideWorldBounds(true);
-            //enemy.setScale(0.24, 0.24);
-            // custom physics size (the internal size or the pink box you see in the debug mode)
-            enemy.setSize(50, 50);
-            // offset to fix the position of the collision box for this enemy type
-            enemy.setOffset(50, 50);
+        //     //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
+        //     // the spritename for the object in Tiled
+        //     enemy.tiledName = enemyObj.properties[0].value;
+        //     // id number for the object in tiled
+        //     enemy.tiledID = enemyObj.id;
+        //     enemy.direction = -1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
+        //     // This property determines whether the body is affected by world gravity. Setting it to false means the body will ignore gravity.
+        //     enemy.body.allowGravity = false;
+        //     enemy.play('robotriceraleft', true);
+        // });
 
-            //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
-            // the spritename for the object in Tiled
-            enemy.tiledName = enemyObj.properties[0].value;
-            // id number for the object in tiled
-            enemy.tiledID = enemyObj.id;
-            enemy.direction = -1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
-            // This property determines whether the body is affected by world gravity. Setting it to false means the body will ignore gravity.
-            enemy.body.allowGravity = false;
-            enemy.play('robotpterosright', true);
-        });
+
+        // // this object layer handles all the ROBOT PTEROSAUR sprites.
+        // const pterosaurObjectLayer = map8.getObjectLayer('robotPterosNPCs').objects;
+        // this.enemies3 = this.physics.add.group({
+        //     classType: Phaser.Physics.Arcade.Sprite
+
+        // });
+
+        // // pterosaur robot npc loop code that sets physics properties for each ptero.  
+        // pterosaurObjectLayer.forEach(enemyObj => {
+        //     const enemy = this.enemies3.create(enemyObj.x, enemyObj.y, 'roboPteras');
+        //     enemy.setCollideWorldBounds(true);
+        //     //enemy.setScale(0.24, 0.24);
+        //     // custom physics size (the internal size or the pink box you see in the debug mode)
+        //     enemy.setSize(50, 50);
+        //     // offset to fix the position of the collision box for this enemy type
+        //     enemy.setOffset(50, 50);
+
+        //     //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
+        //     // the spritename for the object in Tiled
+        //     enemy.tiledName = enemyObj.properties[0].value;
+        //     // id number for the object in tiled
+        //     enemy.tiledID = enemyObj.id;
+        //     enemy.direction = -1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
+        //     // This property determines whether the body is affected by world gravity. Setting it to false means the body will ignore gravity.
+        //     enemy.body.allowGravity = false;
+        //     enemy.play('robotpterosright', true);
+        // });
 
         
         //the creation of a Physics Sprite and the creation of some animations that it can use.
@@ -844,49 +794,113 @@ export class Level8 extends Scene {
         }
 
 
-        // update the enemy robot pterosaur position (constantly)
-        this.enemies3.children.iterate(function (enemy) {
+        // (TEST CODE), DELETE LATER
+        // --- ROAMING ENEMY AI ---
+        this.robotArmyEnemies.children.iterate(enemy => {
+            // (TEST CODE), DELETE LATER
+
+            // Skip cannon-shot enemies still flying
+            if (enemy.isProjectile) return;
+
+            // Skip frozen enemies
             if (!enemy.body.moves) {
-                enemy.setVelocity(0); // bring velocity to 0, ensuring no more movement 
-                return; // exit early
+                enemy.setVelocity(0);
+                return;
             }
 
-            // initially each robo pterosaur enemy will move in the right direction
-            let numberOfSteps = 2; // could be set to 10,20,etc. to make the dinosaur move faster
+            // Goomba-style movement
+            const speed = 2;
+            enemy.x += speed * enemy.direction;
 
-            // x position will get updated in the correct direction each time
-            enemy.x += numberOfSteps * enemy.direction;
+            // Boundary checks (replace with your own)
+            if (enemy.x >= enemy.rightBoundary) {
+                enemy.direction = -1;
+                enemy.setFlipX(enemy.direction !== enemy.defaultFacing);
+                enemy.play(enemy.chosenDinoType, true);
 
-            // this block handles the first pterosaur 
-            if (enemy.tiledID == 27) {
-                // when the robo reaches the right boundary then reverse its direction to the left
-                if (enemy.x >= 2200) {
-                    enemy.direction = -1;
-                    enemy.setFlipX(false);
-                    enemy.play('robotpterosleft', true);
-                }
-                // when robo reaches the left boundary then reverse its direction to the right
-                else if (enemy.x <= 1800) {
-                    enemy.direction = 1;
-                    enemy.setFlipX(true);
-                    enemy.play('robotpterosright', true);
-
-                }
             }
-            else if (enemy.tiledID == 80 || enemy.tiledID == 81) {
-                // this block will handle the SECOND and THIRD robot pterosaur (in this moon level they are both following same flight pattern)
-                if (enemy.x >= 4264) {
-                    enemy.direction = -1;
-                    enemy.setFlipX(false);
-                    enemy.play('robotpterosleft', true);
-                }
-                else if (enemy.x <= 3800) {
-                    enemy.direction = 1;
-                    enemy.setFlipX(true);
-                    enemy.play('robotpterosright', true);
-                }
+            else if (enemy.x <= enemy.leftBoundary) {
+                enemy.direction = 1;
+                enemy.setFlipX(enemy.direction !== enemy.defaultFacing);
+                enemy.play(enemy.chosenDinoType, true);
+
             }
         });
 
     }
+
+    // This function handles the logic for firing an enemy robot  as a projectile from a cannon. It creates a new projectile sprite, sets its properties, and launches it in an arc.
+    fireCannon(cannon) {
+
+        // 1. List all possible projectile enemy sprite keys
+        const enemyTypes = [
+            'robotrexwalk',
+            'robotpteroswalk',
+            'robotricerawalk'
+        ];
+
+        // 2. Pick one at random
+        const chosenType = Phaser.Utils.Array.GetRandom(enemyTypes);
+
+
+        // create the 'projectiles' which are the robot enemies that will be fired out of each cannon
+        const proj = this.cannonProjectiles.create(
+            cannon.x,
+            cannon.y,
+            chosenType
+        );
+
+        // set custom properties for the projectile
+        proj.isProjectile = true;
+        proj.setScale(0.9);
+        proj.setSize(50, 50);
+        proj.body.allowGravity = true;
+
+        // Launch arc (set custom val)
+        proj.setVelocityX(500 * cannon.fireDir);
+        proj.setVelocityY(-600);
+
+        // NEW: flip sprite instead of using left/right animations
+        // Determine default facing direction for this dino type
+        proj.defaultFacing = this.dinoDefaultFacing[chosenType];
+
+        // Flip only if cannon direction differs from default
+        proj.setFlipX(cannon.fireDir !== proj.defaultFacing);
+
+        // play the specified animation type (trex, tricera, or ptero ROBOT dino enemy)
+        proj.play(chosenType, true);
+
+        // store the cannon's fire direction on the projectile robot enemy itself for use later in the activeRoamingEnemy func
+        proj.fireDir = cannon.fireDir;
+
+        // store the chosen type as part of the projectile too
+        proj.chosenDinoType = chosenType;
+    }
+
+    // This function handles the changing of the enemy state from being a projectile to being a roaming enemy AFTER it has landed on the platform in the level 
+    activateRoamingEnemy(enemy) {
+        // set the platform-bound enemy's state and other custom properties
+        enemy.isProjectile = false;
+        enemy.body.allowGravity = false;
+        enemy.setVelocity(0);
+
+        // Move projectile into roaming group
+        this.robotArmyEnemies.add(enemy);
+
+        // use the enemies old 'fireDir' as the direction (when the enemy used to be a projectile), this will determine which way the enemy should start moving once its landed on platform
+        enemy.direction = enemy.fireDir;
+
+        // flip the enemy sprite X axis depending on if the enemy came out of the left cannon (1) or right cannon (-1)
+        // also take into account if the enemy sprite is trex, ptero, or tricera (all sprites have default facing directions that are different..)
+        enemy.setFlipX(enemy.direction !== enemy.defaultFacing);
+        
+        
+        enemy.play(enemy.chosenDinoType, true);
+
+        // Set boundaries (replace with Tiled properties if you want)
+        enemy.leftBoundary = enemy.x - 100;
+        enemy.rightBoundary = enemy.x + 100;
+
+    }
 }
+

@@ -11,13 +11,14 @@ and then adding sound effects and music into the game to finish it this year.
 
 For next time:
 ===============================================================================================================================================================================================
-Next step is to add the cannons (tubes) that shoot the enemies into the level and I also need to add the robot dino enemies as well.
+Next time I must adjust the size of each robot enemy within the lava level and add a timer that will countdown and when it reaches 0, if the player has survived
+the onslaught of endless enemies then they will fight the final boss directly underneath this mini arena..
 
-I'm going to have the player fall down from the top of the level and the first part of the boss stage will require the player to fend off
-multiple groups of robo dino enemies in waves. The enemies will spawn in from tubes on the left and right side of the screen repeatedly.
-There will be a countdown on the screen and if the player can survive for that amount of time (without dying) then the player can proceed to the next stage of the boss fight.  If the player dies, then they will have to start over from the beginning of the level.
+I have to go back to all previous levels (1 through 6 because I already did 7 and 8) that have the robot enemies and adjust the code for their direction of walking because I had to adjust the
+animations.js file to remove the redundant left right walk code and consolidate each enemy's walk animation into a single animation for each enemy.
 
-The second part will involve the player having to guess which COLOR BOX the boss is hiding in.  The boxes insides will be covered up BUT the player will be able to see
+The second part of the final level will involve the player having to guess which COLOR BOX the boss is hiding in.  
+The boxes insides will be covered up BUT the player will be able to see
 the boss running through 'tunnels' that are connected to the boxes, so the player can try to track the boss' movement through the tunnels and make an educated guess on which box the boss is hiding in.
 Sometimes the boss will do a fake left or right run move into a tunnel but then come back out and hide in the same box, so the player has to be careful and not just track the boss' movement but also try to 
 read the boss' behavior to see if he's doing a fake move or not.
@@ -26,7 +27,14 @@ On each successful guess, the boss will be temporarily electrocuted, burned, fro
 The player wins when the boss' health is completely gone.  If the player loses, then they will be sent back to the beginning of the boss level (fighting hordes of enemies again).
 
 ===============================================================================================================================================================================================
-6/17/26 worked on merging the cannon launchers code into a single cannon physics group, fixing their positions and physics bodies to match my original vision for the level layout.  I need to next include
+
+6/20/26 added proper working cannons in the correct position and orientation, also added enemies as projectiles that emerge out of each cannon.  The robot enemies
+turn into roaming enemies upon landing on the bridge platform that the player is walking on.  Three different enemy types can be randomly picked and then shot out.
+I also made some changes to the enemyGroups array in the utilFunctions function called stopAllMovement to filter out any enemy groups that DONT currently exist in a 
+current scene or level. This ensures that the game wont crash when the player is defeated by an enemy and then the game stops all movement of every enemy in the current selected level.
+I also made changes to all three robot enemy walk sprite animations in the animations.js file to ensure they only have one walk animation for each enemy.
+
+6/17/26 worked on merging the cannon launchers code into a single cannon physics group, fixing their positions and physics bodies to match my original vision for the level layout.
 Next time, I need to start adding in at least one of the enemies groups and have them spawn out of the cannons at a specific time interval.  
 
 6/15/26 started placement of cannons in the final boss level (prelude) at a 45 degree angle on each side of the screen.  

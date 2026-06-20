@@ -5,8 +5,6 @@
         {
          "id":3,
          "image":"..\/backgrounds\/Level5BGs\/desertBg.png",
-         "imageheight":640,
-         "imagewidth":5120,
          "name":"desertBackground",
          "opacity":1,
          "type":"imagelayer",
@@ -66,7 +64,6 @@
                  "height":0,
                  "id":4,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -85,7 +82,6 @@
                  "height":0,
                  "id":5,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -104,7 +100,6 @@
                  "height":0,
                  "id":46,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -123,7 +118,6 @@
                  "height":0,
                  "id":77,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -154,7 +148,6 @@
                  "height":0,
                  "id":41,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -173,7 +166,6 @@
                  "height":0,
                  "id":53,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -192,7 +184,6 @@
                  "height":0,
                  "id":74,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -223,7 +214,6 @@
                  "height":0,
                  "id":7,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "rotation":0,
                  "type":"",
@@ -236,7 +226,6 @@
                  "height":0,
                  "id":8,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "rotation":0,
                  "type":"",
@@ -249,7 +238,6 @@
                  "height":0,
                  "id":9,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "rotation":0,
                  "type":"",
@@ -262,7 +250,6 @@
                  "height":0,
                  "id":10,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "rotation":0,
                  "type":"",
@@ -275,7 +262,6 @@
                  "height":0,
                  "id":11,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "rotation":0,
                  "type":"",
@@ -288,7 +274,6 @@
                  "height":0,
                  "id":12,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "rotation":0,
                  "type":"",
@@ -313,7 +298,6 @@
                  "height":0,
                  "id":107,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "rotation":0,
                  "type":"",
@@ -337,7 +321,6 @@
                  "height":54.6666666666667,
                  "id":13,
                  "name":"",
-                 "opacity":1,
                  "properties":[
                         {
                          "name":"spriteName",
@@ -355,7 +338,6 @@
                  "height":61.3333,
                  "id":30,
                  "name":"",
-                 "opacity":1,
                  "properties":[
                         {
                          "name":"spriteName",
@@ -373,7 +355,6 @@
                  "height":61.3333,
                  "id":31,
                  "name":"",
-                 "opacity":1,
                  "properties":[
                         {
                          "name":"spriteName",
@@ -391,7 +372,6 @@
                  "height":54.6667,
                  "id":49,
                  "name":"",
-                 "opacity":1,
                  "properties":[
                         {
                          "name":"spriteName",
@@ -409,7 +389,6 @@
                  "height":61.3333,
                  "id":57,
                  "name":"",
-                 "opacity":1,
                  "properties":[
                         {
                          "name":"spriteName",
@@ -427,7 +406,6 @@
                  "height":0,
                  "id":61,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -446,7 +424,6 @@
                  "height":0,
                  "id":62,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -465,7 +442,6 @@
                  "height":61.3333,
                  "id":65,
                  "name":"",
-                 "opacity":1,
                  "properties":[
                         {
                          "name":"spriteName",
@@ -483,7 +459,6 @@
                  "height":61.3333,
                  "id":66,
                  "name":"",
-                 "opacity":1,
                  "properties":[
                         {
                          "name":"spriteName",
@@ -501,7 +476,6 @@
                  "height":61.3333,
                  "id":67,
                  "name":"",
-                 "opacity":1,
                  "properties":[
                         {
                          "name":"spriteName",
@@ -519,7 +493,6 @@
                  "height":61.3333,
                  "id":68,
                  "name":"",
-                 "opacity":1,
                  "properties":[
                         {
                          "name":"spriteName",
@@ -537,7 +510,6 @@
                  "height":61.3333,
                  "id":69,
                  "name":"",
-                 "opacity":1,
                  "properties":[
                         {
                          "name":"spriteName",
@@ -555,7 +527,6 @@
                  "height":61.3333,
                  "id":70,
                  "name":"",
-                 "opacity":1,
                  "properties":[
                         {
                          "name":"spriteName",
@@ -573,7 +544,6 @@
                  "height":61.3333,
                  "id":71,
                  "name":"",
-                 "opacity":1,
                  "properties":[
                         {
                          "name":"spriteName",
@@ -591,7 +561,6 @@
                  "height":61.3333,
                  "id":72,
                  "name":"",
-                 "opacity":1,
                  "properties":[
                         {
                          "name":"spriteName",
@@ -609,7 +578,6 @@
                  "height":0,
                  "id":75,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -628,7 +596,6 @@
                  "height":0,
                  "id":76,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -647,7 +614,6 @@
                  "height":0,
                  "id":78,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -666,7 +632,6 @@
                  "height":0,
                  "id":81,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -685,7 +650,6 @@
                  "height":0,
                  "id":93,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -716,7 +680,6 @@
                  "height":0,
                  "id":111,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "rotation":0,
                  "type":"",
@@ -729,7 +692,6 @@
                  "height":0,
                  "id":112,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "rotation":0,
                  "type":"",
@@ -754,7 +716,6 @@
                  "height":0,
                  "id":109,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "rotation":0,
                  "type":"",
@@ -767,7 +728,6 @@
                  "height":0,
                  "id":113,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "rotation":0,
                  "type":"",
@@ -792,7 +752,6 @@
                  "height":0,
                  "id":89,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -811,7 +770,6 @@
                  "height":0,
                  "id":91,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -830,7 +788,6 @@
                  "height":0,
                  "id":99,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -849,7 +806,6 @@
                  "height":0,
                  "id":100,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -868,7 +824,6 @@
                  "height":0,
                  "id":101,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -887,7 +842,6 @@
                  "height":0,
                  "id":104,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -918,7 +872,6 @@
                  "height":0,
                  "id":114,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -949,7 +902,6 @@
                  "height":0,
                  "id":87,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -980,7 +932,6 @@
                  "height":0,
                  "id":86,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1011,7 +962,6 @@
                  "height":0,
                  "id":82,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1041,7 +991,6 @@
                  "height":0,
                  "id":116,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1072,7 +1021,6 @@
                  "height":0,
                  "id":117,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1091,7 +1039,6 @@
                  "height":0,
                  "id":118,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1110,7 +1057,6 @@
                  "height":0,
                  "id":119,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1129,7 +1075,6 @@
                  "height":0,
                  "id":120,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1148,7 +1093,6 @@
                  "height":0,
                  "id":121,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1177,7 +1121,6 @@
                  "height":0,
                  "id":122,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1218,7 +1161,6 @@
                  "height":0,
                  "id":123,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1237,7 +1179,6 @@
                  "height":0,
                  "id":124,
                  "name":"",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1262,7 +1203,7 @@
  "nextobjectid":125,
  "orientation":"orthogonal",
  "renderorder":"right-down",
- "tiledversion":"1.12.0",
+ "tiledversion":"1.11.0",
  "tileheight":32,
  "tilesets":[
         {
@@ -1288,7 +1229,6 @@
                              "height":32,
                              "id":1,
                              "name":"",
-                             "opacity":1,
                              "properties":[
                                     {
                                      "name":"collides",
@@ -1326,7 +1266,6 @@
                              "height":32,
                              "id":1,
                              "name":"",
-                             "opacity":1,
                              "properties":[
                                     {
                                      "name":"collides",

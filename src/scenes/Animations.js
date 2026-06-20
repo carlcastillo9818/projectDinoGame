@@ -293,39 +293,20 @@ export function createAnimations(anims){
     // robot dino tyrano animations
     // please note: the key should NOT be the same as the key for the main character animations, 
     // otherwise they will overlap and cause issues
-    if (!anims.exists('robotrexright')) {
+    if (!anims.exists('robotrexwalk')) {
         anims.create({
-            key: 'robotrexright',
+            key: 'robotrexwalk',
             frames: anims.generateFrameNumbers('roboTyrano', { start: 0, end: 5 }),
             frameRate: 7,
             repeat: -1
         });
     }
-
-    if (!anims.exists('robotrexleft')) {
-        anims.create({
-            key: 'robotrexleft',
-            frames: anims.generateFrameNumbers('roboTyrano', { start: 0, end: 5 }),
-            frameRate: 7,
-            repeat: -1
-        });
-    } 
-
 
     // robot dino triceratops animations
     // please note: the key should NOT be the same as the key for the main character animations, otherwise they will overlap and cause issues
-    if (!anims.exists('robotriceraright')) {
+    if (!anims.exists('robotricerawalk')) {
         anims.create({
-            key: 'robotriceraright',
-            frames: anims.generateFrameNumbers('roboTricera', { start: 0, end: 2 }),
-            frameRate: 5,
-            repeat: -1
-        });
-    }
-
-    if (!anims.exists('robotriceraleft')) {
-        anims.create({
-            key: 'robotriceraleft',
+            key: 'robotricerawalk',
             frames: anims.generateFrameNumbers('roboTricera', { start: 0, end: 2 }),
             frameRate: 5,
             repeat: -1
@@ -335,18 +316,9 @@ export function createAnimations(anims){
 
     // robot dino pterosaur animations
     // please note: the key should NOT be the same as the key for the main character animations, otherwise they will overlap and cause issues
-    if (!anims.exists('robotpterosright')) {
+    if (!anims.exists('robotpteroswalk')) {
         anims.create({
-            key: 'robotpterosright',
-            frames: anims.generateFrameNumbers('roboPteros', { start: 0, end: 1 }),
-            frameRate: 5,
-            repeat: -1
-        });
-    }
-
-    if (!anims.exists('robotpterosleft')) {
-        anims.create({
-            key: 'robotpterosleft',
+            key: 'robotpteroswalk',
             frames: anims.generateFrameNumbers('roboPteros', { start: 0, end: 1 }),
             frameRate: 5,
             repeat: -1
