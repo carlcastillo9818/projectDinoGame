@@ -11,6 +11,19 @@ export class MainMenu extends Scene
 
     create ()
     {
+        // allow player to use arrow keys or wasd keys in main title menu selection of buttons
+        // Arrow keys
+        this.cursors = this.input.keyboard.createCursorKeys();
+
+        // WASD + Enter
+        this.keys = this.input.keyboard.addKeys({
+            up: Phaser.Input.Keyboard.KeyCodes.W,
+            down: Phaser.Input.Keyboard.KeyCodes.S,
+            left: Phaser.Input.Keyboard.KeyCodes.A,
+            right: Phaser.Input.Keyboard.KeyCodes.D,
+            enter: Phaser.Input.Keyboard.KeyCodes.ENTER
+        });
+
 
         // background's x and y coordinates will be (width / 2) and ( height / 2 ) because phaser3 defaults all image positions to the top left corner 
         this.menuBackground = this.physics.add.sprite(500, 320, 'titleScreenBG2');
@@ -72,10 +85,62 @@ export class MainMenu extends Scene
             }
         });
 
-        // this.input.enableDebug(playButton);
-        // this.input.enableDebug(optionsButton);
-        // this.input.enableDebug(creditsButton);
-
+        // Menu buttons , index that represents the current selected button, and a function to highlight the current button
+        this.menuButtons = [playButton, optionsButton, creditsButton];
+        this.selectedIndex = 0;
+        this.highlightButton(this.selectedIndex);
 
     }
+
+    // This function allows for any of the menu buttons to be the highlighted button (the button that the player is currently hovering over)
+    highlightButton(index) {
+        this.menuButtons.forEach((btn, i) => {
+            if (i === index) {
+                btn.setScale(0.35); // highlighted
+            } else {
+                btn.setScale(0.3);  // normal
+            }
+        });
+    }
+
+    update() {
+        // keyboard WASD and arrow keys are defined and can be used to select the button to be highlighted
+        const upPressed =
+            Phaser.Input.Keyboard.JustDown(this.cursors.up) ||
+            Phaser.Input.Keyboard.JustDown(this.keys.up);
+
+        const downPressed =
+            Phaser.Input.Keyboard.JustDown(this.cursors.down) ||
+            Phaser.Input.Keyboard.JustDown(this.keys.down);
+
+        const enterPressed =
+            Phaser.Input.Keyboard.JustDown(this.keys.enter);
+
+        // move to the button above
+        if (upPressed) {
+            this.selectedIndex--;
+            if (this.selectedIndex < 0) {
+                this.selectedIndex = this.menuButtons.length - 1;
+            }
+            this.highlightButton(this.selectedIndex);
+        }
+
+        // move to the button below
+        if (downPressed) {
+            this.selectedIndex++;
+            if (this.selectedIndex >= this.menuButtons.length) {
+                this.selectedIndex = 0;
+            }
+            this.highlightButton(this.selectedIndex);
+        }
+
+        // enter triggers the current 'button' to be activated after it gets pushed
+        if (enterPressed) {
+            const selectedButton = this.menuButtons[this.selectedIndex];
+            selectedButton.onPush();
+            this.time.delayedCall(100, () => selectedButton.onPull());
+        }
+
+    }
+
 }

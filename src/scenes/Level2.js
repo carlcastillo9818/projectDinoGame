@@ -515,7 +515,7 @@ export class Level2 extends Scene
             // Make the enemy body immovable (I implemented this because prior to this, the player was accidentally pushing the enemy when they collided!)
             enemy.body.immovable = true
             enemy.direction = 1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
-            enemy.play('robotrexright', true);
+            enemy.play('robotrexwalk', true);
         });
 
 
@@ -547,7 +547,7 @@ export class Level2 extends Scene
             this.physics.add.collider(enemy, barnlayer);
             enemy.body.immovable = true
             enemy.direction = -1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
-            enemy.play('robotriceraleft', true);
+            enemy.play('robotricerawalk', true);
         });
 
 
@@ -580,7 +580,7 @@ export class Level2 extends Scene
             This property determines whether the body is affected by world gravity. Setting it to false means the body will ignore gravity.
              */
             enemy.body.allowGravity = false;
-            enemy.play('robotpterosright', true);
+            enemy.play('robotpteroswalk', true);
         });
 
         // collider between the player dino and the FOOD block that will get hit to trigger an item to emerge
@@ -986,13 +986,13 @@ export class Level2 extends Scene
                 if (enemy.x >= 1830) {
                     enemy.direction = -1;
                     enemy.setFlipX(true);
-                    enemy.play('robotrexleft', true);
+                    enemy.play('robotrexwalk', true);
                 }
                 // when robo reaches the left boundary then reverse its direction to the right
                 else if (enemy.x <= 1370) {
                     enemy.direction = 1;
                     enemy.setFlipX(false);
-                    enemy.play('robotrexright', true);
+                    enemy.play('robotrexwalk', true);
 
                 }
                 // put Example movement logic here });
@@ -1019,13 +1019,13 @@ export class Level2 extends Scene
                 if (enemy.x >= 1810) {
                     enemy.direction = -1;
                     enemy.setFlipX(false);
-                    enemy.play('robotriceraleft', true);
+                    enemy.play('robotricerawalk', true);
                 }
                 // when robo reaches the left boundary then reverse its direction to the right
                 else if (enemy.x <= 1610) {
                     enemy.direction = 1;
                     enemy.setFlipX(true);
-                    enemy.play('robotriceraright', true);
+                    enemy.play('robotricerawalk', true);
 
                 }
             }
@@ -1051,13 +1051,13 @@ export class Level2 extends Scene
                 if (enemy.x >= 1850) {
                     enemy.direction = -1;
                     enemy.setFlipX(false);
-                    enemy.play('robotpterosleft', true);
+                    enemy.play('robotpteroswalk', true);
                 }
                 // when robo reaches the left boundary then reverse its direction to the right
                 else if (enemy.x <= 1480) {
                     enemy.direction = 1;
                     enemy.setFlipX(true);
-                    enemy.play('robotpterosright', true);
+                    enemy.play('robotpteroswalk', true);
 
                 }
             }
@@ -1066,12 +1066,12 @@ export class Level2 extends Scene
                 if (enemy.x >= 3200) {
                     enemy.direction = -1;
                     enemy.setFlipX(false);
-                    enemy.play('robotpterosleft', true);
+                    enemy.play('robotpteroswalk', true);
                 }
                 else if (enemy.x <= 2890) {
                     enemy.direction = 1;
                     enemy.setFlipX(true);
-                    enemy.play('robotpterosright', true);
+                    enemy.play('robotpteroswalk', true);
                 }
             }
             else if (enemy.tiledID == 51) {
@@ -1079,12 +1079,12 @@ export class Level2 extends Scene
                 if (enemy.x >= 4100) {
                     enemy.direction = -1;
                     enemy.setFlipX(false);
-                    enemy.play('robotpterosleft', true);
+                    enemy.play('robotpteroswalk', true);
                 }
                 else if (enemy.x <= 3700) {
                     enemy.direction = 1;
                     enemy.setFlipX(true);
-                    enemy.play('robotpterosright', true);
+                    enemy.play('robotpteroswalk', true);
                 }
             }
         });

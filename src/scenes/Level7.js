@@ -408,8 +408,8 @@ export class Level7 extends Scene {
         // Players starting coordinates
         // 220 - beginning of level
         // 3295 - middle of level
-        // 4500 - end of evel
-        let playerStartXPos = 100;
+        // 4500 - end of level
+        let playerStartXPos = 4500;
         let playerStartYPos = 520;
 
         // keep the blue form for the player dino from the end of the previous level (and keep its physics size intact)

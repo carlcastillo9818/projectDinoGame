@@ -27,6 +27,11 @@ On each successful guess, the boss will be temporarily electrocuted, burned, fro
 The player wins when the boss' health is completely gone.  If the player loses, then they will be sent back to the beginning of the boss level (fighting hordes of enemies again).
 
 ===============================================================================================================================================================================================
+6/21/26 added various randomly sized enemies that spawn out of the cannons on both left and right sides of the lava boss level prologue.
+I added a timer that counts down to 0 but nothing happens (will change this later).  I adjusted the main menu so the player can navigate with the keyboard 
+arrow keys and wasd keys instead of having to use the mouse only.  I playtested the menu navigation code and also the lava level various times. 
+I also fixed enemy walk code in previous levels (1,2,3,5,7) to be the same as the modern enemy walk animation play code in level 8.
+
 
 6/20/26 added proper working cannons in the correct position and orientation, also added enemies as projectiles that emerge out of each cannon.  The robot enemies
 turn into roaming enemies upon landing on the bridge platform that the player is walking on.  Three different enemy types can be randomly picked and then shot out.

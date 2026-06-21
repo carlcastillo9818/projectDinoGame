@@ -136,7 +136,7 @@ export class Level8 extends Scene {
             
             // FIRE EVERY N SECONDS (TEST CODE), DELETE LATER
             this.time.addEvent({
-                delay: 5000,
+                delay: 10000,
                 callback: () => this.fireCannon(cannon),
                 loop: true
             });
@@ -563,57 +563,56 @@ export class Level8 extends Scene {
         // (this is important so the portal doesn't work until this counter is at least 1 indicating the player talked to the NPC at least once to get the coordinates they need)
         this.talkedToImportantNPC = 0;
 
-        // this.exitX = 4865;
-        // this.exitY = 650;
-        // this.exitWidth = 32;
-        // this.exitHeight = 32;
+        // IN-GAME COUNTDOWN TIMER -  Starting time in seconds (example: 2 minutes)
+        this.timeLeft = 120;
 
-        // //the portion of the level that will allow passage into the next level (after having talked to the NPC, the hole passageway is opened so the player jumps down a hole )
-        // this.levelExitZone = this.add.zone(this.exitX, this.exitY, this.exitWidth, this.exitHeight);
-        // this.physics.add.existing(this.levelExitZone);
-        // this.levelExitZone.body.setAllowGravity(false);
-        // this.levelExitZone.body.setImmovable(true);
+        // Add text to screen (for countdown timer)
+        this.timerText = this.add.text(450, 20, "02:00", {
+            fontFamily: 'PressStart2P-Regular', fontSize: 25, color: '#ffffff',
+            stroke: '#000000', strokeThickness: 6
+        });
 
-        // // this overlap will detect when the player has reached the exit zone and start up the next level. 
-        // this.physics.add.overlap(this.playerDino, this.levelExitZone, () => {
-        //     console.log("Player reached the hole — next level!");
-        //     this.scene.start('Level1');
-        //     // Put LEVEL 9 here, but for now I'm just restarting level 1 to test the portal functionality works after talking to the NPC and destroying the moon blocks.
-        // });
-
+        // The countdown timer features an event that updates the timer text to change every second
+        this.time.addEvent({
+            delay: 1000,
+            callback: this.updateTimer,
+            callbackScope: this,
+            loop: true
+        });
+        
 
     }
 
-    // this function allows for the sprites within the Moon Floor DIG group to play their destroy animation one after another and also delete the sprite after its animation is done, 
-    // this is used for the moon blocks that get destroyed at the end of the level after talking to the NPC.
-    playSequentialDestroy(group) {
-        const sprites = group.getChildren(); // collect all the sprites from the object layer group into an array.
-        let index = 0;
+    // this function updates the in-game screen timer that counts down from a certain time until reaching 0, this will be used to progress the player to the next portion of the boss fight if they survive the entire time duration
+    updateTimer() {
+        this.timeLeft--;
 
-        // define the arrow function (no name function) will cycle through every sprite until the index reaches the end of the array. 
-        const playNext = () => {
-            if (index >= sprites.length) return;
+        // Prevent negative values
+        if (this.timeLeft < 0) {
+            this.timeLeft = 0;
+        }
 
-            const sprite = sprites[index];
-            index++;
+        // Convert to MM:SS
+        const minutes = Math.floor(this.timeLeft / 60);
+        const seconds = this.timeLeft % 60;
 
-            // play the current sprites dig animation
-            sprite.play('digMoonFloor', true);
+        // set new time text
+        this.timerText.setText(
+            `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`
+        );
 
-            // wait until the current animation is finished then repeat this event-driven recursion for the next sprite in the array.
-            sprite.once(Phaser.Animations.Events.ANIMATION_COMPLETE, () => {
-                playNext();
-            });
-        };
-
-        // call the arrow function here to start the sequence of playing the destroy animation for each sprite in order, one after another.
-        playNext();
+        // Optional: trigger event when timer hits zero
+        if (this.timeLeft === 0) {
+            console.log("Timer finished");
+            // You can stop the event or trigger game over here
+        }
     }
+
 
     update() {
 
-        console.log(`Y value ${this.playerDino.y}`); // delete this later, this is just to check the player's y position for debugging purposes
-        console.log(`X value ${this.playerDino.x}`); // delete this later, this is just to check the player's x position for debugging purposes
+        // console.log(`Y value ${this.playerDino.y}`); // delete this later, this is just to check the player's y position for debugging purposes
+        // console.log(`X value ${this.playerDino.x}`); // delete this later, this is just to check the player's x position for debugging purposes
 
 
         if (this.isEvolving){
@@ -831,17 +830,21 @@ export class Level8 extends Scene {
 
     // This function handles the logic for firing an enemy robot  as a projectile from a cannon. It creates a new projectile sprite, sets its properties, and launches it in an arc.
     fireCannon(cannon) {
+        // List all enemy image scale sizes
+        const scaleOptions = [0.5, 0.6, 0.7, 0.8,0.9];
 
-        // 1. List all possible projectile enemy sprite keys
+        // List all possible projectile enemy sprite keys
         const enemyTypes = [
             'robotrexwalk',
-            'robotpteroswalk',
-            'robotricerawalk'
+            'robotricerawalk',
+            'robotpteroswalk'
         ];
 
-        // 2. Pick one at random
+        // Pick an enemy sprite (anim) at random
         const chosenType = Phaser.Utils.Array.GetRandom(enemyTypes);
 
+        // Pick an image scale number at random
+        const chosenScale = Phaser.Utils.Array.GetRandom(scaleOptions);
 
         // create the 'projectiles' which are the robot enemies that will be fired out of each cannon
         const proj = this.cannonProjectiles.create(
@@ -850,15 +853,46 @@ export class Level8 extends Scene {
             chosenType
         );
 
-        // set custom properties for the projectile
+        // store the chosen type as part of the projectile 
+        proj.chosenDinoType = chosenType;
+
+        switch (proj.chosenDinoType){
+            case 'robotrexwalk':
+                console.log("robot t-rex spawning in from cannon");
+                // custom scale (for the image)
+                proj.setScale(chosenScale,chosenScale);
+                // custom physics size (the internal size or the pink box you see in the debug mode)
+                proj.setSize(50, 50);
+                // offset to fix the position of the collision box for this enemy type
+                proj.setOffset(40, 40);
+                break;
+            case 'robotpteroswalk':
+                console.log("robot pteros spawning in from cannon");
+                // custom scale (for the image)
+                proj.setScale(chosenScale, chosenScale);
+                // custom physics size (the internal size or the pink box you see in the debug mode)
+                proj.setSize(50, 50);
+                // offset to fix the position of the collision box for this enemy type
+                proj.setOffset(50, 50);
+                break;
+            case 'robotricerawalk':
+                console.log("robot tricera spawning in from cannon");
+                // custom scale (for the image)
+                proj.setScale(chosenScale, chosenScale);
+                // custom physics size (the internal size or the pink box you see in the debug mode)
+                proj.setSize(100, 50);
+                // offset to fix the position of the collision box for this enemy type
+                proj.setOffset(60, 110);
+                break;
+        }
+
+        // below, set other custom properties for the projectile (like a flag to indicate its a projectile and allow gravity and which direction is its default facing direction)
         proj.isProjectile = true;
-        proj.setScale(0.9);
-        proj.setSize(50, 50);
         proj.body.allowGravity = true;
 
         // Launch arc (set custom val)
-        proj.setVelocityX(500 * cannon.fireDir);
-        proj.setVelocityY(-600);
+        proj.setVelocityX(300 * cannon.fireDir);
+        proj.setVelocityY(-500);
 
         // NEW: flip sprite instead of using left/right animations
         // Determine default facing direction for this dino type
@@ -873,12 +907,12 @@ export class Level8 extends Scene {
         // store the cannon's fire direction on the projectile robot enemy itself for use later in the activeRoamingEnemy func
         proj.fireDir = cannon.fireDir;
 
-        // store the chosen type as part of the projectile too
-        proj.chosenDinoType = chosenType;
     }
 
     // This function handles the changing of the enemy state from being a projectile to being a roaming enemy AFTER it has landed on the platform in the level 
     activateRoamingEnemy(enemy) {
+        
+
         // set the platform-bound enemy's state and other custom properties
         enemy.isProjectile = false;
         enemy.body.allowGravity = false;
@@ -898,8 +932,8 @@ export class Level8 extends Scene {
         enemy.play(enemy.chosenDinoType, true);
 
         // Set boundaries (replace with Tiled properties if you want)
-        enemy.leftBoundary = enemy.x - 100;
-        enemy.rightBoundary = enemy.x + 100;
+        enemy.leftBoundary = enemy.x - 250;
+        enemy.rightBoundary = enemy.x + 250;
 
     }
 }

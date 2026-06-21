@@ -574,7 +574,7 @@ export class Level5 extends Scene {
         roboTrexObjects.forEach(enemyObj => {
             const enemy = this.enemies.create(enemyObj.x, enemyObj.y, 'roboTyrano');
             enemy.setCollideWorldBounds(true);
-
+            // custom scale (for the image)
             enemy.setScale(0.9, 0.9);
             // custom physics size (the internal size or the pink box you see in the debug mode)
             enemy.setSize(50, 50);
@@ -587,7 +587,7 @@ export class Level5 extends Scene {
             this.physics.add.collider(enemy, spikesLayer);
 
             enemy.direction = 1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
-            enemy.play('robotrexright', true);
+            enemy.play('robotrexwalk', true);
         });
 
 
@@ -618,7 +618,7 @@ export class Level5 extends Scene {
             this.physics.add.collider(enemy, desertFloorLayer);
             this.physics.add.collider(enemy, spikesLayer);
             enemy.direction = -1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
-            enemy.play('robotriceraleft', true);
+            enemy.play('robotricerawalk', true);
         });
 
 
@@ -651,7 +651,7 @@ export class Level5 extends Scene {
             This property determines whether the body is affected by world gravity. Setting it to false means the body will ignore gravity.
              */
             enemy.body.allowGravity = false;
-            enemy.play('robotpterosright', true);
+            enemy.play('robotpteroswalk', true);
         });
 
 
@@ -1109,13 +1109,13 @@ export class Level5 extends Scene {
                 if (enemy.x >= 2990) {
                     enemy.direction = -1;
                     enemy.setFlipX(true);
-                    enemy.play('robotrexleft', true);
+                    enemy.play('robotrexwalk', true);
                 }
                 // when robo reaches the left boundary then reverse its direction to the right
                 else if (enemy.x <= 2760) {
                     enemy.direction = 1;
                     enemy.setFlipX(false);
-                    enemy.play('robotrexright', true);
+                    enemy.play('robotrexwalk', true);
 
                 }
                 // put Example movement logic here });
@@ -1141,13 +1141,13 @@ export class Level5 extends Scene {
                 if (enemy.x >= 1880) {
                     enemy.direction = -1;
                     enemy.setFlipX(false);
-                    enemy.play('robotriceraleft', true);
+                    enemy.play('robotricerawalk', true);
                 }
                 // when robo reaches the left boundary then reverse its direction to the right
                 else if (enemy.x <= 1380) {
                     enemy.direction = 1;
                     enemy.setFlipX(true);
-                    enemy.play('robotriceraright', true);
+                    enemy.play('robotricerawalk', true);
 
                 }
             }
@@ -1174,13 +1174,13 @@ export class Level5 extends Scene {
                 if (enemy.x >= 4450) {
                     enemy.direction = -1;
                     enemy.setFlipX(false);
-                    enemy.play('robotpterosleft', true);
+                    enemy.play('robotpteroswalk', true);
                 }
                 // when robo reaches the left boundary then reverse its direction to the right
                 else if (enemy.x <= 4150) {
                     enemy.direction = 1;
                     enemy.setFlipX(true);
-                    enemy.play('robotpterosright', true);
+                    enemy.play('robotpteroswalk', true);
 
                 }
             }
@@ -1189,12 +1189,12 @@ export class Level5 extends Scene {
                 if (enemy.x >= 4650) {
                     enemy.direction = -1;
                     enemy.setFlipX(false);
-                    enemy.play('robotpterosleft', true);
+                    enemy.play('robotpteroswalk', true);
                 }
                 else if (enemy.x <= 4400) {
                     enemy.direction = 1;
                     enemy.setFlipX(true);
-                    enemy.play('robotpterosright', true);
+                    enemy.play('robotpteroswalk', true);
                 }
             }
         });
