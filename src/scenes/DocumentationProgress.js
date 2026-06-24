@@ -11,11 +11,8 @@ and then adding sound effects and music into the game to finish it this year.
 
 For next time:
 ===============================================================================================================================================================================================
-Next time I must adjust the size of each robot enemy within the lava level and add a timer that will countdown and when it reaches 0, if the player has survived
-the onslaught of endless enemies then they will fight the final boss directly underneath this mini arena..
-
-I have to go back to all previous levels (1 through 6 because I already did 7 and 8) that have the robot enemies and adjust the code for their direction of walking because I had to adjust the
-animations.js file to remove the redundant left right walk code and consolidate each enemy's walk animation into a single animation for each enemy.
+Next time finish working on timer event, add code so that all the minions will self destruct or delete themselves upon the timer reaching 0 and 
+add a moving platform or bridge that will bring down the player to the evil scientist for final battle.
 
 The second part of the final level will involve the player having to guess which COLOR BOX the boss is hiding in.  
 The boxes insides will be covered up BUT the player will be able to see
@@ -27,6 +24,10 @@ On each successful guess, the boss will be temporarily electrocuted, burned, fro
 The player wins when the boss' health is completely gone.  If the player loses, then they will be sent back to the beginning of the boss level (fighting hordes of enemies again).
 
 ===============================================================================================================================================================================================
+6/24/26 expanded the size of the final level, adding a 'bottom row' segment to the level, this will be where the second phase of the final fight takes place.
+The player will fight the minions on a timer in the 'top row' of the final level then a platform or bridge will slowly bring the player down to the
+bottom row and thats where the evil scientist will reveal himself and then the final battle takes place.  Playtested a few times today.
+
 6/21/26 added various randomly sized enemies that spawn out of the cannons on both left and right sides of the lava boss level prologue.
 I added a timer that counts down to 0 but nothing happens (will change this later).  I adjusted the main menu so the player can navigate with the keyboard 
 arrow keys and wasd keys instead of having to use the mouse only.  I playtested the menu navigation code and also the lava level various times. 

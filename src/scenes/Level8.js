@@ -11,16 +11,13 @@ export class Level8 extends Scene {
         // print test statement - delete later
         console.log('Level8.create');
         // create tilemap and add tileset imgs to it
-        const map8 = this.make.tilemap({ key: 'map8' });
+       this.map8 = this.make.tilemap({ key: 'map8' });
 
         // Add the image layer from Tiled to the scene 
         let labBG = this.add.image(0, 0, 'lvl8bg');
         
         // Change origin of the backgorund image to top-left so (0,0) aligns perfectly
         labBG.setOrigin(0, 0);
-
-        // Lock the camera bounds directly to your game screen size
-        this.cameras.main.setBounds(0, 0, 1000, 640);
 
         // No zooms, no centerOn math, no Math.min/max needed!
         // The level will naturally fill the browser screen perfectly with crisp pixel art.
@@ -33,7 +30,7 @@ export class Level8 extends Scene {
 
         // the animated lava tiles are object layers in Tiled so import the objects contained within each object layer below.
         // the object layer names from tiled must be included as the first arg before .objects 
-        const lavaBlocksObjLayer = map8.getObjectLayer('lavaBlocks').objects;
+        const lavaBlocksObjLayer = this.map8.getObjectLayer('lavaBlocks').objects;
         // the physics group that all objects will be added into
         this.lavaGroup = this.physics.add.group({
             classType: Phaser.Physics.Arcade.Sprite,
@@ -61,7 +58,7 @@ export class Level8 extends Scene {
         });
 
 
-        const bridgePlatformsObjLayer = map8.getObjectLayer('bridgePlatforms').objects;
+        const bridgePlatformsObjLayer = this.map8.getObjectLayer('bridgePlatforms').objects;
         // the physics group that all objects will be added into
         this.bridgeGroup = this.physics.add.group({
             classType: Phaser.Physics.Arcade.Sprite,
@@ -100,7 +97,7 @@ export class Level8 extends Scene {
 
         // the sprites are in an object layer in Tiled so import the objects contained within each object layer below.
         // the object layer names from tiled must be included as the first arg before .objects 
-        const cannonLaunchers = map8.getObjectLayer('cannons').objects;
+        const cannonLaunchers = this.map8.getObjectLayer('cannons').objects;
 
         cannonLaunchers.forEach(obj => {
             let cannonType; // the var that holds the string name of the cannon type to be used for the sprite img key.
@@ -161,9 +158,9 @@ export class Level8 extends Scene {
         //     collidingTileColor: new Phaser.Display.Color(255, 0, 0, 100),
         //     faceColor: new Phaser.Display.Color(0, 255, 0, 255)
         // });
-        
+
         // food powerup object layer from tiled
-        // const foodsLayer = map8.getObjectLayer('foodItems');
+        // const foodsLayer = this.map8.getObjectLayer('foodItems');
         // this.foodsGroup = this.physics.add.group({
         //     classType: Phaser.Physics.Arcade.Sprite,
         //     allowGravity: false,
@@ -261,7 +258,7 @@ export class Level8 extends Scene {
 
 
         // this object layer handles all the blocks that hide food inside them (the food is in a separate layer though)
-        const foodBlocksLayer = map8.getObjectLayer('foodBlocks').objects;
+        const foodBlocksLayer = this.map8.getObjectLayer('foodBlocks').objects;
         this.blocksFoodGroup = this.physics.add.group({
             classType: Phaser.Physics.Arcade.Sprite,
             allowGravity: false,
@@ -314,7 +311,7 @@ export class Level8 extends Scene {
         //     enemy.tiledID = enemyObj.id;
 
         //     enemy.direction = 1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
-            
+
         //     // This property determines whether the body is affected by world gravity. Setting it to false means the body will ignore gravity.
         //     enemy.body.allowGravity = false;
 
@@ -324,7 +321,7 @@ export class Level8 extends Scene {
 
 
         // // this object layer handles all the ROBOT TRICERATOPS sprites .
-        // const triceraObjectLayer = map8.getObjectLayer('robotTriceraNPCs').objects;
+        // const triceraObjectLayer = this.map8.getObjectLayer('robotTriceraNPCs').objects;
         // this.enemies2 = this.physics.add.group({
         //     classType: Phaser.Physics.Arcade.Sprite
         // });
@@ -353,7 +350,7 @@ export class Level8 extends Scene {
 
 
         // // this object layer handles all the ROBOT PTEROSAUR sprites.
-        // const pterosaurObjectLayer = map8.getObjectLayer('robotPterosNPCs').objects;
+        // const pterosaurObjectLayer = this.map8.getObjectLayer('robotPterosNPCs').objects;
         // this.enemies3 = this.physics.add.group({
         //     classType: Phaser.Physics.Arcade.Sprite
 
@@ -408,6 +405,15 @@ export class Level8 extends Scene {
             this.playerDino.setSize(28, 50); // original was 263,420 (width and height)
         }
 
+        // Lock the camera bounds directly to your game screen size (using the map width pixels for perfect size fit, height remains at a fixed value but will be changed later in update method)
+        this.cameras.main.setBounds(0, 0, this.map8.widthInPixels, 640);
+
+        // updated the camera to follow the player , this way the phase 1 and phase 2 of the final level can both take place in the same Tiled map file instead of having to make two separate level files again
+        this.cameras.main.startFollow(this.playerDino);
+
+        // flag var that indicates the camera is unlocked (when going from the top row of the level to the bottom row for phase 2)
+        this.cameraUnlocked = false;
+
         /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions.
         As we set the game to be 1000 x 600 then the player won't be able to run outside of this area. 
         It will stop the player from being able to run off the edges of the screen or jump through the top.*/
@@ -415,6 +421,7 @@ export class Level8 extends Scene {
 
         // Make world gravity like the moon gravity - remember to reset this to 1000 (earth default) for the final level (lava level)
         this.physics.world.gravity.y = 1000;
+
         this.playerDino.body.setGravity(0, 0);
 
         this.playerDino.body.moves = true; // Ensure player movement is enabled when level starts or when level restarts
@@ -424,7 +431,7 @@ export class Level8 extends Scene {
         this.playerDino.isReverting = false; // flag set to false, this will become true  when the player is going from blue form to green form after colliding with enemy projectile
 
         //Set World Bounds: Define the boundaries of the game world (using the tilemap's width and height).
-        this.physics.world.setBounds(0, 0, map8.widthInPixels, map8.heightInPixels);
+        this.physics.world.setBounds(0, 0, this.map8.widthInPixels, this.map8.heightInPixels);
         
         
 
@@ -564,15 +571,19 @@ export class Level8 extends Scene {
         this.talkedToImportantNPC = 0;
 
         // IN-GAME COUNTDOWN TIMER -  Starting time in seconds (example: 2 minutes)
-        this.timeLeft = 120;
+        this.timeLeft = 60;
 
         // Add text to screen (for countdown timer)
-        this.timerText = this.add.text(450, 20, "02:00", {
+        this.timerText = this.add.text(450, 20, "01:00", {
             fontFamily: 'PressStart2P-Regular', fontSize: 25, color: '#ffffff',
             stroke: '#000000', strokeThickness: 6
         });
 
-        // The countdown timer features an event that updates the timer text to change every second
+        // keep timer text fixed on the screen (ignoring camera movement)
+        this.timerText.setScrollFactor(0);
+
+
+        // The countdown timer features an event that calls a function that updates the timer text to change every second
         this.time.addEvent({
             delay: 1000,
             callback: this.updateTimer,
@@ -613,6 +624,38 @@ export class Level8 extends Scene {
 
         // console.log(`Y value ${this.playerDino.y}`); // delete this later, this is just to check the player's y position for debugging purposes
         // console.log(`X value ${this.playerDino.x}`); // delete this later, this is just to check the player's x position for debugging purposes
+
+        // unlock the camera from its fixed position to allow it to freely vertically scroll down with the player as the player falls to the phase 2 of the final level (the evil scientist fight)
+        if (!this.cameraUnlocked && this.playerDino.y > 460) {
+
+            this.cameraUnlocked = true;
+
+            // 1. Stop following so the camera doesn't abruptly snap to the players new position
+            this.cameras.main.stopFollow();
+
+            // 2. Expand camera bounds to full map (camera will scroll down vertically with the player)
+            this.cameras.main.setBounds(
+                0,
+                0,
+                this.map8.widthInPixels,
+                this.map8.heightInPixels
+            );
+
+            // 3. Pan to a FIXED Y target (NOT the player because the player is falling fast!)
+            const targetY = 1250; // adjust based on your map layout
+            const panTime = 750;
+
+            // camera will scroll down , finishing at a certain y coordinate and over a certain time duration and a custom ease effect
+            this.cameras.main.pan(
+                this.cameras.main.centerX,
+                targetY,
+                panTime,
+                'Quad.easeIn'
+            );
+
+
+        }
+
 
 
         if (this.isEvolving){
