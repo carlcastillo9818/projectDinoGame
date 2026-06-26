@@ -39,7 +39,7 @@
                  "type":"",
                  "visible":true,
                  "width":96,
-                 "x":256,
+                 "x":352,
                  "y":512
                 }, 
                 {
@@ -51,19 +51,7 @@
                  "type":"",
                  "visible":true,
                  "width":96,
-                 "x":544,
-                 "y":512
-                }, 
-                {
-                 "gid":7,
-                 "height":32,
-                 "id":67,
-                 "name":"",
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":96,
-                 "x":640,
+                 "x":736,
                  "y":512
                 }, 
                 {
@@ -75,19 +63,7 @@
                  "type":"",
                  "visible":true,
                  "width":96,
-                 "x":736,
-                 "y":512
-                }, 
-                {
-                 "gid":7,
-                 "height":32,
-                 "id":72,
-                 "name":"",
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":96,
-                 "x":800,
+                 "x":640,
                  "y":512
                 }, 
                 {
@@ -99,31 +75,151 @@
                  "type":"",
                  "visible":true,
                  "width":96,
-                 "x":96,
-                 "y":512
+                 "x":448,
+                 "y":192
                 }, 
                 {
                  "gid":7,
                  "height":32,
-                 "id":74,
+                 "id":76,
                  "name":"",
                  "rotation":0,
                  "type":"",
                  "visible":true,
                  "width":96,
-                 "x":864,
+                 "x":544,
                  "y":512
                 }, 
                 {
                  "gid":7,
                  "height":32,
-                 "id":75,
+                 "id":77,
                  "name":"",
                  "rotation":0,
                  "type":"",
                  "visible":true,
                  "width":96,
-                 "x":32,
+                 "x":448,
+                 "y":512
+                }, 
+                {
+                 "gid":7,
+                 "height":32,
+                 "id":78,
+                 "name":"",
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":96,
+                 "x":256,
+                 "y":512
+                }, 
+                {
+                 "gid":7,
+                 "height":32,
+                 "id":81,
+                 "name":"",
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":96,
+                 "x":352,
+                 "y":352
+                }, 
+                {
+                 "gid":7,
+                 "height":32,
+                 "id":82,
+                 "name":"",
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":96,
+                 "x":448,
+                 "y":352
+                }, 
+                {
+                 "gid":7,
+                 "height":32,
+                 "id":83,
+                 "name":"",
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":96,
+                 "x":544,
+                 "y":352
+                }, 
+                {
+                 "gid":7,
+                 "height":32,
+                 "id":103,
+                 "name":"",
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":96,
+                 "x":640,
+                 "y":352
+                }, 
+                {
+                 "gid":7,
+                 "height":32,
+                 "id":104,
+                 "name":"",
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":96,
+                 "x":544,
+                 "y":192
+                }, 
+                {
+                 "gid":7,
+                 "height":32,
+                 "id":105,
+                 "name":"",
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":96,
+                 "x":256,
+                 "y":352
+                }, 
+                {
+                 "gid":7,
+                 "height":32,
+                 "id":106,
+                 "name":"",
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":96,
+                 "x":352,
+                 "y":192
+                }, 
+                {
+                 "gid":7,
+                 "height":32,
+                 "id":109,
+                 "name":"",
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":96,
+                 "x":832,
+                 "y":512
+                }, 
+                {
+                 "gid":7,
+                 "height":32,
+                 "id":110,
+                 "name":"",
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":96,
+                 "x":64,
                  "y":512
                 }],
          "opacity":1,
@@ -323,7 +419,7 @@
                 }, 
                 {
                  "height":0,
-                 "id":71,
+                 "id":111,
                  "name":"",
                  "point":true,
                  "properties":[
@@ -346,7 +442,7 @@
          "y":0
         }],
  "nextlayerid":15,
- "nextobjectid":76,
+ "nextobjectid":112,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.0",

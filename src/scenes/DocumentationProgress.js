@@ -9,12 +9,13 @@ Also if you need more space then use 2000x1280 canvas size. <<====  I've decided
 We will just focus on finishing the remaining few levels 
 and then adding sound effects and music into the game to finish it this year.
 
-For next time:
 ===============================================================================================================================================================================================
-Next time finish working on timer event, add code so that all the minions will self destruct or delete themselves upon the timer reaching 0 and 
-add a moving platform or bridge that will bring down the player to the evil scientist for final battle.
+Next time code the functionality for the existing bridge platform in the center
+or add a new platform (invisible at first but then visible later) , either way, something that will take the player down to the bottom level to begin phase 2
+where the evil scientist boss reveals himself and challenges Rex the dino to defeat him or risk becoming another animal slave captive like the other animals
+he has taken.
 
-The second part of the final level will involve the player having to guess which COLOR BOX the boss is hiding in.  
+Phase 2 of the final boss fight will involve the player moving from fighting the final minions to now having to guess which COLOR BOX the evil scientist boss is hiding in.  
 The boxes insides will be covered up BUT the player will be able to see
 the boss running through 'tunnels' that are connected to the boxes, so the player can try to track the boss' movement through the tunnels and make an educated guess on which box the boss is hiding in.
 Sometimes the boss will do a fake left or right run move into a tunnel but then come back out and hide in the same box, so the player has to be careful and not just track the boss' movement but also try to 
@@ -24,6 +25,10 @@ On each successful guess, the boss will be temporarily electrocuted, burned, fro
 The player wins when the boss' health is completely gone.  If the player loses, then they will be sent back to the beginning of the boss level (fighting hordes of enemies again).
 
 ===============================================================================================================================================================================================
+6/26/26 optimized the enemy projectiles movement so they now can move left to right across three separate bridge platforms, their left and right bounds are chosen randomly when the enemies
+become roaming enemies.  In the update timer method I added code to remove the cannons from their cannon group and also have them deleted (disappear) entirely upon the timer reaching 0.
+This means the stage will be clear and the player will be able to move on to the next 'phase' of the final boss fight.
+
 6/24/26 expanded the size of the final level, adding a 'bottom row' segment to the level, this will be where the second phase of the final fight takes place.
 The player will fight the minions on a timer in the 'top row' of the final level then a platform or bridge will slowly bring the player down to the
 bottom row and thats where the evil scientist will reveal himself and then the final battle takes place.  Playtested a few times today.

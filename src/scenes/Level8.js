@@ -78,7 +78,7 @@ export class Level8 extends Scene {
         // the enemies that roam on the bridge platform within the level (these are the projectiles that will become roaming enemies upon landing on the bridge platform)
         this.robotArmyEnemies = this.physics.add.group({
             classType: Phaser.Physics.Arcade.Sprite,
-            allowGravity: false
+            allowGravity: true
         });
 
         // Cannon projectile sprites (robot enemies) to be 'shot out' of the cannons group sprites ---
@@ -98,6 +98,9 @@ export class Level8 extends Scene {
         // the sprites are in an object layer in Tiled so import the objects contained within each object layer below.
         // the object layer names from tiled must be included as the first arg before .objects 
         const cannonLaunchers = this.map8.getObjectLayer('cannons').objects;
+
+        // the fireEvents in the loop will be stored in this array so the cannons can be deactivated later in the updateTimer() function
+        this.cannonFireEvents = [];
 
         cannonLaunchers.forEach(obj => {
             let cannonType; // the var that holds the string name of the cannon type to be used for the sprite img key.
@@ -132,11 +135,15 @@ export class Level8 extends Scene {
             cannon.fireDir = (cannon.tiledName === 'leftCannon') ? 1 : -1; // (TEST CODE), DELETE LATER,custom property to determine the direction of fire for the cannon projectiles, -1 for left and 1 for right
             
             // FIRE EVERY N SECONDS (TEST CODE), DELETE LATER
-            this.time.addEvent({
+            cannon.fireEvent = this.time.addEvent({
                 delay: 10000,
                 callback: () => this.fireCannon(cannon),
                 loop: true
             });
+
+
+            // store the 'cannon firing' events so we can stop them later in the updateTimer method
+            this.cannonFireEvents.push(cannon.fireEvent);
         });
 
 
@@ -596,6 +603,7 @@ export class Level8 extends Scene {
 
     // this function updates the in-game screen timer that counts down from a certain time until reaching 0, this will be used to progress the player to the next portion of the boss fight if they survive the entire time duration
     updateTimer() {
+        // decrease the time left each second
         this.timeLeft--;
 
         // Prevent negative values
@@ -615,7 +623,19 @@ export class Level8 extends Scene {
         // Optional: trigger event when timer hits zero
         if (this.timeLeft === 0) {
             console.log("Timer finished");
-            // You can stop the event or trigger game over here
+            this.cannonFireEvents.forEach(cannonFiring => cannonFiring.remove());   // permanently stops each cannon from firing anymore enemies
+            // debugging purposes DELETE LATER
+            // the cannons change color to indicate they can no longer fire (visual cue to the player)
+            this.cannonGroup.children.iterate(cannon => {
+                cannon.setTint(0x555555); // gray out
+            });
+
+            this.time.delayedCall(1000, () => {
+                // after a few seconds, the cannons get destroyed (play visual animation here or just delete the sprites in one frame quickly)
+                // and also removed from the cannon group created originally.
+                this.cannonGroup.clear(true,true);
+            }, [], this);
+
         }
     }
 
@@ -623,7 +643,7 @@ export class Level8 extends Scene {
     update() {
 
         // console.log(`Y value ${this.playerDino.y}`); // delete this later, this is just to check the player's y position for debugging purposes
-        // console.log(`X value ${this.playerDino.x}`); // delete this later, this is just to check the player's x position for debugging purposes
+        console.log(`X value ${this.playerDino.x}`); // delete this later, this is just to check the player's x position for debugging purposes
 
         // unlock the camera from its fixed position to allow it to freely vertically scroll down with the player as the player falls to the phase 2 of the final level (the evil scientist fight)
         if (!this.cameraUnlocked && this.playerDino.y > 460) {
@@ -851,7 +871,7 @@ export class Level8 extends Scene {
             }
 
             // Goomba-style movement
-            const speed = 2;
+            const speed = 1;
             enemy.x += speed * enemy.direction;
 
             // Boundary checks (replace with your own)
@@ -873,6 +893,9 @@ export class Level8 extends Scene {
 
     // This function handles the logic for firing an enemy robot  as a projectile from a cannon. It creates a new projectile sprite, sets its properties, and launches it in an arc.
     fireCannon(cannon) {
+        // when the time remaining is 1 second then no more firing of the cannons will be possible
+        if (this.timeLeft <= 1) return;
+
         // List all enemy image scale sizes
         const scaleOptions = [0.5, 0.6, 0.7, 0.8,0.9];
 
@@ -934,8 +957,8 @@ export class Level8 extends Scene {
         proj.body.allowGravity = true;
 
         // Launch arc (set custom val)
-        proj.setVelocityX(300 * cannon.fireDir);
-        proj.setVelocityY(-500);
+        proj.setVelocityX(400 * cannon.fireDir);
+        proj.setVelocityY(-600);
 
         // NEW: flip sprite instead of using left/right animations
         // Determine default facing direction for this dino type
@@ -955,6 +978,9 @@ export class Level8 extends Scene {
     // This function handles the changing of the enemy state from being a projectile to being a roaming enemy AFTER it has landed on the platform in the level 
     activateRoamingEnemy(enemy) {
         
+        // Prevent double activation
+        if (enemy.hasActivatedRoaming) return;
+        enemy.hasActivatedRoaming = true
 
         // set the platform-bound enemy's state and other custom properties
         enemy.isProjectile = false;
@@ -963,7 +989,7 @@ export class Level8 extends Scene {
 
         // Move projectile into roaming group
         this.robotArmyEnemies.add(enemy);
-
+        
         // use the enemies old 'fireDir' as the direction (when the enemy used to be a projectile), this will determine which way the enemy should start moving once its landed on platform
         enemy.direction = enemy.fireDir;
 
@@ -974,9 +1000,23 @@ export class Level8 extends Scene {
         
         enemy.play(enemy.chosenDinoType, true);
 
-        // Set boundaries (replace with Tiled properties if you want)
-        enemy.leftBoundary = enemy.x - 250;
-        enemy.rightBoundary = enemy.x + 250;
+        // array of objects (these are the left boundary and right boundary that the enemy will fall in between and not go beyond)
+        // some enemies will stay on the first bridge platform, others will move down to the second bridge platform and also its possible for them to move down to the third bridge platform and remain within those boundaries for that bridge
+        const boundaryPositions = [
+            { leftBound: 300, rightBound: 590 },
+            { leftBound: 270, rightBound: 700 },
+            { leftBound: 85, rightBound: 900 }
+        ];
+
+        // randomly pick the 
+        const chosenBounds = Phaser.Utils.Array.GetRandom(boundaryPositions);
+
+        console.log(chosenBounds.leftBound, chosenBounds.rightBound);
+
+        // Set each left and right boundaries randomly for the current enemy
+        enemy.leftBoundary = chosenBounds.leftBound;
+        enemy.rightBoundary = chosenBounds.rightBound;
+
 
     }
 }
