@@ -422,8 +422,13 @@ export function hitEnemy(currScene, playerDino, enemy) {
         return;
     }
 
-    console.log(`Player collided with enemy #${enemy.tiledID}!`); // Add collision handling logic here
+    if (enemy.tiledID){
+        console.log(`Player collided with tiled enemy #${enemy.tiledID}!`);// Debugging statement to verify custom property has an actual value (if it doesnt exist then its undefined and will be skipped)
+    }
 
+    if (enemy.tiledName){
+        console.log(`Player collided with enemy named:${enemy.tiledName}!`); // Debugging statement to verify custom property has an actual value (if it doesnt exist then its undefined and will be skipped)
+    }
 
     /* blue dino logic
     Player dino (blue form) can take a hit from enemies if the blue dino 
@@ -600,7 +605,14 @@ export function shootFireBalls(scene){
 export function fireHitsEnemy(scene,fireBall, enemy){
     fireBall.destroy();
 
-    console.log(`${enemy.tiledID}!!!!!!!!!!!!!!!!`);
+    if (enemy.tiledID) {
+        console.log(`Fireball collided with tiled enemy #${enemy.tiledID}!`);// Debugging statement to verify custom property has an actual value (if it doesnt exist then its undefined and will be skipped)
+    }
+
+    if (enemy.tiledName) {
+        console.log(`Fireball collided with enemy named:${enemy.tiledName}!`); // Debugging statement to verify custom property has an actual value (if it doesnt exist then its undefined and will be skipped)
+    }
+
 
     // stop all movement of the enemy
     enemy.body.moves = false;
@@ -623,7 +635,7 @@ export function fireHitsEnemy(scene,fireBall, enemy){
     }
 
     // after a time delay, completely destroy the enemy object and update the high score
-    scene.time.delayedCall(1500, () => {
+    scene.time.delayedCall(2000, () => {
         enemy.destroy();
         scene.highScore += 100;
         // high score will be considered global data (to carry over to future levels) so use phaser3 data manager

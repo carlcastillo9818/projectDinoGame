@@ -72,6 +72,11 @@ export class Level8 extends Scene {
             // If your bridge is an object/sprite, set its origin to the bottom-left
             bridgeBlock.setOrigin(0, 1);
 
+            // turn off collision on bottom side of the platform so the player can jump up through the platform (think of the platforms in classic 2d mario games)
+            bridgeBlock.body.checkCollision.down = false;
+            bridgeBlock.body.checkCollision.left = false;
+            bridgeBlock.body.checkCollision.right = false;
+
         });
 
         // TEST CODE BLOCKS BELOW, DELETE LATER IF YOU DONT NEED THEM (THIS.ENEMIES AND THIS.CANNONPROJECTILES GROUPS)
@@ -167,94 +172,92 @@ export class Level8 extends Scene {
         // });
 
         // food powerup object layer from tiled
-        // const foodsLayer = this.map8.getObjectLayer('foodItems');
-        // this.foodsGroup = this.physics.add.group({
-        //     classType: Phaser.Physics.Arcade.Sprite,
-        //     allowGravity: false,
-        //     immovable: true
-        // });
+        const foodsLayer = this.map8.getObjectLayer('foodItems');
+        this.foodsGroup = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false,
+            immovable: true
+        });
 
         // container that has all the objects from the object layer FoodItems in the Tiled app
-        // foodsLayer.objects.forEach((obj) => {
-        //     const customProperties = {} // dictionary (map) with key-values for the object properties to be accessed more clearly
-        //     if (obj.properties){
-        //         obj.properties.forEach(prop => {
-        //             customProperties[prop.name] = prop.value;
-        //             console.log(`${prop.name} --- ${prop.value}`);
-        //             // custom property 1 might be spriteName, customProperty 2 might be something else, etc. presented as a dict/hash map
-        //         })
-        //     }
+        foodsLayer.objects.forEach((obj) => {
+            const customProperties = {} // dictionary (map) with key-values for the object properties to be accessed more clearly
+            if (obj.properties){
+                obj.properties.forEach(prop => {
+                    customProperties[prop.name] = prop.value;
+                    console.log(`${prop.name} --- ${prop.value}`);
+                    // custom property 1 might be spriteName, customProperty 2 might be something else, etc. presented as a dict/hash map
+                })
+            }
 
-        //     let foodObj; // represents the obj (A food pickup) from the Tiled app which will become a physics sprite
+            let foodObj; // represents the obj (A food pickup) from the Tiled app which will become a physics sprite
 
-        //     // use the dictionary above to check if the keys in the key-val pairs match with the literal food names below
-        //     switch (customProperties.spritename){
-        //         case 'pizza':
-        //             console.log("sprite picked was the pizza food item");
-        //             foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup');
+            // use the dictionary above to check if the keys in the key-val pairs match with the literal food names below
+            switch (customProperties.spritename){
+                case 'pizza':
+                    console.log("sprite picked was the pizza food item");
+                    foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup');
                     
-        //             // assign the two custom properties for the game object in phaser3
-        //             foodObj.isFirstPizza = customProperties.firstPizza;
-        //             foodObj.isSecondPizza = customProperties.secondPizza;
+                    // assign the two custom properties for the game object in phaser3
+                    foodObj.isFirstPizza = customProperties.firstPizza;
+                    foodObj.isSecondPizza = customProperties.secondPizza;
 
-        //             if(foodObj.isFirstPizza){
-        //                 console.log("this food obj has boolean property firstPizza set to True");
-        //                 console.log("this food obj is the first pizza in the level");
-        //             }
+                    if(foodObj.isFirstPizza){
+                        console.log("this food obj has boolean property firstPizza set to True");
+                        console.log("this food obj is the first pizza in the level");
+                    }
 
-        //             if (foodObj.isSecondPizza){
-        //                 console.log("this food obj has boolean property secondPizza set to True");
-        //                 console.log("this food obj is the second pizza in the level");
-        //             }
+                    if (foodObj.isSecondPizza){
+                        console.log("this food obj has boolean property secondPizza set to True");
+                        console.log("this food obj is the second pizza in the level");
+                    }
                     
-        //             break;
-        //         case 'bean':
-        //             console.log("sprite picked was the bean food item");  
-        //             foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup2');
-        //             break;
-        //         case 'mintIceCream':
-        //             console.log("sprite picked was the mint ice cream food item");
-        //             foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup3');
-        //             break;
-        //         case 'strwbIceCream':
-        //             console.log("sprite picked was the strawberry ice cream food item");
-        //             foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup4');
-        //             break;
-        //         case 'ChVanillaIceCream':
-        //             console.log("sprite picked was the vanilla ice cream food item");
-        //             foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup5');
-        //             break;
-        //         default:
-        //             console.log(`UNKNOWN SPRITE NAME: ${customProperties.spriteName}`)
-        //             return;
-        //     }
+                    break;
+                case 'bean':
+                    console.log("sprite picked was the bean food item");  
+                    foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup2');
+                    break;
+                case 'mintIceCream':
+                    console.log("sprite picked was the mint ice cream food item");
+                    foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup3');
+                    break;
+                case 'strwbIceCream':
+                    console.log("sprite picked was the strawberry ice cream food item");
+                    foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup4');
+                    break;
+                case 'ChVanillaIceCream':
+                    console.log("sprite picked was the vanilla ice cream food item");
+                    foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup5');
+                    break;
+                default:
+                    console.log(`UNKNOWN SPRITE NAME: ${customProperties.spriteName}`)
+                    return;
+            }
 
-        //     // Adjust the sprite's origin to match the Tiled object's position 
-        //     // using 0 as arg will set the sprites position to its top left corner
-        //     // using 0.5 will set the sprites position to its center (more appropriate for the food bean but maybe change if using a different food)
-        //     foodObj.setOrigin(0.5);
+            // Adjust the sprite's origin to match the Tiled object's position 
+            // using 0 as arg will set the sprites position to its top left corner
+            // using 0.5 will set the sprites position to its center (more appropriate for the food bean but maybe change if using a different food)
+            foodObj.setOrigin(0.5);
 
-        //     // more custom properties for the game objects in phaser3
-        //     // useful for identifying id number
-        //     foodObj.tiledID = obj.id;
-        //     // identifying which specific food that the current object is acting as
-        //     foodObj.spriteName = customProperties.spritename;
+            // more custom properties for the game objects in phaser3
+            // useful for identifying id number
+            foodObj.tiledID = obj.id;
+            // identifying which specific food that the current object is acting as
+            foodObj.spriteName = customProperties.spritename;
 
-        //     // enable physics for each food item
-        //     this.physics.add.existing(foodObj);
+            // enable physics for each food item
+            this.physics.add.existing(foodObj);
 
-        //     // add each new food obj to the physics group for collision purposes later!
-        //     this.foodsGroup.add(foodObj);
-        // });
+            // add each new food obj to the physics group for collision purposes later!
+            this.foodsGroup.add(foodObj);
+        });
 
-
-
-        // this.foodsGroup.getChildren().forEach((currFood) => {
-        //     // by enabling physics body for the foods, they can be affected by collisions
-        //     currFood.body.enable = true;
-        //     currFood.body.setSize(100, 100); // adjust collision area of each food
-        //     currFood.setScale(0.18, 0.18); // change this value around, maybe 0.20 or 0.25, see which one works best for all foods
-        // });
+        this.foodsGroup.getChildren().forEach((currFood) => {
+            // by enabling physics body for the foods, they can be affected by collisions
+            currFood.body.enable = true;
+            currFood.body.setSize(100, 100); // adjust collision area of each food
+            currFood.setScale(0.18, 0.18); // change this value around, maybe 0.20 or 0.25, see which one works best for all foods
+        });
 
         // player dino fire breath (obj group) makes up each fire breath that emerges from the blue dino
         this.fireBreathGroup = this.physics.add.group({
@@ -471,22 +474,24 @@ export class Level8 extends Scene {
         //     hitEnemy(this, player, ptero);
         // }, null, this);
         
-        // //collider between player and the spike objects group
-        // this.physics.add.overlap(this.playerDino, this.spikesGroup, (player, spikes) => {
-        //     touchSpikes(this, player, spikes);
-        // }, null, this);
-
-        // // // collider between player and food powerups
-        // this.physics.add.overlap(this.playerDino, this.foodsGroup, (player, food) => {
-        //     touchPowerup(this, player, food);
-        // }, null, this);
+        // collider between player and food powerups
+        this.physics.add.overlap(this.playerDino, this.foodsGroup, (player, food) => {
+            touchPowerup(this, player, food);
+        }, null, this);
         
-
-        // // // // collider between players FIRE BREATH and pterosaur enemies
-        // this.physics.add.overlap(this.fireBreathGroup, this.enemies3, (fireBreathGroup, pterosaur) => {
-        //     fireHitsEnemy(this, fireBreathGroup, pterosaur);
-        // }, null, this);
         
+        // collider between players ATOMIC FIRE BREATH and  enemy robots
+        this.physics.add.overlap(this.fireBreathGroup, this.robotArmyEnemies, (fireBreathGroup, robotEnemy) => {
+            fireHitsEnemy(this, fireBreathGroup, robotEnemy);
+        }, null, this);
+
+
+        // collider to handle any player character with enemy robot collisions
+        this.physics.add.overlap(this.playerDino, this.robotArmyEnemies, (player, robotEnemy) => {
+            hitEnemy(this, player, robotEnemy);
+        }, null, this);
+
+
         // left and right LETTER keys (A and D)
         this.wasd = this.input.keyboard.addKeys({
             left: Phaser.Input.Keyboard.KeyCodes.A,
@@ -643,7 +648,7 @@ export class Level8 extends Scene {
     update() {
 
         // console.log(`Y value ${this.playerDino.y}`); // delete this later, this is just to check the player's y position for debugging purposes
-        console.log(`X value ${this.playerDino.x}`); // delete this later, this is just to check the player's x position for debugging purposes
+        // console.log(`X value ${this.playerDino.x}`); // delete this later, this is just to check the player's x position for debugging purposes
 
         // unlock the camera from its fixed position to allow it to freely vertically scroll down with the player as the player falls to the phase 2 of the final level (the evil scientist fight)
         if (!this.cameraUnlocked && this.playerDino.y > 460) {
@@ -727,7 +732,7 @@ export class Level8 extends Scene {
 
         // make sure player is transformed before checking their ability to use the fireball
         if (this.isTransformed) {
-            console.log("player .isTransformed is true so fireballs can be shot!");
+            // console.log("player .isTransformed is true so fireballs can be shot!");
 
             const now = this.time.now;
 
@@ -871,7 +876,7 @@ export class Level8 extends Scene {
             }
 
             // Goomba-style movement
-            const speed = 1;
+            const speed = 2;
             enemy.x += speed * enemy.direction;
 
             // Boundary checks (replace with your own)
@@ -931,6 +936,8 @@ export class Level8 extends Scene {
                 proj.setSize(50, 50);
                 // offset to fix the position of the collision box for this enemy type
                 proj.setOffset(40, 40);
+
+                proj.tiledName = "trex"; // this custom property is assigned to the enemy before being added to the robot army group, however I didn't create a tiled object layer group for the enemies in this level file so I'm defining custom properties directly within the phaser3 js file instead.
                 break;
             case 'robotpteroswalk':
                 console.log("robot pteros spawning in from cannon");
@@ -940,6 +947,8 @@ export class Level8 extends Scene {
                 proj.setSize(50, 50);
                 // offset to fix the position of the collision box for this enemy type
                 proj.setOffset(50, 50);
+                proj.tiledName = "pteros"; // this custom property is assigned to the enemy before being added to the robot army group, however I didn't create a tiled object layer group for the enemies in this level file so I'm defining custom properties directly within the phaser3 js file instead.
+
                 break;
             case 'robotricerawalk':
                 console.log("robot tricera spawning in from cannon");
@@ -949,6 +958,9 @@ export class Level8 extends Scene {
                 proj.setSize(100, 50);
                 // offset to fix the position of the collision box for this enemy type
                 proj.setOffset(60, 110);
+
+                proj.tiledName = "tcera"; // this custom property is assigned to the enemy before being added to the robot army group, however I didn't create a tiled object layer group for the enemies in this level file so I'm defining custom properties directly within the phaser3 js file instead.
+
                 break;
         }
 
@@ -980,6 +992,7 @@ export class Level8 extends Scene {
         
         // Prevent double activation
         if (enemy.hasActivatedRoaming) return;
+
         enemy.hasActivatedRoaming = true
 
         // set the platform-bound enemy's state and other custom properties
@@ -1011,6 +1024,7 @@ export class Level8 extends Scene {
         // randomly pick the 
         const chosenBounds = Phaser.Utils.Array.GetRandom(boundaryPositions);
 
+        console.log("chosen boundaries values:");
         console.log(chosenBounds.leftBound, chosenBounds.rightBound);
 
         // Set each left and right boundaries randomly for the current enemy

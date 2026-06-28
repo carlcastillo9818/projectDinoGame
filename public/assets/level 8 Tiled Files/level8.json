@@ -76,7 +76,7 @@
                  "visible":true,
                  "width":96,
                  "x":448,
-                 "y":192
+                 "y":256
                 }, 
                 {
                  "gid":7,
@@ -124,7 +124,7 @@
                  "visible":true,
                  "width":96,
                  "x":352,
-                 "y":352
+                 "y":384
                 }, 
                 {
                  "gid":7,
@@ -136,7 +136,7 @@
                  "visible":true,
                  "width":96,
                  "x":448,
-                 "y":352
+                 "y":384
                 }, 
                 {
                  "gid":7,
@@ -148,7 +148,7 @@
                  "visible":true,
                  "width":96,
                  "x":544,
-                 "y":352
+                 "y":384
                 }, 
                 {
                  "gid":7,
@@ -160,7 +160,7 @@
                  "visible":true,
                  "width":96,
                  "x":640,
-                 "y":352
+                 "y":384
                 }, 
                 {
                  "gid":7,
@@ -172,7 +172,7 @@
                  "visible":true,
                  "width":96,
                  "x":544,
-                 "y":192
+                 "y":256
                 }, 
                 {
                  "gid":7,
@@ -184,7 +184,7 @@
                  "visible":true,
                  "width":96,
                  "x":256,
-                 "y":352
+                 "y":384
                 }, 
                 {
                  "gid":7,
@@ -196,7 +196,7 @@
                  "visible":true,
                  "width":96,
                  "x":352,
-                 "y":192
+                 "y":256
                 }, 
                 {
                  "gid":7,
@@ -240,11 +240,84 @@
          "y":0
         }, 
         {
+         "color":"#ffaa7f",
          "draworder":"topdown",
          "id":9,
          "name":"foodItems",
-         "objects":[],
+         "objects":[
+                {
+                 "height":0,
+                 "id":112,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"firstPizza",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"secondPizza",
+                         "type":"bool",
+                         "value":false
+                        }, 
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"pizza"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":512,
+                 "y":192
+                }, 
+                {
+                 "height":0,
+                 "id":114,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"firstPizza",
+                         "type":"bool",
+                         "value":false
+                        }, 
+                        {
+                         "name":"secondPizza",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"spritename",
+                         "type":"string",
+                         "value":"pizza"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":512,
+                 "y":320
+                }],
          "opacity":1,
+         "properties":[
+                {
+                 "name":"firstPizza",
+                 "type":"bool",
+                 "value":true
+                }, 
+                {
+                 "name":"secondPizza",
+                 "type":"bool",
+                 "value":false
+                }, 
+                {
+                 "name":"spritename",
+                 "type":"string",
+                 "value":"pizza"
+                }],
          "type":"objectgroup",
          "visible":true,
          "x":0,
@@ -442,7 +515,7 @@
          "y":0
         }],
  "nextlayerid":15,
- "nextobjectid":112,
+ "nextobjectid":115,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.0",

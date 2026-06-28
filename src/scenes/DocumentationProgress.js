@@ -25,6 +25,10 @@ On each successful guess, the boss will be temporarily electrocuted, burned, fro
 The player wins when the boss' health is completely gone.  If the player loses, then they will be sent back to the beginning of the boss level (fighting hordes of enemies again).
 
 ===============================================================================================================================================================================================
+6/28/26 tested the pizza powerup on main character in the final level, also tested collisions between the atomic fire breath and the enemies as well as
+the player touching the enemies.   adjusted platforms placement and tested increased enemy speed and timer.
+
+
 6/26/26 optimized the enemy projectiles movement so they now can move left to right across three separate bridge platforms, their left and right bounds are chosen randomly when the enemies
 become roaming enemies.  In the update timer method I added code to remove the cannons from their cannon group and also have them deleted (disappear) entirely upon the timer reaching 0.
 This means the stage will be clear and the player will be able to move on to the next 'phase' of the final boss fight.
