@@ -26,7 +26,8 @@ The player wins when the boss' health is completely gone.  If the player loses, 
 
 ===============================================================================================================================================================================================
 7/3/26 playtested the level and adjusted the enemy death animation speed, added a second layer of lava blocks that show up in the bottom of the level in phase 2, and
-also I forced the first lava block group to disappear along with the cannons when the timer reaches 0.  Try adding a disappearing platform next time so player
+also I forced the first lava block group to disappear along with the cannons when the timer reaches 0.  Adjusted the size of the background image to fit the phase 1 and phase 2
+portions of the level.  Try adding a disappearing platform next time so player
 can drop down to phase 2.
 
 6/28/26 tested the pizza powerup on main character in the final level, also tested collisions between the atomic fire breath and the enemies as well as
