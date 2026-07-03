@@ -53,7 +53,7 @@ export class Preloader extends Scene
         this.load.image('lvl5bg', 'backgrounds/Level5BGs/desertBg.png');
         this.load.spritesheet('lvl6bg', 'backgrounds/Level6BGs/animalCloudySkyBossFight2.png', { frameWidth: 1920, frameHeight: 640 });
         this.load.image('lvl7bg', 'backgrounds/Level7BGs/moonMountains.png');
-        this.load.image('lvl8bg', 'backgrounds/Level8BGs/GrayLabInterior.png');
+        this.load.image('lvl8bg', 'backgrounds/Level8BGs/GrayLabInterior2.png');
 
         // all title scene buttons (also may appear in option scene and credits scene)
         this.load.image('goBackButton', 'titleOptionsCreditsMenus/buttons/back button.png');

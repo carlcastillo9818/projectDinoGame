@@ -351,7 +351,7 @@ export function createAnimations(anims){
         anims.create({
             key: 'robotrexdeath',
             frames: anims.generateFrameNumbers('roboTyranoDeath', { start: 0, end: 6}),
-            frameRate: 5,
+            frameRate: 7,
             repeat: 0
         });
     }
@@ -360,7 +360,7 @@ export function createAnimations(anims){
         anims.create({
             key: 'robotriceradeath',
             frames: anims.generateFrameNumbers('roboTriceraDeath', { start: 0, end: 5 }),
-            frameRate: 5,
+            frameRate: 7,
             repeat: 0
         });
     }
@@ -369,7 +369,7 @@ export function createAnimations(anims){
         anims.create({
             key: 'robopterodeath',
             frames: anims.generateFrameNumbers('roboPterosDeath', { start: 0, end: 5}),
-            frameRate: 5,
+            frameRate: 7,
             repeat: 0
         });
     }

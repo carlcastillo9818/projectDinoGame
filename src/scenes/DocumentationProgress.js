@@ -25,6 +25,10 @@ On each successful guess, the boss will be temporarily electrocuted, burned, fro
 The player wins when the boss' health is completely gone.  If the player loses, then they will be sent back to the beginning of the boss level (fighting hordes of enemies again).
 
 ===============================================================================================================================================================================================
+7/3/26 playtested the level and adjusted the enemy death animation speed, added a second layer of lava blocks that show up in the bottom of the level in phase 2, and
+also I forced the first lava block group to disappear along with the cannons when the timer reaches 0.  Try adding a disappearing platform next time so player
+can drop down to phase 2.
+
 6/28/26 tested the pizza powerup on main character in the final level, also tested collisions between the atomic fire breath and the enemies as well as
 the player touching the enemies.   adjusted platforms placement and tested increased enemy speed and timer.
 

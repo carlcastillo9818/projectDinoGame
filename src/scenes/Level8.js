@@ -31,6 +31,8 @@ export class Level8 extends Scene {
         // the animated lava tiles are object layers in Tiled so import the objects contained within each object layer below.
         // the object layer names from tiled must be included as the first arg before .objects 
         const lavaBlocksObjLayer = this.map8.getObjectLayer('lavaBlocks').objects;
+        const lavaBlocksObjLayer2 = this.map8.getObjectLayer('lavaBlocks2').objects;
+
         // the physics group that all objects will be added into
         this.lavaGroup = this.physics.add.group({
             classType: Phaser.Physics.Arcade.Sprite,
@@ -40,6 +42,36 @@ export class Level8 extends Scene {
 
         lavaBlocksObjLayer.forEach(obj => {
             let lavaBlock = this.lavaGroup.create(obj.x, obj.y, 'lavaTile');
+            
+            // If your lava is an object/sprite, set its origin to the bottom-left
+            lavaBlock.setOrigin(0, 1);
+
+            // CRITICAL: Update the physics body to match the (0, 1) visual origin
+            // This ensures Phaser aligns the hitboxes and positions correctly
+            lavaBlock.body.updateFromGameObject();
+
+            // Check if the object was flipped horizontally in Tiled
+            if (obj.flippedHorizontal) {
+                lavaBlock.setFlipX(true); // Flip the sprite in Phaser
+            }
+
+            // (Optional) If you ever flip them vertically (Y key) in Tiled:
+            if (obj.flippedVertical) {
+                lavaBlock.setFlipY(true);
+            }
+
+            lavaBlock.play('lavaFlow', true);
+        });
+
+        // The second lava blocks group that will be placed in the second half of the level (near the evil scientist npc)
+        this.lavaGroup2 = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false, // disable gravity for all STATIC  objects in this group
+            immovable: true
+        });
+
+        lavaBlocksObjLayer2.forEach(obj => {
+            let lavaBlock = this.lavaGroup2.create(obj.x, obj.y, 'lavaTile');
             
             // If your lava is an object/sprite, set its origin to the bottom-left
             lavaBlock.setOrigin(0, 1);
@@ -56,7 +88,6 @@ export class Level8 extends Scene {
 
             lavaBlock.play('lavaFlow', true);
         });
-
 
         const bridgePlatformsObjLayer = this.map8.getObjectLayer('bridgePlatforms').objects;
         // the physics group that all objects will be added into
@@ -639,6 +670,9 @@ export class Level8 extends Scene {
                 // after a few seconds, the cannons get destroyed (play visual animation here or just delete the sprites in one frame quickly)
                 // and also removed from the cannon group created originally.
                 this.cannonGroup.clear(true,true);
+
+                this.lavaGroup.clear(true,true); // all lava blocks disappear to allow player to proceed down to the next phase of the final level 
+
             }, [], this);
 
         }
