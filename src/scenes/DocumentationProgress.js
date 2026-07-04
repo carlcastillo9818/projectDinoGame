@@ -10,21 +10,29 @@ We will just focus on finishing the remaining few levels
 and then adding sound effects and music into the game to finish it this year.
 
 ===============================================================================================================================================================================================
-Next time code the functionality for the existing bridge platform in the center
-or add a new platform (invisible at first but then visible later) , either way, something that will take the player down to the bottom level to begin phase 2
-where the evil scientist boss reveals himself and challenges Rex the dino to defeat him or risk becoming another animal slave captive like the other animals
+Next time:
+Implement mult colored rooms into the phase 2 portion of the final level. Red/Blue/Orange/Yellow/Purple (choose 3 or 4).
+Make the evil scientist sprite and his animations in Aesprite then add him into the final level too.
+
+The evil scientist boss reveals himself and challenges Rex the dino to defeat him or risk becoming another animal slave captive like the other animals
 he has taken.
 
-Phase 2 of the final boss fight will involve the player moving from fighting the final minions to now having to guess which COLOR BOX the evil scientist boss is hiding in.  
-The boxes insides will be covered up BUT the player will be able to see
-the boss running through 'tunnels' that are connected to the boxes, so the player can try to track the boss' movement through the tunnels and make an educated guess on which box the boss is hiding in.
-Sometimes the boss will do a fake left or right run move into a tunnel but then come back out and hide in the same box, so the player has to be careful and not just track the boss' movement but also try to 
+Phase 2 of the final boss fight will involve the player moving from fighting the final minions to now having to guess which ROOM the evil scientist boss is hiding in.  
+The rooms interiors will be covered up BUT the player will be able to see
+the boss running through 'tunnels' that are connected to the boxes, so the player can try to track the boss' movement through the tunnels and make an educated guess on which box the boss is 
+hiding in. Sometimes the boss will do a fake left or right run move into a tunnel but then come back out and hide in the same box, so the player has to be careful and not just 
+track the boss' movement but also try to 
 read the boss' behavior to see if he's doing a fake move or not.
 
-On each successful guess, the boss will be temporarily electrocuted, burned, frozen, and crushed (each box will have a different effect on the boss) and the boss will lose health.  
-The player wins when the boss' health is completely gone.  If the player loses, then they will be sent back to the beginning of the boss level (fighting hordes of enemies again).
+On each successful guess, the room will become 'see through' and the player will see the boss get electrocuted, burned, frozen, and crushed (each room will have a different effect on the boss) 
+and the boss will lose health.  The player wins when the boss' health is completely gone.  If the player loses, then they will be sent back to the beginning of the level (fighting hordes of enemies again).
+
 
 ===============================================================================================================================================================================================
+7/4/26 added a deletion code line so the timer will disappear when the player falls down through the now deleted middle block into the second phase of the final level (with the boss).
+also playtested the level to see how easy/difficult it is to fight the robot minions before the timer reaches 0.  I added a second layer of platform blocks (green) that appear
+when player goes down the hole.  
+
 7/3/26 playtested the level and adjusted the enemy death animation speed, added a second layer of lava blocks that show up in the bottom of the level in phase 2, and
 also I forced the first lava block group to disappear along with the cannons when the timer reaches 0.  Adjusted the size of the background image to fit the phase 1 and phase 2
 portions of the level.  Try adding a disappearing platform next time so player

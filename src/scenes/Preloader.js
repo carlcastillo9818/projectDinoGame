@@ -290,6 +290,7 @@ export class Preloader extends Scene
         this.load.spritesheet('greenCannon', 'backgrounds/Level8BGs/GreenCannon.png', { frameWidth: 160, frameHeight: 128 });
         this.load.spritesheet('lavaTile', 'backgrounds/Level8BGs/LavaSprite.png', { frameWidth: 96, frameHeight: 96 });
         this.load.spritesheet('blueStripePlatform','backgrounds/Level8BGs/BluePlatformStriped.png',{ frameWidth: 96, frameHeight: 32 });
+        this.load.spritesheet('greenStripePlatform', 'backgrounds/Level8BGs/GreenPlatformStriped.png', { frameWidth: 96, frameHeight: 32 });
 
 
         // load in each button image to be used for the button components in the mainmenu js file

@@ -99,7 +99,21 @@ export class Level8 extends Scene {
 
         bridgePlatformsObjLayer.forEach(obj => {
             let bridgeBlock = this.bridgeGroup.create(obj.x, obj.y, 'blueStripePlatform');
+           
+            // check if the platform object has any custom properties in tiled to prevent errors. only one of  them will have a custom property because that is the middle block in the bottom row.
+            if (obj.properties && obj.properties.length > 0) {
             
+                // assign the correct string identifier for the middle block of the bridge
+                // .name is the name of the custom property in Tiled
+                // .value is the custom properties' value in Tiled
+                switch (obj.properties[0].value) {
+                    case 'middle':
+                        console.log(`${obj.id} is the middle block of the bridge platform`);
+                        // create a custom property for the bridgeBlock sprite in phaser3 to identify it as the middle block of the bridge platform
+                        bridgeBlock.middleBlock = true;
+                        break;
+                }
+            }
             // If your bridge is an object/sprite, set its origin to the bottom-left
             bridgeBlock.setOrigin(0, 1);
 
@@ -110,6 +124,35 @@ export class Level8 extends Scene {
 
         });
 
+
+        const bridgePlatforms2Layer = this.map8.getObjectLayer('bridgePlatforms2').objects;
+        // the physics group that all objects will be added into
+        this.bridgeGroup2 = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false, // disable gravity for all STATIC  objects in this group
+            immovable: true
+        });
+
+        bridgePlatforms2Layer.forEach(obj => {
+            let bridgeBlock = this.bridgeGroup2.create(obj.x, obj.y, 'greenStripePlatform');
+
+            // // check if the platform object has any custom properties in tiled to prevent errors. only one of  them will have a custom property because that is the middle block in the bottom row.
+            // if (obj.properties && obj.properties.length > 0) {
+
+            //     // assign the correct string identifier for the middle block of the bridge
+            //     // .name is the name of the custom property in Tiled
+            //     // .value is the custom properties' value in Tiled
+            //     switch (obj.properties[0].value) {
+            //         case 'middle':
+            //             console.log(`${obj.id} is the middle block of the bridge platform`);
+            //             // create a custom property for the bridgeBlock sprite in phaser3 to identify it as the middle block of the bridge platform
+            //             bridgeBlock.middleBlock = true;
+            //             break;
+            //     }
+            // }
+            // If your bridge is an object/sprite, set its origin to the bottom-left
+            bridgeBlock.setOrigin(0, 1);
+        });
         // TEST CODE BLOCKS BELOW, DELETE LATER IF YOU DONT NEED THEM (THIS.ENEMIES AND THIS.CANNONPROJECTILES GROUPS)
         // the enemies that roam on the bridge platform within the level (these are the projectiles that will become roaming enemies upon landing on the bridge platform)
         this.robotArmyEnemies = this.physics.add.group({
@@ -522,6 +565,15 @@ export class Level8 extends Scene {
             hitEnemy(this, player, robotEnemy);
         }, null, this);
 
+        // flag to indicate the timer is gone
+        this.timerDestroyed = false;
+
+        this.physics.add.collider(this.playerDino, this.bridgeGroup2, (player, platform) => {
+            if (!this.timerDestroyed){
+                this.timerDestroyed = true;
+                this.hideTimer(this);
+            }
+        }, null, this);
 
         // left and right LETTER keys (A and D)
         this.wasd = this.input.keyboard.addKeys({
@@ -627,13 +679,20 @@ export class Level8 extends Scene {
 
 
         // The countdown timer features an event that calls a function that updates the timer text to change every second
-        this.time.addEvent({
+        this.finalCountdown = this.time.addEvent({
             delay: 1000,
             callback: this.updateTimer,
             callbackScope: this,
             loop: true
         });
         
+
+    }
+
+    // this function causes the timer to disappear upon the player touching the green bridge platform blocks (the second phase of the final level)
+    hideTimer(){
+        console.log("calling hideTimer function");
+        this.timerText.destroy();
 
     }
 
@@ -657,8 +716,10 @@ export class Level8 extends Scene {
         );
 
         // Optional: trigger event when timer hits zero
-        if (this.timeLeft === 0) {
+        if (this.timerText && this.timeLeft === 0) {
             console.log("Timer finished");
+            this.finalCountdown.remove(); // end the timer countdown EVENT so it doesnt continue running in the background during phase 2 of the final level.
+            
             this.cannonFireEvents.forEach(cannonFiring => cannonFiring.remove());   // permanently stops each cannon from firing anymore enemies
             // debugging purposes DELETE LATER
             // the cannons change color to indicate they can no longer fire (visual cue to the player)
@@ -671,11 +732,21 @@ export class Level8 extends Scene {
                 // and also removed from the cannon group created originally.
                 this.cannonGroup.clear(true,true);
 
+                // the middle platform block will be destroyed to allow the player to fall down to the next phase of the final level (the evil scientist fight).
+                const middleBlockFound = this.bridgeGroup.getChildren().find(block => block.middleBlock === true);
+
+                if (middleBlockFound) {
+                    middleBlockFound.destroy();
+                    console.log("middle block destroyed to allow player to fall down to the next phase of the final level");
+                }
+
                 this.lavaGroup.clear(true,true); // all lava blocks disappear to allow player to proceed down to the next phase of the final level 
 
             }, [], this);
 
         }
+
+
     }
 
 
