@@ -11,7 +11,6 @@ and then adding sound effects and music into the game to finish it this year.
 
 ===============================================================================================================================================================================================
 Next time:
-Implement mult colored rooms into the phase 2 portion of the final level. Red/Blue/Orange/Yellow/Purple (choose 3 or 4).
 Make the evil scientist sprite and his animations in Aesprite then add him into the final level too.
 
 The evil scientist boss reveals himself and challenges Rex the dino to defeat him or risk becoming another animal slave captive like the other animals
@@ -29,6 +28,11 @@ and the boss will lose health.  The player wins when the boss' health is complet
 
 
 ===============================================================================================================================================================================================
+7/11/26 added the multi colored rooms into the phase 2 portion of the final level and connected black rectangle pipes from the green platform into each multi color room.  These sprites
+were made in Aesprite and imported into Tiled.
+
+
+
 7/4/26 added a deletion code line so the timer will disappear when the player falls down through the now deleted middle block into the second phase of the final level (with the boss).
 also playtested the level to see how easy/difficult it is to fight the robot minions before the timer reaches 0.  I added a second layer of platform blocks (green) that appear
 when player goes down the hole.  
