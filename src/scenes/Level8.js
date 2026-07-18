@@ -48,7 +48,7 @@ export class Level8 extends Scene {
 
             // CRITICAL: Update the physics body to match the (0, 1) visual origin
             // This ensures Phaser aligns the hitboxes and positions correctly
-            lavaBlock.body.updateFromGameObject();
+            // lavaBlock.body.updateFromGameObject();
 
             // Check if the object was flipped horizontally in Tiled
             if (obj.flippedHorizontal) {
@@ -226,7 +226,7 @@ export class Level8 extends Scene {
         });
 
 
-        // --- COLLISION: PROJECTILE LANDS ON PLATFORM ---
+        // --- Collider that handles the projectiles making contact with the bridge blocks ---
         this.physics.add.collider(
             this.cannonProjectiles,
             this.bridgeGroup,
@@ -371,95 +371,45 @@ export class Level8 extends Scene {
             this.blocksFoodGroup.add(block);
         });
 
+        
 
-        // for each enemy in the array, spawn them in using the coordinates of each spawn point marker in the Tiled app
-        // , then set properties such as collision, scale, and animation play.
-        //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
+        // the sprites are in an object layer in Tiled so import the objects contained within each object layer below.
+        // the object layer names from tiled must be included as the first arg before .objects 
+        const elementEffects = this.map8.getObjectLayer('elementEffects').objects;
 
+        // the element effects that appear within each colorful room
+        this.elementsOfRooms = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false, // disable gravity for all STATIC  objects in this group
+            immovable: true
+        });
 
-        // for each enemy in the array, spawn them in using the coordinates of each spawn point marker in the Tiled app
-        // , then set properties such as collision, scale, and animation play.
-        //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
-        // tyrano robot npc loop code
-        // trexObjectLayer.forEach(enemyObj => {
-        //     const enemy = this.enemies.create(enemyObj.x, enemyObj.y, 'roboTyrano');
-        //     enemy.setCollideWorldBounds(true);
-
-        //     enemy.setScale(0.9, 0.9);
-        //     // custom physics size (the internal size or the pink box you see in the debug mode)
-        //     enemy.setSize(50, 50);
-
-        //     // the spritename for the object in Tiled
-        //     enemy.tiledName = enemyObj.properties[0].value;
-        //     // id number for the object in tiled
-        //     enemy.tiledID = enemyObj.id;
-
-        //     enemy.direction = 1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
-
-        //     // This property determines whether the body is affected by world gravity. Setting it to false means the body will ignore gravity.
-        //     enemy.body.allowGravity = false;
-
-        //     enemy.play('robotrexright', true);
-        // });
-
-
-
-        // // this object layer handles all the ROBOT TRICERATOPS sprites .
-        // const triceraObjectLayer = this.map8.getObjectLayer('robotTriceraNPCs').objects;
-        // this.enemies2 = this.physics.add.group({
-        //     classType: Phaser.Physics.Arcade.Sprite
-        // });
+        elementEffects.forEach(obj => {
+            let animationEffectType; // the var that holds the string name of the room's element (effect) type to be used for the sprite img key.
+            // assign the correct string values for the cannon vars using the Tiled objects custom property (properties[0].value) then based on that string, assign the correct angle num value
+            switch (obj.properties[0].value) {
+                case 'poison':
+                    animationEffectType = "poisonRoomEffect";
+                    break;
+                case 'ice':
+                    animationEffectType = "iceRoomEffect";
+                    break;
+                case 'fire':
+                    animationEffectType = "fireRoomEffect";
+                    break;
+                case 'electricity':
+                    animationEffectType = "electricityRoomEffect";
+                    break;
+            }
 
 
-        // // triceratops robot npc loop code
-        // triceraObjectLayer.forEach(enemyObj => {
-        //     const enemy = this.enemies2.create(enemyObj.x, enemyObj.y, 'roboTricera');
-        //     enemy.setCollideWorldBounds(true);
+            // apply the chosen room effect to the sprite being created and added to the physics group elementsOfRooms
+            let roomEffectSprite = this.elementsOfRooms.create(obj.x, obj.y, animationEffectType);
+            roomEffectSprite.setImmovable(true); // make the room effect immovable so it doesn't get knocked back when shooting projectiles
+            roomEffectSprite.body.allowGravity = false; // make the room effect unaffected by gravity so it doesn't fall down
+            roomEffectSprite.tiledName = obj.properties[0].value; // custom property from Tiled to identify the room effect (left or right) so that the room effect and projectiles are spawned in correct positions and angles
 
-        //     // custom scale (for the image)
-        //     enemy.setScale(0.5, 0.5);
-        //     // custom physics size (the internal size or the pink box you see in the debug mode)
-        //     enemy.setSize(100, 100);
-
-        //     //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
-        //     // the spritename for the object in Tiled
-        //     enemy.tiledName = enemyObj.properties[0].value;
-        //     // id number for the object in tiled
-        //     enemy.tiledID = enemyObj.id;
-        //     enemy.direction = -1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
-        //     // This property determines whether the body is affected by world gravity. Setting it to false means the body will ignore gravity.
-        //     enemy.body.allowGravity = false;
-        //     enemy.play('robotriceraleft', true);
-        // });
-
-
-        // // this object layer handles all the ROBOT PTEROSAUR sprites.
-        // const pterosaurObjectLayer = this.map8.getObjectLayer('robotPterosNPCs').objects;
-        // this.enemies3 = this.physics.add.group({
-        //     classType: Phaser.Physics.Arcade.Sprite
-
-        // });
-
-        // // pterosaur robot npc loop code that sets physics properties for each ptero.  
-        // pterosaurObjectLayer.forEach(enemyObj => {
-        //     const enemy = this.enemies3.create(enemyObj.x, enemyObj.y, 'roboPteras');
-        //     enemy.setCollideWorldBounds(true);
-        //     //enemy.setScale(0.24, 0.24);
-        //     // custom physics size (the internal size or the pink box you see in the debug mode)
-        //     enemy.setSize(50, 50);
-        //     // offset to fix the position of the collision box for this enemy type
-        //     enemy.setOffset(50, 50);
-
-        //     //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
-        //     // the spritename for the object in Tiled
-        //     enemy.tiledName = enemyObj.properties[0].value;
-        //     // id number for the object in tiled
-        //     enemy.tiledID = enemyObj.id;
-        //     enemy.direction = -1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
-        //     // This property determines whether the body is affected by world gravity. Setting it to false means the body will ignore gravity.
-        //     enemy.body.allowGravity = false;
-        //     enemy.play('robotpterosright', true);
-        // });
+        });
 
         
         //the creation of a Physics Sprite and the creation of some animations that it can use.

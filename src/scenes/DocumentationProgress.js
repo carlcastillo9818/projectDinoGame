@@ -28,6 +28,11 @@ and the boss will lose health.  The player wins when the boss' health is complet
 
 
 ===============================================================================================================================================================================================
+7/13 - 7/18 worked on different sample sprites to be used as the element effects that will appear in each room that the boss will be running in and out of during the final phase of final level.
+Today on 7/18 I started creating the buttons that the player will have to get nearby and press in order to summon the element in the rooms.  I need to finish
+new physics group elementsOfRooms to make sure the effects appear in the level.  I already created object layers in Tiled so next thing is to test the code to see
+if it works properly.
+
 7/11/26 added the multi colored rooms into the phase 2 portion of the final level and connected black rectangle pipes from the green platform into each multi color room.  These sprites
 were made in Aesprite and imported into Tiled.
 
