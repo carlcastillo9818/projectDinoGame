@@ -672,4 +672,41 @@ export function createAnimations(anims){
             repeat: -1
         });
     }
+
+    if (!anims.exists('iceEffectPlay')){
+        anims.create({
+            key: 'iceEffectPlay',
+            frames: anims.generateFrameNumbers('iceRoomEffect', { start: 0, end: 2 }),
+            frameRate: 5,
+            repeat: -1
+        });
+    }
+
+    if (!anims.exists('fireEffectPlay')){ 
+        anims.create({
+            key: 'fireEffectPlay',
+            frames: anims.generateFrameNumbers('fireRoomEffect', { start: 0, end: 2 }),
+            frameRate: 5,
+            repeat: -1
+        });
+    }
+
+    if (!anims.exists('electricEffectPlay')){ 
+        anims.create({
+            key: 'electricEffectPlay',
+            frames: anims.generateFrameNumbers('electricityRoomEffect', { start: 0, end: 2 }),
+            frameRate: 5,
+            repeat: -1
+        });
+    }
+
+    if (!anims.exists('poisonEffectPlay')){
+        anims.create({
+            key: 'poisonEffectPlay',
+            frames: anims.generateFrameNumbers('poisonRoomEffect', { start: 0, end: 2 }),
+            frameRate: 5,
+            repeat: -1
+        });
+    }
 }
+

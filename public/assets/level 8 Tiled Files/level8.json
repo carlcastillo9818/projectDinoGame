@@ -189,6 +189,12 @@
                  "height":192,
                  "id":272,
                  "name":"",
+                 "properties":[
+                        {
+                         "name":"roomColor",
+                         "type":"string",
+                         "value":"yellow"
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
@@ -201,6 +207,12 @@
                  "height":192,
                  "id":273,
                  "name":"",
+                 "properties":[
+                        {
+                         "name":"roomColor",
+                         "type":"string",
+                         "value":"red"
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
@@ -213,6 +225,12 @@
                  "height":192,
                  "id":274,
                  "name":"",
+                 "properties":[
+                        {
+                         "name":"roomColor",
+                         "type":"string",
+                         "value":"purple"
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
@@ -225,12 +243,101 @@
                  "height":192,
                  "id":275,
                  "name":"",
+                 "properties":[
+                        {
+                         "name":"roomColor",
+                         "type":"string",
+                         "value":"orange"
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
                  "width":160,
                  "x":800,
                  "y":1184
+                }],
+         "opacity":1,
+         "type":"objectgroup",
+         "visible":true,
+         "x":0,
+         "y":0
+        }, 
+        {
+         "draworder":"topdown",
+         "id":20,
+         "name":"elementEffects",
+         "objects":[
+                {
+                 "gid":15,
+                 "height":96,
+                 "id":325,
+                 "name":"",
+                 "properties":[
+                        {
+                         "name":"element",
+                         "type":"string",
+                         "value":"electricity"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":96,
+                 "x":832,
+                 "y":1152
+                }, 
+                {
+                 "gid":18,
+                 "height":96,
+                 "id":326,
+                 "name":"",
+                 "properties":[
+                        {
+                         "name":"element",
+                         "type":"string",
+                         "value":"fire"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":96,
+                 "x":64,
+                 "y":1152
+                }, 
+                {
+                 "gid":21,
+                 "height":96,
+                 "id":327,
+                 "name":"",
+                 "properties":[
+                        {
+                         "name":"element",
+                         "type":"string",
+                         "value":"ice"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":96,
+                 "x":320,
+                 "y":1152
+                }, 
+                {
+                 "gid":24,
+                 "height":96,
+                 "id":328,
+                 "name":"",
+                 "properties":[
+                        {
+                         "name":"element",
+                         "type":"string",
+                         "value":"poison"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":96,
+                 "x":576,
+                 "y":1152
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -786,30 +893,6 @@
                  "width":96,
                  "x":768,
                  "y":640
-                }, 
-                {
-                 "gid":2147483649,
-                 "height":96,
-                 "id":45,
-                 "name":"",
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":96,
-                 "x":864,
-                 "y":640
-                }, 
-                {
-                 "gid":1,
-                 "height":96,
-                 "id":46,
-                 "name":"",
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":96,
-                 "x":960,
-                 "y":640
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -961,89 +1044,6 @@
          "y":0
         }, 
         {
-         "draworder":"topdown",
-         "id":20,
-         "name":"elementEffects",
-         "objects":[
-                {
-                 "gid":15,
-                 "height":96,
-                 "id":325,
-                 "name":"",
-                 "properties":[
-                        {
-                         "name":"element",
-                         "type":"string",
-                         "value":"electricity"
-                        }],
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":96,
-                 "x":832,
-                 "y":1152
-                }, 
-                {
-                 "gid":18,
-                 "height":96,
-                 "id":326,
-                 "name":"",
-                 "properties":[
-                        {
-                         "name":"element",
-                         "type":"string",
-                         "value":"fire"
-                        }],
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":96,
-                 "x":64,
-                 "y":1152
-                }, 
-                {
-                 "gid":21,
-                 "height":96,
-                 "id":327,
-                 "name":"",
-                 "properties":[
-                        {
-                         "name":"element",
-                         "type":"string",
-                         "value":"ice"
-                        }],
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":96,
-                 "x":320,
-                 "y":1152
-                }, 
-                {
-                 "gid":24,
-                 "height":96,
-                 "id":328,
-                 "name":"",
-                 "properties":[
-                        {
-                         "name":"element",
-                         "type":"string",
-                         "value":"poison"
-                        }],
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":96,
-                 "x":576,
-                 "y":1152
-                }],
-         "opacity":1,
-         "type":"objectgroup",
-         "visible":true,
-         "x":0,
-         "y":0
-        }, 
-        {
          "color":"#ffffff",
          "draworder":"topdown",
          "id":21,
@@ -1075,19 +1075,19 @@
                 {
                  "gid":27,
                  "height":96,
-                 "id":334,
+                 "id":337,
                  "name":"",
                  "rotation":0,
                  "type":"",
                  "visible":true,
                  "width":96,
-                 "x":224,
+                 "x":800,
                  "y":864
                 }, 
                 {
-                 "gid":27,
+                 "gid":28,
                  "height":96,
-                 "id":335,
+                 "id":338,
                  "name":"",
                  "rotation":0,
                  "type":"",
@@ -1097,9 +1097,9 @@
                  "y":864
                 }, 
                 {
-                 "gid":27,
+                 "gid":29,
                  "height":96,
-                 "id":336,
+                 "id":339,
                  "name":"",
                  "rotation":0,
                  "type":"",
@@ -1109,15 +1109,15 @@
                  "y":864
                 }, 
                 {
-                 "gid":27,
+                 "gid":30,
                  "height":96,
-                 "id":337,
+                 "id":340,
                  "name":"",
                  "rotation":0,
                  "type":"",
                  "visible":true,
                  "width":96,
-                 "x":800,
+                 "x":224,
                  "y":864
                 }],
          "opacity":1,
@@ -1175,7 +1175,7 @@
          "y":0
         }],
  "nextlayerid":23,
- "nextobjectid":338,
+ "nextobjectid":341,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.0",
@@ -1336,7 +1336,7 @@
         {
          "columns":3,
          "firstgid":15,
-         "image":"..\/backgrounds\/Level8BGs\/electrocution1.png",
+         "image":"..\/backgrounds\/Level8BGs\/electricity1.png",
          "imageheight":96,
          "imagewidth":288,
          "margin":0,
@@ -1366,7 +1366,7 @@
         {
          "columns":3,
          "firstgid":18,
-         "image":"..\/backgrounds\/Level8BGs\/burning1.png",
+         "image":"..\/backgrounds\/Level8BGs\/fire1.png",
          "imageheight":96,
          "imagewidth":288,
          "margin":0,
@@ -1396,7 +1396,7 @@
         {
          "columns":3,
          "firstgid":21,
-         "image":"..\/backgrounds\/Level8BGs\/freezing1.png",
+         "image":"..\/backgrounds\/Level8BGs\/ice1.png",
          "imageheight":96,
          "imagewidth":288,
          "margin":0,
@@ -1461,6 +1461,45 @@
          "imagewidth":96,
          "margin":0,
          "name":"buttonTrap",
+         "spacing":0,
+         "tilecount":1,
+         "tileheight":96,
+         "tilewidth":96
+        }, 
+        {
+         "columns":1,
+         "firstgid":28,
+         "image":"..\/backgrounds\/Level8BGs\/buttonTrap2.png",
+         "imageheight":96,
+         "imagewidth":96,
+         "margin":0,
+         "name":"buttonTrap2",
+         "spacing":0,
+         "tilecount":1,
+         "tileheight":96,
+         "tilewidth":96
+        }, 
+        {
+         "columns":1,
+         "firstgid":29,
+         "image":"..\/backgrounds\/Level8BGs\/buttonTrap3.png",
+         "imageheight":96,
+         "imagewidth":96,
+         "margin":0,
+         "name":"buttonTrap3",
+         "spacing":0,
+         "tilecount":1,
+         "tileheight":96,
+         "tilewidth":96
+        }, 
+        {
+         "columns":1,
+         "firstgid":30,
+         "image":"..\/backgrounds\/Level8BGs\/buttonTrap4.png",
+         "imageheight":96,
+         "imagewidth":96,
+         "margin":0,
+         "name":"buttonTrap4",
          "spacing":0,
          "tilecount":1,
          "tileheight":96,

@@ -375,6 +375,48 @@ export class Level8 extends Scene {
 
         // the sprites are in an object layer in Tiled so import the objects contained within each object layer below.
         // the object layer names from tiled must be included as the first arg before .objects 
+        const labRoomsObjectLayer = this.map8.getObjectLayer('labRooms').objects;
+
+        // the group of colorful lab rooms
+        this.labRooms = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false, // disable gravity for all STATIC  objects in this group
+            immovable: true
+        });
+
+        labRoomsObjectLayer.forEach(obj => {
+            let roomColorType; // the var that holds the string name of the room color type to be used for the sprite img key.
+            // assign the correct string values for the cannon vars using the Tiled objects custom property (properties[0].value) then based on that string, assign the correct angle num value
+            switch (obj.properties[0].value) {
+                case 'red':
+                    roomColorType = "redRoom";
+                    break;
+                case 'orange':
+                    roomColorType = "orangeRoom";
+                    break;
+                case 'purple':
+                    roomColorType = "purpleRoom";
+                    break;
+                case 'yellow':
+                    roomColorType = "yellowRoom";
+                    break;
+            }
+
+
+            // apply the correct room color sprite and add each object to the physics group 
+            let labRoomSprite = this.labRooms.create(obj.x, obj.y, roomColorType);
+            // Adjust the sprite's origin POSITION to match the Tiled object's position 
+            // using 0 as arg will set the sprites position to its top left corner
+            // using 0.5 will set the sprites position to its center
+            labRoomSprite.setOrigin(0,1);
+
+            labRoomSprite.tiledName = obj.properties[0].value; // custom property from Tiled to identify the room effect (left or right) so that the room effect and projectiles are spawned in correct positions and angles
+
+        });
+
+
+        // the sprites are in an object layer in Tiled so import the objects contained within each object layer below.
+        // the object layer names from tiled must be included as the first arg before .objects 
         const elementEffects = this.map8.getObjectLayer('elementEffects').objects;
 
         // the element effects that appear within each colorful room
@@ -385,33 +427,36 @@ export class Level8 extends Scene {
         });
 
         elementEffects.forEach(obj => {
-            let animationEffectType; // the var that holds the string name of the room's element (effect) type to be used for the sprite img key.
+            let elementSpriteImg; // the var that holds the string name of the room's element (effect) sprite to be used for the sprite img key.
+            let elementPlayAnim; // the var that holds the string name of the room's element (effect) animation to be used for the sprite img key.
+
             // assign the correct string values for the cannon vars using the Tiled objects custom property (properties[0].value) then based on that string, assign the correct angle num value
             switch (obj.properties[0].value) {
                 case 'poison':
-                    animationEffectType = "poisonRoomEffect";
+                    elementSpriteImg = "poisonRoomEffect";
+                    elementPlayAnim = "poisonEffectPlay";
                     break;
                 case 'ice':
-                    animationEffectType = "iceRoomEffect";
+                    elementSpriteImg = "iceRoomEffect";
+                    elementPlayAnim = "iceEffectPlay";
                     break;
                 case 'fire':
-                    animationEffectType = "fireRoomEffect";
+                    elementSpriteImg = "fireRoomEffect";
+                    elementPlayAnim = "fireEffectPlay";
                     break;
                 case 'electricity':
-                    animationEffectType = "electricityRoomEffect";
+                    elementSpriteImg = "electricityRoomEffect";
+                    elementPlayAnim = "electricEffectPlay";
                     break;
             }
 
-
-            // apply the chosen room effect to the sprite being created and added to the physics group elementsOfRooms
-            let roomEffectSprite = this.elementsOfRooms.create(obj.x, obj.y, animationEffectType);
-            roomEffectSprite.setImmovable(true); // make the room effect immovable so it doesn't get knocked back when shooting projectiles
-            roomEffectSprite.body.allowGravity = false; // make the room effect unaffected by gravity so it doesn't fall down
+            // apply the chosen room effect to the sprite being created and added to the physics group
+            let roomEffectSprite = this.elementsOfRooms.create(obj.x, obj.y, elementSpriteImg);
+            roomEffectSprite.setOrigin(0, 1);
             roomEffectSprite.tiledName = obj.properties[0].value; // custom property from Tiled to identify the room effect (left or right) so that the room effect and projectiles are spawned in correct positions and angles
-
+            roomEffectSprite.play(elementPlayAnim, true); // play the correct animation for the room effect
         });
 
-        
         //the creation of a Physics Sprite and the creation of some animations that it can use.
         /* The sprite was created via the Physics Game Object Factory (this.physics.add) 
         which means it has a Dynamic Physics body by default. */
@@ -646,58 +691,58 @@ export class Level8 extends Scene {
 
     }
 
-    // this function updates the in-game screen timer that counts down from a certain time until reaching 0, this will be used to progress the player to the next portion of the boss fight if they survive the entire time duration
-    updateTimer() {
-        // decrease the time left each second
-        this.timeLeft--;
+    // // this function updates the in-game screen timer that counts down from a certain time until reaching 0, this will be used to progress the player to the next portion of the boss fight if they survive the entire time duration
+    // updateTimer() {
+    //     // decrease the time left each second
+    //     this.timeLeft--;
 
-        // Prevent negative values
-        if (this.timeLeft < 0) {
-            this.timeLeft = 0;
-        }
+    //     // Prevent negative values
+    //     if (this.timeLeft < 0) {
+    //         this.timeLeft = 0;
+    //     }
 
-        // Convert to MM:SS
-        const minutes = Math.floor(this.timeLeft / 60);
-        const seconds = this.timeLeft % 60;
+    //     // Convert to MM:SS
+    //     const minutes = Math.floor(this.timeLeft / 60);
+    //     const seconds = this.timeLeft % 60;
 
-        // set new time text
-        this.timerText.setText(
-            `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`
-        );
+    //     // set new time text
+    //     this.timerText.setText(
+    //         `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`
+    //     );
 
-        // Optional: trigger event when timer hits zero
-        if (this.timerText && this.timeLeft === 0) {
-            console.log("Timer finished");
-            this.finalCountdown.remove(); // end the timer countdown EVENT so it doesnt continue running in the background during phase 2 of the final level.
+    //     // Optional: trigger event when timer hits zero
+    //     if (this.timerText && this.timeLeft === 0) {
+    //         console.log("Timer finished");
+    //         this.finalCountdown.remove(); // end the timer countdown EVENT so it doesnt continue running in the background during phase 2 of the final level.
             
-            this.cannonFireEvents.forEach(cannonFiring => cannonFiring.remove());   // permanently stops each cannon from firing anymore enemies
-            // debugging purposes DELETE LATER
-            // the cannons change color to indicate they can no longer fire (visual cue to the player)
-            this.cannonGroup.children.iterate(cannon => {
-                cannon.setTint(0x555555); // gray out
-            });
+    //         this.cannonFireEvents.forEach(cannonFiring => cannonFiring.remove());   // permanently stops each cannon from firing anymore enemies
+    //         // debugging purposes DELETE LATER
+    //         // the cannons change color to indicate they can no longer fire (visual cue to the player)
+    //         this.cannonGroup.children.iterate(cannon => {
+    //             cannon.setTint(0x555555); // gray out
+    //         });
 
-            this.time.delayedCall(1000, () => {
-                // after a few seconds, the cannons get destroyed (play visual animation here or just delete the sprites in one frame quickly)
-                // and also removed from the cannon group created originally.
-                this.cannonGroup.clear(true,true);
+    //         this.time.delayedCall(1000, () => {
+    //             // after a few seconds, the cannons get destroyed (play visual animation here or just delete the sprites in one frame quickly)
+    //             // and also removed from the cannon group created originally.
+    //             this.cannonGroup.clear(true,true);
 
-                // the middle platform block will be destroyed to allow the player to fall down to the next phase of the final level (the evil scientist fight).
-                const middleBlockFound = this.bridgeGroup.getChildren().find(block => block.middleBlock === true);
+    //             // the middle platform block will be destroyed to allow the player to fall down to the next phase of the final level (the evil scientist fight).
+    //             const middleBlockFound = this.bridgeGroup.getChildren().find(block => block.middleBlock === true);
 
-                if (middleBlockFound) {
-                    middleBlockFound.destroy();
-                    console.log("middle block destroyed to allow player to fall down to the next phase of the final level");
-                }
+    //             if (middleBlockFound) {
+    //                 middleBlockFound.destroy();
+    //                 console.log("middle block destroyed to allow player to fall down to the next phase of the final level");
+    //             }
 
-                this.lavaGroup.clear(true,true); // all lava blocks disappear to allow player to proceed down to the next phase of the final level 
+    //             this.lavaGroup.clear(true,true); // all lava blocks disappear to allow player to proceed down to the next phase of the final level 
 
-            }, [], this);
+    //         }, [], this);
 
-        }
+    //     }
 
 
-    }
+    // }
 
 
     update() {

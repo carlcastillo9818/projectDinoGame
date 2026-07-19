@@ -291,7 +291,14 @@ export class Preloader extends Scene
         this.load.spritesheet('lavaTile', 'backgrounds/Level8BGs/LavaSprite.png', { frameWidth: 96, frameHeight: 96 });
         this.load.spritesheet('blueStripePlatform','backgrounds/Level8BGs/BluePlatformStriped.png',{ frameWidth: 96, frameHeight: 32 });
         this.load.spritesheet('greenStripePlatform', 'backgrounds/Level8BGs/GreenPlatformStriped.png', { frameWidth: 96, frameHeight: 32 });
-
+        this.load.spritesheet('redRoom', 'backgrounds/Level8BGs/RedBox.png', { frameWidth: 160, frameHeight: 192 });
+        this.load.spritesheet('orangeRoom', 'backgrounds/Level8BGs/OrangeBox.png', { frameWidth: 160, frameHeight: 192 });
+        this.load.spritesheet('purpleRoom', 'backgrounds/Level8BGs/PurpleBox.png', { frameWidth: 160, frameHeight: 192 });
+        this.load.spritesheet('yellowRoom', 'backgrounds/Level8BGs/YellowBox.png', { frameWidth: 160, frameHeight: 192 });
+        this.load.spritesheet('iceRoomEffect', 'backgrounds/Level8BGs/ice1.png', { frameWidth: 96, frameHeight: 96 });
+        this.load.spritesheet('fireRoomEffect', 'backgrounds/Level8BGs/fire1.png', { frameWidth: 96, frameHeight: 96 });
+        this.load.spritesheet('electricityRoomEffect', 'backgrounds/Level8BGs/electricity1.png', { frameWidth: 96, frameHeight: 96 });
+        this.load.spritesheet('poisonRoomEffect', 'backgrounds/Level8BGs/poison1.png', { frameWidth: 96, frameHeight: 96 });
 
         // load in each button image to be used for the button components in the mainmenu js file
         this.load.spritesheet('button1', 'sprites/Misc/MenuButton1.png', { frameWidth: 512, frameHeight: 512 });
