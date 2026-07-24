@@ -28,6 +28,10 @@ and the boss will lose health.  The player wins when the boss' health is complet
 
 
 ===============================================================================================================================================================================================
+7/24 - added the buttons that the player will have to get nearby and press in order to summon the element in the rooms.  They were added as a new sprite physics group.
+Also added the black pipes that follow the rooms to the corresponding buttons, the black pipes were added as a normal group, not a physics group and they
+were set to rotate according to their rotation values in the Tiled app.
+
 7/13 - 7/18 worked on different sample sprites to be used as the element effects that will appear in each room that the boss will be running in and out of during the final phase of final level.
 Today on 7/18 I started creating the buttons that the player will have to get nearby and press in order to summon the element in the rooms.  I need to finish
 new physics group elementsOfRooms to make sure the effects appear in the level.  I already created object layers in Tiled so next thing is to test the code to see

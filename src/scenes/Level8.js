@@ -371,7 +371,73 @@ export class Level8 extends Scene {
             this.blocksFoodGroup.add(block);
         });
 
+        // the sprites are in an object layer in Tiled so import the objects contained within each object layer below.
+        // the object layer names from tiled must be included as the first arg before .objects 
+        const blackPipesObjects = this.map8.getObjectLayer('pipes').objects;
+
+        // Create a regular display group (non-physics group) for black pipes
+        this.blackPipes = this.add.group();
+
+        blackPipesObjects.forEach(obj => {
+            // Use this.add.sprite instead of a physics group
+            let blackPipeSprite = this.add.sprite(obj.x, obj.y, 'blackPipe');
+
+            // Set origin to match Tiled
+            blackPipeSprite.setOrigin(0, 1);
+
+            // Set rotation (from Tiled)
+            if (obj.rotation) {
+                blackPipeSprite.setAngle(obj.rotation);
+            }
+
+            // Add to your regular group (useful for depth sorting, visibility, etc.)
+            this.blackPipes.add(blackPipeSprite);
+        });
+
+
+
         
+        // the sprites are in an object layer in Tiled so import the objects contained within each object layer below.
+        // the object layer names from tiled must be included as the first arg before .objects 
+        const buttonTrapsObjects = this.map8.getObjectLayer('buttonTraps').objects;
+
+        // the group of colorful buttons for the player to press.
+        this.buttonTraps = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false, // disable gravity for all STATIC  objects in this group
+            immovable: true
+        });
+
+        buttonTrapsObjects.forEach(obj => {
+            let buttonColor; // the var that holds the string name of the color type to be used for the sprite img key.
+            // assign the correct string values for the cannon vars using the Tiled objects custom property (properties[0].value) then based on that string, assign the correct angle num value
+            switch (obj.properties[0].value) {
+                case 'red':
+                    buttonColor = "redButton";
+                    break;
+                case 'orange1':
+                    buttonColor = "orangeButton";
+                    break;
+                case 'purple':
+                    buttonColor = "purpleButton";
+                    break;
+                case 'yellow':
+                    buttonColor = "yellowButton";
+                    break;
+            }
+
+
+            // apply the correct sprite and add each object to the physics group 
+            let buttonSwitchSprite = this.buttonTraps.create(obj.x, obj.y, buttonColor);
+            // Adjust the sprite's origin POSITION to match the Tiled object's position 
+            // using 0 as arg will set the sprites position to its top left corner
+            // using 0.5 will set the sprites position to its center
+            buttonSwitchSprite.setOrigin(0,1);
+
+            buttonSwitchSprite.tiledName = obj.properties[0].value; // custom property from Tiled to identify the correct button color type 
+
+        });
+
 
         // the sprites are in an object layer in Tiled so import the objects contained within each object layer below.
         // the object layer names from tiled must be included as the first arg before .objects 
