@@ -28,9 +28,15 @@ and the boss will lose health.  The player wins when the boss' health is complet
 
 
 ===============================================================================================================================================================================================
+7/26 worked on creating an idle and run animation spritesheets for the scientist boss named Eonamus, in Aesprite program.
+
 7/24 - added the buttons that the player will have to get nearby and press in order to summon the element in the rooms.  They were added as a new sprite physics group.
 Also added the black pipes that follow the rooms to the corresponding buttons, the black pipes were added as a normal group, not a physics group and they
 were set to rotate according to their rotation values in the Tiled app.
+
+7/19/26 to 7/20/26 worked on creating the four buttons sprites, imported the elemental effects and four colored room sprites into the level. I did a playtest and fixed the position of the four rooms and launched the animation
+for each elemental effect in each room.  Next step is to import the button sprites into the level and make them interactive as well as create a first version of the evil scientist sprite.  
+
 
 7/13 - 7/18 worked on different sample sprites to be used as the element effects that will appear in each room that the boss will be running in and out of during the final phase of final level.
 Today on 7/18 I started creating the buttons that the player will have to get nearby and press in order to summon the element in the rooms.  I need to finish
