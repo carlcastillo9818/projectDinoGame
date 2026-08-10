@@ -708,5 +708,14 @@ export function createAnimations(anims){
             repeat: -1
         });
     }
+
+    if (!anims.exists('eonamusIdle')) {
+        anims.create({
+            key: 'eonamusIdle',
+            frames: anims.generateFrameNumbers('eonamusTheFinalBoss', { start: 0, end: 6 }),
+            frameRate: 7,
+            repeat: -1
+        });
+    }
 }
 

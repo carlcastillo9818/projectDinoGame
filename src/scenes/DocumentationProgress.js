@@ -28,7 +28,15 @@ and the boss will lose health.  The player wins when the boss' health is complet
 
 
 ===============================================================================================================================================================================================
-7/6 working on scientist ultimate final death animation spreadsheet in Aesprite next.
+8/7 to 8/10 finished creating the final death spreadsheet for the evil scientist boss as well as a run left and run right spritesheets 
+for when the boss is traveling between each lab room (different colored rooms).  The run is represented as a ball that is moving because
+the evil scientist has transformed his body composition to be able to warp itself into other shapes and forms.
+
+Added the boss into the final level's second portion of the level.  The boss successfully loads into their idle animation
+and I also added several clones of the boss that will confuse the player and the player will have to figure out which one is the right one
+as they press the buttons in the level later.
+
+8/6 working on scientist ultimate final death animation spreadsheet in Aesprite next.
 
 7/28 to 8/5 : worked on creating the scientist idle sprite as well as the spritesheets for when the scientist has entered each colored room and gets damaged
 by each specific elemental effect (fire, ice, electricity, and poisoning). 

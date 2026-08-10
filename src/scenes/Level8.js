@@ -523,6 +523,47 @@ export class Level8 extends Scene {
             roomEffectSprite.play(elementPlayAnim, true); // play the correct animation for the room effect
         });
 
+
+
+        // 1. Create a group to hold the main boss AND all clones
+        this.eonamusGroup = this.physics.add.group();
+
+        // 2. Fetch ALL objects from the 'madScientist' layer
+        const bossSpawns = this.map8.filterObjects('madScientist', obj => 
+            obj.name === 'FinalBoss' || obj.name === 'BossClone'
+        ) || this.map8.getObjectLayer('madScientist')?.objects;
+
+        if (bossSpawns && bossSpawns.length > 0) {
+            this.currentBossState = "ACTIVE";
+
+            bossSpawns.forEach(spawnPoint => {
+                // Instantiate sprite for each spawn point
+                const bossSprite = this.eonamusGroup.create(spawnPoint.x, spawnPoint.y, 'eonamusTheFinalBoss');
+
+                // Scale & Physics setup
+                bossSprite.setScale(1.5, 1.5);
+                bossSprite.setSize(140, 200);
+                bossSprite.setOffset(65, 40);
+                bossSprite.setImmovable(true);
+                bossSprite.body.allowGravity = false;
+
+                // Differentiate real boss vs clone using object properties or names
+                bossSprite.isClone = (spawnPoint.name === 'BossClone');
+                bossSprite.hp = bossSprite.isClone ? 1 : 500; // Clones die in 1 hit, real boss has 500 HP
+
+                // If this is the real main boss, save a reference to it
+                if (!bossSprite.isClone) {
+                    this.eonamusBoss = bossSprite; 
+                }
+
+                bossSprite.play('eonamusIdle', true);
+            });
+        } else {
+            console.warn('No boss spawns found in Tiled object layer: "madScientist"');
+        }
+
+
+
         //the creation of a Physics Sprite and the creation of some animations that it can use.
         /* The sprite was created via the Physics Game Object Factory (this.physics.add) 
         which means it has a Dynamic Physics body by default. */
