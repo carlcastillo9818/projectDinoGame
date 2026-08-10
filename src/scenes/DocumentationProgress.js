@@ -11,12 +11,12 @@ and then adding sound effects and music into the game to finish it this year.
 
 ===============================================================================================================================================================================================
 Next time:
-Make the evil scientist sprite and his animations in Aesprite then add him into the final level too.
+Add the evil scientist spritesheets into the final level code file.
 
 The evil scientist boss reveals himself and challenges Rex the dino to defeat him or risk becoming another animal slave captive like the other animals
 he has taken.
 
-Phase 2 of the final boss fight will involve the player moving from fighting the final minions to now having to guess which ROOM the evil scientist boss is hiding in.  
+Phase 2 of the final boss fight will involve the player guessing which ROOM the evil scientist boss is hiding in.  
 The rooms interiors will be covered up BUT the player will be able to see
 the boss running through 'tunnels' that are connected to the boxes, so the player can try to track the boss' movement through the tunnels and make an educated guess on which box the boss is 
 hiding in. Sometimes the boss will do a fake left or right run move into a tunnel but then come back out and hide in the same box, so the player has to be careful and not just 
@@ -28,6 +28,12 @@ and the boss will lose health.  The player wins when the boss' health is complet
 
 
 ===============================================================================================================================================================================================
+7/6 working on scientist ultimate final death animation spreadsheet in Aesprite next.
+
+7/28 to 8/5 : worked on creating the scientist idle sprite as well as the spritesheets for when the scientist has entered each colored room and gets damaged
+by each specific elemental effect (fire, ice, electricity, and poisoning). 
+
+
 7/26 worked on creating an idle and run animation spritesheets for the scientist boss named Eonamus, in Aesprite program.
 
 7/24 - added the buttons that the player will have to get nearby and press in order to summon the element in the rooms.  They were added as a new sprite physics group.
