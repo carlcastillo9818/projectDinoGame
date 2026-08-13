@@ -53,7 +53,7 @@ export class Preloader extends Scene
         this.load.image('lvl5bg', 'backgrounds/Level5BGs/desertBg.png');
         this.load.spritesheet('lvl6bg', 'backgrounds/Level6BGs/animalCloudySkyBossFight2.png', { frameWidth: 1920, frameHeight: 640 });
         this.load.image('lvl7bg', 'backgrounds/Level7BGs/moonMountains.png');
-        this.load.image('lvl8bg', 'backgrounds/Level8BGs/GrayLabInterior2.png');
+        this.load.image('lvl8bg', 'backgrounds/Level8BGs/GrayLabInteriorBlackBorder2.png');
 
         // all title scene buttons (also may appear in option scene and credits scene)
         this.load.image('goBackButton', 'titleOptionsCreditsMenus/buttons/back button.png');
@@ -149,7 +149,7 @@ export class Preloader extends Scene
         // blue fire projectile (that the player shoots out)
         this.load.spritesheet('blueFireBall', 'sprites/Misc/Blue flame projectile.png', { frameWidth: 512, frameHeight: 512 });
 
-        // easter egg animation for a special girl in my heart
+        // easter egg animation in the first level (the easter egg is a secret that the player can find, and it will trigger this animation to play)
         this.load.spritesheet('easterEgg1', 'sprites/Misc/ForMyRania.png', { frameWidth: 600, frameHeight: 320 });
         this.load.spritesheet('easterEggBG', 'sprites/Misc/SecretBG.png', { frameWidth: 1000, frameHeight: 600 });
 

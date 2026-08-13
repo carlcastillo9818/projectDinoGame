@@ -524,8 +524,41 @@ export class Level8 extends Scene {
         });
 
 
+        // this group holds the boss  icon that represents the face of the boss next to the boss' health hearts.
+        const bossSkullIcons = this.map8.getObjectLayer('eonHeadIcon').objects;
+        bossSkullIcons.forEach(obj => {
+            let icon;
+            // setting the scroll factor so that the sprite ignores camera movement (useful for UI icons or health bars)
+            icon = this.add.sprite(obj.x, obj.y, 'bossIcon2');
+        });
 
-        // 1. Create a group to hold the main boss AND all clones
+        // group game object is different from a physics group object(physics would allow collision interaction, overlap checks, and other physics behaviors)
+        this.hearts = this.add.group();
+        const heartIcons = this.map8.getObjectLayer('heartIcons').objects;
+        heartIcons.forEach(obj => {
+            const customProperties = {} // dictionary (map) with key-values for the object properties to be accessed more clearly
+            if (obj.properties) {
+                obj.properties.forEach(prop => {
+                    customProperties[prop.name] = prop.value;
+                    console.log(`${prop.name} --- ${prop.value}`);
+                    // custom property 1 might be spriteName, customProperty 2 might be something else, etc. presented as a dict/hash map
+                })
+            }
+
+            let heart;
+            heart = this.add.sprite(obj.x, obj.y, 'heartIcon');
+            heart.setScale(0.9,0.9);
+            // assign the heart number property as the current unique num for the sprite obj 
+            // this will allow each heart to have their own number which can be used to quickly remove them in order later
+            heart.currentNum = customProperties.heartNum;
+
+            console.log(`hearts current num is ${heart.currentNum}`);
+
+            this.hearts.add(heart);
+        });
+
+
+        // Special group to hold the main boss AND all clones
         this.eonamusGroup = this.physics.add.group();
 
         // 2. Fetch ALL objects from the 'madScientist' layer
@@ -541,9 +574,6 @@ export class Level8 extends Scene {
                 const bossSprite = this.eonamusGroup.create(spawnPoint.x, spawnPoint.y, 'eonamusTheFinalBoss');
 
                 // Scale & Physics setup
-                bossSprite.setScale(1.5, 1.5);
-                bossSprite.setSize(140, 200);
-                bossSprite.setOffset(65, 40);
                 bossSprite.setImmovable(true);
                 bossSprite.body.allowGravity = false;
 

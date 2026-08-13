@@ -28,7 +28,17 @@ and the boss will lose health.  The player wins when the boss' health is complet
 
 
 ===============================================================================================================================================================================================
-8/7 to 8/10 finished creating the final death spreadsheet for the evil scientist boss as well as a run left and run right spritesheets 
+8/13/26 In Tiled I set the correct amount of heart icons and the boss icon on the left side of the second phase in the final level.
+I playtested the final level and immediately jumped down to the bottom to see the icons lined up in a row on the bottom.
+I need to make a custom "head" icon for the boss' face to place on the far left.
+
+
+8/12/26 Added heart icon and boss head icon sprite groups into the Level 8 js file, and also set the positioning for
+the object layers in Tiled for each of those two groups.  There is a long bar (pink or black) that appears
+on the bottom of the level and that will contain the hearts and the icon of the boss' head to show a boss
+life meter.  
+
+8/7/26 to 8/10/26 finished creating the final death spreadsheet for the evil scientist boss as well as a run left and run right spritesheets 
 for when the boss is traveling between each lab room (different colored rooms).  The run is represented as a ball that is moving because
 the evil scientist has transformed his body composition to be able to warp itself into other shapes and forms.
 
@@ -36,15 +46,15 @@ Added the boss into the final level's second portion of the level.  The boss suc
 and I also added several clones of the boss that will confuse the player and the player will have to figure out which one is the right one
 as they press the buttons in the level later.
 
-8/6 working on scientist ultimate final death animation spreadsheet in Aesprite next.
+8/6/26 working on scientist ultimate final death animation spreadsheet in Aesprite next.
 
-7/28 to 8/5 : worked on creating the scientist idle sprite as well as the spritesheets for when the scientist has entered each colored room and gets damaged
+7/28/26 to 8/5/26 : worked on creating the scientist idle sprite as well as the spritesheets for when the scientist has entered each colored room and gets damaged
 by each specific elemental effect (fire, ice, electricity, and poisoning). 
 
 
-7/26 worked on creating an idle and run animation spritesheets for the scientist boss named Eonamus, in Aesprite program.
+7/26/26 worked on creating an idle and run animation spritesheets for the scientist boss named Eonamus, in Aesprite program.
 
-7/24 - added the buttons that the player will have to get nearby and press in order to summon the element in the rooms.  They were added as a new sprite physics group.
+7/24/26 - added the buttons that the player will have to get nearby and press in order to summon the element in the rooms.  They were added as a new sprite physics group.
 Also added the black pipes that follow the rooms to the corresponding buttons, the black pipes were added as a normal group, not a physics group and they
 were set to rotate according to their rotation values in the Tiled app.
 
