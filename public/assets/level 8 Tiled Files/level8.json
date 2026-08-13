@@ -1426,7 +1426,45 @@
          "draworder":"topdown",
          "id":14,
          "name":"cannons",
-         "objects":[],
+         "objects":[
+                {
+                 "height":0,
+                 "id":391,
+                 "name":"",
+                 "opacity":1,
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"rightCannon"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":992,
+                 "y":256
+                }, 
+                {
+                 "height":0,
+                 "id":392,
+                 "name":"",
+                 "opacity":1,
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"spriteName",
+                         "type":"string",
+                         "value":"leftCannon"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":0,
+                 "y":288
+                }],
          "opacity":1,
          "type":"objectgroup",
          "visible":true,
@@ -1698,7 +1736,7 @@
          "y":0
         }],
  "nextlayerid":25,
- "nextobjectid":391,
+ "nextobjectid":394,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.0",

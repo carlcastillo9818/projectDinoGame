@@ -828,58 +828,58 @@ export class Level8 extends Scene {
 
     }
 
-    // // this function updates the in-game screen timer that counts down from a certain time until reaching 0, this will be used to progress the player to the next portion of the boss fight if they survive the entire time duration
-    // updateTimer() {
-    //     // decrease the time left each second
-    //     this.timeLeft--;
+    // this function updates the in-game screen timer that counts down from a certain time until reaching 0, this will be used to progress the player to the next portion of the boss fight if they survive the entire time duration
+    updateTimer() {
+        // decrease the time left each second
+        this.timeLeft--;
 
-    //     // Prevent negative values
-    //     if (this.timeLeft < 0) {
-    //         this.timeLeft = 0;
-    //     }
+        // Prevent negative values
+        if (this.timeLeft < 0) {
+            this.timeLeft = 0;
+        }
 
-    //     // Convert to MM:SS
-    //     const minutes = Math.floor(this.timeLeft / 60);
-    //     const seconds = this.timeLeft % 60;
+        // Convert to MM:SS
+        const minutes = Math.floor(this.timeLeft / 60);
+        const seconds = this.timeLeft % 60;
 
-    //     // set new time text
-    //     this.timerText.setText(
-    //         `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`
-    //     );
+        // set new time text
+        this.timerText.setText(
+            `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`
+        );
 
-    //     // Optional: trigger event when timer hits zero
-    //     if (this.timerText && this.timeLeft === 0) {
-    //         console.log("Timer finished");
-    //         this.finalCountdown.remove(); // end the timer countdown EVENT so it doesnt continue running in the background during phase 2 of the final level.
+        // Optional: trigger event when timer hits zero
+        if (this.timerText && this.timeLeft === 0) {
+            console.log("Timer finished");
+            this.finalCountdown.remove(); // end the timer countdown EVENT so it doesnt continue running in the background during phase 2 of the final level.
             
-    //         this.cannonFireEvents.forEach(cannonFiring => cannonFiring.remove());   // permanently stops each cannon from firing anymore enemies
-    //         // debugging purposes DELETE LATER
-    //         // the cannons change color to indicate they can no longer fire (visual cue to the player)
-    //         this.cannonGroup.children.iterate(cannon => {
-    //             cannon.setTint(0x555555); // gray out
-    //         });
+            this.cannonFireEvents.forEach(cannonFiring => cannonFiring.remove());   // permanently stops each cannon from firing anymore enemies
+            // debugging purposes DELETE LATER
+            // the cannons change color to indicate they can no longer fire (visual cue to the player)
+            this.cannonGroup.children.iterate(cannon => {
+                cannon.setTint(0x555555); // gray out
+            });
 
-    //         this.time.delayedCall(1000, () => {
-    //             // after a few seconds, the cannons get destroyed (play visual animation here or just delete the sprites in one frame quickly)
-    //             // and also removed from the cannon group created originally.
-    //             this.cannonGroup.clear(true,true);
+            this.time.delayedCall(1000, () => {
+                // after a few seconds, the cannons get destroyed (play visual animation here or just delete the sprites in one frame quickly)
+                // and also removed from the cannon group created originally.
+                this.cannonGroup.clear(true,true);
 
-    //             // the middle platform block will be destroyed to allow the player to fall down to the next phase of the final level (the evil scientist fight).
-    //             const middleBlockFound = this.bridgeGroup.getChildren().find(block => block.middleBlock === true);
+                // the middle platform block will be destroyed to allow the player to fall down to the next phase of the final level (the evil scientist fight).
+                const middleBlockFound = this.bridgeGroup.getChildren().find(block => block.middleBlock === true);
 
-    //             if (middleBlockFound) {
-    //                 middleBlockFound.destroy();
-    //                 console.log("middle block destroyed to allow player to fall down to the next phase of the final level");
-    //             }
+                if (middleBlockFound) {
+                    middleBlockFound.destroy();
+                    console.log("middle block destroyed to allow player to fall down to the next phase of the final level");
+                }
 
-    //             this.lavaGroup.clear(true,true); // all lava blocks disappear to allow player to proceed down to the next phase of the final level 
+                this.lavaGroup.clear(true,true); // all lava blocks disappear to allow player to proceed down to the next phase of the final level 
 
-    //         }, [], this);
+            }, [], this);
 
-    //     }
+        }
 
 
-    // }
+    }
 
 
     update() {
