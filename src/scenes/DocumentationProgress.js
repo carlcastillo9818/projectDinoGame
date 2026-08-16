@@ -30,7 +30,9 @@ and the boss will lose health.  The player wins when the boss' health is complet
 ===============================================================================================================================================================================================
 8/13/26 In Tiled I set the correct amount of heart icons and the boss icon on the left side of the second phase in the final level.
 I playtested the final level and immediately jumped down to the bottom to see the icons lined up in a row on the bottom.
-I need to make a custom "head" icon for the boss' face to place on the far left.
+I need to make a custom "head" icon for the boss' face to place on the far left. Added back the missing cannons
+and playtested phase 1 and phase 2 of the final level, all assets are loading in correctly and fixed the broken timer as well.
+
 
 
 8/12/26 Added heart icon and boss head icon sprite groups into the Level 8 js file, and also set the positioning for
