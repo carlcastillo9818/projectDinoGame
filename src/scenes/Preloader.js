@@ -317,7 +317,8 @@ export class Preloader extends Scene
         this.load.spritesheet('bossRunLeft', "sprites/Characters/bossRunLeft.png", {frameWidth: 160, frameHeight: 160});
         this.load.spritesheet('bossRunRight', "sprites/Characters/bossRunRight.png", {frameWidth: 160, frameHeight: 160});
         this.load.spritesheet('bossFinalDeath', "sprites/Characters/ultimateDeathScientist.png", {frameWidth: 160, frameHeight: 160});
-        
+        this.load.spritesheet('wallButtons', 'sprites/Misc/bossRandomButtons.png', { frameWidth: 64, frameHeight: 64 });
+
         // load in each button image to be used for the button components in the mainmenu js file
         this.load.spritesheet('button1', 'sprites/Misc/MenuButton1.png', { frameWidth: 512, frameHeight: 512 });
         this.load.spritesheet('button2', 'sprites/Misc/MenuButton2.png', { frameWidth: 512, frameHeight: 512 });
@@ -343,6 +344,9 @@ export class Preloader extends Scene
         this.load.spritesheet('heartIcon', 'sprites/Misc/heartIcons.png', { frameWidth: 64, frameHeight: 64 });
         // ufo robot boss hearts life meter and robo head icon
         this.load.spritesheet('bossIcon2', 'sprites/Misc/robotBossIcon.png', { frameWidth: 64, frameHeight: 64 });
+        // final boss eonamous - head icon next to the hearts life meter
+        this.load.spritesheet('bossIcon3', 'sprites/Misc/eonamousHeadSprite.png', { frameWidth: 64, frameHeight: 64 });
+
     }
 
     create ()

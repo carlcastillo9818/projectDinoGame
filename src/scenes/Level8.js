@@ -385,6 +385,10 @@ export class Level8 extends Scene {
             // Set origin to match Tiled
             blackPipeSprite.setOrigin(0, 1);
 
+            // Apply stretched width and height from Tiled if present
+            if (obj.width) blackPipeSprite.displayWidth = obj.width;
+            if (obj.height) blackPipeSprite.displayHeight = obj.height;
+            
             // Set rotation (from Tiled)
             if (obj.rotation) {
                 blackPipeSprite.setAngle(obj.rotation);
@@ -529,7 +533,7 @@ export class Level8 extends Scene {
         bossSkullIcons.forEach(obj => {
             let icon;
             // setting the scroll factor so that the sprite ignores camera movement (useful for UI icons or health bars)
-            icon = this.add.sprite(obj.x, obj.y, 'bossIcon2');
+            icon = this.add.sprite(obj.x, obj.y, 'bossIcon3');
         });
 
         // group game object is different from a physics group object(physics would allow collision interaction, overlap checks, and other physics behaviors)
@@ -557,6 +561,51 @@ export class Level8 extends Scene {
             this.hearts.add(heart);
         });
 
+        
+        //This group is the buttons (non player interactive) that the boss will be pressing to make it look like he's busy operating and controlling the type of elemental attacks that will launch at the player like projectiles.
+        this.bossButtons = this.add.group();
+        const bossButtonsGroup = this.map8.getObjectLayer('bossButtons').objects;
+        bossButtonsGroup.forEach(obj => {
+            // 1. Extract the custom property from Tiled's properties array
+            let buttonType;
+            if (obj.properties) {
+                const typeProp = obj.properties.find(p => p.name === 'buttonType');
+                if (typeProp) {
+                    buttonType = typeProp.value; // 'OrangeRed' or 'PurpleYellow'
+                }
+            }
+
+            // 2. Map the property value to your spritesheet frame indices
+            let frameIndex = 0;
+            if (buttonType === 'PurpleYellow') {
+                frameIndex = 1; // Second frame in spritesheet
+            } else if (buttonType === 'OrangeRed') {
+                frameIndex = 0; // First frame in spritesheet
+            }
+
+            let wallButton;
+            wallButton = this.add.sprite(obj.x, obj.y, 'wallButtons', frameIndex);
+
+            // MMEDIATELY set origin to Bottom-Left (0, 1) to match Tiled Tile Objects
+            wallButton.setOrigin(0, 1);
+
+            // Apply display dimensions if resized in Tiled
+            if (obj.width) wallButton.displayWidth = obj.width;
+            if (obj.height) wallButton.displayHeight = obj.height;
+            
+            // Apply rotation (if rotated in Tiled)
+            if (obj.rotation) {
+                wallButton.setAngle(obj.rotation);
+            }
+
+            // Save property for gameplay use
+            wallButton.setData('buttonType', buttonType);
+            this.bossButtons.add(wallButton);
+        });
+
+        
+
+
 
         // Special group to hold the main boss AND all clones
         this.eonamusGroup = this.physics.add.group();
@@ -576,6 +625,7 @@ export class Level8 extends Scene {
                 // Scale & Physics setup
                 bossSprite.setImmovable(true);
                 bossSprite.body.allowGravity = false;
+                bossSprite.setSize(50, 70); // original was 263,420 (width and height), I adjusted the physics size to account for the bigger dino size
 
                 // Differentiate real boss vs clone using object properties or names
                 bossSprite.isClone = (spawnPoint.name === 'BossClone');
@@ -828,58 +878,58 @@ export class Level8 extends Scene {
 
     }
 
-    // this function updates the in-game screen timer that counts down from a certain time until reaching 0, this will be used to progress the player to the next portion of the boss fight if they survive the entire time duration
-    updateTimer() {
-        // decrease the time left each second
-        this.timeLeft--;
+    // // this function updates the in-game screen timer that counts down from a certain time until reaching 0, this will be used to progress the player to the next portion of the boss fight if they survive the entire time duration
+    // updateTimer() {
+    //     // decrease the time left each second
+    //     this.timeLeft--;
 
-        // Prevent negative values
-        if (this.timeLeft < 0) {
-            this.timeLeft = 0;
-        }
+    //     // Prevent negative values
+    //     if (this.timeLeft < 0) {
+    //         this.timeLeft = 0;
+    //     }
 
-        // Convert to MM:SS
-        const minutes = Math.floor(this.timeLeft / 60);
-        const seconds = this.timeLeft % 60;
+    //     // Convert to MM:SS
+    //     const minutes = Math.floor(this.timeLeft / 60);
+    //     const seconds = this.timeLeft % 60;
 
-        // set new time text
-        this.timerText.setText(
-            `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`
-        );
+    //     // set new time text
+    //     this.timerText.setText(
+    //         `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`
+    //     );
 
-        // Optional: trigger event when timer hits zero
-        if (this.timerText && this.timeLeft === 0) {
-            console.log("Timer finished");
-            this.finalCountdown.remove(); // end the timer countdown EVENT so it doesnt continue running in the background during phase 2 of the final level.
+    //     // Optional: trigger event when timer hits zero
+    //     if (this.timerText && this.timeLeft === 0) {
+    //         console.log("Timer finished");
+    //         this.finalCountdown.remove(); // end the timer countdown EVENT so it doesnt continue running in the background during phase 2 of the final level.
             
-            this.cannonFireEvents.forEach(cannonFiring => cannonFiring.remove());   // permanently stops each cannon from firing anymore enemies
-            // debugging purposes DELETE LATER
-            // the cannons change color to indicate they can no longer fire (visual cue to the player)
-            this.cannonGroup.children.iterate(cannon => {
-                cannon.setTint(0x555555); // gray out
-            });
+    //         this.cannonFireEvents.forEach(cannonFiring => cannonFiring.remove());   // permanently stops each cannon from firing anymore enemies
+    //         // debugging purposes DELETE LATER
+    //         // the cannons change color to indicate they can no longer fire (visual cue to the player)
+    //         this.cannonGroup.children.iterate(cannon => {
+    //             cannon.setTint(0x555555); // gray out
+    //         });
 
-            this.time.delayedCall(1000, () => {
-                // after a few seconds, the cannons get destroyed (play visual animation here or just delete the sprites in one frame quickly)
-                // and also removed from the cannon group created originally.
-                this.cannonGroup.clear(true,true);
+    //         this.time.delayedCall(1000, () => {
+    //             // after a few seconds, the cannons get destroyed (play visual animation here or just delete the sprites in one frame quickly)
+    //             // and also removed from the cannon group created originally.
+    //             this.cannonGroup.clear(true,true);
 
-                // the middle platform block will be destroyed to allow the player to fall down to the next phase of the final level (the evil scientist fight).
-                const middleBlockFound = this.bridgeGroup.getChildren().find(block => block.middleBlock === true);
+    //             // the middle platform block will be destroyed to allow the player to fall down to the next phase of the final level (the evil scientist fight).
+    //             const middleBlockFound = this.bridgeGroup.getChildren().find(block => block.middleBlock === true);
 
-                if (middleBlockFound) {
-                    middleBlockFound.destroy();
-                    console.log("middle block destroyed to allow player to fall down to the next phase of the final level");
-                }
+    //             if (middleBlockFound) {
+    //                 middleBlockFound.destroy();
+    //                 console.log("middle block destroyed to allow player to fall down to the next phase of the final level");
+    //             }
 
-                this.lavaGroup.clear(true,true); // all lava blocks disappear to allow player to proceed down to the next phase of the final level 
+    //             this.lavaGroup.clear(true,true); // all lava blocks disappear to allow player to proceed down to the next phase of the final level 
 
-            }, [], this);
+    //         }, [], this);
 
-        }
+    //     }
 
 
-    }
+    // }
 
 
     update() {

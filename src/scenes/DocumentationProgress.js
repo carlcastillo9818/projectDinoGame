@@ -4,15 +4,8 @@
 * Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. 
 The music for each level should try to reflect the time era of each level or give the similar vibes.
 
-IMPORTANT NOTE TO RANIA: Use a canvas size with dimensions 1000x640 for redrawing each comic panel that I made originally.  
-Also if you need more space then use 2000x1280 canvas size. <<====  I've decided she doesnt need to make the comic panels.  
-We will just focus on finishing the remaining few levels 
-and then adding sound effects and music into the game to finish it this year.
-
 ===============================================================================================================================================================================================
 Next time:
-Add the evil scientist spritesheets into the final level code file.
-
 The evil scientist boss reveals himself and challenges Rex the dino to defeat him or risk becoming another animal slave captive like the other animals
 he has taken.
 
@@ -28,6 +21,10 @@ and the boss will lose health.  The player wins when the boss' health is complet
 
 
 ===============================================================================================================================================================================================
+8/16/26 added special switches/buttons for the boss to press when he is in each room (visible to the player sometimes).  This is a non interactive object for the player.
+Also playtested the level to verify the new positions of the boss and his clones within each room.
+
+
 8/13/26 In Tiled I set the correct amount of heart icons and the boss icon on the left side of the second phase in the final level.
 I playtested the final level and immediately jumped down to the bottom to see the icons lined up in a row on the bottom.
 I need to make a custom "head" icon for the boss' face to place on the far left. Added back the missing cannons
