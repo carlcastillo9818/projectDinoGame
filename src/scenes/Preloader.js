@@ -318,6 +318,7 @@ export class Preloader extends Scene
         this.load.spritesheet('bossRunRight', "sprites/Characters/bossRunRight.png", {frameWidth: 160, frameHeight: 160});
         this.load.spritesheet('bossFinalDeath', "sprites/Characters/ultimateDeathScientist.png", {frameWidth: 160, frameHeight: 160});
         this.load.spritesheet('wallButtons', 'sprites/Misc/bossRandomButtons.png', { frameWidth: 64, frameHeight: 64 });
+        this.load.spritesheet('eonamusSpeech', 'sprites/Misc/textBoxFinalBoss.png', { frameWidth: 256, frameHeight: 128 });
 
         // load in each button image to be used for the button components in the mainmenu js file
         this.load.spritesheet('button1', 'sprites/Misc/MenuButton1.png', { frameWidth: 512, frameHeight: 512 });

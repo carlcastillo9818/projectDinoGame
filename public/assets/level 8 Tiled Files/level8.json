@@ -1835,9 +1835,34 @@
          "visible":true,
          "x":0,
          "y":0
+        }, 
+        {
+         "color":"#cbebff",
+         "draworder":"topdown",
+         "id":26,
+         "name":"conversationBox",
+         "objects":[
+                {
+                 "height":0,
+                 "id":413,
+                 "name":"BossSpeechBox",
+                 "opacity":1,
+                 "point":true,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":608,
+                 "y":1152
+                }],
+         "opacity":1,
+         "type":"objectgroup",
+         "visible":true,
+         "x":0,
+         "y":0
         }],
- "nextlayerid":26,
- "nextobjectid":413,
+ "nextlayerid":27,
+ "nextobjectid":415,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.0",

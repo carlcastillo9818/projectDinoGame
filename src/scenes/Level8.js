@@ -610,7 +610,7 @@ export class Level8 extends Scene {
         // Special group to hold the main boss AND all clones
         this.eonamusGroup = this.physics.add.group();
 
-        // 2. Fetch ALL objects from the 'madScientist' layer
+        // Fetch ALL boss and clones from the 'madScientist' layer
         const bossSpawns = this.map8.filterObjects('madScientist', obj => 
             obj.name === 'FinalBoss' || obj.name === 'BossClone'
         ) || this.map8.getObjectLayer('madScientist')?.objects;
@@ -643,6 +643,24 @@ export class Level8 extends Scene {
         }
 
 
+        // Get the single BossSpeechBox object from the 'madScientist' layer
+        const speechBoxSpawn = this.map8.findObject('conversationBox', obj => obj.name === 'BossSpeechBox');
+
+        if (speechBoxSpawn) {
+            // Instantiate a single physics sprite at the spawn coordinates
+            this.bossSpeechBox = this.physics.add.sprite(speechBoxSpawn.x, speechBoxSpawn.y, 'scientistBossSpeech');
+
+            // Physics setup
+            this.bossSpeechBox.setImmovable(true);
+            this.bossSpeechBox.body.allowGravity = false;
+            this.bossSpeechBox.setSize(100, 50); // Adjust collision box to match your dialogue frame dimensions
+
+            // Optional: Keep it invisible until triggered
+            this.bossSpeechBox.setVisible(true);
+            this.bossSpeechBox.play('eonamusSpeechPlay', true); // Play the speech box animation if it has one
+        } else {
+            console.warn('No "BossSpeechBox" object found in Tiled layer: "madScientist"');
+        }
 
         //the creation of a Physics Sprite and the creation of some animations that it can use.
         /* The sprite was created via the Physics Game Object Factory (this.physics.add) 

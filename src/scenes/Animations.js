@@ -717,5 +717,14 @@ export function createAnimations(anims){
             repeat: -1
         });
     }
+
+    if (!anims.exists('eonamusSpeechPlay')) {
+        anims.create({
+            key: 'eonamusSpeechPlay',
+            frames: anims.generateFrameNumbers('eonamusSpeech', { start: 0, end: 31}),
+            frameRate: 2,
+            repeat: -1
+        });
+    }
 }
 

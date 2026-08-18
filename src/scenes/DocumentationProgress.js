@@ -21,6 +21,11 @@ and the boss will lose health.  The player wins when the boss' health is complet
 
 
 ===============================================================================================================================================================================================
+8/18/26 created speech dialog box for the final boss Eonamus and imported it into Tiled and the phaser3 level code file as well.
+Playtested it for a little bit to see how it looked.  I need to add some more frames to the speech box spritesheet in
+Aesprite.
+
+
 8/16/26 added special switches/buttons for the boss to press when he is in each room (visible to the player sometimes).  This is a non interactive object for the player.
 Also playtested the level to verify the new positions of the boss and his clones within each room.
 
