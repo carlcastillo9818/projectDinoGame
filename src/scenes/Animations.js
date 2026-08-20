@@ -722,8 +722,8 @@ export function createAnimations(anims){
         anims.create({
             key: 'eonamusSpeechPlay',
             frames: anims.generateFrameNumbers('eonamusSpeech', { start: 0, end: 31}),
-            frameRate: 2,
-            repeat: -1
+            frameRate: 1,
+            repeat: 0
         });
     }
 }

@@ -586,7 +586,7 @@ export class Level8 extends Scene {
             let wallButton;
             wallButton = this.add.sprite(obj.x, obj.y, 'wallButtons', frameIndex);
 
-            // MMEDIATELY set origin to Bottom-Left (0, 1) to match Tiled Tile Objects
+            // IMMEDIATELY set origin to Bottom-Left (0, 1) to match Tiled Tile Objects
             wallButton.setOrigin(0, 1);
 
             // Apply display dimensions if resized in Tiled
@@ -643,7 +643,7 @@ export class Level8 extends Scene {
         }
 
 
-        // Get the single BossSpeechBox object from the 'madScientist' layer
+        // Get the single BossSpeechBox object from the object layer in Tiled
         const speechBoxSpawn = this.map8.findObject('conversationBox', obj => obj.name === 'BossSpeechBox');
 
         if (speechBoxSpawn) {
@@ -654,13 +654,16 @@ export class Level8 extends Scene {
             this.bossSpeechBox.setImmovable(true);
             this.bossSpeechBox.body.allowGravity = false;
             this.bossSpeechBox.setSize(100, 50); // Adjust collision box to match your dialogue frame dimensions
+            // IMMEDIATELY set origin to Bottom-Left (0, 1) to match Tiled Tile Objects
+            this.bossSpeechBox.setOrigin(0, 1);
 
             // Optional: Keep it invisible until triggered
-            this.bossSpeechBox.setVisible(true);
-            this.bossSpeechBox.play('eonamusSpeechPlay', true); // Play the speech box animation if it has one
+            this.bossSpeechBox.setVisible(false);
         } else {
             console.warn('No "BossSpeechBox" object found in Tiled layer: "madScientist"');
         }
+
+
 
         //the creation of a Physics Sprite and the creation of some animations that it can use.
         /* The sprite was created via the Physics Game Object Factory (this.physics.add) 
@@ -886,6 +889,31 @@ export class Level8 extends Scene {
             loop: true
         });
         
+        // Define boss 'final' arena entrance zone, this is the part of the level that the player will land on and then it will cause the dialog box of the final boss Eonamus to trigger and start.
+        // (adjust X, Y, Width, Height to fit the arena drop)
+        const arenaEntranceY = 1000; // The Y coordinate where the bottom arena begins
+        const triggerZone = this.add.zone(this.playerDino.x, arenaEntranceY, 800, 50);
+        this.physics.add.existing(triggerZone, true); // Create a static physics body for the zone
+
+        // 3. Add overlap check
+        this.bossTriggered = false;
+        this.physics.add.overlap(this.playerDino, triggerZone, () => {
+            if (!this.bossTriggered && this.bossSpeechBox) {
+                this.bossTriggered = true;
+
+                // Show and animate dialogue box
+                this.bossSpeechBox.setVisible(true);
+                this.bossSpeechBox.play('eonamusSpeechPlay', true);
+
+                this.time.delayedCall(30000, () => {
+                    // this.bossSpeechBox.setVisible(false);
+                    // Destroy the speech box completely, dont need it again.
+                    this.bossSpeechBox.destroy();
+                }, [], this);
+
+                triggerZone.destroy();
+            }
+        }, null, this);
 
     }
 
