@@ -21,6 +21,8 @@ and the boss will lose health.  The player wins when the boss' health is complet
 
 
 ===============================================================================================================================================================================================
+8/20/26 worked on adding more buttons in the final portion of the boss level 8, also adjusted the timing for the dialog box to appear for eonamus final boss' speech.
+
 8/18/26 created speech dialog box for the final boss Eonamus and imported it into Tiled and the phaser3 level code file as well.
 Playtested it for a little bit to see how it looked.  I need to add some more frames to the speech box spritesheet in
 Aesprite.
