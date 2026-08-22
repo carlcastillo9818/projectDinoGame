@@ -682,20 +682,20 @@ export function shootSkeletonMagicOrbs(scene) {
 }
 
 
-// this function handles when any orb collides with the player 
-export function orbsHitPlayer(currScene,  player, evilOrb) {
-    console.log("magic orb collided with player and was destroyed.");
+// this function handles when any projectile from any boss collides with the player 
+export function projectilesHitPlayer(currScene,  player, projectileEvil) {
+    console.log("a projectile has collided with player and was destroyed.");
     console.log(`Player x position is ${player.x} after colliding with magic orb`);
-    evilOrb.destroy();
+    projectileEvil.destroy();
 
     // if the player is dying or in the middle of reverting from its blue form to its green form or is changing from green to blue form then ignore further hits
     if (player.isDead || currScene.isReverting || currScene.isEvolving) {
         return;
     }
 
-    // Scenario where the blue dino form gets hit by an orb
+    // Scenario where the blue dino form gets hit by any sort of projectile
     if (currScene.isTransformed) {
-        console.log("Blue dino was hit by an orb! Player will revert to green form and get one more chance at life");
+        console.log("Blue dino was hit by an projectile! Player will revert to green form and get one more chance at life");
 
         // currScene.powerUpBlockCollider.active = false; maybe add this later? or delete it if not used
         currScene.invincibleDinoState = true;
@@ -738,9 +738,9 @@ export function orbsHitPlayer(currScene,  player, evilOrb) {
     }
 
     // -------------------------
-    // GREEN DINO GETS HIT BY ORB
+    // GREEN DINO GETS HIT BY PROJECTILE
     // -------------------------
-    console.log("Green dino was hit by an orb - instant death.");
+    console.log("Green dino was hit by a projectile - instant death.");
 
     player.isDead = true;
 

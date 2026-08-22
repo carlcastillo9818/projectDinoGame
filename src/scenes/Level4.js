@@ -1,8 +1,7 @@
 import { Scene } from 'phaser';
 import { createAnimations } from './Animations.js';
 import { touchPowerup, handleSpaceDown, handleSpaceUp, hitBlock, shootFireBalls, isLeftPressed, isRightPressed,
-    shootSkeletonMagicOrbs,
-    orbsHitPlayer
+    shootSkeletonMagicOrbs, projectilesHitPlayer
 } from './utilFunctions.js';
 
 
@@ -483,7 +482,7 @@ export class Level4 extends Scene {
         // collider between skeleton KING boss MAGIC ORB PROJECTILES and the player t-rex
         // the parameters for the anonymous function must be in the same ORDER as the parameters that get passed into the orbsHitPlayer function.
         this.physics.add.overlap(this.playerDino, this.evilOrbsGroup, (player,orb) => {
-            orbsHitPlayer(this, player, orb);
+            projectilesHitPlayer(this, player, orb);
         }, null, this);
 
 
