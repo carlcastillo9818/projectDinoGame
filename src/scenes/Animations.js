@@ -722,7 +722,7 @@ export function createAnimations(anims){
         anims.create({
             key: 'eonamusSpeechPlay',
             frames: anims.generateFrameNumbers('eonamusSpeech', { start: 0, end: 31}),
-            frameRate: 1,
+            frameRate: 3,
             repeat: 0
         });
     }

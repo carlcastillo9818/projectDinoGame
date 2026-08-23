@@ -1,6 +1,6 @@
 import { Scene } from 'phaser';
 import { createAnimations } from './Animations.js';
-import { touchPowerup, handleSpaceDown, handleSpaceUp, hitBlock, touchSpikes, hitEnemy, shootFireBalls, fireHitsEnemy, isLeftPressed, isRightPressed, touchMovingPlatformsHorizontal } from './utilFunctions.js';
+import { touchPowerup, handleSpaceDown, handleSpaceUp, hitBlock, touchSpikes, hitEnemy, shootFireBalls, fireHitsEnemy, isLeftPressed, isRightPressed, projectilesHitPlayer } from './utilFunctions.js';
 
 export class Level8 extends Scene {
     constructor() {
@@ -485,23 +485,23 @@ export class Level8 extends Scene {
         });
 
 
-        // 1. Get Tiled objects safely
+        // The four elemental effects are projectiles for this level , stored as object layer in Tiled and being imported here
         const elementEffects = this.map8.getObjectLayer('elementEffects')?.objects || [];
 
-        // 2. Create dynamic physics group for projectiles
+        // Create dynamic physics group for projectiles (they will be moving around)
         this.bossProjectiles = this.physics.add.group({
             classType: Phaser.Physics.Arcade.Sprite,
             allowGravity: false,
             immovable: false
         });
 
-        // 3. Extract and parse spawn point metadata from Tiled objects
+        // Extract and parse spawn point metadata from Tiled objects
         this.projectileSpawnPoints = elementEffects.map(obj => {
             let elementSpriteImg = 'poisonRoomEffect';
             let elementPlayAnim = 'poisonEffectPlay';
 
             // Safely look up Tiled custom property
-            const typeProp = obj.properties?.find(p => p.name === 'type' || p.name === 'element')
+            const typeProp = obj.properties?.find(p => p.name === 'element')
                 || obj.properties?.[0];
             const elementType = typeProp ? typeProp.value : 'poison';
 
@@ -525,7 +525,7 @@ export class Level8 extends Scene {
             }
 
             return {
-                // Correct origin offset for Tiled objects
+                // returning each elemental effect's spawn point coordinates (x , y), the sprite image, animation, and what type of elemental effect.
                 x: obj.x + (obj.width ? obj.width / 2 : 0),
                 y: obj.y + (obj.height ? obj.height / 2 : 0),
                 spriteImg: elementSpriteImg,
@@ -611,65 +611,6 @@ export class Level8 extends Scene {
         });
 
         
-
-
-
-        // Special group to hold the main boss AND all clones
-        this.eonamusGroup = this.physics.add.group();
-
-        // Fetch ALL boss and clones from the 'madScientist' layer
-        const bossSpawns = this.map8.filterObjects('madScientist', obj =>
-            obj.name === 'FinalBoss' || obj.name === 'BossClone'
-        ) || this.map8.getObjectLayer('madScientist')?.objects || [];
-
-        // Separate real boss spawn from clone spawns
-        const mainBossSpawn = bossSpawns.find(obj => obj.name === 'FinalBoss');
-        const cloneSpawns = bossSpawns.filter(obj => obj.name === 'BossClone');
-
-        if (mainBossSpawn) {
-            this.currentBossState = "ACTIVE";
-
-            //  Instantiate ONLY the main boss immediately
-            this.eonamusBoss = this.eonamusGroup.create(mainBossSpawn.x, mainBossSpawn.y, 'eonamusTheFinalBoss');
-            this.eonamusBoss.setImmovable(true);
-            this.eonamusBoss.body.allowGravity = false;
-            this.eonamusBoss.setSize(50, 70);
-            this.eonamusBoss.isClone = false;
-            // this.eonamusBoss.hp = 500;
-            this.eonamusBoss.play('eonamusIdle', true);
-
-            // Schedule clone spawning after a delay (e.g., 3000ms = 3 seconds)
-            this.time.delayedCall(35000, () => {
-                this.spawnClones(cloneSpawns);
-            }, [], this);
-
-        } else {
-            console.warn('No main boss spawn found in Tiled object layer: "madScientist"');
-        }
-
-
-        // Get the single BossSpeechBox object from the object layer in Tiled
-        const speechBoxSpawn = this.map8.findObject('conversationBox', obj => obj.name === 'BossSpeechBox');
-
-        if (speechBoxSpawn) {
-            // Instantiate a single physics sprite at the spawn coordinates
-            this.bossSpeechBox = this.physics.add.sprite(speechBoxSpawn.x, speechBoxSpawn.y, 'scientistBossSpeech');
-
-            // Physics setup
-            this.bossSpeechBox.setImmovable(true);
-            this.bossSpeechBox.body.allowGravity = false;
-            this.bossSpeechBox.setSize(100, 50); // Adjust collision box to match your dialogue frame dimensions
-            // IMMEDIATELY set origin to Bottom-Left (0, 1) to match Tiled Tile Objects
-            this.bossSpeechBox.setOrigin(0, 1);
-
-            // Optional: Keep it invisible until triggered
-            this.bossSpeechBox.setVisible(false);
-        } else {
-            console.warn('No "BossSpeechBox" object found in Tiled layer: "conversationBox"');
-        }
-
-
-
         //the creation of a Physics Sprite and the creation of some animations that it can use.
         /* The sprite was created via the Physics Game Object Factory (this.physics.add) 
         which means it has a Dynamic Physics body by default. */
@@ -761,7 +702,7 @@ export class Level8 extends Scene {
         this.physics.add.overlap(
             this.playerDino,
             this.bossProjectiles,
-            (player, projectile) => handleProjectilePlayerCollision(this, player, projectile),
+            (player, projectile) => projectilesHitPlayer(this, player, projectile),
             null,
             this
         );
@@ -906,39 +847,31 @@ export class Level8 extends Scene {
         
         // Define boss 'final' arena entrance zone, this is the part of the level that the player will land on and then it will cause the dialog box of the final boss Eonamus to trigger and start.
         // (adjust X, Y, Width, Height to fit the arena drop)
-        const arenaEntranceY = 1000; // The Y coordinate where the bottom arena begins
-        const triggerZone = this.add.zone(this.playerDino.x, arenaEntranceY, 800, 50);
+        // 1. Position the zone based on your arena's actual X position (or cover the full width of the arena)
+        const arenaCenterX = 450; // Change this to the X coordinate of your arena center
+        const arenaEntranceY = 1000; // The Y coordinate where the drop happens
+
+        const triggerZone = this.add.zone(arenaCenterX, arenaEntranceY, 500, 50);
         this.physics.add.existing(triggerZone, true); // Create a static physics body for the zone
 
         // Add overlap check for when the player steps in the arena entrance zone (where the evil scientist Eonamus appears with his clones)
         this.bossTriggered = false;
 
         this.physics.add.overlap(this.playerDino, triggerZone, () => {
-            if (!this.bossTriggered && this.bossSpeechBox) {
+            if (!this.bossTriggered) {
                 this.bossTriggered = true;
 
-                // Show and animate dialogue box
-                this.bossSpeechBox.setVisible(true);
-                this.bossSpeechBox.play('eonamusSpeechPlay', true);
+                // make boss, clones, and speech box all visibile when the player enters the trigger zone
+                this.startEonamusPhase();
 
-                // 1. Launch initial volley immediately
-                this.launchProjectileAttack();
-
-                // 2. Loop the attack every 4 seconds
-                this.projectileTimer = this.time.addEvent({
-                    delay: 4000, // 4 seconds between volleys
-                    callback: this.launchProjectileAttack,
-                    callbackScope: this,
-                    loop: true
-                });
-
-
-                this.time.delayedCall(30000, () => {
+                // after a certain amount of time, the speech box will be destroyed as it wont be necessary for the boss to repeat his dialog.
+                this.time.delayedCall(15000, () => {
                     // this.bossSpeechBox.setVisible(false);
                     // Destroy the speech box completely, dont need it again.
                     this.bossSpeechBox.destroy();
                 }, [], this);
 
+                // trigger zone is no longer needed after the speech is over
                 triggerZone.destroy();
             }
         }, null, this);
@@ -950,10 +883,79 @@ export class Level8 extends Scene {
         // });
     }
 
+    // This function is called when the player enters the boss arena, it will spawn the main boss and then after a delay, spawn the clones. Also spawns the speech box.
+    startEonamusPhase(){
+
+        // Special group to hold the main boss AND all clones
+        this.eonamusGroup = this.physics.add.group();
+
+
+        const layer = this.map8.getObjectLayer('madScientist');
+        console.log(`[Spawn Debug] 'madScientist' layer objects: ${layer?.objects}`);
+
+        // Fetch ALL boss and clones from the 'madScientist' layer
+        const bossSpawns = this.map8.filterObjects('madScientist', obj =>
+            obj.name === 'FinalBoss' || obj.name === 'BossClone'
+        ) || this.map8.getObjectLayer('madScientist')?.objects || [];
+
+        console.log(`[Spawn Debug] Filtered bossSpawns: ${bossSpawns}`);
+
+        
+        // Separate real boss spawn from clone spawns
+        const mainBossSpawn = bossSpawns.find(obj => obj.name === 'FinalBoss');
+        const cloneSpawns = bossSpawns.filter(obj => obj.name === 'BossClone');
+
+        if (mainBossSpawn) {
+            console.log(`[Spawn Debug] Found main boss spawn at X: ${mainBossSpawn.x}, Y: ${mainBossSpawn.y}`);
+            this.currentBossState = "ACTIVE";
+
+            //  Instantiate ONLY the main boss immediately
+            this.eonamusBoss = this.eonamusGroup.create(mainBossSpawn.x, mainBossSpawn.y, 'eonamusTheFinalBoss');
+            this.eonamusBoss.setImmovable(true);
+            this.eonamusBoss.body.allowGravity = false;
+            this.eonamusBoss.setSize(50, 70);
+            this.eonamusBoss.isClone = false;
+            // this.eonamusBoss.hp = 500;
+            this.eonamusBoss.play('eonamusIdle', true);
+
+            // Schedule clone spawning after a delay (e.g., 3000ms = 3 seconds)
+            this.time.delayedCall(10000, () => {
+                this.spawnClones(cloneSpawns);
+            }, [], this);
+
+        } else {
+            console.warn('No main boss spawn found in Tiled object layer: "madScientist"');
+        }
+
+
+        // Get the single BossSpeechBox object from the object layer in Tiled
+        const speechBoxSpawn = this.map8.findObject('conversationBox', obj => obj.name === 'BossSpeechBox');
+
+        if (speechBoxSpawn) {
+            // Instantiate a single physics sprite at the spawn coordinates
+            this.bossSpeechBox = this.physics.add.sprite(speechBoxSpawn.x, speechBoxSpawn.y, 'scientistBossSpeech');
+
+            // Physics setup
+            this.bossSpeechBox.setImmovable(true);
+            this.bossSpeechBox.body.allowGravity = false;
+            this.bossSpeechBox.setSize(100, 50); // Adjust collision box to match your dialogue frame dimensions
+            // IMMEDIATELY set origin to Bottom-Left (0, 1) to match Tiled Tile Objects
+            this.bossSpeechBox.setOrigin(0, 1);
+
+            // Optional: Keep it invisible until triggered
+            this.bossSpeechBox.setVisible(false);
+        } else {
+            console.warn('No "BossSpeechBox" object found in Tiled layer: "conversationBox"');
+        }
+
+
+
+    }
     // This function handles the boss' projectile attack, firing projectiles toward the player dino at random spawn points defined in Tiled.
-    launchProjectileAttack() {
+    launchElementalAttackProjectiles() {
         // Safety check: Don't fire if player is dead, missing, or evolving
         if (!this.playerDino || !this.playerDino.active || this.playerDino.isDead || this.isReverting || this.isEvolving) {
+            console.log("projectile attack function will not be firing any projectiles because the player is either dead, missing, or evolving");
             return;
         }
 
@@ -965,13 +967,17 @@ export class Level8 extends Scene {
         // Pick a random spawn point from Tiled
         const spawnData = Phaser.Math.RND.pick(this.projectileSpawnPoints);
 
+        // quantity of projectiles, delay between each projectile element attack, and how fast each projectile is moving
         const totalProjectiles = 3;
         const delayBetweenShots = 400; // ms
         const speed = 350; // px/sec
 
         for (let i = 0; i < totalProjectiles; i++) {
             this.time.delayedCall(i * delayBetweenShots, () => {
-                if (!this.playerDino || !this.playerDino.active || this.playerDino.isDead) return;
+                if (!this.playerDino || !this.playerDino.active || this.playerDino.isDead) {
+                    console.log("projectile attack function will not be firing any projectiles because the player is either dead or missing");
+                    return;
+                }
 
                 // Spawn projectile into the physics group
                 const proj = this.bossProjectiles.create(spawnData.x, spawnData.y, spawnData.spriteImg);
@@ -1012,11 +1018,13 @@ export class Level8 extends Scene {
 
     // this function causes the main boss, the clones, and the buttons in each colorful room to temporarily disappear
     hideBossAndButtons(fadeOut = true) {
+        // the specific sprite groups to make disappear!
         const targets = [
             ...this.eonamusGroup.getChildren(),
             ...this.bossButtons.getChildren()
         ];
 
+        // by having fadeout as true then there will be a custom fading animation that is played for a certain amount of time that has each sprite become invisible and disabled for collision
         if (fadeOut) {
             // Fade out smoothly, then hide and disable
             this.tweens.add({
@@ -1029,18 +1037,36 @@ export class Level8 extends Scene {
                         // Disable physics body collision while invisible
                         if (target.body) target.body.enable = false; 
                     });
-                    this.currentBossState = "INACTIVE";
                 }
             });
         } else {
-            // Hide instantly
+            // Hide instantly (there wont be any custom fading animation, the sprites will just disappear instantly)
             targets.forEach(target => {
                 target.setVisible(false);
                 if (target.body) target.body.enable = false;
             });
-            this.currentBossState = "INACTIVE";
         }
+
+        let projectileDelayTiming = 5000; // ms delay before the projectiles start firing (after the boss and his clones have disappeared) 
+        // Wait the specified delay, then start the attacks
+        this.time.delayedCall(projectileDelayTiming, this.startElementalAttackLoop, [], this);
     }
+
+    // this function will cause the colorful rooms to launch projectiles at the player every certain amount of seconds 
+    // (this simulates the boss pressing the buttons in each room to launch the elemental attacks at the player)
+    startElementalAttackLoop() {
+        // 1. Launch initial volley immediately
+        this.launchElementalAttackProjectiles();
+
+        // 2. Loop the attack every 4 seconds
+        this.projectileTimer = this.time.addEvent({
+            delay: 4000, // 4 seconds between volleys
+            callback: this.launchElementalAttackProjectiles,
+            callbackScope: this,
+            loop: true
+        });
+    }
+
 
     // this function causes the main boss, the clones, and the buttons in each colorful room to reappear
     showBossAndButtons() {
@@ -1049,12 +1075,12 @@ export class Level8 extends Scene {
             ...this.bossButtons.getChildren()
         ];
 
+        // go through each sprite in the array targets, make them each visible and re-enable collision bodies.
         targets.forEach(target => {
             target.setVisible(true);
             target.setAlpha(1);
             if (target.body) target.body.enable = true; // Re-enable collisions
         });
-        this.currentBossState = "ACTIVE";
     }
 
     // this function will cause the clone sprites (of the final boss) to spawn in to the arena in separate rooms from the boss
@@ -1089,78 +1115,62 @@ export class Level8 extends Scene {
 
     }
 
-    // // this function updates the in-game screen timer that counts down from a certain time until reaching 0, this will be used to progress the player to the next portion of the boss fight if they survive the entire time duration
-    // updateTimer() {
-    //     // decrease the time left each second
-    //     this.timeLeft--;
+    // this function updates the in-game screen timer that counts down from a certain time until reaching 0, this will be used to progress the player to the next portion of the boss fight if they survive the entire time duration
+    updateTimer() {
+        // decrease the time left each second
+        this.timeLeft--;
 
-    //     // Prevent negative values
-    //     if (this.timeLeft < 0) {
-    //         this.timeLeft = 0;
-    //     }
+        // Prevent negative values
+        if (this.timeLeft < 0) {
+            this.timeLeft = 0;
+        }
 
-    //     // Convert to MM:SS
-    //     const minutes = Math.floor(this.timeLeft / 60);
-    //     const seconds = this.timeLeft % 60;
+        // Convert to MM:SS
+        const minutes = Math.floor(this.timeLeft / 60);
+        const seconds = this.timeLeft % 60;
 
-    //     // set new time text
-    //     this.timerText.setText(
-    //         `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`
-    //     );
+        // set new time text
+        this.timerText.setText(
+            `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`
+        );
 
-    //     // Optional: trigger event when timer hits zero
-    //     if (this.timerText && this.timeLeft === 0) {
-    //         console.log("Timer finished");
-    //         this.finalCountdown.remove(); // end the timer countdown EVENT so it doesnt continue running in the background during phase 2 of the final level.
+        // Optional: trigger event when timer hits zero
+        if (this.timerText && this.timeLeft === 0) {
+            console.log("Timer finished");
+            this.finalCountdown.remove(); // end the timer countdown EVENT so it doesnt continue running in the background during phase 2 of the final level.
             
-    //         this.cannonFireEvents.forEach(cannonFiring => cannonFiring.remove());   // permanently stops each cannon from firing anymore enemies
-    //         // debugging purposes DELETE LATER
-    //         // the cannons change color to indicate they can no longer fire (visual cue to the player)
-    //         this.cannonGroup.children.iterate(cannon => {
-    //             cannon.setTint(0x555555); // gray out
-    //         });
+            this.cannonFireEvents.forEach(cannonFiring => cannonFiring.remove());   // permanently stops each cannon from firing anymore enemies
+            // debugging purposes DELETE LATER
+            // the cannons change color to indicate they can no longer fire (visual cue to the player)
+            this.cannonGroup.children.iterate(cannon => {
+                cannon.setTint(0x555555); // gray out
+            });
 
-    //         this.time.delayedCall(1000, () => {
-    //             // after a few seconds, the cannons get destroyed (play visual animation here or just delete the sprites in one frame quickly)
-    //             // and also removed from the cannon group created originally.
-    //             this.cannonGroup.clear(true,true);
+            this.time.delayedCall(1000, () => {
+                // after a few seconds, the cannons get destroyed (play visual animation here or just delete the sprites in one frame quickly)
+                // and also removed from the cannon group created originally.
+                this.cannonGroup.clear(true,true);
 
-    //             // the middle platform block will be destroyed to allow the player to fall down to the next phase of the final level (the evil scientist fight).
-    //             const middleBlockFound = this.bridgeGroup.getChildren().find(block => block.middleBlock === true);
+                // the middle platform block will be destroyed to allow the player to fall down to the next phase of the final level (the evil scientist fight).
+                const middleBlockFound = this.bridgeGroup.getChildren().find(block => block.middleBlock === true);
 
-    //             if (middleBlockFound) {
-    //                 middleBlockFound.destroy();
-    //                 console.log("middle block destroyed to allow player to fall down to the next phase of the final level");
-    //             }
+                if (middleBlockFound) {
+                    middleBlockFound.destroy();
+                    console.log("middle block destroyed to allow player to fall down to the next phase of the final level");
+                }
 
-    //             this.lavaGroup.clear(true,true); // all lava blocks disappear to allow player to proceed down to the next phase of the final level 
+                this.lavaGroup.clear(true,true); // all lava blocks disappear to allow player to proceed down to the next phase of the final level 
 
-    //         }, [], this);
+            }, [], this);
 
-    //     }
+        }
 
 
-    // }
+    }
 
 
     update() {
-        // Check if player exists and has dropped into the boss arena (Y > 1000)
-        if (this.playerDino && this.playerDino.y > 1000) {
 
-            // Start the continuous attack sequence once
-            if (!this.projectileTimer) {
-                // Launch first volley immediately
-                this.launchProjectileAttack();
-
-                // Loop the attack every 4 seconds
-                this.projectileTimer = this.time.addEvent({
-                    delay: 4000,
-                    callback: this.launchProjectileAttack,
-                    callbackScope: this,
-                    loop: true
-                });
-            }
-        }
         // console.log(`Y value ${this.playerDino.y}`); // delete this later, this is just to check the player's y position for debugging purposes
         // console.log(`X value ${this.playerDino.x}`); // delete this later, this is just to check the player's x position for debugging purposes
 

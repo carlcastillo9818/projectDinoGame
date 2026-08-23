@@ -18,7 +18,7 @@ export function increaseHighScore(scene, score) {
 
 
     if (score > scene.registry.get('highScore')) {
-        console.log("hello");
+        console.log(`the score is greater than the registry high score so the registry will be updated to ${score}`);
         // high score will be considered global data (to carry over to future levels) so use phaser3 data manager
         scene.registry.set('highScore', score);
     }

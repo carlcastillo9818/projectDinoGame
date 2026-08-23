@@ -21,6 +21,11 @@ and the boss will lose health.  The player wins when the boss' health is complet
 
 
 ===============================================================================================================================================================================================
+8/23/26 created two helper functions startEonamusPhase() and launchElementalAttackProjectiles() which are called when the player enters the final boss arena.  
+The first function spawns the main boss and his clones, and the second function launches the elemental effect projectiles that target the player.
+The first function is currently unable to spawn the dialog box so I will have to fix that bug next time.  I reactivated the final level timer and tested out fighting
+the minion robots before dropping down to the 'boss arena' of the level and I noticed the boss and his clones do spawn in successfully.
+
 8/22/26 added new code for the static elemental sprites that I had created before, to now become dynamic physics group elemental effect PROJECTILES
 that target the player and follow the player as soon as they're in the final boss arena of the final level.  Adjust this so that the projectiles fire a littie bit
 later.  Also tested the speech box for the boss, tweaking its position and timing.  Also made the clones and boss and the room visiibility become invisible
