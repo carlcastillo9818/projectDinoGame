@@ -9,18 +9,27 @@ Next time:
 The evil scientist boss reveals himself and challenges Rex the dino to defeat him or risk becoming another animal slave captive like the other animals
 he has taken.
 
-Phase 2 of the final boss fight will involve the player guessing which ROOM the evil scientist boss is hiding in.  
+Phase 2 of the final boss fight will involve the player guessing which ROOM the correct evil scientist boss is hiding in.  
 The rooms interiors will be covered up BUT the player will be able to see
-the boss running through 'tunnels' that are connected to the boxes, so the player can try to track the boss' movement through the tunnels and make an educated guess on which box the boss is 
-hiding in. Sometimes the boss will do a fake left or right run move into a tunnel but then come back out and hide in the same box, so the player has to be careful and not just 
-track the boss' movement but also try to 
-read the boss' behavior to see if he's doing a fake move or not.
+the boss and clones in the rooms from time to time.  the player will have to make an educated guess on which room the boss is 
+hiding in. 
 
-On each successful guess, the room will become 'see through' and the player will see the boss get electrocuted, burned, frozen, and crushed (each room will have a different effect on the boss) 
-and the boss will lose health.  The player wins when the boss' health is completely gone.  If the player loses, then they will be sent back to the beginning of the level (fighting hordes of enemies again).
+if the player doesnt guess correctly there will be various elemental projectiles hurling toward the player that they must avoid. 
+
+else, if they do press the correct button to hit the actual boss and not the clones then the room will become 'see through' and the player will see the boss get electrocuted, 
+burned, frozen, and crushed (each room will have a different effect on the boss).
+and the boss will lose health.  The player wins when the boss' health is completely gone.  
+
+If the player loses, then they will be sent back to the beginning of the level (fighting hordes of enemies again).
 
 
 ===============================================================================================================================================================================================
+8/29/26 made a state machine system to handle the various sequence/phase in the final boss fight level when the player drops down to the final boss arena.  
+The state machine is a series of objects that contain a delay and a state name.  The state name is used to determine what is happening to the boss and clones (hidden, visible, etc.).
+I added a few new functions to assist with this process and playtested the level to see the boss spawn in for the first time with the fixed dialog box then I also had the clones
+spawn in and then after a certain time, they all disappeared and became hidden.  Next time, I need to work on calling the elemental projectiles function in the correct order of the state machine.
+
+
 8/23/26 created two helper functions startEonamusPhase() and launchElementalAttackProjectiles() which are called when the player enters the final boss arena.  
 The first function spawns the main boss and his clones, and the second function launches the elemental effect projectiles that target the player.
 The first function is currently unable to spawn the dialog box so I will have to fix that bug next time.  I reactivated the final level timer and tested out fighting

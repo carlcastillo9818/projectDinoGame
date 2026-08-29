@@ -864,13 +864,6 @@ export class Level8 extends Scene {
                 // make boss, clones, and speech box all visibile when the player enters the trigger zone
                 this.startEonamusPhase();
 
-                // after a certain amount of time, the speech box will be destroyed as it wont be necessary for the boss to repeat his dialog.
-                this.time.delayedCall(15000, () => {
-                    // this.bossSpeechBox.setVisible(false);
-                    // Destroy the speech box completely, dont need it again.
-                    this.bossSpeechBox.destroy();
-                }, [], this);
-
                 // trigger zone is no longer needed after the speech is over
                 triggerZone.destroy();
             }
@@ -881,24 +874,101 @@ export class Level8 extends Scene {
         //     console.log("TESTING: Immediate projectile fire!");
         //     this.launchProjectileAttack();
         // });
+
+        // flag var that indicates whether the boss is active or not, this will be used to determine if the boss is still alive or if the player has defeated the boss and can move on to the credits.
+        this.currentBossState = "INACTIVE";
+
     }
+
+    /**
+     * This function requests a sequence of boss phases to be executed with specific delays. It uses Phaser's delayedCall to schedule state transitions for the boss fight.
+     */
+    runBossPhaseSequence(cloneSpawns) {
+        const phaseSequence = [
+            {
+                delay: 15000,
+                state: "CLONE_PHASE",
+                payload: cloneSpawns
+            },
+            // {
+            //     delay: 20000,
+            //     state: "ELEMENTAL_ATTACK"
+            // },
+            {
+                delay: 10000,
+                state: "HIDDEN"
+            },
+            // {
+            //     delay: 5000,
+            //     state: "VISIBLE"
+            // }
+        ];
+
+        let cumulativeDelay = 0;
+        // for each phase, wait a certain amount of seconds before executing the new boss state and any extra data that is needed for that phase (like the clone spawns for the clone phase)
+        phaseSequence.forEach(step => {
+            cumulativeDelay += step.delay;
+            this.time.delayedCall(cumulativeDelay, () => {
+                this.setBossState(step.state, step.payload);
+            }, [], this);
+        });
+    }
+
+
+    /**
+     * This function is the master state helper for the boss fight: Updates the currentBossState flag AND executes state transitions.
+     */
+    setBossState(newState, extraData = null) {
+        if (this.currentBossState === newState) return; // Prevent duplicate transitions
+
+        console.log(`[Boss State Machine] State changed: ${this.currentBossState} -> ${newState}`);
+        this.currentBossState = newState;
+
+        // React to state changes in one centralized place
+        switch (this.currentBossState) {
+            case "INACTIVE":
+                // Initial state before phase starts
+                break;
+
+            case "INTRO":
+                // Intro setup (speech box playing, boss visible, awaiting clone phase)
+                break;
+
+            case "CLONE_PHASE":
+                if (this.bossSpeechBox && this.bossSpeechBox.active) {
+                    this.bossSpeechBox.destroy();
+                }
+                this.spawnClones(extraData); // extraData contains cloneSpawns
+                break;
+
+            case "ELEMENTAL_ATTACK":
+                this.launchElementalAttackProjectiles();
+                break;
+
+            case "HIDDEN":
+                // Let state machine drive the hide behavior
+                this.hideBossAndButtons(true);
+                break;
+
+            case "VISIBLE":
+                // Let state machine drive the reveal behavior
+                this.showBossAndButtons(true);
+                break;
+        }
+    }
+
 
     // This function is called when the player enters the boss arena, it will spawn the main boss and then after a delay, spawn the clones. Also spawns the speech box.
     startEonamusPhase(){
-
         // Special group to hold the main boss AND all clones
         this.eonamusGroup = this.physics.add.group();
-
-
-        const layer = this.map8.getObjectLayer('madScientist');
-        console.log(`[Spawn Debug] 'madScientist' layer objects: ${layer?.objects}`);
 
         // Fetch ALL boss and clones from the 'madScientist' layer
         const bossSpawns = this.map8.filterObjects('madScientist', obj =>
             obj.name === 'FinalBoss' || obj.name === 'BossClone'
         ) || this.map8.getObjectLayer('madScientist')?.objects || [];
 
-        console.log(`[Spawn Debug] Filtered bossSpawns: ${bossSpawns}`);
+        console.log(`[Spawn Debug] madScientist layer objects (final boss and three boss clones): ${bossSpawns}`);
 
         
         // Separate real boss spawn from clone spawns
@@ -907,7 +977,9 @@ export class Level8 extends Scene {
 
         if (mainBossSpawn) {
             console.log(`[Spawn Debug] Found main boss spawn at X: ${mainBossSpawn.x}, Y: ${mainBossSpawn.y}`);
-            this.currentBossState = "ACTIVE";
+
+            // set flag var to active so the boss is now active and can be attacked by the player
+            this.setBossState("INTRO");
 
             //  Instantiate ONLY the main boss immediately
             this.eonamusBoss = this.eonamusGroup.create(mainBossSpawn.x, mainBossSpawn.y, 'eonamusTheFinalBoss');
@@ -918,39 +990,59 @@ export class Level8 extends Scene {
             // this.eonamusBoss.hp = 500;
             this.eonamusBoss.play('eonamusIdle', true);
 
-            // Schedule clone spawning after a delay (e.g., 3000ms = 3 seconds)
-            this.time.delayedCall(10000, () => {
-                this.spawnClones(cloneSpawns);
-            }, [], this);
+            // Get the single BossSpeechBox object from the object layer in Tiled
+            const speechBoxSpawn = this.map8.findObject('conversationBox', obj => obj.name === 'BossSpeechBox');
+
+            if (speechBoxSpawn) {
+                // Instantiate a single physics sprite at the spawn coordinates
+                this.bossSpeechBox = this.physics.add.sprite(speechBoxSpawn.x, speechBoxSpawn.y, 'eonamusSpeech');
+
+                // Physics setup
+                this.bossSpeechBox.setImmovable(true);
+                this.bossSpeechBox.body.allowGravity = false;
+                this.bossSpeechBox.setSize(100, 50); // Adjust collision box to match your dialogue frame dimensions
+                // IMMEDIATELY set origin to Bottom-Left (0, 1) to match Tiled Tile Objects
+                this.bossSpeechBox.setOrigin(0, 1);
+
+                // Optional: Keep it invisible until triggered
+                // this.bossSpeechBox.setVisible(false);
+
+                // make the box visible and play the animation so the dialog can be seen by the player in full.
+                this.bossSpeechBox.setVisible(true);
+                this.bossSpeechBox.play("eonamusSpeechPlay", true);
+            } else {
+                console.warn('No "BossSpeechBox" object found in Tiled layer: "conversationBox"');
+            }
+
+            // Delegate boss phases (sequence control) to the helper function
+            this.runBossPhaseSequence(cloneSpawns);
+
+            // // after a certain amount of time, the speech box will disappear and the clones will spawn in the arena to attack the player
+            // this.time.delayedCall(15000, () => {
+            //     // this.bossSpeechBox.setVisible(false);
+            //     // Destroy the speech box completely, dont need it again.
+            //     this.bossSpeechBox.destroy();
+
+            //     this.spawnClones(cloneSpawns);
+
+            //     // Schedule hiding clones as well as the main boss and the room buttons after certain amount of seconds after clones spawned 
+            //     // this.time.delayedCall(20000, () => {
+            //     //     this.hideBossAndButtons(true); // Pass 'false' if you prefer an instant pop out
+            //     // }, [], this);
+
+            //     // Schedule showing clones as well as the main boss and the room buttons after certain amount of seconds after clones spawned
+            //     // this.time.delayedCall(20000, () => {
+            //     //     this.showBossAndButtons(true); // Pass 'false' if you prefer an instant pop in
+            //     // }, [], this);
+
+            // }, [], this);
 
         } else {
             console.warn('No main boss spawn found in Tiled object layer: "madScientist"');
         }
-
-
-        // Get the single BossSpeechBox object from the object layer in Tiled
-        const speechBoxSpawn = this.map8.findObject('conversationBox', obj => obj.name === 'BossSpeechBox');
-
-        if (speechBoxSpawn) {
-            // Instantiate a single physics sprite at the spawn coordinates
-            this.bossSpeechBox = this.physics.add.sprite(speechBoxSpawn.x, speechBoxSpawn.y, 'scientistBossSpeech');
-
-            // Physics setup
-            this.bossSpeechBox.setImmovable(true);
-            this.bossSpeechBox.body.allowGravity = false;
-            this.bossSpeechBox.setSize(100, 50); // Adjust collision box to match your dialogue frame dimensions
-            // IMMEDIATELY set origin to Bottom-Left (0, 1) to match Tiled Tile Objects
-            this.bossSpeechBox.setOrigin(0, 1);
-
-            // Optional: Keep it invisible until triggered
-            this.bossSpeechBox.setVisible(false);
-        } else {
-            console.warn('No "BossSpeechBox" object found in Tiled layer: "conversationBox"');
-        }
-
-
-
     }
+
+
     // This function handles the boss' projectile attack, firing projectiles toward the player dino at random spawn points defined in Tiled.
     launchElementalAttackProjectiles() {
         // Safety check: Don't fire if player is dead, missing, or evolving
@@ -1047,11 +1139,13 @@ export class Level8 extends Scene {
             });
         }
 
-        let projectileDelayTiming = 5000; // ms delay before the projectiles start firing (after the boss and his clones have disappeared) 
-        // Wait the specified delay, then start the attacks
-        this.time.delayedCall(projectileDelayTiming, this.startElementalAttackLoop, [], this);
+        // let projectileDelayTiming = 5000; // ms delay before the projectiles start firing (after the boss and his clones have disappeared) 
+
+        // // Wait the specified delay, then start the attacks
+        // this.time.delayedCall(projectileDelayTiming, this.startElementalAttackLoop, [], this);
     }
 
+    
     // this function will cause the colorful rooms to launch projectiles at the player every certain amount of seconds 
     // (this simulates the boss pressing the buttons in each room to launch the elemental attacks at the player)
     startElementalAttackLoop() {
@@ -1069,18 +1163,34 @@ export class Level8 extends Scene {
 
 
     // this function causes the main boss, the clones, and the buttons in each colorful room to reappear
-    showBossAndButtons() {
+    showBossAndButtons(fadeIn = true) {
         const targets = [
             ...this.eonamusGroup.getChildren(),
             ...this.bossButtons.getChildren()
         ];
 
-        // go through each sprite in the array targets, make them each visible and re-enable collision bodies.
-        targets.forEach(target => {
-            target.setVisible(true);
-            target.setAlpha(1);
-            if (target.body) target.body.enable = true; // Re-enable collisions
-        });
+        // by having fadeout as true then there will be a custom fading animation that is played for a certain amount of time that has each sprite become invisible and disabled for collision
+        if (fadeIn) {
+            // Fade in smoothly, then show and enable
+            this.tweens.add({
+                targets: targets,
+                alpha: 1,
+                duration: 500,
+                onComplete: () => {
+                    targets.forEach(target => {
+                        target.setVisible(true);
+                        // Enable physics body collision while visible
+                        if (target.body) target.body.enable = true;
+                    });
+                }
+            });
+        } else {
+            //the sprites will just appear instantly)
+            targets.forEach(target => {
+                target.setVisible(true);
+                if (target.body) target.body.enable = true;
+            });
+        }
     }
 
     // this function will cause the clone sprites (of the final boss) to spawn in to the arena in separate rooms from the boss
@@ -1100,10 +1210,7 @@ export class Level8 extends Scene {
             cloneSprite.play('eonamusIdle', true);
         });
 
-        // Schedule hiding clones as well as the main boss and the room buttons after certain amount of seconds after clones spawn
-        this.time.delayedCall(5000, () => {
-            this.hideBossAndButtons(true); // Pass 'false' if you prefer an instant pop out
-        }, [], this);
+
     }
     
 
