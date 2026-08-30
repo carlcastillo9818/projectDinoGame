@@ -302,10 +302,10 @@ export class Preloader extends Scene
         this.load.spritesheet('electricityRoomEffect', 'backgrounds/Level8BGs/electricity1.png', { frameWidth: 96, frameHeight: 96 });
         this.load.spritesheet('poisonRoomEffect', 'backgrounds/Level8BGs/poison1.png', { frameWidth: 96, frameHeight: 96 });
 
-        this.load.spritesheet('orangeButton', 'backgrounds/Level8BGs/buttonTrapOrange.png', { frameWidth: 96, frameHeight: 96 });
-        this.load.spritesheet('yellowButton', 'backgrounds/Level8BGs/buttonTrap2.png', { frameWidth: 96, frameHeight: 96 });
-        this.load.spritesheet('purpleButton', 'backgrounds/Level8BGs/buttonTrap3.png', { frameWidth: 96, frameHeight: 96 });
-        this.load.spritesheet('redButton', 'backgrounds/Level8BGs/buttonTrap4.png', { frameWidth: 96, frameHeight: 96 });
+        this.load.spritesheet('orange', 'backgrounds/Level8BGs/buttonTrapOrange.png', { frameWidth: 96, frameHeight: 96 });
+        this.load.spritesheet('yellow', 'backgrounds/Level8BGs/buttonTrap2.png', { frameWidth: 96, frameHeight: 96 });
+        this.load.spritesheet('purple', 'backgrounds/Level8BGs/buttonTrap3.png', { frameWidth: 96, frameHeight: 96 });
+        this.load.spritesheet('red', 'backgrounds/Level8BGs/buttonTrap4.png', { frameWidth: 96, frameHeight: 96 });
 
         this.load.spritesheet('blackPipe', 'backgrounds/Level8BGs/shortPipe1.png', { frameWidth: 80, frameHeight: 16 });
 

@@ -403,42 +403,47 @@ export class Level8 extends Scene {
         
         // the sprites are in an object layer in Tiled so import the objects contained within each object layer below.
         // the object layer names from tiled must be included as the first arg before .objects 
-        const buttonTrapsObjects = this.map8.getObjectLayer('buttonTraps').objects;
+        const colorSwitches = this.map8.filterObjects('colorSwitches', obj => true);
 
         // the group of colorful buttons for the player to press.
-        this.buttonTraps = this.physics.add.group({
+        this.switchGroup = this.physics.add.group({
             classType: Phaser.Physics.Arcade.Sprite,
             allowGravity: false, // disable gravity for all STATIC  objects in this group
             immovable: true
         });
 
-        buttonTrapsObjects.forEach(obj => {
-            let buttonColor; // the var that holds the string name of the color type to be used for the sprite img key.
-            // assign the correct string values for the cannon vars using the Tiled objects custom property (properties[0].value) then based on that string, assign the correct angle num value
-            switch (obj.properties[0].value) {
+        colorSwitches.forEach(obj => {
+            let buttonSwitchSprite; // the var that holds the sprite for the button switch
+            // assign the correct color val for the switch button var using the Tiled objects custom NAME property  
+            switch (obj.name) {
                 case 'red':
-                    buttonColor = "redButton";
+                    // apply the correct sprite and add each object to the physics group 
+                    buttonSwitchSprite = this.switchGroup.create(obj.x, obj.y,'red');    
                     break;
-                case 'orange1':
-                    buttonColor = "orangeButton";
+                case 'orange':
+                    buttonSwitchSprite = this.switchGroup.create(obj.x, obj.y, 'orange');    
                     break;
                 case 'purple':
-                    buttonColor = "purpleButton";
+                    buttonSwitchSprite = this.switchGroup.create(obj.x, obj.y, 'purple');    
                     break;
                 case 'yellow':
-                    buttonColor = "yellowButton";
+                    buttonSwitchSprite = this.switchGroup.create(obj.x, obj.y, 'yellow');    
                     break;
+                default:
+                    console.log(`unrecognized object name ${obj.name} for color switch button in Tiled`);
+                    return;
             }
 
 
-            // apply the correct sprite and add each object to the physics group 
-            let buttonSwitchSprite = this.buttonTraps.create(obj.x, obj.y, buttonColor);
             // Adjust the sprite's origin POSITION to match the Tiled object's position 
             // using 0 as arg will set the sprites position to its top left corner
             // using 0.5 will set the sprites position to its center
             buttonSwitchSprite.setOrigin(0,1);
 
-            buttonSwitchSprite.tiledName = obj.properties[0].value; // custom property from Tiled to identify the correct button color type 
+            // Store custom data on the sprite for easy identification later
+            buttonSwitchSprite.setData('color', obj.name);
+            buttonSwitchSprite.setData('isPressed', false);
+
 
         });
 
@@ -573,7 +578,7 @@ export class Level8 extends Scene {
         this.bossButtons = this.add.group();
         const bossButtonsGroup = this.map8.getObjectLayer('bossButtons').objects;
         bossButtonsGroup.forEach(obj => {
-            // 1. Extract the custom property from Tiled's properties array
+            // Extract the custom property from Tiled's properties array
             let buttonType;
             if (obj.properties) {
                 const typeProp = obj.properties.find(p => p.name === 'buttonType');
@@ -582,7 +587,7 @@ export class Level8 extends Scene {
                 }
             }
 
-            // 2. Map the property value to your spritesheet frame indices
+            // Map the property value to your spritesheet frame indices
             let frameIndex = 0;
             if (buttonType === 'PurpleYellow') {
                 frameIndex = 1; // Second frame in spritesheet
@@ -880,6 +885,78 @@ export class Level8 extends Scene {
 
     }
 
+
+    /**
+     * This function is called when the boss finishes talking to activate the buttons that the player will need to use to defeat the boss.
+     */
+    enableColorSwitches() {
+        this.switchGroup.getChildren().forEach(button => {
+            button.setInteractive({ useHandCursor: true });
+
+            // Remove old listeners to prevent duplicate triggers if called multiple times
+            button.off('pointerdown');
+
+            button.on('pointerdown', () => {
+                // SAFEGUARD: Only process clicks if state machine is in a valid state
+                if (this.currentBossState !== "HIDDEN") {
+                    return;
+                }
+
+                // Prevent double-clicking an already pressed switch
+                if (button.getData('isPressed')) return;
+
+                // Apply visual press state
+                button.setTint(0x888888);
+                button.setData('isPressed', true);
+
+                // Trigger actual game logic
+                this.handleSwitchPress(button);
+            });
+        });
+    }
+
+
+    /**
+     * This function sets toggle interactivity (clickable vs locked) without destroying the button switch sprites.
+     */
+    setSwitchesInteractive(enabled) {
+        if (!this.switchGroup) return;
+
+        this.switchGroup.getChildren().forEach(button => {
+            if (enabled) {
+                button.setInteractive();
+            } else {
+                button.disableInteractive();
+            }
+        });
+    }
+
+
+    /**
+     * This function handles the logic when a button switch gets pressed.
+     */
+    handleSwitchPress(button) {
+        const color = button.getData('color');
+        console.log(`Player pressed the ${color} switch!`);
+
+        // Add your game logic here (e.g., checking if it's the right sequence)
+    }
+
+    /**
+     * This function restores original button switch colors.
+     */
+    resetColorSwitches() {
+        this.switchGroup.getChildren().forEach(button => {
+            button.clearTint();
+            button.setData('isPressed', false);
+        });
+    }
+
+
+    // Example usage:
+    // When your boss dialogue completes, simply call:
+    // this.enableColorSwitches();
+
     /**
      * This function requests a sequence of boss phases to be executed with specific delays. It uses Phaser's delayedCall to schedule state transitions for the boss fight.
      */
@@ -890,14 +967,14 @@ export class Level8 extends Scene {
                 state: "CLONE_PHASE",
                 payload: cloneSpawns
             },
-            // {
-            //     delay: 20000,
-            //     state: "ELEMENTAL_ATTACK"
-            // },
             {
                 delay: 10000,
                 state: "HIDDEN"
             },
+            // {
+            //     delay: 20000,
+            //     state: "ELEMENTAL_ATTACK"
+            // },
             // {
             //     delay: 5000,
             //     state: "VISIBLE"
@@ -928,10 +1005,16 @@ export class Level8 extends Scene {
         switch (this.currentBossState) {
             case "INACTIVE":
                 // Initial state before phase starts
+
+                // Disable interaction upfront so buttons can't be clicked early
+                this.setSwitchesInteractive(false);
                 break;
 
             case "INTRO":
                 // Intro setup (speech box playing, boss visible, awaiting clone phase)
+
+                // Boss is talking, buttons remain locked
+                this.setSwitchesInteractive(false);
                 break;
 
             case "CLONE_PHASE":
@@ -939,6 +1022,7 @@ export class Level8 extends Scene {
                     this.bossSpeechBox.destroy();
                 }
                 this.spawnClones(extraData); // extraData contains cloneSpawns
+
                 break;
 
             case "ELEMENTAL_ATTACK":
@@ -948,11 +1032,23 @@ export class Level8 extends Scene {
             case "HIDDEN":
                 // Let state machine drive the hide behavior
                 this.hideBossAndButtons(true);
+
+                // Enable button clicking NOW that boss dialogue is done and clone phase starts
+                this.enableColorSwitches();
+
+                // Enable buttons so the player can guess which room the boss is in
+                this.setSwitchesInteractive(true);
                 break;
 
             case "VISIBLE":
-                // Let state machine drive the reveal behavior
+                // Reset tints from previous rounds so buttons are fresh to press
+                this.resetColorSwitches();
+
+                // Reveal boss/clones (e.g., when guess is made)
                 this.showBossAndButtons(true);
+
+                // Disable buttons once revealed so player can't keep pressing
+                this.setSwitchesInteractive(false);
                 break;
         }
     }
@@ -1016,26 +1112,6 @@ export class Level8 extends Scene {
 
             // Delegate boss phases (sequence control) to the helper function
             this.runBossPhaseSequence(cloneSpawns);
-
-            // // after a certain amount of time, the speech box will disappear and the clones will spawn in the arena to attack the player
-            // this.time.delayedCall(15000, () => {
-            //     // this.bossSpeechBox.setVisible(false);
-            //     // Destroy the speech box completely, dont need it again.
-            //     this.bossSpeechBox.destroy();
-
-            //     this.spawnClones(cloneSpawns);
-
-            //     // Schedule hiding clones as well as the main boss and the room buttons after certain amount of seconds after clones spawned 
-            //     // this.time.delayedCall(20000, () => {
-            //     //     this.hideBossAndButtons(true); // Pass 'false' if you prefer an instant pop out
-            //     // }, [], this);
-
-            //     // Schedule showing clones as well as the main boss and the room buttons after certain amount of seconds after clones spawned
-            //     // this.time.delayedCall(20000, () => {
-            //     //     this.showBossAndButtons(true); // Pass 'false' if you prefer an instant pop in
-            //     // }, [], this);
-
-            // }, [], this);
 
         } else {
             console.warn('No main boss spawn found in Tiled object layer: "madScientist"');

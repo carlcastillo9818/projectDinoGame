@@ -24,10 +24,17 @@ If the player loses, then they will be sent back to the beginning of the level (
 
 
 ===============================================================================================================================================================================================
+8/30/26 added several more helper functions within level8.js file to manage the four button switches that are on the green platform in which the player is walking on.
+The player can press any of these four switches which causes them to become darker (to imply they're pressed down), and the buttons become interactive AFTER the eonamus
+phase and clones go to their hidden state.  Next time, change the interactivity button press so that the player must press down a key from the keyboard (not the mouse click).
+Also randomize the boss' position after the boss and his clones go hidden. Lastly add the function call to fire the projectiles if the player presses the wrong button.  The projectiles
+will fire while the boss and his clones return for a short while before disappearing again and allowing the player to guess the correct room by pressing the correct button again. 
+
+
 8/29/26 made a state machine system to handle the various sequence/phase in the final boss fight level when the player drops down to the final boss arena.  
 The state machine is a series of objects that contain a delay and a state name.  The state name is used to determine what is happening to the boss and clones (hidden, visible, etc.).
 I added a few new functions to assist with this process and playtested the level to see the boss spawn in for the first time with the fixed dialog box then I also had the clones
-spawn in and then after a certain time, they all disappeared and became hidden.  Next time, I need to work on calling the elemental projectiles function in the correct order of the state machine.
+spawn in afterwards and then after a certain time, they all disappeared and became hidden.  Next time, I need to work on calling the elemental projectiles function in the correct order of the state machine.
 
 
 8/23/26 created two helper functions startEonamusPhase() and launchElementalAttackProjectiles() which are called when the player enters the final boss arena.  

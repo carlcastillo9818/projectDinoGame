@@ -1693,19 +1693,13 @@
         {
          "draworder":"topdown",
          "id":22,
-         "name":"buttonTraps",
+         "name":"colorSwitches",
          "objects":[
                 {
                  "gid":27,
                  "height":96,
                  "id":338,
-                 "name":"",
-                 "properties":[
-                        {
-                         "name":"spriteName",
-                         "type":"string",
-                         "value":"yellow"
-                        }],
+                 "name":"yellow",
                  "rotation":0,
                  "type":"",
                  "visible":true,
@@ -1717,13 +1711,7 @@
                  "gid":28,
                  "height":96,
                  "id":339,
-                 "name":"",
-                 "properties":[
-                        {
-                         "name":"spriteName",
-                         "type":"string",
-                         "value":"purple"
-                        }],
+                 "name":"purple",
                  "rotation":0,
                  "type":"",
                  "visible":true,
@@ -1735,13 +1723,7 @@
                  "gid":29,
                  "height":96,
                  "id":340,
-                 "name":"",
-                 "properties":[
-                        {
-                         "name":"spriteName",
-                         "type":"string",
-                         "value":"red"
-                        }],
+                 "name":"red",
                  "rotation":0,
                  "type":"",
                  "visible":true,
@@ -1753,13 +1735,7 @@
                  "gid":30,
                  "height":96,
                  "id":343,
-                 "name":"",
-                 "properties":[
-                        {
-                         "name":"spriteName",
-                         "type":"string",
-                         "value":"orange1"
-                        }],
+                 "name":"orange",
                  "rotation":0,
                  "type":"",
                  "visible":true,
