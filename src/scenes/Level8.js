@@ -414,20 +414,26 @@ export class Level8 extends Scene {
 
         colorSwitches.forEach(obj => {
             let buttonSwitchSprite; // the var that holds the sprite for the button switch
+            let keyCode; // the var that contains the specific key on the keyboard that is tied to each color
+            
             // assign the correct color val for the switch button var using the Tiled objects custom NAME property  
             switch (obj.name) {
                 case 'red':
                     // apply the correct sprite and add each object to the physics group 
                     buttonSwitchSprite = this.switchGroup.create(obj.x, obj.y,'red');    
+                    keyCode = Phaser.Input.Keyboard.KeyCodes.R; // red is mapped to the R key
                     break;
                 case 'orange':
                     buttonSwitchSprite = this.switchGroup.create(obj.x, obj.y, 'orange');    
+                    keyCode = Phaser.Input.Keyboard.KeyCodes.O; // orange is mapped to the O key
                     break;
                 case 'purple':
                     buttonSwitchSprite = this.switchGroup.create(obj.x, obj.y, 'purple');    
+                    keyCode = Phaser.Input.Keyboard.KeyCodes.P; // purple is mapped to the P key
                     break;
                 case 'yellow':
                     buttonSwitchSprite = this.switchGroup.create(obj.x, obj.y, 'yellow');    
+                    keyCode = Phaser.Input.Keyboard.KeyCodes.Y; // yellow is mapped to the Y key
                     break;
                 default:
                     console.log(`unrecognized object name ${obj.name} for color switch button in Tiled`);
@@ -443,7 +449,7 @@ export class Level8 extends Scene {
             // Store custom data on the sprite for easy identification later
             buttonSwitchSprite.setData('color', obj.name);
             buttonSwitchSprite.setData('isPressed', false);
-
+            buttonSwitchSprite.setData('keyCode', keyCode); // Save the key code here
 
         });
 
@@ -885,25 +891,82 @@ export class Level8 extends Scene {
 
     }
 
+    /**
+     * This function randomizes the X positions of the boss and his clone sprites that are in a group.
+     */
+    shuffleGroupXPositions(group) {
+        const children = group.getChildren();
+        if (children.length <= 1) return;
+
+        // 1. Collect all current X positions into an array
+        const xPositions = children.map(child => child.x);
+
+        // 2. Shuffle the array using the Fisher-Yates algorithm
+        for (let i = xPositions.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [xPositions[i], xPositions[j]] = [xPositions[j], xPositions[i]];
+        }
+
+        // 3. Assign the shuffled X positions back to the children
+        children.forEach((child, index) => {
+            child.x = xPositions[index];
+            // If they have a physics body, make sure the body tracks the new position
+            if (child.body) {
+                child.body.reset(child.x, child.y);
+            }
+        });
+    }
 
     /**
      * This function is called when the boss finishes talking to activate the buttons that the player will need to use to defeat the boss.
      */
     enableColorSwitches() {
         this.switchGroup.getChildren().forEach(button => {
-            button.setInteractive({ useHandCursor: true });
+            // button.setInteractive({ useHandCursor: true });
+            button.setInteractive();
 
-            // Remove old listeners to prevent duplicate triggers if called multiple times
-            button.off('pointerdown');
+            const keyCode = button.getData('keyCode'); // can be r, o , y, b values
+            if (!keyCode) {
+                console.log(`No keyCode found for button with color: ${button.getData('color')}`);
+                return;
+            }
 
-            button.on('pointerdown', () => {
+            // remove any existing key listeners to prevent duplicate key presses
+            if (button.keyObj){
+                button.keyObj.removeAllListeners('down');
+            }
+
+            // add the keyboard key listener here for the color buttons
+            // for example, the first button (red) will be mapped to the R key
+            const key = this.input.keyboard.addKey(keyCode);
+            button.keyObj = key; // this saves the key object to the button for later removal if needed
+
+            key.on('down', () => {
                 // SAFEGUARD: Only process clicks if state machine is in a valid state
                 if (this.currentBossState !== "HIDDEN") {
                     return;
                 }
 
+                // safeguard 2 : check if any colored switches/buttons are locked or disabled
+                if (button.input && !button.input.enabled){
+                    return; // this happens during the intro boss state and the visible boss state
+                } 
+
+                // safeguard 3
                 // Prevent double-clicking an already pressed switch
                 if (button.getData('isPressed')) return;
+
+                // SAFEGUARD 4: Proximity check (Player must be close to the button)
+                // Adjust the distance threshold (e.g., 60 pixels) to fit your game's scale
+
+                // play around with this value if you feel like the maxDistance should be smaller or bigger... (9/15/26)
+                const maxDistance = 60;
+                const distance = Phaser.Math.Distance.Between(this.playerDino.x, this.playerDino.y, button.x, button.y);
+
+                if (distance > maxDistance) {
+                    console.log("player is to too far away to press this switch");
+                    return; // Player is too far away to press this switch
+                }
 
                 // Apply visual press state
                 button.setTint(0x888888);
@@ -975,10 +1038,18 @@ export class Level8 extends Scene {
             //     delay: 20000,
             //     state: "ELEMENTAL_ATTACK"
             // },
-            // {
-            //     delay: 5000,
-            //     state: "VISIBLE"
-            // }
+            {
+                delay: 10000,
+                state: "VISIBLE"
+            },
+            {
+                delay: 10000,
+                state: "HIDDEN"
+            },
+            {
+                delay: 10000,
+                state: "VISIBLE"
+            },
         ];
 
         let cumulativeDelay = 0;
@@ -1240,6 +1311,12 @@ export class Level8 extends Scene {
 
     // this function causes the main boss, the clones, and the buttons in each colorful room to reappear
     showBossAndButtons(fadeIn = true) {
+        // Optional: Shuffle the boss/clone X positions before they appear!
+        if (this.eonamusGroup) {
+            this.shuffleGroupXPositions(this.eonamusGroup);
+        }
+
+        
         const targets = [
             ...this.eonamusGroup.getChildren(),
             ...this.bossButtons.getChildren()
@@ -1276,14 +1353,15 @@ export class Level8 extends Scene {
 
         // set the custom properties of each clone sprite
         cloneSpawns.forEach(spawnPoint => {
-            const cloneSprite = this.eonamusGroup.create(spawnPoint.x, spawnPoint.y, 'eonamusTheFinalBoss');
+            // const cloneSprite = this.eonamusGroup.create(spawnPoint.x, spawnPoint.y, 'eonamusTheFinalBoss');
+            const cloneSprite = this.eonamusGroup.create(spawnPoint.x, spawnPoint.y, 'carlImg');
 
             cloneSprite.setImmovable(true);
             cloneSprite.body.allowGravity = false;
             cloneSprite.setSize(50, 70);
             cloneSprite.isClone = true;
             // cloneSprite.hp = 1;
-            cloneSprite.play('eonamusIdle', true);
+            // cloneSprite.play('eonamusIdle', true);
         });
 
 

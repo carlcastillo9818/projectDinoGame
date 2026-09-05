@@ -24,12 +24,17 @@ If the player loses, then they will be sent back to the beginning of the level (
 
 
 ===============================================================================================================================================================================================
+9/5/26 Changed the interactivity button press so that the player must press down a key from the keyboard (not the mouse click) to depress each colored button in the level.
+Randomized the boss' position after the boss and his clones go hidden and appear again in their 'visible' state.. 
+
+Next time, add the ability for the boss to fire the projectiles after appearing again IF the player pressed the wrong button (which means they guessed the wrong room the boss was hiding in) 
+before disappearing again 
+and repeating the boss fight loop , allowing the player to guess the correct room by pressing the correct button again. 
+
+
 8/30/26 added several more helper functions within level8.js file to manage the four button switches that are on the green platform in which the player is walking on.
 The player can press any of these four switches which causes them to become darker (to imply they're pressed down), and the buttons become interactive AFTER the eonamus
-phase and clones go to their hidden state.  Next time, change the interactivity button press so that the player must press down a key from the keyboard (not the mouse click).
-Also randomize the boss' position after the boss and his clones go hidden. Lastly add the function call to fire the projectiles if the player presses the wrong button.  The projectiles
-will fire while the boss and his clones return for a short while before disappearing again and allowing the player to guess the correct room by pressing the correct button again. 
-
+phase and clones go to their hidden state.  
 
 8/29/26 made a state machine system to handle the various sequence/phase in the final boss fight level when the player drops down to the final boss arena.  
 The state machine is a series of objects that contain a delay and a state name.  The state name is used to determine what is happening to the boss and clones (hidden, visible, etc.).
