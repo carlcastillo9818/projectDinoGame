@@ -24,12 +24,13 @@ If the player loses, then they will be sent back to the beginning of the level (
 
 
 ===============================================================================================================================================================================================
+9/6/26  Added the ability for the boss to fire elemental projectiles after appearing again IF the player pressed the wrong button.
+The boss state machine will now have the boss appear, then go hidden and then appear again, repeating the boss fight loop , 
+allowing the player to guess the correct room by pressing the correct button again. 
+
+
 9/5/26 Changed the interactivity button press so that the player must press down a key from the keyboard (not the mouse click) to depress each colored button in the level.
 Randomized the boss' position after the boss and his clones go hidden and appear again in their 'visible' state.. 
-
-Next time, add the ability for the boss to fire the projectiles after appearing again IF the player pressed the wrong button (which means they guessed the wrong room the boss was hiding in) 
-before disappearing again 
-and repeating the boss fight loop , allowing the player to guess the correct room by pressing the correct button again. 
 
 
 8/30/26 added several more helper functions within level8.js file to manage the four button switches that are on the green platform in which the player is walking on.

@@ -452,8 +452,26 @@ export class Level8 extends Scene {
             buttonSwitchSprite.setData('keyCode', keyCode); // Save the key code here
 
         });
+        // flag var that indicates whether the boss is active or not, this will be used to determine if the boss is still alive or if the player has defeated the boss and can move on to the credits.
+        this.currentBossState = "INACTIVE";
+
+        this.correctButtonPressed = false; // flag var that indicates if the player pressed the correct button for the boss fight sequence
+
+        // Define the X boundary ranges for each colored room
+        this.roomBoundaries = [
+            { color: 'red', minX: 32, maxX: 192 },
+            { color: 'orange', minX: 790, maxX: 970 },
+            { color: 'yellow', minX: 280, maxX: 450 },
+            { color: 'purple', minX: 540, maxX: 710 }
+        ];
 
 
+        // Initialize button key listeners ONCE, now that switchGroup is populated:
+        this.setUpColorSwitches();
+
+
+
+        
         // the sprites are in an object layer in Tiled so import the objects contained within each object layer below.
         // the object layer names from tiled must be included as the first arg before .objects 
         const labRoomsObjectLayer = this.map8.getObjectLayer('labRooms').objects;
@@ -886,10 +904,23 @@ export class Level8 extends Scene {
         //     this.launchProjectileAttack();
         // });
 
-        // flag var that indicates whether the boss is active or not, this will be used to determine if the boss is still alive or if the player has defeated the boss and can move on to the credits.
-        this.currentBossState = "INACTIVE";
-
+       
     }
+
+
+    // This function checks for the boss (not the clones) x position and which x range its falling into.
+    getRealBossRoomColor() {
+        // Find the actual boss in the group (not a clone)
+        const realBoss = this.eonamusGroup.getChildren().find(sprite => !sprite.isClone);
+        if (!realBoss) return null;
+
+        // Check which X range the real boss currently sits in
+        // example: if the x position falls within the minX and maxX of the red colored room then the boss is in the red room
+        const match = this.roomBoundaries.find(room => realBoss.x >= room.minX && realBoss.x < room.maxX);
+
+        console.log("the boss is hiding in the " + (match ? match.color : "unknown") + " room");
+        return match ? match.color : null;
+        }
 
     /**
      * This function randomizes the X positions of the boss and his clone sprites that are in a group.
@@ -918,9 +949,9 @@ export class Level8 extends Scene {
     }
 
     /**
-     * This function is called when the boss finishes talking to activate the buttons that the player will need to use to defeat the boss.
+     * This function is called to activate the buttons that the player will need to use to defeat the boss.
      */
-    enableColorSwitches() {
+    setUpColorSwitches() {
         this.switchGroup.getChildren().forEach(button => {
             // button.setInteractive({ useHandCursor: true });
             button.setInteractive();
@@ -999,8 +1030,18 @@ export class Level8 extends Scene {
      * This function handles the logic when a button switch gets pressed.
      */
     handleSwitchPress(button) {
-        const color = button.getData('color');
-        console.log(`Player pressed the ${color} switch!`);
+        const buttonColor = button.getData('color');
+        console.log(`Player pressed the ${buttonColor} switch!`);
+
+        // determine the boss room color based on the boss's current X position
+        const bossRoomColor = this.getRealBossRoomColor();
+
+        // Set flag: true if button matches real boss room, false otherwise
+        this.correctButtonPressed = (buttonColor === bossRoomColor);
+
+        // Transition state to VISIBLE to trigger reveal sequence
+        this.setBossState("VISIBLE");
+
 
         // Add your game logic here (e.g., checking if it's the right sequence)
     }
@@ -1018,7 +1059,7 @@ export class Level8 extends Scene {
 
     // Example usage:
     // When your boss dialogue completes, simply call:
-    // this.enableColorSwitches();
+    // this.setUpColorSwitches();
 
     /**
      * This function requests a sequence of boss phases to be executed with specific delays. It uses Phaser's delayedCall to schedule state transitions for the boss fight.
@@ -1035,21 +1076,17 @@ export class Level8 extends Scene {
                 state: "HIDDEN"
             },
             // {
-            //     delay: 20000,
-            //     state: "ELEMENTAL_ATTACK"
+            //     delay: 10000,
+            //     state: "VISIBLE"
             // },
-            {
-                delay: 10000,
-                state: "VISIBLE"
-            },
-            {
-                delay: 10000,
-                state: "HIDDEN"
-            },
-            {
-                delay: 10000,
-                state: "VISIBLE"
-            },
+            // {
+            //     delay: 10000,
+            //     state: "HIDDEN"
+            // },
+            // {
+            //     delay: 10000,
+            //     state: "VISIBLE"
+            // },
         ];
 
         let cumulativeDelay = 0;
@@ -1076,16 +1113,12 @@ export class Level8 extends Scene {
         switch (this.currentBossState) {
             case "INACTIVE":
                 // Initial state before phase starts
-
                 // Disable interaction upfront so buttons can't be clicked early
-                this.setSwitchesInteractive(false);
-                break;
-
+                // this.setSwitchesInteractive(false);
             case "INTRO":
                 // Intro setup (speech box playing, boss visible, awaiting clone phase)
-
                 // Boss is talking, buttons remain locked
-                this.setSwitchesInteractive(false);
+                // this.setSwitchesInteractive(false);
                 break;
 
             case "CLONE_PHASE":
@@ -1104,11 +1137,11 @@ export class Level8 extends Scene {
                 // Let state machine drive the hide behavior
                 this.hideBossAndButtons(true);
 
-                // Enable button clicking NOW that boss dialogue is done and clone phase starts
-                this.enableColorSwitches();
+                // // Enable button clicking NOW that boss dialogue is done and clone phase starts
+                // this.setUpColorSwitches();
 
-                // Enable buttons so the player can guess which room the boss is in
-                this.setSwitchesInteractive(true);
+                // // Enable buttons so the player can guess which room the boss is in
+                // this.setSwitchesInteractive(true);
                 break;
 
             case "VISIBLE":
@@ -1118,8 +1151,8 @@ export class Level8 extends Scene {
                 // Reveal boss/clones (e.g., when guess is made)
                 this.showBossAndButtons(true);
 
-                // Disable buttons once revealed so player can't keep pressing
-                this.setSwitchesInteractive(false);
+                // // Disable buttons once revealed so player can't keep pressing
+                // this.setSwitchesInteractive(false);
                 break;
         }
     }
@@ -1253,6 +1286,18 @@ export class Level8 extends Scene {
                 });
             });
         }
+
+
+        // --- TRANSITION BACK TO HIDDEN ---
+        // Wait until shots fire (800ms) + dodging window (2200ms) = 3000ms total
+        const totalAttackDuration = (totalProjectiles - 1) * delayBetweenShots + 2200;
+
+        this.time.delayedCall(totalAttackDuration, () => {
+            // Only hide if the boss is still in the ELEMENTAL_ATTACK state
+            if (this.currentBossState === "ELEMENTAL_ATTACK") {
+                this.setBossState("HIDDEN");
+            }
+        });
     }
 
     // this function causes the main boss, the clones, and the buttons in each colorful room to temporarily disappear
@@ -1334,15 +1379,52 @@ export class Level8 extends Scene {
                         target.setVisible(true);
                         // Enable physics body collision while visible
                         if (target.body) target.body.enable = true;
+
+                        // for the boss sprite, when the incorrect button has been pressed by the player 
+                        if ((!target.isClone) && (!this.correctButtonPressed)) {
+                            target.setTint(0x555555);
+                        }
                     });
+
+                    // --- STATE TRANSITION TRIGGER ---
+                    // If the player pressed the wrong button, transition to ELEMENTAL_ATTACK after revealing
+                    if (!this.correctButtonPressed) {
+                        this.setBossState("ELEMENTAL_ATTACK");
+                    }
+                    else{
+                        console.log("the correct button was pressed, so the boss is now taking damage....");
+                        console.log("timer delay for x amount of secondssssssssss....");
+                        console.log("boss now going back to their hidden state nextttttttttttttttt....");
+                        this.time.delayedCall(7000, () =>{
+                            console.log("7 seconds have passed");
+                            this.setBossState("HIDDEN"); // If the correct button was pressed, hide the boss and buttons again
+                        });
+
+                        // boss takes damage here so activate the sprite sheet for the boss that shows him taking damage.
+                    }
                 }
             });
         } else {
-            //the sprites will just appear instantly)
+            //the sprites will just appear instantly (when fadein is false)
             targets.forEach(target => {
                 target.setVisible(true);
                 if (target.body) target.body.enable = true;
+
+                if (!target.isClone && !this.correctButtonPressed) {
+                    target.setTint(0x555555);
+                }
             });
+
+            // Trigger immediately (when fadein is false)
+            if (!this.correctButtonPressed) {
+                this.setBossState("ELEMENTAL_ATTACK");
+            }
+            else {
+                console.log("the correct button was pressed, so the boss is now taking damage....");
+                console.log("timer delay for x amount of secondssssssssss....");
+                console.log("boss now going back to their hidden state nextttttttttttttttt....");
+                this.setBossState("HIDDEN"); // If the correct button was pressed, hide the boss and buttons again
+            }
         }
     }
 
