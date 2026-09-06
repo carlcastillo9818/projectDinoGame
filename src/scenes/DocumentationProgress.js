@@ -6,23 +6,26 @@ The music for each level should try to reflect the time era of each level or giv
 
 ===============================================================================================================================================================================================
 Next time:
-The evil scientist boss reveals himself and challenges Rex the dino to defeat him or risk becoming another animal slave captive like the other animals
-he has taken.
-
-Phase 2 of the final boss fight will involve the player guessing which ROOM the correct evil scientist boss is hiding in.  
-The rooms interiors will be covered up BUT the player will be able to see
-the boss and clones in the rooms from time to time.  the player will have to make an educated guess on which room the boss is 
-hiding in. 
-
-if the player doesnt guess correctly there will be various elemental projectiles hurling toward the player that they must avoid. 
-
-else, if they do press the correct button to hit the actual boss and not the clones then the room will become 'see through' and the player will see the boss get electrocuted, 
+If player presses the correct button to hit the actual boss and not the clones then the room will become 'see through' and the player will see the boss get electrocuted, 
 burned, frozen, and crushed (each room will have a different effect on the boss).
 and the boss will lose health.  The player wins when the boss' health is completely gone.  
 
 If the player loses, then they will be sent back to the beginning of the level (fighting hordes of enemies again).
 
 
+
+
+path of boss fight sequence
+
+startEonamusPhase() -> this.setBossState(INTRO) -> runBossPhaseSequence(clones) -> this.setBossState(CLONE_PHASE) -> spawnClones(extraData is cloneSpawns)  -> this.setBossState(HIDDEN) -> hideBossAndButtons(true) 
+
+setUpColorSwitches() -> process key presses if boss fight phase state machine is set to 'hidden'  -> handleSwitchPress(button) ->  this.setBossState(VISIBLE) -> resetColorSwitches() 
+
+-> this.showBossAndButtons(true) -> !this.correctButtonPressed : when the incorrect button is pressed by the player then setBossState(ELEMENTAL_ATTACK)
+-> this.showBossAndButtons(true) -> this.correctButtonPressed : when the correct button is pressed by the player then setBossState(HIDDEN)
+
+
+-> this.setBossState(ELEMENTAL_ATTACK) -> launchElementalAttackProjectiles() -> after attack duration is over -> this.setBossState(HIDDEN)
 ===============================================================================================================================================================================================
 9/6/26  Added the ability for the boss to fire elemental projectiles after appearing again IF the player pressed the wrong button.
 The boss state machine will now have the boss appear, then go hidden and then appear again, repeating the boss fight loop , 
