@@ -10,10 +10,6 @@ If player presses the correct button to hit the actual boss and not the clones t
 burned, frozen, and crushed (each room will have a different effect on the boss).
 and the boss will lose health.  The player wins when the boss' health is completely gone.  
 
-If the player loses, then they will be sent back to the beginning of the level (fighting hordes of enemies again).
-
-
-
 
 path of boss fight sequence
 
@@ -27,6 +23,10 @@ setUpColorSwitches() -> process key presses if boss fight phase state machine is
 
 -> this.setBossState(ELEMENTAL_ATTACK) -> launchElementalAttackProjectiles() -> after attack duration is over -> this.setBossState(HIDDEN)
 ===============================================================================================================================================================================================
+9/7/26 added the sprite animations for when the boss gets hit by elemental effects due to the player having pressed the correct button. Also
+the boss heart meter will be depleted by 1 heart each time the player guesses the correct room that the boss is hiding in.  
+ 
+
 9/6/26  Added the ability for the boss to fire elemental projectiles after appearing again IF the player pressed the wrong button.
 The boss state machine will now have the boss appear, then go hidden and then appear again, repeating the boss fight loop , 
 allowing the player to guess the correct room by pressing the correct button again. 

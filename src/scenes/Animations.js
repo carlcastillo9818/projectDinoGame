@@ -726,5 +726,56 @@ export function createAnimations(anims){
             repeat: 0
         });
     }
+
+    if (!anims.exists('poisonDamageBoss')) {
+        anims.create({
+            key: 'poisonDamageBoss',
+            frames: anims.generateFrameNumbers('purpleDamageBossEffect', { start: 0, end: 11 }),
+            frameRate: 3,
+            repeat: -1
+        });
+
+    }
+
+    if (!anims.exists('lightningDamageBoss')) {
+        anims.create({
+            key: 'lightningDamageBoss',
+            frames: anims.generateFrameNumbers('orangeDamageBossEffect', { start: 0, end: 8 }),
+            frameRate: 3,
+            repeat: -1
+        });
+
+    }
+
+
+    if (!anims.exists('frostDamageBoss')) {
+        anims.create({
+            key: 'frostDamageBoss',
+            frames: anims.generateFrameNumbers('yellowDamageBossEffect', { start: 0, end: 14 }),
+            frameRate: 3,
+            repeat: -1
+        });
+
+    }
+
+    if (!anims.exists('fireDamageBoss')) {
+        anims.create({
+            key: 'fireDamageBoss',
+            frames: anims.generateFrameNumbers('redDamageBossEffect', { start: 0, end: 11 }),
+            frameRate: 3,
+            repeat: -1
+        });
+
+    }
+
+
+
+
+
+
+
+
+
+
 }
 

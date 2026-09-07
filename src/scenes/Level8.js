@@ -918,7 +918,7 @@ export class Level8 extends Scene {
         // example: if the x position falls within the minX and maxX of the red colored room then the boss is in the red room
         const match = this.roomBoundaries.find(room => realBoss.x >= room.minX && realBoss.x < room.maxX);
 
-        console.log("the boss is hiding in the " + (match ? match.color : "unknown") + " room");
+        // console.log("the boss is hiding in the " + (match ? match.color : "unknown") + " room");
         return match ? match.color : null;
         }
 
@@ -1039,8 +1039,8 @@ export class Level8 extends Scene {
         // Set flag: true if button matches real boss room, false otherwise
         this.correctButtonPressed = (buttonColor === bossRoomColor);
 
-        // Transition state to VISIBLE to trigger reveal sequence
-        this.setBossState("VISIBLE");
+        // Transition state to VISIBLE to trigger reveal sequence (and pass the bossRoomColor var for use in showBossAndButtons)
+        this.setBossState("VISIBLE", bossRoomColor);
 
 
         // Add your game logic here (e.g., checking if it's the right sequence)
@@ -1149,7 +1149,7 @@ export class Level8 extends Scene {
                 this.resetColorSwitches();
 
                 // Reveal boss/clones (e.g., when guess is made)
-                this.showBossAndButtons(true);
+                this.showBossAndButtons(true, extraData); // extraData contains bossRoomColor
 
                 // // Disable buttons once revealed so player can't keep pressing
                 // this.setSwitchesInteractive(false);
@@ -1355,7 +1355,7 @@ export class Level8 extends Scene {
 
 
     // this function causes the main boss, the clones, and the buttons in each colorful room to reappear
-    showBossAndButtons(fadeIn = true) {
+    showBossAndButtons(fadeIn = true, bossRoomColor = null) {
         // Optional: Shuffle the boss/clone X positions before they appear!
         if (this.eonamusGroup) {
             this.shuffleGroupXPositions(this.eonamusGroup);
@@ -1366,6 +1366,9 @@ export class Level8 extends Scene {
             ...this.eonamusGroup.getChildren(),
             ...this.bossButtons.getChildren()
         ];
+    
+        // reference to the boss sprite eonamus for modifying its animation later
+        const realBoss = this.eonamusGroup.getChildren().find(sprite => !sprite.isClone);
 
         // by having fadeout as true then there will be a custom fading animation that is played for a certain amount of time that has each sprite become invisible and disabled for collision
         if (fadeIn) {
@@ -1380,24 +1383,58 @@ export class Level8 extends Scene {
                         // Enable physics body collision while visible
                         if (target.body) target.body.enable = true;
 
-                        // for the boss sprite, when the incorrect button has been pressed by the player 
-                        if ((!target.isClone) && (!this.correctButtonPressed)) {
-                            target.setTint(0x555555);
-                        }
+                        // // for the boss sprite, when the incorrect button has been pressed by the player 
+                        // if ((!target.isClone) && (!this.correctButtonPressed)) {
+                        //     target.setTint(0x555555);
+                        // }
                     });
 
                     // --- STATE TRANSITION TRIGGER ---
                     // If the player pressed the wrong button, transition to ELEMENTAL_ATTACK after revealing
                     if (!this.correctButtonPressed) {
+                        console.log("the wrong button was pressed, so the boss is now going to attack the player with projectiles....");
                         this.setBossState("ELEMENTAL_ATTACK");
                     }
                     else{
-                        console.log("the correct button was pressed, so the boss is now taking damage....");
-                        console.log("timer delay for x amount of secondssssssssss....");
-                        console.log("boss now going back to their hidden state nextttttttttttttttt....");
-                        this.time.delayedCall(7000, () =>{
-                            console.log("7 seconds have passed");
+                        console.log("the correct button was pressed, so the boss will take damage by elemental attack now....");
+                        if (bossRoomColor) {
+                            console.log(`The boss was hiding in the ${bossRoomColor} room, and the correct button was pressed!`);
+
+                            switch(bossRoomColor) {
+                                case "red":
+                                    // Handle red room logic
+                                    realBoss.play('fireDamageBoss', true);
+                                    break;
+                                case "purple":
+                                    // Handle purple room logic
+                                    realBoss.play('poisonDamageBoss', true);
+                                    break;
+                                case 'orange':
+                                    // Handle orange room logic
+                                    realBoss.play('lightningDamageBoss', true);
+                                    break;
+                                case 'yellow':
+                                    // Handle yellow room logic
+                                    realBoss.play('frostDamageBoss', true);
+                                    break;
+                                
+                                // Add more cases as needed
+                            }
+
+                            // Here you can add logic to reduce the boss's health or trigger a damage animation
+                            // get the group of 'children' or items that form the hearts group 
+                            const currentHearts = this.hearts.getChildren();
+                            if (currentHearts.length > 0) {
+                                // destroy whichever heart is currently the last one 
+                                const lastHeart = currentHearts[currentHearts.length - 1];
+                                lastHeart.destroy();
+                            }
+                        }
+
+                        this.time.delayedCall(10000, () => {
                             this.setBossState("HIDDEN"); // If the correct button was pressed, hide the boss and buttons again
+                            realBoss.play('eonamusIdle', true); // Reset to idle after damage animation
+
                         });
 
                         // boss takes damage here so activate the sprite sheet for the boss that shows him taking damage.
@@ -1410,9 +1447,9 @@ export class Level8 extends Scene {
                 target.setVisible(true);
                 if (target.body) target.body.enable = true;
 
-                if (!target.isClone && !this.correctButtonPressed) {
-                    target.setTint(0x555555);
-                }
+                // if (!target.isClone && !this.correctButtonPressed) {
+                //     target.setTint(0x555555);
+                // }
             });
 
             // Trigger immediately (when fadein is false)
@@ -1435,15 +1472,15 @@ export class Level8 extends Scene {
 
         // set the custom properties of each clone sprite
         cloneSpawns.forEach(spawnPoint => {
-            // const cloneSprite = this.eonamusGroup.create(spawnPoint.x, spawnPoint.y, 'eonamusTheFinalBoss');
-            const cloneSprite = this.eonamusGroup.create(spawnPoint.x, spawnPoint.y, 'carlImg');
+            const cloneSprite = this.eonamusGroup.create(spawnPoint.x, spawnPoint.y, 'eonamusTheFinalBoss');
+            // const cloneSprite = this.eonamusGroup.create(spawnPoint.x, spawnPoint.y, 'carlImg');
 
             cloneSprite.setImmovable(true);
             cloneSprite.body.allowGravity = false;
             cloneSprite.setSize(50, 70);
             cloneSprite.isClone = true;
             // cloneSprite.hp = 1;
-            // cloneSprite.play('eonamusIdle', true);
+            cloneSprite.play('eonamusIdle', true);
         });
 
 
