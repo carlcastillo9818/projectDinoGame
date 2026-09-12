@@ -775,11 +775,7 @@ export function createAnimations(anims){
             frameRate: 3,
             repeat: 0
         });
-
-
-
-
-
+    }
 
 }
 
