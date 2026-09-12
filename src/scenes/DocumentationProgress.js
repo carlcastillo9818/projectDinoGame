@@ -24,7 +24,9 @@ setUpColorSwitches() -> process key presses if boss fight phase state machine is
 -> this.setBossState(ELEMENTAL_ATTACK) -> launchElementalAttackProjectiles() -> after attack duration is over -> this.setBossState(HIDDEN)
 ===============================================================================================================================================================================================
 9/7/26 added the sprite animations for when the boss gets hit by elemental effects due to the player having pressed the correct button. Also
-the boss heart meter will be depleted by 1 heart each time the player guesses the correct room that the boss is hiding in.  
+the boss heart meter will be depleted by 1 heart each time the player guesses the correct room that the boss is hiding in.  NEXT TIME
+FOCUS ON CORRECTING THE PLAYER BUTTONS TO THE COLORED ROOMS THAT THE BOSS IS HIDING IN. I NOTICED THAT THE BUTTONS ARE NOT CORRECTLY MATCHING THE ROOMS THAT THE BOSS IS HIDING IN.  
+
  
 
 9/6/26  Added the ability for the boss to fire elemental projectiles after appearing again IF the player pressed the wrong button.
