@@ -215,7 +215,7 @@ export class Level8 extends Scene {
             
             // FIRE EVERY N SECONDS (TEST CODE), DELETE LATER
             cannon.fireEvent = this.time.addEvent({
-                delay: 10000,
+                delay: 5000,
                 callback: () => this.fireCannon(cannon),
                 loop: true
             });
@@ -460,9 +460,9 @@ export class Level8 extends Scene {
         // Define the X boundary ranges for each colored room
         this.roomBoundaries = [
             { color: 'red', minX: 32, maxX: 192 },
-            { color: 'orange', minX: 790, maxX: 970 },
             { color: 'yellow', minX: 280, maxX: 450 },
-            { color: 'purple', minX: 540, maxX: 710 }
+            { color: 'purple', minX: 540, maxX: 710 },
+            { color: 'orange', minX: 790, maxX: 970 }
         ];
 
 
@@ -907,6 +907,19 @@ export class Level8 extends Scene {
        
     }
 
+    // This function causes the boss physics group of sprites to all be destroyed and the player moves on to the epilogue and credits scene.
+    endBossFight(){
+        console.log("the boss fight is over, the player has defeated the evil scientist Eonamus and his clones, calling endBossFight() function");
+        // destroy all clones and real boss sprite after hearts are all gone
+        this.eonamusGroup.getChildren().forEach(sprite => {
+            this.time.delayedCall(5000, () => {
+                sprite.destroy();
+            }, null, this);
+        });
+
+        // play the final animation sequence in which the player dino rex is reunited with his family as well as showing other animals that were trapped in the lab cages being let out.
+        this.scene.start('EpilogueScene');
+    }
 
     // This function checks for the boss (not the clones) x position and which x range its falling into.
     getRealBossRoomColor() {
@@ -991,15 +1004,14 @@ export class Level8 extends Scene {
                 // Adjust the distance threshold (e.g., 60 pixels) to fit your game's scale
 
                 // play around with this value if you feel like the maxDistance should be smaller or bigger... (9/15/26)
-                const maxDistance = 60;
+                const maxDistance = 64;
                 const distance = Phaser.Math.Distance.Between(this.playerDino.x, this.playerDino.y, button.x, button.y);
-
                 if (distance > maxDistance) {
                     console.log("player is to too far away to press this switch");
                     return; // Player is too far away to press this switch
                 }
 
-                // Apply visual press state
+                // Apply visual 'pressed in' state
                 button.setTint(0x888888);
                 button.setData('isPressed', true);
 
@@ -1067,7 +1079,7 @@ export class Level8 extends Scene {
     runBossPhaseSequence(cloneSpawns) {
         const phaseSequence = [
             {
-                delay: 15000,
+                delay: 10000,
                 state: "CLONE_PHASE",
                 payload: cloneSpawns
             },
@@ -1145,14 +1157,23 @@ export class Level8 extends Scene {
                 break;
 
             case "VISIBLE":
+                console.log("resetting color switches for player now...");
                 // Reset tints from previous rounds so buttons are fresh to press
                 this.resetColorSwitches();
 
+                console.log("showing boss and clones now...");
                 // Reveal boss/clones (e.g., when guess is made)
                 this.showBossAndButtons(true, extraData); // extraData contains bossRoomColor
 
+
                 // // Disable buttons once revealed so player can't keep pressing
                 // this.setSwitchesInteractive(false);
+                // Optional: Shuffle the boss/clone X positions before they appear!
+
+                break;
+            case 'ENDING':
+                // Handle the ending phase of the boss fight (e.g., after all hearts are gone)
+                this.endBossFight();
                 break;
         }
     }
@@ -1240,9 +1261,9 @@ export class Level8 extends Scene {
         const spawnData = Phaser.Math.RND.pick(this.projectileSpawnPoints);
 
         // quantity of projectiles, delay between each projectile element attack, and how fast each projectile is moving
-        const totalProjectiles = 3;
-        const delayBetweenShots = 400; // ms
-        const speed = 350; // px/sec
+        const totalProjectiles = 5;
+        const delayBetweenShots = 600; // ms
+        const speed = 370; // px/sec
 
         for (let i = 0; i < totalProjectiles; i++) {
             this.time.delayedCall(i * delayBetweenShots, () => {
@@ -1355,13 +1376,7 @@ export class Level8 extends Scene {
 
 
     // this function causes the main boss, the clones, and the buttons in each colorful room to reappear
-    showBossAndButtons(fadeIn = true, bossRoomColor = null) {
-        // Optional: Shuffle the boss/clone X positions before they appear!
-        if (this.eonamusGroup) {
-            this.shuffleGroupXPositions(this.eonamusGroup);
-        }
-
-        
+    showBossAndButtons(fadeIn = true, bossRoomColor = null) {   
         const targets = [
             ...this.eonamusGroup.getChildren(),
             ...this.bossButtons.getChildren()
@@ -1369,6 +1384,7 @@ export class Level8 extends Scene {
     
         // reference to the boss sprite eonamus for modifying its animation later
         const realBoss = this.eonamusGroup.getChildren().find(sprite => !sprite.isClone);
+        const currentHearts = this.hearts.getChildren(); // boss' current heart meter amount
 
         // by having fadeout as true then there will be a custom fading animation that is played for a certain amount of time that has each sprite become invisible and disabled for collision
         if (fadeIn) {
@@ -1392,11 +1408,14 @@ export class Level8 extends Scene {
                     // --- STATE TRANSITION TRIGGER ---
                     // If the player pressed the wrong button, transition to ELEMENTAL_ATTACK after revealing
                     if (!this.correctButtonPressed) {
-                        console.log("the wrong button was pressed, so the boss is now going to attack the player with projectiles....");
+                        console.log(`The boss was hiding in the ${bossRoomColor} room, and the wrong button was pressed! Boss will now launch their elemental projectile at the player!!!`);
                         this.setBossState("ELEMENTAL_ATTACK");
+
+                        console.log("shuffling x positions for boss and clones now...");
+                        this.shuffleGroupXPositions(this.eonamusGroup);
+
                     }
                     else{
-                        console.log("the correct button was pressed, so the boss will take damage by elemental attack now....");
                         if (bossRoomColor) {
                             console.log(`The boss was hiding in the ${bossRoomColor} room, and the correct button was pressed!`);
 
@@ -1417,23 +1436,30 @@ export class Level8 extends Scene {
                                     // Handle yellow room logic
                                     realBoss.play('frostDamageBoss', true);
                                     break;
-                                
-                                // Add more cases as needed
                             }
 
                             // Here you can add logic to reduce the boss's health or trigger a damage animation
                             // get the group of 'children' or items that form the hearts group 
-                            const currentHearts = this.hearts.getChildren();
                             if (currentHearts.length > 0) {
                                 // destroy whichever heart is currently the last one 
                                 const lastHeart = currentHearts[currentHearts.length - 1];
                                 lastHeart.destroy();
                             }
+                            
                         }
 
+                        // after the time delay has passed, the state machine for the boss fight will either transition to the ending state or the hidden state (depending on hearts left remaining)
                         this.time.delayedCall(10000, () => {
-                            this.setBossState("HIDDEN"); // If the correct button was pressed, hide the boss and buttons again
-                            realBoss.play('eonamusIdle', true); // Reset to idle after damage animation
+                            if (currentHearts.length === 0) {
+                                console.log("all hearts are gone, the player has defeated the boss!");
+                                this.setBossState("ENDING");
+                            }
+                            else{
+                                console.log("shuffling x positions for boss and clones now...");
+                                this.shuffleGroupXPositions(this.eonamusGroup)
+                                this.setBossState("HIDDEN"); // If the correct button was pressed, hide the boss and buttons again
+                                realBoss.play('eonamusIdle', true); // Reset to idle after damage animation
+                            }
 
                         });
 
@@ -1441,27 +1467,6 @@ export class Level8 extends Scene {
                     }
                 }
             });
-        } else {
-            //the sprites will just appear instantly (when fadein is false)
-            targets.forEach(target => {
-                target.setVisible(true);
-                if (target.body) target.body.enable = true;
-
-                // if (!target.isClone && !this.correctButtonPressed) {
-                //     target.setTint(0x555555);
-                // }
-            });
-
-            // Trigger immediately (when fadein is false)
-            if (!this.correctButtonPressed) {
-                this.setBossState("ELEMENTAL_ATTACK");
-            }
-            else {
-                console.log("the correct button was pressed, so the boss is now taking damage....");
-                console.log("timer delay for x amount of secondssssssssss....");
-                console.log("boss now going back to their hidden state nextttttttttttttttt....");
-                this.setBossState("HIDDEN"); // If the correct button was pressed, hide the boss and buttons again
-            }
         }
     }
 
@@ -1544,6 +1549,144 @@ export class Level8 extends Scene {
             }, [], this);
 
         }
+
+
+    }
+
+    // This function handles the logic for firing an enemy robot  as a projectile from a cannon. It creates a new projectile sprite, sets its properties, and launches it in an arc.
+    fireCannon(cannon) {
+        // when the time remaining is 1 second then no more firing of the cannons will be possible
+        if (this.timeLeft <= 1) return;
+
+        // List all enemy image scale sizes
+        const scaleOptions = [0.7, 0.8, 0.9];
+
+        // List all possible projectile enemy sprite keys
+        const enemyTypes = [
+            'robotrexwalk',
+            'robotricerawalk',
+            'robotpteroswalk'
+        ];
+
+        // Pick an enemy sprite (anim) at random
+        const chosenType = Phaser.Utils.Array.GetRandom(enemyTypes);
+
+        // Pick an image scale number at random
+        const chosenScale = Phaser.Utils.Array.GetRandom(scaleOptions);
+
+        // create the 'projectiles' which are the robot enemies that will be fired out of each cannon
+        const proj = this.cannonProjectiles.create(
+            cannon.x,
+            cannon.y,
+            chosenType
+        );
+
+        // store the chosen type as part of the projectile 
+        proj.chosenDinoType = chosenType;
+
+        switch (proj.chosenDinoType) {
+            case 'robotrexwalk':
+                console.log("robot t-rex spawning in from cannon");
+                // custom scale (for the image)
+                proj.setScale(chosenScale, chosenScale);
+                // custom physics size (the internal size or the pink box you see in the debug mode)
+                proj.setSize(50, 50);
+                // offset to fix the position of the collision box for this enemy type
+                proj.setOffset(40, 40);
+
+                proj.tiledName = "trex"; // this custom property is assigned to the enemy before being added to the robot army group, however I didn't create a tiled object layer group for the enemies in this level file so I'm defining custom properties directly within the phaser3 js file instead.
+                break;
+            case 'robotpteroswalk':
+                console.log("robot pteros spawning in from cannon");
+                // custom scale (for the image)
+                proj.setScale(chosenScale, chosenScale);
+                // custom physics size (the internal size or the pink box you see in the debug mode)
+                proj.setSize(50, 50);
+                // offset to fix the position of the collision box for this enemy type
+                proj.setOffset(50, 50);
+                proj.tiledName = "pteros"; // this custom property is assigned to the enemy before being added to the robot army group, however I didn't create a tiled object layer group for the enemies in this level file so I'm defining custom properties directly within the phaser3 js file instead.
+
+                break;
+            case 'robotricerawalk':
+                console.log("robot tricera spawning in from cannon");
+                // custom scale (for the image)
+                proj.setScale(chosenScale, chosenScale);
+                // custom physics size (the internal size or the pink box you see in the debug mode)
+                proj.setSize(100, 50);
+                // offset to fix the position of the collision box for this enemy type
+                proj.setOffset(60, 110);
+
+                proj.tiledName = "tcera"; // this custom property is assigned to the enemy before being added to the robot army group, however I didn't create a tiled object layer group for the enemies in this level file so I'm defining custom properties directly within the phaser3 js file instead.
+
+                break;
+        }
+
+        // below, set other custom properties for the projectile (like a flag to indicate its a projectile and allow gravity and which direction is its default facing direction)
+        proj.isProjectile = true;
+        proj.body.allowGravity = true;
+
+        // Launch arc (set custom val)
+        proj.setVelocityX(400 * cannon.fireDir);
+        proj.setVelocityY(-600);
+
+        // NEW: flip sprite instead of using left/right animations
+        // Determine default facing direction for this dino type
+        proj.defaultFacing = this.dinoDefaultFacing[chosenType];
+
+        // Flip only if cannon direction differs from default
+        proj.setFlipX(cannon.fireDir !== proj.defaultFacing);
+
+        // play the specified animation type (trex, tricera, or ptero ROBOT dino enemy)
+        proj.play(chosenType, true);
+
+        // store the cannon's fire direction on the projectile robot enemy itself for use later in the activeRoamingEnemy func
+        proj.fireDir = cannon.fireDir;
+
+    }
+
+    // This function handles the changing of the enemy state from being a projectile to being a roaming enemy AFTER it has landed on the platform in the level 
+    activateRoamingEnemy(enemy) {
+
+        // Prevent double activation
+        if (enemy.hasActivatedRoaming) return;
+
+        enemy.hasActivatedRoaming = true
+
+        // set the platform-bound enemy's state and other custom properties
+        enemy.isProjectile = false;
+        enemy.body.allowGravity = false;
+        enemy.setVelocity(0);
+
+        // Move projectile into roaming group
+        this.robotArmyEnemies.add(enemy);
+
+        // use the enemies old 'fireDir' as the direction (when the enemy used to be a projectile), this will determine which way the enemy should start moving once its landed on platform
+        enemy.direction = enemy.fireDir;
+
+        // flip the enemy sprite X axis depending on if the enemy came out of the left cannon (1) or right cannon (-1)
+        // also take into account if the enemy sprite is trex, ptero, or tricera (all sprites have default facing directions that are different..)
+        enemy.setFlipX(enemy.direction !== enemy.defaultFacing);
+
+
+        enemy.play(enemy.chosenDinoType, true);
+
+        // array of objects (these are the left boundary and right boundary that the enemy will fall in between and not go beyond)
+        // some enemies will stay on the first bridge platform, others will move down to the second bridge platform and also its possible for them to move down to the third bridge platform and remain within those boundaries for that bridge
+        const boundaryPositions = [
+            // { leftBound: 300, rightBound: 590 },
+            // { leftBound: 270, rightBound: 700 },
+            { leftBound: 85, rightBound: 900 }
+        ];
+
+        // randomly pick the boundaries for the current enemy to move in between (x positions on left and right side of screen)
+        const chosenBounds = Phaser.Utils.Array.GetRandom(boundaryPositions);
+
+        console.log("chosen boundaries values:");
+        console.log(chosenBounds.leftBound, chosenBounds.rightBound);
+
+        // Set each left and right boundaries randomly for the current enemy
+        enemy.leftBoundary = chosenBounds.leftBound;
+        enemy.rightBoundary = chosenBounds.rightBound;
 
 
     }
@@ -1765,10 +1908,8 @@ export class Level8 extends Scene {
         }
 
 
-        // (TEST CODE), DELETE LATER
         // --- ROAMING ENEMY AI ---
         this.robotArmyEnemies.children.iterate(enemy => {
-            // (TEST CODE), DELETE LATER
 
             // Skip cannon-shot enemies still flying
             if (enemy.isProjectile) return;
@@ -1779,8 +1920,8 @@ export class Level8 extends Scene {
                 return;
             }
 
-            // Goomba-style movement
-            const speed = 2;
+            // Goomba-style movement speed (adjust as needed)
+            const speed = 3;
             enemy.x += speed * enemy.direction;
 
             // Boundary checks (replace with your own)
@@ -1800,142 +1941,6 @@ export class Level8 extends Scene {
 
     }
 
-    // This function handles the logic for firing an enemy robot  as a projectile from a cannon. It creates a new projectile sprite, sets its properties, and launches it in an arc.
-    fireCannon(cannon) {
-        // when the time remaining is 1 second then no more firing of the cannons will be possible
-        if (this.timeLeft <= 1) return;
 
-        // List all enemy image scale sizes
-        const scaleOptions = [0.5, 0.6, 0.7, 0.8,0.9];
-
-        // List all possible projectile enemy sprite keys
-        const enemyTypes = [
-            'robotrexwalk',
-            'robotricerawalk',
-            'robotpteroswalk'
-        ];
-
-        // Pick an enemy sprite (anim) at random
-        const chosenType = Phaser.Utils.Array.GetRandom(enemyTypes);
-
-        // Pick an image scale number at random
-        const chosenScale = Phaser.Utils.Array.GetRandom(scaleOptions);
-
-        // create the 'projectiles' which are the robot enemies that will be fired out of each cannon
-        const proj = this.cannonProjectiles.create(
-            cannon.x,
-            cannon.y,
-            chosenType
-        );
-
-        // store the chosen type as part of the projectile 
-        proj.chosenDinoType = chosenType;
-
-        switch (proj.chosenDinoType){
-            case 'robotrexwalk':
-                console.log("robot t-rex spawning in from cannon");
-                // custom scale (for the image)
-                proj.setScale(chosenScale,chosenScale);
-                // custom physics size (the internal size or the pink box you see in the debug mode)
-                proj.setSize(50, 50);
-                // offset to fix the position of the collision box for this enemy type
-                proj.setOffset(40, 40);
-
-                proj.tiledName = "trex"; // this custom property is assigned to the enemy before being added to the robot army group, however I didn't create a tiled object layer group for the enemies in this level file so I'm defining custom properties directly within the phaser3 js file instead.
-                break;
-            case 'robotpteroswalk':
-                console.log("robot pteros spawning in from cannon");
-                // custom scale (for the image)
-                proj.setScale(chosenScale, chosenScale);
-                // custom physics size (the internal size or the pink box you see in the debug mode)
-                proj.setSize(50, 50);
-                // offset to fix the position of the collision box for this enemy type
-                proj.setOffset(50, 50);
-                proj.tiledName = "pteros"; // this custom property is assigned to the enemy before being added to the robot army group, however I didn't create a tiled object layer group for the enemies in this level file so I'm defining custom properties directly within the phaser3 js file instead.
-
-                break;
-            case 'robotricerawalk':
-                console.log("robot tricera spawning in from cannon");
-                // custom scale (for the image)
-                proj.setScale(chosenScale, chosenScale);
-                // custom physics size (the internal size or the pink box you see in the debug mode)
-                proj.setSize(100, 50);
-                // offset to fix the position of the collision box for this enemy type
-                proj.setOffset(60, 110);
-
-                proj.tiledName = "tcera"; // this custom property is assigned to the enemy before being added to the robot army group, however I didn't create a tiled object layer group for the enemies in this level file so I'm defining custom properties directly within the phaser3 js file instead.
-
-                break;
-        }
-
-        // below, set other custom properties for the projectile (like a flag to indicate its a projectile and allow gravity and which direction is its default facing direction)
-        proj.isProjectile = true;
-        proj.body.allowGravity = true;
-
-        // Launch arc (set custom val)
-        proj.setVelocityX(400 * cannon.fireDir);
-        proj.setVelocityY(-600);
-
-        // NEW: flip sprite instead of using left/right animations
-        // Determine default facing direction for this dino type
-        proj.defaultFacing = this.dinoDefaultFacing[chosenType];
-
-        // Flip only if cannon direction differs from default
-        proj.setFlipX(cannon.fireDir !== proj.defaultFacing);
-
-        // play the specified animation type (trex, tricera, or ptero ROBOT dino enemy)
-        proj.play(chosenType, true);
-
-        // store the cannon's fire direction on the projectile robot enemy itself for use later in the activeRoamingEnemy func
-        proj.fireDir = cannon.fireDir;
-
-    }
-
-    // This function handles the changing of the enemy state from being a projectile to being a roaming enemy AFTER it has landed on the platform in the level 
-    activateRoamingEnemy(enemy) {
-        
-        // Prevent double activation
-        if (enemy.hasActivatedRoaming) return;
-
-        enemy.hasActivatedRoaming = true
-
-        // set the platform-bound enemy's state and other custom properties
-        enemy.isProjectile = false;
-        enemy.body.allowGravity = false;
-        enemy.setVelocity(0);
-
-        // Move projectile into roaming group
-        this.robotArmyEnemies.add(enemy);
-        
-        // use the enemies old 'fireDir' as the direction (when the enemy used to be a projectile), this will determine which way the enemy should start moving once its landed on platform
-        enemy.direction = enemy.fireDir;
-
-        // flip the enemy sprite X axis depending on if the enemy came out of the left cannon (1) or right cannon (-1)
-        // also take into account if the enemy sprite is trex, ptero, or tricera (all sprites have default facing directions that are different..)
-        enemy.setFlipX(enemy.direction !== enemy.defaultFacing);
-        
-        
-        enemy.play(enemy.chosenDinoType, true);
-
-        // array of objects (these are the left boundary and right boundary that the enemy will fall in between and not go beyond)
-        // some enemies will stay on the first bridge platform, others will move down to the second bridge platform and also its possible for them to move down to the third bridge platform and remain within those boundaries for that bridge
-        const boundaryPositions = [
-            { leftBound: 300, rightBound: 590 },
-            { leftBound: 270, rightBound: 700 },
-            { leftBound: 85, rightBound: 900 }
-        ];
-
-        // randomly pick the 
-        const chosenBounds = Phaser.Utils.Array.GetRandom(boundaryPositions);
-
-        console.log("chosen boundaries values:");
-        console.log(chosenBounds.leftBound, chosenBounds.rightBound);
-
-        // Set each left and right boundaries randomly for the current enemy
-        enemy.leftBoundary = chosenBounds.leftBound;
-        enemy.rightBoundary = chosenBounds.rightBound;
-
-
-    }
 }
 
