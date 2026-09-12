@@ -768,9 +768,13 @@ export function createAnimations(anims){
 
     }
 
-
-
-
+    if (!anims.exists('eonamusDeath')) {
+        anims.create({
+            key: 'eonamusDeath',
+            frames: anims.generateFrameNumbers('bossFinalDeath', { start: 0, end: 42 }),
+            frameRate: 3,
+            repeat: 0
+        });
 
 
 

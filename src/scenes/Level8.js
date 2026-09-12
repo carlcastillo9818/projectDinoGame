@@ -912,13 +912,19 @@ export class Level8 extends Scene {
         console.log("the boss fight is over, the player has defeated the evil scientist Eonamus and his clones, calling endBossFight() function");
         // destroy all clones and real boss sprite after hearts are all gone
         this.eonamusGroup.getChildren().forEach(sprite => {
-            this.time.delayedCall(5000, () => {
+            if (sprite.isClone) {
                 sprite.destroy();
-            }, null, this);
+                this.time.delayedCall(5000, () => {
+                    sprite.destroy();
+                }, null, this);
+            }
+            else{
+                sprite.play('eonamusDeath');
+            }
         });
 
         // play the final animation sequence in which the player dino rex is reunited with his family as well as showing other animals that were trapped in the lab cages being let out.
-        this.scene.start('EpilogueScene');
+        // this.scene.start('EpilogueScene');
     }
 
     // This function checks for the boss (not the clones) x position and which x range its falling into.

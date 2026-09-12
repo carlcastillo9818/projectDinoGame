@@ -23,25 +23,13 @@ setUpColorSwitches() -> process key presses if boss fight phase state machine is
 
 -> this.setBossState(ELEMENTAL_ATTACK) -> launchElementalAttackProjectiles() -> after attack duration is over -> this.setBossState(HIDDEN)
 ===============================================================================================================================================================================================
-9/12/26 Left off on line 1448, I have adjusted timing of the enemy robots that spawn in during the final level, adjusted their speed, and also adjusted the timings of the boss eonamus and
+9/12/26 Left off on the endBossFight() function, I have adjusted timing of the enemy robots that spawn in during the final level, adjusted their speed, and also adjusted the timings of the boss eonamus and
 his clones as well.  I added a new ending state that will get triggered when the player depletes all the boss' hearts in his heart meter.  I did a small test run and found some glitchesh
-during the boss fight that I fixed.  Next time do a test run in which you deplete all the hearts and see if the boss and his clones disappear one by one at a certain delay timing.
-function for reference:     // This function causes the boss physics group of sprites to all be destroyed and the player moves on to the epilogue and credits scene.
-    endBossFight(){
-        console.log("the boss fight is over, the player has defeated the evil scientist Eonamus and his clones, calling endBossFight() function");
-        // destroy all clones and real boss sprite after hearts are all gone
-        this.eonamusGroup.getChildren().forEach(sprite => {
-            this.time.delayedCall(5000, () => {
-                sprite.destroy();
-            }, null, this);
-        });
-
-        // play the final animation sequence in which the player dino rex is reunited with his family as well as showing other animals that were trapped in the lab cages being let out.
-        this.scene.start('EpilogueScene');
-    }
+during the boss fight that I fixed.  Next time do a test run in which you deplete all the hearts and see if the boss and his clones disappear one by one at a certain delay timing, and
+the boss eonamus should play his custom death animation as well.
 
 
-    
+
 9/7/26 added the sprite animations for when the boss gets hit by elemental effects due to the player having pressed the correct button. Also
 the boss heart meter will be depleted by 1 heart each time the player guesses the correct room that the boss is hiding in.  NEXT TIME
 FOCUS ON CORRECTING THE PLAYER BUTTONS TO THE COLORED ROOMS THAT THE BOSS IS HIDING IN. I NOTICED THAT THE BUTTONS ARE NOT CORRECTLY MATCHING THE ROOMS THAT THE BOSS IS HIDING IN.  
