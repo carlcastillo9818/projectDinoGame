@@ -23,6 +23,8 @@ setUpColorSwitches() -> process key presses if boss fight phase state machine is
 
 -> this.setBossState(ELEMENTAL_ATTACK) -> launchElementalAttackProjectiles() -> after attack duration is over -> this.setBossState(HIDDEN)
 ===============================================================================================================================================================================================
+9/14/26 added touch screen controls (this is from yesterday but I'm going to be testing it out more when I can get the game loaded on my phone browser).
+
 9/13/26 created the epilogue scene that follows the final level, it has a generic green background. 
 I set up a time portal to spawn in after the evil Eonamus final boss is defeated.  Eonamus and his clones disappear
 then the portal spawns in and the colored rooms and buttons all disappear.  I have to enable the collider for the lava and the player.
