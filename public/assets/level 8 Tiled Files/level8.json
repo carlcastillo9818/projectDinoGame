@@ -1389,6 +1389,132 @@
                  "width":0,
                  "x":136,
                  "y":1413
+                }, 
+                {
+                 "height":0,
+                 "id":429,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"heartNum",
+                         "type":"int",
+                         "value":2
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":219,
+                 "y":1413
+                }, 
+                {
+                 "height":0,
+                 "id":430,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"heartNum",
+                         "type":"int",
+                         "value":3
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":285,
+                 "y":1413
+                }, 
+                {
+                 "height":0,
+                 "id":431,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"heartNum",
+                         "type":"int",
+                         "value":4
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":350,
+                 "y":1413
+                }, 
+                {
+                 "height":0,
+                 "id":432,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"heartNum",
+                         "type":"int",
+                         "value":5
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":414,
+                 "y":1413
+                }, 
+                {
+                 "height":0,
+                 "id":434,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"heartNum",
+                         "type":"int",
+                         "value":6
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":478,
+                 "y":1413
+                }, 
+                {
+                 "height":0,
+                 "id":437,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"heartNum",
+                         "type":"int",
+                         "value":7
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":542,
+                 "y":1413
+                }, 
+                {
+                 "height":0,
+                 "id":438,
+                 "name":"",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"heartNum",
+                         "type":"int",
+                         "value":8
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":606,
+                 "y":1413
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -1593,7 +1719,7 @@
          "y":0
         }],
  "nextlayerid":28,
- "nextobjectid":429,
+ "nextobjectid":439,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.0",
