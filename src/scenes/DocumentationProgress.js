@@ -23,8 +23,18 @@ setUpColorSwitches() -> process key presses if boss fight phase state machine is
 
 -> this.setBossState(ELEMENTAL_ATTACK) -> launchElementalAttackProjectiles() -> after attack duration is over -> this.setBossState(HIDDEN)
 ===============================================================================================================================================================================================
+9/13/26 created the epilogue scene that follows the final level, it has a generic green background. 
+I set up a time portal to spawn in after the evil Eonamus final boss is defeated.  Eonamus and his clones disappear
+then the portal spawns in and the colored rooms and buttons all disappear.  I have to enable the collider for the lava and the player.
+Also enable the timer update function and then test the final level from beginning to end. 
+
+The next plan is to make the level 9 (epilogue) scene an animated sequence which will be entirely done in
+Aesprite via the spritesheet animation tools.  I will utilize the existing player dino sprite and create his family using his sprite as a template.
+I will either make the other animals silhouettes or I will look for a free animal sprite sheet online to save time.  
+
+
 9/12/26 Left off on the endBossFight() function, I have adjusted timing of the enemy robots that spawn in during the final level, adjusted their speed, and also adjusted the timings of the boss eonamus and
-his clones as well.  I added a new ending state that will get triggered when the player depletes all the boss' hearts in his heart meter.  I did a small test run and found some glitchesh
+his clones as well.  I added a new ending state that will get triggered when the player depletes all the boss' hearts in his heart meter.  I did a small test run and found some glitches
 during the boss fight that I fixed.  Next time do a test run in which you deplete all the hearts and see if the boss and his clones disappear one by one at a certain delay timing, and
 the boss eonamus should play his custom death animation as well.
 

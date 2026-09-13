@@ -639,7 +639,24 @@ export class Level8 extends Scene {
             this.bossButtons.add(wallButton);
         });
 
-        
+
+        // this object layer handles time sprite object layer
+        const timePortalLayer = this.map8.getObjectLayer('timePortal').objects;
+
+        // create time portal obj array (although there will only be one time portal in this level)
+        // adjust parameters such as collision and scale for the time portal until its just right 
+        timePortalLayer.forEach(timePortalObj => {
+            this.portal = this.physics.add.sprite(timePortalObj.x, timePortalObj.y, 'timePortal');
+            this.portal.setCollideWorldBounds(true);
+            this.portal.setScale(0.75, 0.75);
+            this.physics.add.collider(this.portal, this.bridgeGroup2);
+
+
+            // to hide or make a sprite look like it's hidden or invisible, set the property visible to false
+            this.portal.visible = false;
+        });
+
+
         //the creation of a Physics Sprite and the creation of some animations that it can use.
         /* The sprite was created via the Physics Game Object Factory (this.physics.add) 
         which means it has a Dynamic Physics body by default. */
@@ -762,6 +779,9 @@ export class Level8 extends Scene {
                 this.hideTimer(this);
             }
         }, null, this);
+
+        // Set up overlap check ONCE for the time portal 
+        this.physics.add.overlap(this.playerDino, this.portal, this.enterPortal, null, this);
 
         // left and right LETTER keys (A and D)
         this.wasd = this.input.keyboard.addKeys({
@@ -907,21 +927,66 @@ export class Level8 extends Scene {
        
     }
 
-    // This function causes the boss physics group of sprites to all be destroyed and the player moves on to the epilogue and credits scene.
+    // This function will allow the next scene to trigger after the player has entered the boundaries of the portal sprite (after boss is defeated)
+    enterPortal(player, portal) {
+        // Disable physics body so it doesn't trigger multiple times
+        if (portal && portal.body) {
+            portal.body.enable = false;
+        }
+        this.playerReachedPortal = true;
+
+        // Start the next scene
+        this.scene.start('Epilogue');
+    }
+
+    // This function causes the boss physics group of sprites to all be destroyed and the player will have access to a final portal that moves them on to the epilogue and credits scene.
     endBossFight(){
         console.log("the boss fight is over, the player has defeated the evil scientist Eonamus and his clones, calling endBossFight() function");
-        // destroy all clones and real boss sprite after hearts are all gone
-        this.eonamusGroup.getChildren().forEach(sprite => {
-            if (sprite.isClone) {
-                sprite.destroy();
-                this.time.delayedCall(5000, () => {
-                    sprite.destroy();
+
+        if (this.eonamusGroup) {
+            // storing the sprite group children in an array so we can filter out the clones and the main boss separately
+            const allSprites = this.eonamusGroup.getChildren();
+
+            // Separate clones and the main boss
+            const clones = allSprites.filter(sprite => sprite.isClone);
+            const mainBoss = allSprites.find(sprite => !sprite.isClone);
+
+            const staggerDelay = 3000; // Delay between each deletion (3 seconds)
+
+            // Destroy clones one by one
+            clones.forEach((clone, index) => {
+                this.time.delayedCall(index * staggerDelay, () => {
+                    if (clone.active) {
+                        clone.destroy();
+                    }
+                }, null, this);
+            });
+
+            // Delete main boss  LAST (after all clones finish)
+            if (mainBoss) {
+                const totalCloneTime = clones.length * staggerDelay;
+
+                this.time.delayedCall(totalCloneTime, () => {
+                    if (mainBoss.active) {
+                        mainBoss.play('eonamusDeath');
+
+                        // If you want to destroy the main boss after its death animation finishes:
+                        mainBoss.once('animationcomplete-eonamusDeath', () => {
+                            mainBoss.destroy();
+                            this.labRooms.clear(true, true); // destroy all the lab rooms after the boss is defeated
+                            this.bossButtons.clear(true,true); // also destroying the buttons within each room that the boss and his clones were using to shoot projectiles
+                            this.blackPipes.clear(true,true); // also destroying the black pipes that were in the lab rooms
+
+                            // show the portal now that the boss has been destroyed
+                            this.portal.visible = true;
+                            this.portal.body.enable = true; // player can overlap with the portal
+                                
+                            this.portal.play('portalSwirl', true);
+                        });
+                    }
                 }, null, this);
             }
-            else{
-                sprite.play('eonamusDeath');
-            }
-        });
+        }
 
         // play the final animation sequence in which the player dino rex is reunited with his family as well as showing other animals that were trapped in the lab cages being let out.
         // this.scene.start('EpilogueScene');
@@ -1507,57 +1572,57 @@ export class Level8 extends Scene {
     }
 
     // this function updates the in-game screen timer that counts down from a certain time until reaching 0, this will be used to progress the player to the next portion of the boss fight if they survive the entire time duration
-    updateTimer() {
-        // decrease the time left each second
-        this.timeLeft--;
+    // updateTimer() {
+    //     // decrease the time left each second
+    //     this.timeLeft--;
 
-        // Prevent negative values
-        if (this.timeLeft < 0) {
-            this.timeLeft = 0;
-        }
+    //     // Prevent negative values
+    //     if (this.timeLeft < 0) {
+    //         this.timeLeft = 0;
+    //     }
 
-        // Convert to MM:SS
-        const minutes = Math.floor(this.timeLeft / 60);
-        const seconds = this.timeLeft % 60;
+    //     // Convert to MM:SS
+    //     const minutes = Math.floor(this.timeLeft / 60);
+    //     const seconds = this.timeLeft % 60;
 
-        // set new time text
-        this.timerText.setText(
-            `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`
-        );
+    //     // set new time text
+    //     this.timerText.setText(
+    //         `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`
+    //     );
 
-        // Optional: trigger event when timer hits zero
-        if (this.timerText && this.timeLeft === 0) {
-            console.log("Timer finished");
-            this.finalCountdown.remove(); // end the timer countdown EVENT so it doesnt continue running in the background during phase 2 of the final level.
+    //     // Optional: trigger event when timer hits zero
+    //     if (this.timerText && this.timeLeft === 0) {
+    //         console.log("Timer finished");
+    //         this.finalCountdown.remove(); // end the timer countdown EVENT so it doesnt continue running in the background during phase 2 of the final level.
             
-            this.cannonFireEvents.forEach(cannonFiring => cannonFiring.remove());   // permanently stops each cannon from firing anymore enemies
-            // debugging purposes DELETE LATER
-            // the cannons change color to indicate they can no longer fire (visual cue to the player)
-            this.cannonGroup.children.iterate(cannon => {
-                cannon.setTint(0x555555); // gray out
-            });
+    //         this.cannonFireEvents.forEach(cannonFiring => cannonFiring.remove());   // permanently stops each cannon from firing anymore enemies
+    //         // debugging purposes DELETE LATER
+    //         // the cannons change color to indicate they can no longer fire (visual cue to the player)
+    //         this.cannonGroup.children.iterate(cannon => {
+    //             cannon.setTint(0x555555); // gray out
+    //         });
 
-            this.time.delayedCall(1000, () => {
-                // after a few seconds, the cannons get destroyed (play visual animation here or just delete the sprites in one frame quickly)
-                // and also removed from the cannon group created originally.
-                this.cannonGroup.clear(true,true);
+    //         this.time.delayedCall(1000, () => {
+    //             // after a few seconds, the cannons get destroyed (play visual animation here or just delete the sprites in one frame quickly)
+    //             // and also removed from the cannon group created originally.
+    //             this.cannonGroup.clear(true,true);
 
-                // the middle platform block will be destroyed to allow the player to fall down to the next phase of the final level (the evil scientist fight).
-                const middleBlockFound = this.bridgeGroup.getChildren().find(block => block.middleBlock === true);
+    //             // the middle platform block will be destroyed to allow the player to fall down to the next phase of the final level (the evil scientist fight).
+    //             const middleBlockFound = this.bridgeGroup.getChildren().find(block => block.middleBlock === true);
 
-                if (middleBlockFound) {
-                    middleBlockFound.destroy();
-                    console.log("middle block destroyed to allow player to fall down to the next phase of the final level");
-                }
+    //             if (middleBlockFound) {
+    //                 middleBlockFound.destroy();
+    //                 console.log("middle block destroyed to allow player to fall down to the next phase of the final level");
+    //             }
 
-                this.lavaGroup.clear(true,true); // all lava blocks disappear to allow player to proceed down to the next phase of the final level 
+    //             this.lavaGroup.clear(true,true); // all lava blocks disappear to allow player to proceed down to the next phase of the final level 
 
-            }, [], this);
+    //         }, [], this);
 
-        }
+    //     }
 
 
-    }
+    // }
 
     // This function handles the logic for firing an enemy robot  as a projectile from a cannon. It creates a new projectile sprite, sets its properties, and launches it in an arc.
     fireCannon(cannon) {

@@ -54,6 +54,7 @@ export class Preloader extends Scene
         this.load.spritesheet('lvl6bg', 'backgrounds/Level6BGs/animalCloudySkyBossFight2.png', { frameWidth: 1920, frameHeight: 640 });
         this.load.image('lvl7bg', 'backgrounds/Level7BGs/moonMountains.png');
         this.load.image('lvl8bg', 'backgrounds/Level8BGs/GrayLabInteriorBlackBorder2.png');
+        this.load.image('lvl9bg', 'backgrounds/Level9BGs/placeholderBg.png');
 
         // all title scene buttons (also may appear in option scene and credits scene)
         this.load.image('goBackButton', 'titleOptionsCreditsMenus/buttons/back button.png');
@@ -336,6 +337,7 @@ export class Preloader extends Scene
         this.load.tilemapTiledJSON('map6', 'level 6 Tiled files/level6.json');
         this.load.tilemapTiledJSON('map7', 'level 7 Tiled files/level7.json');
         this.load.tilemapTiledJSON('map8', 'level 8 Tiled files/level8.json');
+        this.load.tilemapTiledJSON('map9', 'epilogue level 9 tiled files/epilogue.json');
 
         // load custom font to be used in the levels
         this.load.font('PressStart2P-Regular', 'fonts/press_start_2p/PressStart2P-Regular.ttf');
