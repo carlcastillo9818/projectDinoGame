@@ -28,6 +28,8 @@ export class MainMenu extends Scene
         // background's x and y coordinates will be (width / 2) and ( height / 2 ) because phaser3 defaults all image positions to the top left corner 
         this.menuBackground = this.physics.add.sprite(500, 320, 'titleScreenBG2');
         this.menuBackground.body.allowGravity = false;
+
+
         // // load in all animations for all spritesheets here (its important to place  these line before all spritesheet objects are loaded in)
         createAnimations(this.anims);
 
@@ -90,6 +92,32 @@ export class MainMenu extends Scene
         this.selectedIndex = 0;
         this.highlightButton(this.selectedIndex);
 
+        // --- NEW: TOUCH CONTROL LISTENERS FOR MENU BUTTONS ---
+        this.menuButtons.forEach((btn, index) => {
+            // Ensure interactive is enabled on the underlying Game Object or Container
+            const target = btn.gameObject || btn.container || btn;
+
+            if (target.setInteractive) {
+                target.setInteractive();
+
+                // When tapped/clicked, highlight this button and trigger its action
+                target.on('pointerdown', () => {
+                    this.selectedIndex = index;
+                    this.highlightButton(this.selectedIndex);
+
+                    // Trigger button push logic
+                    if (btn.onPush) {
+                        btn.onPush();
+                    }
+                });
+
+                // Optional: Highlight button when pointer hovers over it on desktop
+                target.on('pointerover', () => {
+                    this.selectedIndex = index;
+                    this.highlightButton(this.selectedIndex);
+                });
+            }
+        });
     }
 
     // This function allows for any of the menu buttons to be the highlighted button (the button that the player is currently hovering over)
@@ -104,6 +132,10 @@ export class MainMenu extends Scene
     }
 
     update() {
+        // Safe check in case keyboard plugin is missing on mobile
+        if (!this.cursors || !this.keys) return;
+
+        
         // keyboard WASD and arrow keys are defined and can be used to select the button to be highlighted
         const upPressed =
             Phaser.Input.Keyboard.JustDown(this.cursors.up) ||

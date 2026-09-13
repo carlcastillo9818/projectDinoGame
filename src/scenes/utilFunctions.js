@@ -141,15 +141,14 @@ export function handleSpaceUp(scene) {
     scene.isJumping = false; // Reset the jumping state 
 }
 
-// this function does a quick check for when the player is moving left with arrow or letter keys
-export function isLeftPressed(cursors,wasd){
-    return cursors.left.isDown || wasd.left.isDown;
+// this function does a quick check for when the player is moving left with arrow keys, letter keys, or touch controls
+export function isLeftPressed(cursors, wasd, touch) {
+    return cursors?.left?.isDown || wasd?.left?.isDown || Boolean(touch?.left);
 }
 
-// this function does a quick check for when the player is moving right with arrow or letter keys
-
-export function isRightPressed(cursors, wasd) {
-    return cursors.right.isDown || wasd.right.isDown;
+// this function does a quick check for when the player is moving right with arrow keys, letter keys, or touch controls
+export function isRightPressed(cursors, wasd, touch) {
+    return cursors?.right?.isDown || wasd?.right?.isDown || Boolean(touch?.right);
 }
 
 /* This function will control what happens when a player hits a block, specifically the FOOD block which contains

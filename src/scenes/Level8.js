@@ -452,6 +452,8 @@ export class Level8 extends Scene {
             buttonSwitchSprite.setData('keyCode', keyCode); // Save the key code here
 
         });
+
+
         // flag var that indicates whether the boss is active or not, this will be used to determine if the boss is still alive or if the player has defeated the boss and can move on to the credits.
         this.currentBossState = "INACTIVE";
 
@@ -807,6 +809,52 @@ export class Level8 extends Scene {
         this.input.keyboard.on('keydown-SPACE', () => handleSpaceDown(this));
         this.input.keyboard.on('keyup-SPACE', () => handleSpaceUp(this));
 
+        // --- NEW: TOUCH INPUT STATE & ON-SCREEN BUTTONS ---
+        this.touchInput = { left: false, right: false, shift: false, fire: false };
+        
+        // Enable multi-touch support so movement and jumping can happen simultaneously
+        this.input.addPointer(2);
+
+        // Left Button
+        let leftBtn = this.add.text(40, this.scale.height - 70, '(◀)', { fontSize: '40px', fill: '#ffffff' })
+            .setInteractive()
+            .setScrollFactor(0)
+            .setDepth(100);
+            
+        leftBtn.on('pointerdown', () => { this.touchInput.left = true; });
+        leftBtn.on('pointerup', () => { this.touchInput.left = false; });
+        leftBtn.on('pointerout', () => { this.touchInput.left = false; });
+            
+        // Right Button
+        let rightBtn = this.add.text(120, this.scale.height - 70, '(▶)', { fontSize: '40px', fill: '#ffffff' })
+            .setInteractive()
+            .setScrollFactor(0)
+            .setDepth(100);
+
+        rightBtn.on('pointerdown', () => { this.touchInput.right = true; });
+        rightBtn.on('pointerup', () => { this.touchInput.right = false; });
+        rightBtn.on('pointerout', () => { this.touchInput.right = false; });
+
+        // Jump Button (triggers Spacebar logic)
+        let jumpBtn = this.add.text(this.scale.width - 120, this.scale.height - 70, '(JUMP)', { fontSize: '30px', fill: '#ffffff' })
+            .setInteractive()
+            .setScrollFactor(0)
+            .setDepth(100);
+
+        jumpBtn.on('pointerdown', () => handleSpaceDown(this));
+        jumpBtn.on('pointerup', () => handleSpaceUp(this));
+
+        // Fireball / E Button
+        let fireballBtn = this.add.text(this.scale.width - 350, this.scale.height - 70, '(FIRE)', { fontSize: '30px', fill: '#ffffff' })
+            .setInteractive()
+            .setScrollFactor(0)
+            .setDepth(100);
+
+        fireballBtn.on('pointerdown', () => { this.touchInput.fire = true; });
+        fireballBtn.on('pointerup', () => { this.touchInput.fire = false; });
+        fireballBtn.on('pointerout', () => { this.touchInput.fire = false; });
+
+
         // essential flag vars that handle different conditions relating to jumping, transformation of the player dino,  key input duration, text dialogue
         this.spaceDownTime = 0; // To track spacebar press duration 
         this.isJumping = false; // To check if the player is currently jumping
@@ -929,14 +977,24 @@ export class Level8 extends Scene {
 
     // This function will allow the next scene to trigger after the player has entered the boundaries of the portal sprite (after boss is defeated)
     enterPortal(player, portal) {
-        // Disable physics body so it doesn't trigger multiple times
-        if (portal && portal.body) {
-            portal.body.enable = false;
-        }
-        this.playerReachedPortal = true;
 
-        // Start the next scene
-        this.scene.start('Epilogue');
+        // SAFEGUARD: Check if the boss object exists and is still active
+        if (this.eonamusBoss && this.eonamusBoss.active) {
+            console.log("Portal is locked! You must defeat the boss first.");
+            return;
+        }
+        else{
+            // Disable physics body so it doesn't trigger multiple times
+            if (portal && portal.body) {
+                portal.body.enable = false;
+            }
+
+            this.playerReachedPortal = true;
+
+            // Start the next scene
+            this.scene.start('Epilogue');
+        }
+
     }
 
     // This function causes the boss physics group of sprites to all be destroyed and the player will have access to a final portal that moves them on to the epilogue and credits scene.
@@ -1037,48 +1095,51 @@ export class Level8 extends Scene {
      */
     setUpColorSwitches() {
         this.switchGroup.getChildren().forEach(button => {
-            // button.setInteractive({ useHandCursor: true });
             button.setInteractive();
 
-            const keyCode = button.getData('keyCode'); // can be r, o , y, b values
+            const keyCode = button.getData('keyCode'); // r, o, p, y values
             if (!keyCode) {
                 console.log(`No keyCode found for button with color: ${button.getData('color')}`);
                 return;
             }
 
             // remove any existing key listeners to prevent duplicate key presses
-            if (button.keyObj){
+            if (button.keyObj) {
                 button.keyObj.removeAllListeners('down');
             }
+            // button.off('pointerdown');
 
-            // add the keyboard key listener here for the color buttons
-            // for example, the first button (red) will be mapped to the R key
-            const key = this.input.keyboard.addKey(keyCode);
-            button.keyObj = key; // this saves the key object to the button for later removal if needed
+            // Reusable trigger logic shared by keyboard and screen taps
+            const triggerSwitch = (pointer) => {
+                // TEST LOG 1: Verifies if the event was fired via touch or keyboard
+                const inputType = pointer ? `TOUCH/POINTER (x: ${Math.round(pointer.x)}, y: ${Math.round(pointer.y)})` : 'KEYBOARD';
+                console.log(`[TEST] Switch trigger activated via ${inputType} for color: ${button.getData('color')}`);
 
-            key.on('down', () => {
-                // SAFEGUARD: Only process clicks if state machine is in a valid state
+
+                // SAFEGUARD 1: Only process clicks if state machine is in a valid state
                 if (this.currentBossState !== "HIDDEN") {
+                    console.log("[TEST] Blocked: Boss state is not HIDDEN");
                     return;
                 }
 
-                // safeguard 2 : check if any colored switches/buttons are locked or disabled
-                if (button.input && !button.input.enabled){
-                    return; // this happens during the intro boss state and the visible boss state
-                } 
+                // SAFEGUARD 2: Check if any colored switches/buttons are locked or disabled
+                if (button.input && !button.input.enabled) {
+                    console.log("[TEST] Blocked: Switch input is disabled");
+                    return; // happens during intro boss state and visible boss state
+                }
 
-                // safeguard 3
-                // Prevent double-clicking an already pressed switch
-                if (button.getData('isPressed')) return;
+                // SAFEGUARD 3: Prevent double-clicking an already pressed switch
+                if (button.getData('isPressed')) {
+                    console.log("[TEST] Blocked: Switch is already pressed"); 
+                    return;
+                }
+
 
                 // SAFEGUARD 4: Proximity check (Player must be close to the button)
-                // Adjust the distance threshold (e.g., 60 pixels) to fit your game's scale
-
-                // play around with this value if you feel like the maxDistance should be smaller or bigger... (9/15/26)
                 const maxDistance = 64;
                 const distance = Phaser.Math.Distance.Between(this.playerDino.x, this.playerDino.y, button.x, button.y);
                 if (distance > maxDistance) {
-                    console.log("player is to too far away to press this switch");
+                    console.log("player is too far away to press this switch");
                     return; // Player is too far away to press this switch
                 }
 
@@ -1087,8 +1148,17 @@ export class Level8 extends Scene {
                 button.setData('isPressed', true);
 
                 // Trigger actual game logic
+                console.log("[TEST] SUCCESS! Switch pressed successfully.");
                 this.handleSwitchPress(button);
-            });
+            };
+
+            // 1. Add keyboard listener
+            const key = this.input.keyboard.addKey(keyCode);
+            button.keyObj = key;
+            key.on('down', () => triggerSwitch(null));
+
+            // 2. Add touch listener on the physical switch sprite
+            button.on('pointerdown', (pointer) => triggerSwitch(pointer));
         });
     }
 
@@ -1140,9 +1210,6 @@ export class Level8 extends Scene {
     }
 
 
-    // Example usage:
-    // When your boss dialogue completes, simply call:
-    // this.setUpColorSwitches();
 
     /**
      * This function requests a sequence of boss phases to be executed with specific delays. It uses Phaser's delayedCall to schedule state transitions for the boss fight.
@@ -1572,57 +1639,57 @@ export class Level8 extends Scene {
     }
 
     // this function updates the in-game screen timer that counts down from a certain time until reaching 0, this will be used to progress the player to the next portion of the boss fight if they survive the entire time duration
-    updateTimer() {
-        // decrease the time left each second
-        this.timeLeft--;
+    // updateTimer() {
+    //     // decrease the time left each second
+    //     this.timeLeft--;
 
-        // Prevent negative values
-        if (this.timeLeft < 0) {
-            this.timeLeft = 0;
-        }
+    //     // Prevent negative values
+    //     if (this.timeLeft < 0) {
+    //         this.timeLeft = 0;
+    //     }
 
-        // Convert to MM:SS
-        const minutes = Math.floor(this.timeLeft / 60);
-        const seconds = this.timeLeft % 60;
+    //     // Convert to MM:SS
+    //     const minutes = Math.floor(this.timeLeft / 60);
+    //     const seconds = this.timeLeft % 60;
 
-        // set new time text
-        this.timerText.setText(
-            `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`
-        );
+    //     // set new time text
+    //     this.timerText.setText(
+    //         `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`
+    //     );
 
-        // Optional: trigger event when timer hits zero
-        if (this.timerText && this.timeLeft === 0) {
-            console.log("Timer finished");
-            this.finalCountdown.remove(); // end the timer countdown EVENT so it doesnt continue running in the background during phase 2 of the final level.
+    //     // Optional: trigger event when timer hits zero
+    //     if (this.timerText && this.timeLeft === 0) {
+    //         console.log("Timer finished");
+    //         this.finalCountdown.remove(); // end the timer countdown EVENT so it doesnt continue running in the background during phase 2 of the final level.
             
-            this.cannonFireEvents.forEach(cannonFiring => cannonFiring.remove());   // permanently stops each cannon from firing anymore enemies
-            // debugging purposes DELETE LATER
-            // the cannons change color to indicate they can no longer fire (visual cue to the player)
-            this.cannonGroup.children.iterate(cannon => {
-                cannon.setTint(0x555555); // gray out
-            });
+    //         this.cannonFireEvents.forEach(cannonFiring => cannonFiring.remove());   // permanently stops each cannon from firing anymore enemies
+    //         // debugging purposes DELETE LATER
+    //         // the cannons change color to indicate they can no longer fire (visual cue to the player)
+    //         this.cannonGroup.children.iterate(cannon => {
+    //             cannon.setTint(0x555555); // gray out
+    //         });
 
-            this.time.delayedCall(1000, () => {
-                // after a few seconds, the cannons get destroyed (play visual animation here or just delete the sprites in one frame quickly)
-                // and also removed from the cannon group created originally.
-                this.cannonGroup.clear(true,true);
+    //         this.time.delayedCall(1000, () => {
+    //             // after a few seconds, the cannons get destroyed (play visual animation here or just delete the sprites in one frame quickly)
+    //             // and also removed from the cannon group created originally.
+    //             this.cannonGroup.clear(true,true);
 
-                // the middle platform block will be destroyed to allow the player to fall down to the next phase of the final level (the evil scientist fight).
-                const middleBlockFound = this.bridgeGroup.getChildren().find(block => block.middleBlock === true);
+    //             // the middle platform block will be destroyed to allow the player to fall down to the next phase of the final level (the evil scientist fight).
+    //             const middleBlockFound = this.bridgeGroup.getChildren().find(block => block.middleBlock === true);
 
-                if (middleBlockFound) {
-                    middleBlockFound.destroy();
-                    console.log("middle block destroyed to allow player to fall down to the next phase of the final level");
-                }
+    //             if (middleBlockFound) {
+    //                 middleBlockFound.destroy();
+    //                 console.log("middle block destroyed to allow player to fall down to the next phase of the final level");
+    //             }
 
-                this.lavaGroup.clear(true,true); // all lava blocks disappear to allow player to proceed down to the next phase of the final level 
+    //             this.lavaGroup.clear(true,true); // all lava blocks disappear to allow player to proceed down to the next phase of the final level 
 
-            }, [], this);
+    //         }, [], this);
 
-        }
+    //     }
 
 
-    }
+    // }
 
     // This function handles the logic for firing an enemy robot  as a projectile from a cannon. It creates a new projectile sprite, sets its properties, and launches it in an arc.
     fireCannon(cannon) {
@@ -1854,10 +1921,13 @@ export class Level8 extends Scene {
 
             const now = this.time.now;
 
-            // when blue dino player presses down on a specific key, release fireballs 
+            // Check if E key is down OR touch fire button is being held down
+            const isFirePressed = this.keyE.isDown || (this.touchInput && this.touchInput.fire);
+
+            // when blue dino player presses down on a specific key/touch button, release fireballs 
             // cooldown timer is active for fireCooldown (miliseconds between fireball shots) 
-            if (this.keyE.isDown && now - this.lastFireTime >= this.fireCooldown) {
-                console.log("pressing E key on the keyboard to shoot fireball!");
+            if (isFirePressed && now - this.lastFireTime >= this.fireCooldown) {
+                console.log("pressing E key or touch button to shoot fireball!");
                 shootFireBalls(this);
                 this.lastFireTime = now;
             }
@@ -1887,13 +1957,13 @@ export class Level8 extends Scene {
         }
 
         // player pressing left ARROW or 'A' letter key
-        if (isLeftPressed(this.cursors, this.wasd)) {
+        if (isLeftPressed(this.cursors, this.wasd, this.touchInput)) {
             // a check to ensure the game knows which direction the player is facing
             this.playerDino.facing = 'left';
 
             // moved the former inner branches of code that set the characters velocity  (when running or walking left) and horizontal flipped state
             this.playerDino.setFlipX(true);
-            const isRunning = this.cursors.shift.isDown;
+            const isRunning = this.cursors.shift.isDown || this.touchInput.shift;
             const dinoSpeed = isRunning ? -300 : -200;
             this.playerDino.setVelocityX(dinoSpeed);
 
@@ -1913,18 +1983,19 @@ export class Level8 extends Scene {
                 }
                 else {
                     // green dino moving left 
-                    const dinoAnim = this.cursors.shift.isDown ? 'runLeftGreen' : 'walkLeftGreen';
+                    const dinoAnim = (this.cursors.shift.isDown || this.touchInput.shift) ? 'runLeftGreen' : 'walkLeftGreen';
+
                     this.playerDino.play(dinoAnim, true);
                 }
             }
 
             // player pressing right ARROW key or 'D' letter key
-        } else if (isRightPressed(this.cursors, this.wasd)) {
+        } else if (isRightPressed(this.cursors, this.wasd, this.touchInput)) {
             // a check to ensure the game knows which direction the player is facing
             this.playerDino.facing = 'right';
             this.playerDino.setFlipX(false);
 
-            const isRunning = this.cursors.shift.isDown;
+            const isRunning = this.cursors.shift.isDown || this.touchInput.shift;
             const dinoSpeed = isRunning ? 300 : 200;
             this.playerDino.setVelocityX(dinoSpeed);
 
@@ -1944,7 +2015,7 @@ export class Level8 extends Scene {
                 }
                 else {
                     // green dino moving right 
-                    const dinoAnim = this.cursors.shift.isDown ? 'runRightGreen' : 'walkRightGreen';
+                    const dinoAnim = (this.cursors.shift.isDown || this.touchInput.shift) ? 'runRightGreen' : 'walkRightGreen';
                     this.playerDino.play(dinoAnim, true);
                 }
             }
