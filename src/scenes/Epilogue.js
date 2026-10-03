@@ -1,4 +1,5 @@
 import { Scene } from 'phaser';
+import { createAnimations } from './Animations.js';
 
 export class Epilogue extends Scene {
     constructor() {
@@ -6,21 +7,50 @@ export class Epilogue extends Scene {
     }
 
     create() {
+        this.cameras.main.setBackgroundColor('#000000'); // set default background color to black for the epilogue scene
+
         // print test statement - delete later
         console.log('Level9 epilogue.create');
         // create tilemap and add tileset imgs to it
         this.map9 = this.make.tilemap({ key: 'map9' });
 
-        // Add the image layer from Tiled to the scene 
-        let epilogueBG = this.add.image(0, 0, 'lvl9bg');
+        // // Add the image layer from Tiled to the scene 
+        // let epilogueBG = this.add.image(0, 0, 'lvl9bg');
         
-        // Change origin of the backgorund image to top-left so (0,0) aligns perfectly
-        epilogueBG.setOrigin(0, 0);
+        // // Change origin of the backgorund image to top-left so (0,0) aligns perfectly
+        // epilogueBG.setOrigin(0, 0);
 
-        //the creation of a Physics Sprite and the creation of some animations that it can use.
-        /* The sprite was created via the Physics Game Object Factory (this.physics.add) 
-        which means it has a Dynamic Physics body by default. */
-        // when creating a sprite that will be used in create() and other methods then use 'this' to attach it to scene instance
+
+        // load in all animations for all spritesheets here (its important to place  these line before all spritesheet objects are loaded in)
+        createAnimations(this.anims);
+        
+        // the animated final scene is an object layer in Tiled 
+        // the object layer names from tiled must be included as the first arg before .objects 
+        const epilogueMovieObjLayer = this.map9.getObjectLayer('epilogueMovie').objects.at(0); // get the first object in the object layer (there is only one object in this layer which is the animated background for the final epilogue scene)
+        // for the single object, assign their sprite texture, set origin position, and play animation if it has one 
+        if (epilogueMovieObjLayer) {
+            const movieBG = this.add.sprite(epilogueMovieObjLayer.x, epilogueMovieObjLayer.y, 'epilogueEscapeMovie');
+
+                        
+            // Adjust the sprite's origin POSITION to match the Tiled object's position 
+            // using 0 as arg will set the sprites position to its top left corner.
+            // using 0.5 will set the sprites position to its center.
+            // Set origin to (0, 1) to match Tiled's coordinate system for objects.
+            // This anchors the sprite at its bottom-left corner, ensuring it sits 
+            // flush with the bottom of the screen (Y=640) and extends upward.
+            movieBG.setOrigin(0, 1);
+
+
+            movieBG.play('epiloguePlayMovie', true);
+
+            movieBG.once('animationcomplete-epiloguePlayMovie', () => {
+                movieBG.anims.pause(); // stop at the last frame of the spritesheet 'movie animation'
+
+                // After the animation completes, transition to the next scene (e.g., Credits)
+                this.scene.start('Coda');
+            });
+        }
+
 
 
         // Lock the camera bounds directly to your game screen size (using the map width pixels for perfect size fit, height remains at a fixed value but will be changed later in update method)
@@ -50,14 +80,14 @@ export class Epilogue extends Scene {
 
         // this.gameSampleText.setScrollFactor(0);
 
-        // keep gamesample text and world count text scrolling as the player moves through the level (so it appears they follow the player)
-        this.currentWorldCountText = this.add.text(760, 10, `EPILOGUE SCENE`, {
-            fontFamily: 'PressStart2P-Regular', fontSize: 25, color: '#ffffff',
-            stroke: '#000000', strokeThickness: 6
-        });
+        // // keep gamesample text and world count text scrolling as the player moves through the level (so it appears they follow the player)
+        // this.currentWorldCountText = this.add.text(760, 10, `EPILOGUE SCENE`, {
+        //     fontFamily: 'PressStart2P-Regular', fontSize: 25, color: '#ffffff',
+        //     stroke: '#000000', strokeThickness: 6
+        // });
 
         // keeps the text UI fixed on the screen (object wont scroll with the camera)
-        this.currentWorldCountText.setScrollFactor(0);
+        // this.currentWorldCountText.setScrollFactor(0);
 
         // initialize the high score correctly (to prevent undefined from appearing)
         if (this.registry.get('highScore') == undefined){
@@ -81,7 +111,5 @@ export class Epilogue extends Scene {
     }
 
 
-    update() {
-    }
 }
 

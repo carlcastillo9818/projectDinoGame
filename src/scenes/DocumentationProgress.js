@@ -1,18 +1,10 @@
 /** 
-* List of essential tasks to complete:
+* List of essential tasks to complete: PLAYTEST FINAL LEVEL AND EPILOGUE AND CODA SCENES.
 * Give credit for the font used : https://fonts.google.com/specimen/Press+Start+2P and to all sounds used from the Pixabay site/other sites.
-* Work on finding and adding copyright free music and sound effects for each game scene and objects that need a sound. 
-The music for each level should try to reflect the time era of each level or give the similar vibes.
-
+* Extra animal sprites in level 9 (epilogue) were created by DeepDiveGameStudio on itch.io https://deepdivegamestudio.itch.io/animalassetpack 
+* Work on finding and adding copyright free music and sound effects for each game scene. The music for each level should try to reflect the time era of each level.
 ===============================================================================================================================================================================================
-Next time:
-If player presses the correct button to hit the actual boss and not the clones then the room will become 'see through' and the player will see the boss get electrocuted, 
-burned, frozen, and crushed (each room will have a different effect on the boss).
-and the boss will lose health.  The player wins when the boss' health is completely gone.  
-
-
-path of boss fight sequence
-
+path of final boss fight (code sequence)
 startEonamusPhase() -> this.setBossState(INTRO) -> runBossPhaseSequence(clones) -> this.setBossState(CLONE_PHASE) -> spawnClones(extraData is cloneSpawns)  -> this.setBossState(HIDDEN) -> hideBossAndButtons(true) 
 
 setUpColorSwitches() -> process key presses if boss fight phase state machine is set to 'hidden'  -> handleSwitchPress(button) ->  this.setBossState(VISIBLE) -> resetColorSwitches() 
@@ -20,9 +12,15 @@ setUpColorSwitches() -> process key presses if boss fight phase state machine is
 -> this.showBossAndButtons(true) -> !this.correctButtonPressed : when the incorrect button is pressed by the player then setBossState(ELEMENTAL_ATTACK)
 -> this.showBossAndButtons(true) -> this.correctButtonPressed : when the correct button is pressed by the player then setBossState(HIDDEN)
 
-
 -> this.setBossState(ELEMENTAL_ATTACK) -> launchElementalAttackProjectiles() -> after attack duration is over -> this.setBossState(HIDDEN)
 ===============================================================================================================================================================================================
+10/3/26 Spent the past few weeks working on the epilogue and coda scenes in Aesprite (several spritesheet animations) then I imported them today into their own separate js files
+and added them into the level sequence after level 8.  I did a playtest and the epilogue played correctly followed by the coda scene.
+Next thing I need to do is clean up the code in each js file, and add a congratulations message in the coda scene as well as a button to press to go to the credits screen then
+from there the player can return to the main menu and
+restart all over again.
+
+
 9/14/26 added touch screen controls (this is from yesterday but I'm going to be testing it out more when I can get the game loaded on my phone browser).
 
 9/13/26 created the epilogue scene that follows the final level, it has a generic green background. 

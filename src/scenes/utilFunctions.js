@@ -406,8 +406,6 @@ export function touchSpikes(currScene, playerDino){
 
         }
     }
-
-
 }
 
 // this function handles the event in which player (blue or green form) collides with any robot enemies (3 different enemies)

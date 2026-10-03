@@ -54,7 +54,7 @@ export class Preloader extends Scene
         this.load.spritesheet('lvl6bg', 'backgrounds/Level6BGs/animalCloudySkyBossFight2.png', { frameWidth: 1920, frameHeight: 640 });
         this.load.image('lvl7bg', 'backgrounds/Level7BGs/moonMountains.png');
         this.load.image('lvl8bg', 'backgrounds/Level8BGs/GrayLabInteriorBlackBorder2.png');
-        this.load.image('lvl9bg', 'backgrounds/Level9BGs/placeholderBg.png');
+        // this.load.spritesheet('lvl9bg', 'backgrounds/Level9BGs/placeholderBg.png');
 
         // all title scene buttons (also may appear in option scene and credits scene)
         this.load.image('goBackButton', 'titleOptionsCreditsMenus/buttons/back button.png');
@@ -321,6 +321,13 @@ export class Preloader extends Scene
         this.load.spritesheet('wallButtons', 'sprites/Misc/bossRandomButtons.png', { frameWidth: 64, frameHeight: 64 });
         this.load.spritesheet('eonamusSpeech', 'sprites/Misc/textBoxFinalBoss.png', { frameWidth: 256, frameHeight: 128 });
 
+
+        // epilogue scene and bonus scene spritesheets
+        this.load.spritesheet('epilogueEscapeMovie', 'backgrounds/Level9BGs/familyReunitedEpilogue2.png', { frameWidth: 1024, frameHeight: 640 });
+        this.load.spritesheet('bonusBeachMovie', 'backgrounds/Level9BGs/postCreditsScene.png', { frameWidth: 1024, frameHeight: 640 });
+        
+
+
         // load in each button image to be used for the button components in the mainmenu js file
         this.load.spritesheet('button1', 'sprites/Misc/MenuButton1.png', { frameWidth: 512, frameHeight: 512 });
         this.load.spritesheet('button2', 'sprites/Misc/MenuButton2.png', { frameWidth: 512, frameHeight: 512 });
@@ -338,6 +345,7 @@ export class Preloader extends Scene
         this.load.tilemapTiledJSON('map7', 'level 7 Tiled files/level7.json');
         this.load.tilemapTiledJSON('map8', 'level 8 Tiled files/level8.json');
         this.load.tilemapTiledJSON('map9', 'epilogue level 9 tiled files/epilogue.json');
+        this.load.tilemapTiledJSON('map10', 'epilogue level 9 tiled files/bonusScene.json');
 
         // load custom font to be used in the levels
         this.load.font('PressStart2P-Regular', 'fonts/press_start_2p/PressStart2P-Regular.ttf');

@@ -9,7 +9,7 @@ import { Level6 } from './scenes/Level6';
 import { Level7 } from './scenes/Level7';
 import { Level8 } from './scenes/Level8';
 import { Epilogue } from './scenes/Epilogue';
-
+import { Coda } from './scenes/Coda';
 import { GameOver } from './scenes/GameOver';
 import { MainMenu } from './scenes/MainMenu';
 import { Preloader } from './scenes/Preloader';
@@ -67,6 +67,7 @@ const config = {
         Level7,
         Level8,
         Epilogue,
+        Coda,
         GameOver
     ]
 };

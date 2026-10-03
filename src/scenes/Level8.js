@@ -740,11 +740,6 @@ export class Level8 extends Scene {
         //     hitBlock(this, player, foodBlocksGroup);
         // }, null, this);
 
-        // // // collider between playerDino and pterosaur robots
-        // this.physics.add.overlap(this.playerDino, this.enemies3, (player, ptero) => {
-        //     hitEnemy(this, player, ptero);
-        // }, null, this);
-
 
         // Projectile overlap setup (Ensure this happens AFTER this.playerDino is created!)
         this.physics.add.overlap(
@@ -770,6 +765,10 @@ export class Level8 extends Scene {
         // collider to handle any player character with enemy robot collisions
         this.physics.add.overlap(this.playerDino, this.robotArmyEnemies, (player, robotEnemy) => {
             hitEnemy(this, player, robotEnemy);
+        }, null, this);
+
+        this.physics.add.overlap(this.playerDino, this.lavaGroup, () => {
+            this.touchLava();
         }, null, this);
 
         // flag to indicate the timer is gone
@@ -974,6 +973,91 @@ export class Level8 extends Scene {
 
        
     }
+
+    // this function will handle the collision between the player and the lava blocks (player will die when touching the lava regardless of blue or green form)
+    touchLava(){
+        console.log("player collided with a set of lava blocks somewhere in the level");
+    
+        // for the blue dino, initiate the blue death animation, otherwise just play the green dino animation as normal
+        if (this.isTransformed) {
+            this.playerDino.isDead = true;
+    
+            // blues dino death anim plays below
+            if (this.playerDino.anims.currentAnim && this.playerDino.anims.currentAnim.key != 'blueDie') {
+                // Disable collision on every side of the players collision box within the world bounds 
+                this.playerDino.setCollideWorldBounds(false);
+                this.playerDino.body.checkCollision.up = false;
+                this.playerDino.body.checkCollision.down = false;
+                this.playerDino.body.checkCollision.left = false;
+                this.playerDino.body.checkCollision.right = false;
+    
+    
+    
+                this.playerDino.anims.stop(); // stop the current animation
+                this.playerDino.play('blueDie', true); // play death animation
+    
+                // make player rise up a little bit  then drop by using velocity and gravity during their death animation
+                this.playerDino.setVelocityY(-275);
+        
+                //keyboard will not work during this time until game restarts   
+                this.input.keyboard.enabled = false;
+    
+                // Reset left and right arrow key cursor inputs (to avoid any keys continuing to be registered during player collision / death)
+                this.cursors.left.isDown = false;
+                this.cursors.right.isDown = false;
+    
+                this.time.delayedCall(2000, () => {
+                    // during delay...the scene restarts, 
+                    // and then the player can be moved once again with keyboard controls
+                    this.playerDino.isDead = false;
+    
+                    this.scene.restart();
+    
+                    this.registry.set('isTransformed', false);
+                    this.input.keyboard.enabled = true
+                });
+    
+            }
+        }
+        else {
+            // green dino death anim plays below
+            if (this.playerDino.anims.currentAnim && this.playerDino.anims.currentAnim.key != 'die') {
+                this.playerDino.isDead = true;
+    
+                // Disable collision on every side of the players collision box within the world bounds 
+                this.playerDino.setCollideWorldBounds(false);
+                this.playerDino.body.checkCollision.up = false;
+                this.playerDino.body.checkCollision.down = false;
+                this.playerDino.body.checkCollision.left = false;
+                this.playerDino.body.checkCollision.right = false;
+    
+                this.playerDino.anims.stop(); // stop the current animation
+                this.playerDino.play('die', true); // play death animation
+    
+    
+                // make player rise up a little bit  then drop by using velocity and gravity during their death animation
+                this.playerDino.setVelocityY(-100);
+    
+                //keyboard will not work during this time until game restarts   
+                this.input.keyboard.enabled = false;
+    
+                // Reset left and right arrow key cursor inputs (to avoid any keys continuing to be registered during player collision / death)
+                this.cursors.left.isDown = false;
+                this.cursors.right.isDown = false;
+    
+                this.time.delayedCall(200, () => {
+                    this.playerDino.isDead = false;
+    
+                    // during delay...the scene restarts, 
+                    // and then the player can be moved once again with keyboard controls
+                    this.scene.restart();
+                    this.input.keyboard.enabled = true
+                });
+    
+            }
+        }
+    }
+
 
     // This function will allow the next scene to trigger after the player has entered the boundaries of the portal sprite (after boss is defeated)
     enterPortal(player, portal) {
@@ -1639,57 +1723,57 @@ export class Level8 extends Scene {
     }
 
     // this function updates the in-game screen timer that counts down from a certain time until reaching 0, this will be used to progress the player to the next portion of the boss fight if they survive the entire time duration
-    // updateTimer() {
-    //     // decrease the time left each second
-    //     this.timeLeft--;
+    updateTimer() {
+        // decrease the time left each second
+        this.timeLeft--;
 
-    //     // Prevent negative values
-    //     if (this.timeLeft < 0) {
-    //         this.timeLeft = 0;
-    //     }
+        // Prevent negative values
+        if (this.timeLeft < 0) {
+            this.timeLeft = 0;
+        }
 
-    //     // Convert to MM:SS
-    //     const minutes = Math.floor(this.timeLeft / 60);
-    //     const seconds = this.timeLeft % 60;
+        // Convert to MM:SS
+        const minutes = Math.floor(this.timeLeft / 60);
+        const seconds = this.timeLeft % 60;
 
-    //     // set new time text
-    //     this.timerText.setText(
-    //         `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`
-    //     );
+        // set new time text
+        this.timerText.setText(
+            `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`
+        );
 
-    //     // Optional: trigger event when timer hits zero
-    //     if (this.timerText && this.timeLeft === 0) {
-    //         console.log("Timer finished");
-    //         this.finalCountdown.remove(); // end the timer countdown EVENT so it doesnt continue running in the background during phase 2 of the final level.
+        // Optional: trigger event when timer hits zero
+        if (this.timerText && this.timeLeft === 0) {
+            console.log("Timer finished");
+            this.finalCountdown.remove(); // end the timer countdown EVENT so it doesnt continue running in the background during phase 2 of the final level.
             
-    //         this.cannonFireEvents.forEach(cannonFiring => cannonFiring.remove());   // permanently stops each cannon from firing anymore enemies
-    //         // debugging purposes DELETE LATER
-    //         // the cannons change color to indicate they can no longer fire (visual cue to the player)
-    //         this.cannonGroup.children.iterate(cannon => {
-    //             cannon.setTint(0x555555); // gray out
-    //         });
+            this.cannonFireEvents.forEach(cannonFiring => cannonFiring.remove());   // permanently stops each cannon from firing anymore enemies
+            // debugging purposes DELETE LATER
+            // the cannons change color to indicate they can no longer fire (visual cue to the player)
+            this.cannonGroup.children.iterate(cannon => {
+                cannon.setTint(0x555555); // gray out
+            });
 
-    //         this.time.delayedCall(1000, () => {
-    //             // after a few seconds, the cannons get destroyed (play visual animation here or just delete the sprites in one frame quickly)
-    //             // and also removed from the cannon group created originally.
-    //             this.cannonGroup.clear(true,true);
+            this.time.delayedCall(1000, () => {
+                // after a few seconds, the cannons get destroyed (play visual animation here or just delete the sprites in one frame quickly)
+                // and also removed from the cannon group created originally.
+                this.cannonGroup.clear(true,true);
 
-    //             // the middle platform block will be destroyed to allow the player to fall down to the next phase of the final level (the evil scientist fight).
-    //             const middleBlockFound = this.bridgeGroup.getChildren().find(block => block.middleBlock === true);
+                // the middle platform block will be destroyed to allow the player to fall down to the next phase of the final level (the evil scientist fight).
+                const middleBlockFound = this.bridgeGroup.getChildren().find(block => block.middleBlock === true);
 
-    //             if (middleBlockFound) {
-    //                 middleBlockFound.destroy();
-    //                 console.log("middle block destroyed to allow player to fall down to the next phase of the final level");
-    //             }
+                if (middleBlockFound) {
+                    middleBlockFound.destroy();
+                    console.log("middle block destroyed to allow player to fall down to the next phase of the final level");
+                }
 
-    //             this.lavaGroup.clear(true,true); // all lava blocks disappear to allow player to proceed down to the next phase of the final level 
+                this.lavaGroup.clear(true,true); // all lava blocks disappear to allow player to proceed down to the next phase of the final level 
 
-    //         }, [], this);
+            }, [], this);
 
-    //     }
+        }
 
 
-    // }
+    }
 
     // This function handles the logic for firing an enemy robot  as a projectile from a cannon. It creates a new projectile sprite, sets its properties, and launches it in an arc.
     fireCannon(cannon) {
