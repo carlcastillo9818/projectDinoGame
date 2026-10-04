@@ -954,7 +954,7 @@ export class Level8 extends Scene {
         this.bossTriggered = false;
 
         this.physics.add.overlap(this.playerDino, triggerZone, () => {
-            if (!this.bossTriggered) {
+            if (!this.playerDino.isDead && this.timerDestroyed && !this.bossTriggered) {
                 this.bossTriggered = true;
 
                 // make boss, clones, and speech box all visibile when the player enters the trigger zone
@@ -1718,9 +1718,17 @@ export class Level8 extends Scene {
     // this function causes the timer to disappear upon the player touching the green bridge platform blocks (the second phase of the final level)
     hideTimer(){
         console.log("calling hideTimer function");
-        this.timerText.destroy();
+        // Remove the countdown timer event if active
+        if (this.finalCountdown) {
+            this.finalCountdown.remove();
+        }
 
+        // Safely destroy text object
+        if (this.timerText) {
+            this.timerText.destroy();
+        }
     }
+    
 
     // this function updates the in-game screen timer that counts down from a certain time until reaching 0, this will be used to progress the player to the next portion of the boss fight if they survive the entire time duration
     updateTimer() {
@@ -1920,7 +1928,8 @@ export class Level8 extends Scene {
         // console.log(`X value ${this.playerDino.x}`); // delete this later, this is just to check the player's x position for debugging purposes
 
         // unlock the camera from its fixed position to allow it to freely vertically scroll down with the player as the player falls to the phase 2 of the final level (the evil scientist fight)
-        if (!this.cameraUnlocked && this.playerDino.y > 460) {
+        // On 10/4/26 I added the extra condition that the this.timeleft must be 0 for the camera to unlock (this is because I don't want the camera to move down to phase 2 if the player gets killed by the first layer of lava blocks or by the robo enemies)
+        if (!this.cameraUnlocked && this.playerDino.y > 460 && this.timeLeft == 0) {
 
             this.cameraUnlocked = true;
 

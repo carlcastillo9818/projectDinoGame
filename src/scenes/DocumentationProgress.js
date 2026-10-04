@@ -14,11 +14,16 @@ setUpColorSwitches() -> process key presses if boss fight phase state machine is
 
 -> this.setBossState(ELEMENTAL_ATTACK) -> launchElementalAttackProjectiles() -> after attack duration is over -> this.setBossState(HIDDEN)
 ===============================================================================================================================================================================================
-10/3/26 Spent the past few weeks working on the epilogue and coda scenes in Aesprite (several spritesheet animations) then I imported them today into their own separate js files
-and added them into the level sequence after level 8.  I did a playtest and the epilogue played correctly followed by the coda scene.
-Next thing I need to do is clean up the code in each js file, and add a congratulations message in the coda scene as well as a button to press to go to the credits screen then
+10/4/26 Continued fixing and cleaning up code in level 8 js file today.  I did a long playtest to ensure level 8 both phases played correctly and I was able to reach the epilogue cutscene
+animation and then the coda bonus scene played correctly afterwards too.    Fixed several conditions in level 8 to ensure player could get hit with lava blocks or enemies and not
+crash the game.  Keep making fixes to code segments and and add a congratulations message in the coda scene as well as a button to press to go to the credits screen then
 from there the player can return to the main menu and
 restart all over again.
+
+
+10/3/26 Spent the past few weeks working on the epilogue and coda scenes in Aesprite (several spritesheet animations) then I imported them today into their own separate js files
+and added them into the level sequence after level 8.  I did a playtest and the epilogue played correctly followed by the coda scene.
+Next thing I need to do is clean up the code in each js file.
 
 
 9/14/26 added touch screen controls (this is from yesterday but I'm going to be testing it out more when I can get the game loaded on my phone browser).
