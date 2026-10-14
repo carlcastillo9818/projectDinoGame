@@ -785,3 +785,28 @@ export function projectilesHitPlayer(currScene,  player, projectileEvil) {
 
 
 }
+
+/*this function plays looping background music for the scene (any of the levels or the title menu)
+and automatically stop it when the scene shuts dow*/
+export function playLoopingMusic(scene, audioKey, volume = 0.6) {
+    // Do a check to Ensure the browser's audio context is active (bypasses autoplay lock if a click just happened)
+    if (scene.sound.context && scene.sound.context.state === 'suspended') {
+        console.log("Resuming audio context to bypass autoplay lock");
+        scene.sound.context.resume();
+    }
+
+    // Create and play the music
+    const music = scene.sound.add(audioKey, {
+        loop: true,
+        volume: volume
+    });
+    console.log(`Playing looping music: ${audioKey} at volume: ${volume}`);
+    music.play();
+    
+    //  Stop music when scene shuts down
+    scene.events.once('shutdown', () => {
+        music.stop();
+    });
+
+    return music;
+}

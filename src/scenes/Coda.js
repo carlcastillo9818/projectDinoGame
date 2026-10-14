@@ -63,16 +63,18 @@ export class Coda extends Scene {
         //     align: 'center'
         // });
 
+        // keeps the text UI fixed on the screen (object wont scroll with the camera)
         // this.gameSampleText.setScrollFactor(0);
 
-        // // keep gamesample text and world count text scrolling as the player moves through the level (so it appears they follow the player)
-        // this.currentWorldCountText = this.add.text(760, 10, `EPILOGUE SCENE`, {
-        //     fontFamily: 'PressStart2P-Regular', fontSize: 25, color: '#ffffff',
-        //     stroke: '#000000', strokeThickness: 6
-        // });
+        this.currentWorldCountText = this.add.text(this.cameras.main.centerX, this.cameras.main.centerY - 160, `THE END`, {
+            fontFamily: 'PressStart2P-Regular', fontSize: 80, color: '#ffffff',
+            stroke: '#000000', strokeThickness: 6
+        }).setOrigin(0.5);
 
-        // keeps the text UI fixed on the screen (object wont scroll with the camera)
-        // this.currentWorldCountText.setScrollFactor(0);
+        this.listingCreditsText = this.add.text(this.cameras.main.centerX, this.cameras.main.centerY + 28, `CREDITS\nCarlos C. - Developer\nRania N. - Designer\nBenjamin B. - Game Tester\nNicole L. - Game Tester\nEmily T. - Game Tester\nCodeMan38 - Press Start2P Font Creator\nDeep Dive Game Studio - Animal Sprites Asset Pack\n\nRestart the game by refreshing the webpage!`, {
+            fontFamily: 'PressStart2P-Regular', fontSize: 20, color: '#ffffff',
+            stroke: '#000000', strokeThickness: 6, align: 'center', // <-- This centers the lines relative to each other
+        }).setOrigin(0.5);
 
         // initialize the high score correctly (to prevent undefined from appearing)
         if (this.registry.get('highScore') == undefined){

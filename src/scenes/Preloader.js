@@ -321,7 +321,6 @@ export class Preloader extends Scene
         this.load.spritesheet('wallButtons', 'sprites/Misc/bossRandomButtons.png', { frameWidth: 64, frameHeight: 64 });
         this.load.spritesheet('eonamusSpeech', 'sprites/Misc/textBoxFinalBoss.png', { frameWidth: 256, frameHeight: 128 });
 
-
         // epilogue scene and bonus scene spritesheets
         this.load.spritesheet('epilogueEscapeMovie', 'backgrounds/Level9BGs/familyReunitedEpilogue2.png', { frameWidth: 1024, frameHeight: 640 });
         this.load.spritesheet('bonusBeachMovie', 'backgrounds/Level9BGs/postCreditsScene.png', { frameWidth: 1024, frameHeight: 640 });
@@ -332,6 +331,9 @@ export class Preloader extends Scene
         this.load.spritesheet('button1', 'sprites/Misc/MenuButton1.png', { frameWidth: 512, frameHeight: 512 });
         this.load.spritesheet('button2', 'sprites/Misc/MenuButton2.png', { frameWidth: 512, frameHeight: 512 });
         this.load.spritesheet('button3', 'sprites/Misc/MenuButton3.png', { frameWidth: 512, frameHeight: 512 });
+        this.load.spritesheet('button4', 'sprites/Misc/MenuButton4.png', { frameWidth: 512, frameHeight: 512 }); // go back button on the options and credits scenes
+        this.load.spritesheet('button5', 'sprites/Misc/MenuButton5.png', { frameWidth: 512, frameHeight: 512 }); // unmute button
+        this.load.spritesheet('button6', 'sprites/Misc/MenuButton6.png', { frameWidth: 512, frameHeight: 512 }); // mute button
 
         //load tilemap json file (which contains objects from ALL the tilesets above, can be viewed in Tiled app, necessary for levels to load correctly in the phaser web server)
         this.load.tilemapTiledJSON('map', 'level1map.json');
@@ -358,6 +360,9 @@ export class Preloader extends Scene
         // final boss eonamous - head icon next to the hearts life meter
         this.load.spritesheet('bossIcon3', 'sprites/Misc/eonamousHeadSprite.png', { frameWidth: 64, frameHeight: 64 });
 
+
+        // each levels background music goes here
+        this.load.audio('level1_music', 'audio/music for each level/level 1 music/march.ogg');
     }
 
     create ()

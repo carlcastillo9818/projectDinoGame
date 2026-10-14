@@ -696,7 +696,7 @@ export class Level8 extends Scene {
         this.cameraUnlocked = false;
 
         /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions.
-        As we set the game to be 1000 x 600 then the player won't be able to run outside of this area. 
+        As we set the game to be 1000 x 640 then the player won't be able to run outside of this area. 
         It will stop the player from being able to run off the edges of the screen or jump through the top.*/
         this.playerDino.setCollideWorldBounds(true);
 
@@ -834,8 +834,17 @@ export class Level8 extends Scene {
         rightBtn.on('pointerup', () => { this.touchInput.right = false; });
         rightBtn.on('pointerout', () => { this.touchInput.right = false; });
 
+        let shiftBtn = this.add.text(this.scale.width - 250, this.scale.height - 70, '(SHIFT)', { fontSize: '30px', fill: '#ffffff' })
+            .setInteractive()
+            .setScrollFactor(0)
+            .setDepth(100);
+            
+        shiftBtn.on('pointerdown', () => { this.touchInput.shift = true; });
+        shiftBtn.on('pointerup', () => { this.touchInput.shift = false; });
+        shiftBtn.on('pointerout', () => { this.touchInput.shift = false; });
+
         // Jump Button (triggers Spacebar logic)
-        let jumpBtn = this.add.text(this.scale.width - 120, this.scale.height - 70, '(JUMP)', { fontSize: '30px', fill: '#ffffff' })
+        let jumpBtn = this.add.text(this.scale.width - 110, this.scale.height - 70, '(JUMP)', { fontSize: '30px', fill: '#ffffff' })
             .setInteractive()
             .setScrollFactor(0)
             .setDepth(100);
@@ -844,7 +853,7 @@ export class Level8 extends Scene {
         jumpBtn.on('pointerup', () => handleSpaceUp(this));
 
         // Fireball / E Button
-        let fireballBtn = this.add.text(this.scale.width - 350, this.scale.height - 70, '(FIRE)', { fontSize: '30px', fill: '#ffffff' })
+        let fireballBtn = this.add.text(this.scale.width - 370, this.scale.height - 70, '(FIRE)', { fontSize: '30px', fill: '#ffffff' })
             .setInteractive()
             .setScrollFactor(0)
             .setDepth(100);
@@ -1062,12 +1071,16 @@ export class Level8 extends Scene {
     // This function will allow the next scene to trigger after the player has entered the boundaries of the portal sprite (after boss is defeated)
     enterPortal(player, portal) {
 
-        // SAFEGUARD: Check if the boss object exists and is still active
+        // SAFEGUARD: Check if the boss object exists and is still active, and also check that the player is not dead before allowing the portal to be entered
         if (this.eonamusBoss && this.eonamusBoss.active) {
             console.log("Portal is locked! You must defeat the boss first.");
             return;
         }
         else{
+            if (this.playerDino.isDead) {
+                console.log("Player is dead! Cannot enter the portal.");
+                return;
+            }
             // Disable physics body so it doesn't trigger multiple times
             if (portal && portal.body) {
                 portal.body.enable = false;
@@ -2017,6 +2030,8 @@ export class Level8 extends Scene {
             // Check if E key is down OR touch fire button is being held down
             const isFirePressed = this.keyE.isDown || (this.touchInput && this.touchInput.fire);
 
+            console.log("pressing E key or touch button to shoot fireball!");
+
             // when blue dino player presses down on a specific key/touch button, release fireballs 
             // cooldown timer is active for fireCooldown (miliseconds between fireball shots) 
             if (isFirePressed && now - this.lastFireTime >= this.fireCooldown) {
@@ -2049,7 +2064,7 @@ export class Level8 extends Scene {
 
         }
 
-        // player pressing left ARROW or 'A' letter key
+        // player pressing left ARROW or 'A' letter key or pressing the left touch control on screen
         if (isLeftPressed(this.cursors, this.wasd, this.touchInput)) {
             // a check to ensure the game knows which direction the player is facing
             this.playerDino.facing = 'left';
@@ -2082,7 +2097,7 @@ export class Level8 extends Scene {
                 }
             }
 
-            // player pressing right ARROW key or 'D' letter key
+            // player pressing right ARROW key or 'D' letter key or pressing the right touch control
         } else if (isRightPressed(this.cursors, this.wasd, this.touchInput)) {
             // a check to ensure the game knows which direction the player is facing
             this.playerDino.facing = 'right';

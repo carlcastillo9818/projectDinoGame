@@ -14,6 +14,17 @@ setUpColorSwitches() -> process key presses if boss fight phase state machine is
 
 -> this.setBossState(ELEMENTAL_ATTACK) -> launchElementalAttackProjectiles() -> after attack duration is over -> this.setBossState(HIDDEN)
 ===============================================================================================================================================================================================
+Last thing I did today on 10/14/26 is I started adding music to level 1 as well as touch controls, continue adding music and touch controls to the remaining levels.
+
+
+10/5/26 to 10/14/26 I have continued making improvements to the final level (aka level 8) and added an epilogue cutscene animation (its own scene) and a bonus coda animation (another additional scene).
+I have added touch screen controls for mobile devices and navigation of the main menu, options and credits scenes on the title screen.  I also added touch controls for the final level.
+I fixed a weird glitch where the player inside level 8 would die from an enemy and fall through to the second portion of the last level and accidentally trigger
+the epilogue cutscene. I had to add a check to see if the player is dead before allowing them to enter the portal that triggers the epilogue cutscene.  
+I also added a congratulations message in the coda scene. Finally, I optimized the touch controls in level 8 by adding a shift touch button for the player to press
+and I tested this on my phone browser and it seemed to work well after I moved the fire/shift/jump buttons to the right side while keeping arrow key movement touch buttons
+on the left side of the scene.  
+
 10/4/26 Continued fixing and cleaning up code in level 8 js file today.  I did a long playtest to ensure level 8 both phases played correctly and I was able to reach the epilogue cutscene
 animation and then the coda bonus scene played correctly afterwards too.    Fixed several conditions in level 8 to ensure player could get hit with lava blocks or enemies and not
 crash the game.  Keep making fixes to code segments and and add a congratulations message in the coda scene as well as a button to press to go to the credits screen then

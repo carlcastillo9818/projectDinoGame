@@ -777,21 +777,24 @@ export function createAnimations(anims){
         });
     }
 
-    if (!anims.exists('epiloguePlayMovie')) {
-        anims.create({
-            key: 'epiloguePlayMovie',
-            frames: anims.generateFrameNumbers('epilogueEscapeMovie', { start: 0 }),
-            frameRate: 2,
-            repeat: 0,
-            hideOnComplete: false
-        });
-    }
+    // if (!anims.exists('epiloguePlayMovie')) {
+    //     anims.create({
+    //         key: 'epiloguePlayMovie',
+    //         frames: anims.generateFrameNumbers('epilogueEscapeMovie', { start: 0 }),
+    //         frameRate: 3,
+    //         repeat: 0,
+    //         hideOnComplete: false
+    //     });
+    // }
 
+
+
+    
     if (!anims.exists('codaPlayMovie')) {
         anims.create({
             key: 'codaPlayMovie',
             frames: anims.generateFrameNumbers('bonusBeachMovie', { start: 0, end:13}),
-            frameRate: 2,
+            frameRate: 5,
             repeat: -1,
         });
     }

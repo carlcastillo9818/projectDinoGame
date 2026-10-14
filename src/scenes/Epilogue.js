@@ -14,39 +14,60 @@ export class Epilogue extends Scene {
         // create tilemap and add tileset imgs to it
         this.map9 = this.make.tilemap({ key: 'map9' });
 
-        // // Add the image layer from Tiled to the scene 
-        // let epilogueBG = this.add.image(0, 0, 'lvl9bg');
-        
-        // // Change origin of the backgorund image to top-left so (0,0) aligns perfectly
-        // epilogueBG.setOrigin(0, 0);
-
-
         // load in all animations for all spritesheets here (its important to place  these line before all spritesheet objects are loaded in)
         createAnimations(this.anims);
         
-        // the animated final scene is an object layer in Tiled 
-        // the object layer names from tiled must be included as the first arg before .objects 
-        const epilogueMovieObjLayer = this.map9.getObjectLayer('epilogueMovie').objects.at(0); // get the first object in the object layer (there is only one object in this layer which is the animated background for the final epilogue scene)
-        // for the single object, assign their sprite texture, set origin position, and play animation if it has one 
+
+        // 1. Create a standard, smooth animation (no complex per-frame duration math needed)
+        if (!this.anims.exists('epiloguePlayMovie')) {
+            this.anims.create({
+                key: 'epiloguePlayMovie',
+                frames: this.anims.generateFrameNumbers('epilogueEscapeMovie', { start: 0, end: 39 }),
+                frameRate: 5, // 5 frames per second for normal movement
+                repeat: 0,
+                hideOnComplete: false
+            });
+        }
+
+        // Grab  Tiled object layer and spawn the sprite
+        const epilogueMovieObjLayer = this.map9.getObjectLayer('epilogueMovie').objects.at(0);
+
         if (epilogueMovieObjLayer) {
             const movieBG = this.add.sprite(epilogueMovieObjLayer.x, epilogueMovieObjLayer.y, 'epilogueEscapeMovie');
-
-                        
-            // Adjust the sprite's origin POSITION to match the Tiled object's position 
-            // using 0 as arg will set the sprites position to its top left corner.
-            // using 0.5 will set the sprites position to its center.
-            // Set origin to (0, 1) to match Tiled's coordinate system for objects.
-            // This anchors the sprite at its bottom-left corner, ensuring it sits 
-            // flush with the bottom of the screen (Y=640) and extends upward.
             movieBG.setOrigin(0, 1);
 
+            // Define which frame numbers have text boxes and how long to pause them (in milliseconds)
+            // Example: Frame 5 pauses for 40 seconds (40000ms)
+            const textFramePauses = {
+                9: 4000,
+                15: 4000, 
+                // Add other text frames here if needed, e.g., 18: 5000
+            };
 
-            movieBG.play('epiloguePlayMovie', true);
+            // Listen for every time the animation moves to a new frame
+            movieBG.on(Phaser.Animations.Events.ANIMATION_UPDATE, (anim, frame) => {
+                // frame.frame.name gives the actual 0-39 frame number from your spritesheet
+                const frameNumber = Number(frame.frame.name);
 
+                // If this frame is marked as a text frame, pause the animation!
+                if (textFramePauses[frameNumber] !== undefined) {
+                    movieBG.anims.pause();
+
+                    const holdTime = textFramePauses[frameNumber];
+                    console.log(`Pausing on text frame ${frameNumber} for ${holdTime}ms`);
+
+                    // Wait for the exact millisecond duration, then resume playback
+                    this.time.delayedCall(holdTime, () => {
+                        movieBG.anims.resume();
+                    });
+                }
+            });
+
+            // Play the animation spritesheet (epilogue movie)
+            movieBG.play('epiloguePlayMovie');
+
+            // Transition to the coda scene when finished
             movieBG.once('animationcomplete-epiloguePlayMovie', () => {
-                movieBG.anims.pause(); // stop at the last frame of the spritesheet 'movie animation'
-
-                // After the animation completes, transition to the next scene (e.g., Credits)
                 this.scene.start('Coda');
             });
         }
