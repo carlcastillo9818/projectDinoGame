@@ -14,6 +14,10 @@ setUpColorSwitches() -> process key presses if boss fight phase state machine is
 
 -> this.setBossState(ELEMENTAL_ATTACK) -> launchElementalAttackProjectiles() -> after attack duration is over -> this.setBossState(HIDDEN)
 ===============================================================================================================================================================================================
+10/15/26 Researched and found the appropriate music theme files for levels 1,2,3 .  Need to go back to add touch controls for levels 2 and levels 3 as well as making sure
+the normal controls layouts (the code) from level 1 is transferred onto level 2 and level 3 then do a play test of all three levels with the music and the touch controls
+and keyboard controls fully implemented.
+
 Last thing I did today on 10/14/26 is I started adding music to level 1 as well as touch controls, continue adding music and touch controls to the remaining levels.
 
 
