@@ -426,7 +426,7 @@ export class Level1 extends Scene
         It will stop the player from being able to run off the edges of the screen or jump through the top.*/
         this.playerDino.setCollideWorldBounds(true);
 
-        // Make world gravity like the moon gravity - remember to reset this to 1000 (earth default) for the final level (lava level)
+        // Set world gravity to 1000 (earth default) for the current level
         this.physics.world.gravity.y = 1000;
 
         this.playerDino.body.setGravity(0, 0);
@@ -619,10 +619,12 @@ export class Level1 extends Scene
         }, null, this);  
 
 
-        // left and right LETTER keys (A and D)
+        // up , down , left and right LETTER keys (W,S,A and D)
         this.wasd = this.input.keyboard.addKeys({
             left: Phaser.Input.Keyboard.KeyCodes.A,
-            right: Phaser.Input.Keyboard.KeyCodes.D
+            right: Phaser.Input.Keyboard.KeyCodes.D,
+            up: Phaser.Input.Keyboard.KeyCodes.W,
+            down: Phaser.Input.Keyboard.KeyCodes.S
         });
 
         /**
@@ -631,6 +633,7 @@ export class Level1 extends Scene
          * our update loop.
          */
         this.cursors = this.input.keyboard.createCursorKeys();
+        
         // check for custom keyboard keys (that arent arrow or shift or space by using the code below)
 
         // for starting conversation with george washington npc
@@ -643,7 +646,7 @@ export class Level1 extends Scene
         this.input.keyboard.on('keydown-SPACE', () => handleSpaceDown(this)); 
         this.input.keyboard.on('keyup-SPACE', () => handleSpaceUp(this));
 
-                // --- NEW: TOUCH INPUT STATE & ON-SCREEN BUTTONS ---
+        // --- NEW: TOUCH INPUT STATE & ON-SCREEN BUTTONS ---
         this.touchInput = { left: false, right: false, shift: false, fire: false };
         
         // Enable multi-touch support so movement and jumping can happen simultaneously
@@ -719,7 +722,7 @@ export class Level1 extends Scene
         this.gameSampleText.setScrollFactor(0);
 
         // keep gamesample text and world count text scrolling as the player moves through the level (so it appears they follow the player)
-        this.currentWorldCountText = this.add.text(760, 10, `World 1-1`, {
+        this.currentWorldCountText = this.add.text(760, 10, `Level 1`, {
             fontFamily: 'PressStart2P-Regular', fontSize: 25, color: '#ffffff',
             stroke: '#000000', strokeThickness: 6
         });
@@ -787,7 +790,7 @@ export class Level1 extends Scene
         });
         
         // to activate easter egg, a new scene will appear (starry black sky with an I love you message to my girlfriend)
-        if (this.cursors.up.isDown && (this.playerDino.x < 205)){
+        if ((this.cursors.up.isDown || this.wasd.up.isDown) && (this.playerDino.x < 205)){
             console.log("Currently at an x position between 200 and 205.transitioning to easter egg scene now..");
             this.scene.pause(); // pause main level until you're finished spending time in the easter egg room
             this.scene.launch('EasterEgg');
@@ -913,9 +916,6 @@ export class Level1 extends Scene
         }
 
 
-        
-
-
         // Ensure the player will stop moving when necessary, such as during collision with enemies 
         if (!this.playerDino.body.moves) { 
             this.playerDino.setVelocity(0); // Bring velocity to 0, ensuring no more movement 
@@ -925,7 +925,6 @@ export class Level1 extends Scene
         // make sure player is transformed before checking their ability to use the fireball
         if (this.isTransformed) {
             // console.log("player .isTransformed is true so fireballs can be shot!");
-
             const now = this.time.now;
 
             // Check if E key is down OR touch fire button is being held down
@@ -962,6 +961,8 @@ export class Level1 extends Scene
             }
 
         }
+
+
         // player pressing left ARROW or 'A' letter key or pressing the left touch control on screen
         if (isLeftPressed(this.cursors, this.wasd, this.touchInput)) {
             // a check to ensure the game knows which direction the player is facing

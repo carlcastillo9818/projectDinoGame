@@ -14,6 +14,12 @@ setUpColorSwitches() -> process key presses if boss fight phase state machine is
 
 -> this.setBossState(ELEMENTAL_ATTACK) -> launchElementalAttackProjectiles() -> after attack duration is over -> this.setBossState(HIDDEN)
 ===============================================================================================================================================================================================
+10/18/26 I added music to level 2 and redid all player controls related code (to make it like level 1 and level 8).  I also made some changes to the 
+easter egg in level 1 by redoing the controls to enter the house and changing the easter egg sprite.  I did a test run through level 1 and into level 2, all is working good.
+
+Work on level 3 next time (music and controls)
+
+
 10/15/26 Researched and found the appropriate music theme files for levels 1,2,3 .  Need to go back to add touch controls for levels 2 and levels 3 as well as making sure
 the normal controls layouts (the code) from level 1 is transferred onto level 2 and level 3 then do a play test of all three levels with the music and the touch controls
 and keyboard controls fully implemented.

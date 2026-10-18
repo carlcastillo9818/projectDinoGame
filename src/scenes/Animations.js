@@ -326,17 +326,7 @@ export function createAnimations(anims){
     }
 
 
-    // easter egg text animation (will show a special message for Rania)
-    if (!anims.exists('easterEggAnimate')) {
-        anims.create({
-            key: 'easterEggAnimate',
-            frames: anims.generateFrameNumbers('easterEgg1', { start: 0, end: 10 }),
-            frameRate: 4,
-            repeat: -1
-        });
-    }
-
-    // easter egg background animation (will show a special message for Rania)
+    // easter egg background animation (starry sky background)
     if (!anims.exists('easterEggAnimate2')) {
         anims.create({
             key: 'easterEggAnimate2',

@@ -151,7 +151,7 @@ export class Preloader extends Scene
         this.load.spritesheet('blueFireBall', 'sprites/Misc/Blue flame projectile.png', { frameWidth: 512, frameHeight: 512 });
 
         // easter egg animation in the first level (the easter egg is a secret that the player can find, and it will trigger this animation to play)
-        this.load.spritesheet('easterEgg1', 'sprites/Misc/ForMyRania.png', { frameWidth: 600, frameHeight: 320 });
+        this.load.spritesheet('easterEgg1', 'sprites/Misc/dachshundFunny.png.gif', { frameWidth: 640, frameHeight: 478 });
         this.load.spritesheet('easterEggBG', 'sprites/Misc/SecretBG.png', { frameWidth: 1000, frameHeight: 600 });
 
         // active and inactive food blocks (that will hold the food which is a separate sprite)
@@ -363,6 +363,9 @@ export class Preloader extends Scene
 
         // each levels background music goes here
         this.load.audio('level1_music', 'audio/music for each level/level 1 music/march.ogg');
+        this.load.audio('level2_music', 'audio/music for each level/level 2 music/sci-fi_puzzle_stage_select_bpm105mix.ogg');
+    
+    
     }
 
     create ()
