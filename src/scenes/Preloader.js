@@ -364,7 +364,8 @@ export class Preloader extends Scene
         // each levels background music goes here
         this.load.audio('level1_music', 'audio/music for each level/level 1 music/march.ogg');
         this.load.audio('level2_music', 'audio/music for each level/level 2 music/sci-fi_puzzle_stage_select_bpm105mix.ogg');
-    
+        this.load.audio('level3_music', 'audio/music for each level/level 3 music/piston.wav');
+
     
     }
 

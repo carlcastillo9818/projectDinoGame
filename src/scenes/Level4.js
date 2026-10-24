@@ -3,6 +3,7 @@ import { createAnimations } from './Animations.js';
 import { touchPowerup, handleSpaceDown, handleSpaceUp, hitBlock, shootFireBalls, isLeftPressed, isRightPressed,
     shootSkeletonMagicOrbs, projectilesHitPlayer
 } from './utilFunctions.js';
+import { playLoopingMusic } from './utilFunctions.js';
 
 
 export class Level4 extends Scene {
@@ -15,6 +16,10 @@ export class Level4 extends Scene {
     create() {
         // print test statement - delete later
         console.log('Level4.create');
+
+        // Play background music for this current scene 
+        this.bgMusic = playLoopingMusic(this, 'level4_music', 1);
+
         // create tilemap and add tileset imgs to it
         const map4 = this.make.tilemap({ key: 'map4' });
 
@@ -535,18 +540,8 @@ export class Level4 extends Scene {
         // used to track if the player rex dino is in the middle of their 'evolveDino' transform animation 
         this.isEvolving = false;
 
-        //game project title being displayed on screen (TEMPLATE CODE, DELETE LATER)
-        // this.gameSampleText = this.add.text(0, 580, 'project dino work in progress made by Cranatis', {
-        //     fontFamily: 'Arial Black', fontSize: 38, color: '#ffffff',
-        //     stroke: '#000000', strokeThickness: 8,
-        //     align: 'center'
-        // });
-
-        // // keeps the text UI fixed on the screen (object wont scroll with the camera)
-        // this.gameSampleText.setScrollFactor(0);
-
         // keep gamesample text and world count text scrolling as the player moves through the level (so it appears they follow the player)
-        this.currentWorldCountText = this.add.text(760, 10, `World 1-4`, {
+        this.currentWorldCountText = this.add.text(760, 10, `Level 4`, {
             fontFamily: 'PressStart2P-Regular', fontSize: 25, color: '#ffffff',
             stroke: '#000000', strokeThickness: 6
         });

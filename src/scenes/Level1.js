@@ -435,7 +435,7 @@ export class Level1 extends Scene
 
         this.playerDino.isDead = false; // flag set to false initially, this will become true when the player is hit by enemy or projectiles
 
-        this.playerDino.isReverting = false; // flag set to false, this will become true  when the player is going from blue form to green form after colliding with enemy projectile
+        this.isReverting = false; // flag set to false, this will become true  when the player is going from blue form to green form after colliding with enemy projectile
 
 
         //Set World Bounds: Define the boundaries of the game world (using the tilemap's width and height).
@@ -916,19 +916,42 @@ export class Level1 extends Scene
         }
 
 
-        // Ensure the player will stop moving when necessary, such as during collision with enemies 
-        if (!this.playerDino.body.moves) { 
+        //UPDATE THIS BLOCK IN THE OTHER PREVIOUS LEVELS (MODIFIED ON 2/22/26)
+        // check if the player is dead before checking for any other player  movements
+        if (this.playerDino.isDead) {
+            console.log("player .isDead is true!");
+            this.playerDino.setVelocityX(0);
+
+            return;
+        }
+
+        // check if the BLUE FORM of the dino is in the middle of reverting to its green dino form
+        if (this.isReverting) {
+            console.log("player isReverting is true!");
+            // freeze horizontal movement only
+            this.playerDino.setVelocityX(0);
+            return;
+        }
+
+        // Ensure the player will stop moving when necessary, such as during collision with enemies or during teleporting portal animation
+        if (!this.playerDino.body.moves) {
+            console.log("player body.moves is false!");
+
             this.playerDino.setVelocity(0); // Bring velocity to 0, ensuring no more movement 
             return; // Exit early
         }
 
+
         // make sure player is transformed before checking their ability to use the fireball
         if (this.isTransformed) {
             // console.log("player .isTransformed is true so fireballs can be shot!");
+
             const now = this.time.now;
 
             // Check if E key is down OR touch fire button is being held down
             const isFirePressed = this.keyE.isDown || (this.touchInput && this.touchInput.fire);
+
+            console.log("pressing E key or touch button to shoot fireball!");
 
             // when blue dino player presses down on a specific key/touch button, release fireballs 
             // cooldown timer is active for fireCooldown (miliseconds between fireball shots) 

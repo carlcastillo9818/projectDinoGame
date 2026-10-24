@@ -709,7 +709,7 @@ export class Level8 extends Scene {
 
         this.playerDino.isDead = false; // flag set to false initially, this will become true when the player is hit by enemy or projectiles
 
-        this.playerDino.isReverting = false; // flag set to false, this will become true  when the player is going from blue form to green form after colliding with enemy projectile
+        this.isReverting = false; // flag set to false, this will become true  when the player is going from blue form to green form after colliding with enemy projectile
 
         //Set World Bounds: Define the boundaries of the game world (using the tilemap's width and height).
         this.physics.world.setBounds(0, 0, this.map8.widthInPixels, this.map8.heightInPixels);

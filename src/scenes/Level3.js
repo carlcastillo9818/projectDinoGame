@@ -1,6 +1,9 @@
 import { Scene } from 'phaser';
 import { createAnimations } from './Animations.js';
 import { touchPowerup, handleSpaceDown, handleSpaceUp, hitBlock, touchSpikes, hitEnemy, shootFireBalls, fireHitsEnemy, isLeftPressed, isRightPressed } from './utilFunctions.js';
+import { playLoopingMusic } from './utilFunctions.js';
+
+// import the looping music, change the playerDino initialization code, change the controls code, change the update() code sections
 
 export class Level3 extends Scene {
     constructor() {
@@ -10,6 +13,11 @@ export class Level3 extends Scene {
     create() {
         // print test statement - delete later
         console.log('Level3.create');
+
+        // Play background music for this current scene 
+        this.bgMusic = playLoopingMusic(this, 'level3_music', 1);
+
+        
         // create tilemap and add tileset imgs to it
         const map3 = this.make.tilemap({ key: 'map3' });
 
@@ -410,18 +418,15 @@ export class Level3 extends Scene {
             this.blocksFoodGroup.add(block);
         });
 
-        //the creation of a Physics Sprite and the creation of some animations that it can use.
-        /* The sprite was created via the Physics Game Object Factory (this.physics.add) 
-        which means it has a Dynamic Physics body by default. */
-        // 130 (x pos) puts you at beginning of level
-        // when creating a sprite that will be used in create() and other methods then use 'this' to attach it to scene instance
 
         this.isTransformed = this.registry.get('isTransformed'); // check if the player dino is already transformed from the previous level
 
         // Players starting coordinates
+        // 220 - beginning of level
         // 3295 - middle of level
-        let playerStartXPos = 200;
-        let playerStartYPos = 0;
+        // 4500 - end of evel
+        let playerStartXPos = 220;
+        let playerStartYPos = 300;
 
         // keep the blue form for the player dino from the end of the previous level (and keep its physics size intact)
         if (this.isTransformed) {
@@ -435,19 +440,26 @@ export class Level3 extends Scene {
             this.playerDino.setSize(28, 50); // original was 263,420 (width and height)
         }
 
+
         /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions.
-        As we set the game to be 1000 x 600 then the player won't be able to run outside of this area. 
+        As we set the game to be 1000 x 640 then the player won't be able to run outside of this area. 
         It will stop the player from being able to run off the edges of the screen or jump through the top.*/
         this.playerDino.setCollideWorldBounds(true);
+
+        // Set world gravity to 1000 (earth default) for the current level
+        this.physics.world.gravity.y = 1000;
+
+        this.playerDino.body.setGravity(0, 0);
 
         this.playerDino.body.moves = true; // Ensure player movement is enabled when level starts or when level restarts
 
         this.playerDino.isDead = false; // flag set to false initially, this will become true when the player is hit by enemy or projectiles
 
-        this.playerDino.isReverting = false; // flag set to false, this will become true  when the player is going from blue form to green form after colliding with enemy projectile
+        this.isReverting = false; // flag set to false, this will become true  when the player is going from blue form to green form after colliding with enemy projectile
+
 
         //Set World Bounds: Define the boundaries of the game world (using the tilemap's width and height).
-        this.physics.world.setBounds(0, 0, map3.widthInPixels, map3.heightInPixels);
+        this.physics.world.setBounds(0, 0, map3.widthInPixels,map3.heightInPixels);
 
         //set the bounds of the main camera to the size of the tilemap's  width and height.
         this.cameras.main.setBounds(0, 0, map3.widthInPixels, map3.heightInPixels);
@@ -459,9 +471,9 @@ export class Level3 extends Scene {
         console.log(`The width of the player  (internal width) ${this.playerDino.displayWidth}`);
         console.log(`The x position of the player is ${this.playerDino.x}`);
 
-        //setScale - Sets the scale of this Game Object (Vertical and horizontal) 
-        // -- this is like changing the actual sprite size!
-        //this.playerDino.setScale(0.5, 0.5);
+        // setSize - Sets the internal size of this Game Object, as used for frame or physics body creation. (not the sprite image size)
+        this.playerDino.setSize(28, 50); // original was 263,420 (width and height)
+
 
         // add collision between the player and the specific layers that were defined above
         // const layersCollidingToPlayer = [grasslayer,platformsLayer,htpflayer];
@@ -616,6 +628,8 @@ export class Level3 extends Scene {
         }, null, this);
         
         // left and right LETTER keys (A and D)
+        
+        // left and right LETTER keys (A and D)
         this.wasd = this.input.keyboard.addKeys({
             left: Phaser.Input.Keyboard.KeyCodes.A,
             right: Phaser.Input.Keyboard.KeyCodes.D
@@ -639,34 +653,78 @@ export class Level3 extends Scene {
         this.input.keyboard.on('keydown-SPACE', () => handleSpaceDown(this));
         this.input.keyboard.on('keyup-SPACE', () => handleSpaceUp(this));
 
+        // --- NEW: TOUCH INPUT STATE & ON-SCREEN BUTTONS ---
+        this.touchInput = { left: false, right: false, shift: false, fire: false };
+        
+        // Enable multi-touch support so movement and jumping can happen simultaneously
+        this.input.addPointer(2);
+
+        // Left Button
+        let leftBtn = this.add.text(40, this.scale.height - 70, '(◀)', { fontSize: '40px', fill: '#ffffff' })
+            .setInteractive()
+            .setScrollFactor(0)
+            .setDepth(100);
+            
+        leftBtn.on('pointerdown', () => { this.touchInput.left = true; });
+        leftBtn.on('pointerup', () => { this.touchInput.left = false; });
+        leftBtn.on('pointerout', () => { this.touchInput.left = false; });
+            
+        // Right Button
+        let rightBtn = this.add.text(120, this.scale.height - 70, '(▶)', { fontSize: '40px', fill: '#ffffff' })
+            .setInteractive()
+            .setScrollFactor(0)
+            .setDepth(100);
+
+        rightBtn.on('pointerdown', () => { this.touchInput.right = true; });
+        rightBtn.on('pointerup', () => { this.touchInput.right = false; });
+        rightBtn.on('pointerout', () => { this.touchInput.right = false; });
+
+        let shiftBtn = this.add.text(this.scale.width - 250, this.scale.height - 70, '(SHIFT)', { fontSize: '30px', fill: '#ffffff' })
+            .setInteractive()
+            .setScrollFactor(0)
+            .setDepth(100);
+            
+        shiftBtn.on('pointerdown', () => { this.touchInput.shift = true; });
+        shiftBtn.on('pointerup', () => { this.touchInput.shift = false; });
+        shiftBtn.on('pointerout', () => { this.touchInput.shift = false; });
+
+        // Jump Button (triggers Spacebar logic)
+        let jumpBtn = this.add.text(this.scale.width - 110, this.scale.height - 70, '(JUMP)', { fontSize: '30px', fill: '#ffffff' })
+            .setInteractive()
+            .setScrollFactor(0)
+            .setDepth(100);
+
+        jumpBtn.on('pointerdown', () => handleSpaceDown(this));
+        jumpBtn.on('pointerup', () => handleSpaceUp(this));
+
+        // Fireball / E Button
+        let fireballBtn = this.add.text(this.scale.width - 370, this.scale.height - 70, '(FIRE)', { fontSize: '30px', fill: '#ffffff' })
+            .setInteractive()
+            .setScrollFactor(0)
+            .setDepth(100);
+
+        fireballBtn.on('pointerdown', () => { this.touchInput.fire = true; });
+        fireballBtn.on('pointerup', () => { this.touchInput.fire = false; });
+        fireballBtn.on('pointerout', () => { this.touchInput.fire = false; });
+
         // essential flag vars that handle different conditions relating to jumping, transformation of the player dino,  key input duration, text dialogue
         this.spaceDownTime = 0; // To track spacebar press duration 
         this.isJumping = false; // To check if the player is currently jumping
         this.maxJumpDuration = 500; // Maximum jump duration in milliseconds
-        this.isTransformed = false; // check if the player dino rex is in its blue form (transformed form)
-        this.invincibleDinoState = false; // becomes true (active) when player dino gets hit by an enemy while the player dino is in their blue form, it will allow for the player to be invincible against any sort of damage from enemies (for a limited amount of time then resets to false). 
+        this.invincibleDinoState = false; // becomes true (active) when player dino gets hit by an enemy while the player dino is in their blue form,
+        // it will allow for the player to be invincible against any sort of damage from enemies (for a limited amount of time then resets to false). 
 
         // used to track if the player rex dino is in the middle of their 'evolveDino' transform animation 
         this.isEvolving = false;
 
-        // game project title being displayed on screen (TEMPLATE CODE, DELETE LATER)
-        this.gameSampleText = this.add.text(0, 580, 'project dino work in progress made by Cranatis', {
-            fontFamily: 'Arial Black', fontSize: 38, color: '#ffffff',
-            stroke: '#000000', strokeThickness: 8,
-            align: 'center'
-        });
-
-        this.gameSampleText.setScrollFactor(0);
-
         // keep gamesample text and world count text scrolling as the player moves through the level (so it appears they follow the player)
-        this.currentWorldCountText = this.add.text(760, 10, `World 1-3`, {
+        this.currentWorldCountText = this.add.text(760, 10, `Level 3`, {
             fontFamily: 'PressStart2P-Regular', fontSize: 25, color: '#ffffff',
             stroke: '#000000', strokeThickness: 6
         });
 
         // keeps the text UI fixed on the screen (object wont scroll with the camera)
         this.currentWorldCountText.setScrollFactor(0);
-
 
         // initialize the high score correctly (to prevent undefined from appearing)
         if (this.registry.get('highScore') == undefined){
@@ -698,15 +756,6 @@ export class Level3 extends Scene {
         // flag var that activates when the player reaches end portal (is in the vicinity of the portal)
         this.playerReachedPortal = false;
 
-        // this little sample code is for touch controls which can be added later
-        // const jumpButton = this.add.rectangle(700, 500, 100, 100, 0x00ff00)
-        //     .setInteractive()
-        //     .setScrollFactor(0);
-
-        // jumpButton.on('pointerdown', () => {
-        //     handleSpaceDown(this); // reuse your existing jump logic
-        // });
-
         // fireball related vars, these act as a cooldown timer so the player cannot SPAM fireballs
         this.fireCooldown = 1000; // milliseconds between shots
         this.lastFireTime = 0;
@@ -717,10 +766,6 @@ export class Level3 extends Scene {
     }
 
     update() {
-        if (this.isEvolving){
-            return; // causes any movement or animation logic to be skipped when the player is in the midde of evolving from green to blue dino form
-        }
-
         // constantly check that the fireball has left the screen boundaries and destroy it
         // when fireball goes past the left border of the current scrolling camera screen then extinguish it 
         this.fireBreathGroup.getChildren().forEach((currFireBall) => {
@@ -740,6 +785,20 @@ export class Level3 extends Scene {
             // time portal animation will simulate a swirling motion for the player to view
             portal.play('portalSwirl', true);
         });
+
+
+        //  no conversations currently occurring between player or any NPC
+        if (!this.activeConversation) {
+            //console.log("not in active conversation right now.......");
+            // I made a group (array) of dialogue speech clouds but in reality only one NPC will be talking (so only one speech cloud currently exists in dialogueGroup)
+            // if I decide to add more speech clouds throughout the game then I will modify the group code to accomodate each dialogue cloud separately
+            this.dialogueGroup.children.iterate(function (speechCloud) {
+                // Start the 'speechPlaying' animation
+                speechCloud.play('speechLoading', true);
+
+
+            });
+        }
 
         let xPositionTimePortal = this.timePortals.getChildren().at(0).x;
 
@@ -763,21 +822,6 @@ export class Level3 extends Scene {
                 this.scene.start('Level4');
             }, [], this);
         }
-
-
-        //  no conversations currently occurring between player or any NPC
-        if (!this.activeConversation) {
-            //console.log("not in active conversation right now.......");
-            // I made a group (array) of dialogue speech clouds but in reality only one NPC will be talking (so only one speech cloud currently exists in dialogueGroup)
-            // if I decide to add more speech clouds throughout the game then I will modify the group code to accomodate each dialogue cloud separately
-            this.dialogueGroup.children.iterate(function (speechCloud) {
-                // Start the 'speechPlaying' animation
-                speechCloud.play('speechLoading', true);
-
-
-            });
-        }
-
 
         /* detect if player has gotten within a certain distance of certain npcs (using their x coordinate val),
         when they're close enough then a button prompt will appear that will allow the player to trigger
@@ -825,13 +869,18 @@ export class Level3 extends Scene {
 
         
 
+        //UPDATE THIS BLOCK IN THE OTHER PREVIOUS LEVELS (MODIFIED ON 10/20/26)
         // check if the player is dead before checking for any other player  movements
         if (this.playerDino.isDead) {
+            console.log("player .isDead is true!");
+            this.playerDino.setVelocityX(0);
+
             return;
         }
 
         // check if the BLUE FORM of the dino is in the middle of reverting to its green dino form
         if (this.isReverting) {
+            console.log("player isReverting is true!");
             // freeze horizontal movement only
             this.playerDino.setVelocityX(0);
             return;
@@ -839,6 +888,8 @@ export class Level3 extends Scene {
 
         // Ensure the player will stop moving when necessary, such as during collision with enemies or during teleporting portal animation
         if (!this.playerDino.body.moves) {
+            console.log("player body.moves is false!");
+
             this.playerDino.setVelocity(0); // Bring velocity to 0, ensuring no more movement 
             return; // Exit early
         }
@@ -846,12 +897,19 @@ export class Level3 extends Scene {
 
         // make sure player is transformed before checking their ability to use the fireball
         if (this.isTransformed) {
+            // console.log("player .isTransformed is true so fireballs can be shot!");
+
             const now = this.time.now;
 
-            // when blue dino player presses down on a specific key, release fireballs 
+            // Check if E key is down OR touch fire button is being held down
+            const isFirePressed = this.keyE.isDown || (this.touchInput && this.touchInput.fire);
+
+            console.log("pressing E key or touch button to shoot fireball!");
+
+            // when blue dino player presses down on a specific key/touch button, release fireballs 
             // cooldown timer is active for fireCooldown (miliseconds between fireball shots) 
-            if (this.keyE.isDown && now - this.lastFireTime >= this.fireCooldown) {
-                console.log("pressing E key on the keyboard to shoot fireball!");
+            if (isFirePressed && now - this.lastFireTime >= this.fireCooldown) {
+                console.log("pressing E key or touch button to shoot fireball!");
                 shootFireBalls(this);
                 this.lastFireTime = now;
             }
@@ -859,6 +917,8 @@ export class Level3 extends Scene {
 
         // when the player is jumping, apply the correct jump physics
         if (this.isJumping) {
+            console.log("player .isJumping is true so now applying correct jump physics!");
+
             const holdDuration = this.time.now - this.spaceDownTime;
             /**
              * Continuously calculates the holdDuration while the spacebar is held down and 
@@ -875,17 +935,17 @@ export class Level3 extends Scene {
                 this.isJumping = false; // stop applying extra jump force after reaching the max duration, 
                 //the character wont jump anymore
             }
-
         }
 
-        // player pressing left ARROW or 'A' letter key
-        if (isLeftPressed(this.cursors, this.wasd)) {
+
+        // player pressing left ARROW or 'A' letter key or pressing the left touch control on screen
+        if (isLeftPressed(this.cursors, this.wasd, this.touchInput)) {
             // a check to ensure the game knows which direction the player is facing
             this.playerDino.facing = 'left';
 
             // moved the former inner branches of code that set the characters velocity  (when running or walking left) and horizontal flipped state
             this.playerDino.setFlipX(true);
-            const isRunning = this.cursors.shift.isDown;
+            const isRunning = this.cursors.shift.isDown || this.touchInput.shift;
             const dinoSpeed = isRunning ? -300 : -200;
             this.playerDino.setVelocityX(dinoSpeed);
 
@@ -905,18 +965,19 @@ export class Level3 extends Scene {
                 }
                 else {
                     // green dino moving left 
-                    const dinoAnim = this.cursors.shift.isDown ? 'runLeftGreen' : 'walkLeftGreen';
+                    const dinoAnim = (this.cursors.shift.isDown || this.touchInput.shift) ? 'runLeftGreen' : 'walkLeftGreen';
+
                     this.playerDino.play(dinoAnim, true);
                 }
             }
 
-            // player pressing right ARROW key or 'D' letter key
-        } else if (isRightPressed(this.cursors, this.wasd)) {
+            // player pressing right ARROW key or 'D' letter key or pressing the right touch control
+        } else if (isRightPressed(this.cursors, this.wasd, this.touchInput)) {
             // a check to ensure the game knows which direction the player is facing
             this.playerDino.facing = 'right';
             this.playerDino.setFlipX(false);
 
-            const isRunning = this.cursors.shift.isDown;
+            const isRunning = this.cursors.shift.isDown || this.touchInput.shift;
             const dinoSpeed = isRunning ? 300 : 200;
             this.playerDino.setVelocityX(dinoSpeed);
 
@@ -936,12 +997,15 @@ export class Level3 extends Scene {
                 }
                 else {
                     // green dino moving right 
-                    const dinoAnim = this.cursors.shift.isDown ? 'runRightGreen' : 'walkRightGreen';
+                    const dinoAnim = (this.cursors.shift.isDown || this.touchInput.shift) ? 'runRightGreen' : 'walkRightGreen';
                     this.playerDino.play(dinoAnim, true);
                 }
             }
         }
+        // No horizontal dino movement input
         else {
+            // On 2/1/26 I applied this updated version of the else block to levels 1,2 and all other levels up to this point
+
             // console.log("player body is NOT touching the floor yet....");
 
             // Always stop horizontal movement
@@ -954,9 +1018,11 @@ export class Level3 extends Scene {
                 if (this.playerReachedPortal) {
                     // console.log("player is at the time portal so play teleport anim");
 
-                    this.playerDino.anims.stop();
                     const teleportAnim = this.isTransformed ? 'teleportDino2' : 'teleportDino1';
-                    this.playerDino.play(teleportAnim, true);
+                    if (this.playerDino.anims.currentAnim?.key !== teleportAnim) {
+                        this.playerDino.play(teleportAnim, true);
+
+                    }
                 } else if (!this.isJumping) {
                     // console.log("player is not at the time portal yet and they're not jumping either so play idle anim");
                     const idleAnim = this.isTransformed ? 'blueIdle' : 'idle';
@@ -964,8 +1030,7 @@ export class Level3 extends Scene {
                 }
             }
         }
-    
-
+      
 
         // update the enemy robot tyranos position (constantly)
         this.enemies.children.iterate(function (enemy) {
