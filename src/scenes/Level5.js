@@ -3,6 +3,9 @@ import { createAnimations } from './Animations.js';
 import { touchPowerup, handleSpaceDown, handleSpaceUp, hitBlock, touchSpikes, hitEnemy, shootFireBalls, fireHitsEnemy, isLeftPressed, isRightPressed, touchMovingPlatformsHorizontal } from './utilFunctions.js';
 import { playLoopingMusic } from './utilFunctions.js';
 
+// already imported the looping music and next I must change the playerDino initialization code, 
+// change the controls code, change the update() code sections
+
 export class Level5 extends Scene {
     constructor() {
         super('Level5');
@@ -758,7 +761,7 @@ export class Level5 extends Scene {
         // this.gameSampleText.setScrollFactor(0);
 
         // keep gamesample text and world count text scrolling as the player moves through the level (so it appears they follow the player)
-        this.currentWorldCountText = this.add.text(760, 10, `Level 8`, {
+        this.currentWorldCountText = this.add.text(760, 10, `Level 5`, {
             fontFamily: 'PressStart2P-Regular', fontSize: 25, color: '#ffffff',
             stroke: '#000000', strokeThickness: 6
         });

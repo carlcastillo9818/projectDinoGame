@@ -12,6 +12,13 @@ export class MainMenu extends Scene
 
     create ()
     {
+
+        // print test statement - delete later
+        console.log('MainMenu.create');
+
+        // Play background music for this current scene 
+        this.bgMusic = playLoopingMusic(this, 'title_music', 0.8);
+    
         // allow player to use arrow keys or wasd keys in main title menu selection of buttons
         // Arrow keys
         this.cursors = this.input.keyboard.createCursorKeys();
@@ -60,7 +67,7 @@ export class MainMenu extends Scene
             text: "PLAY",
             background: 'button1', // must be a loaded key from preload
             onPush: () => {
-                this.scene.start('Level5'); // what happens when clicked
+                this.scene.start('Level1'); // what happens when clicked
             }
         });
 
