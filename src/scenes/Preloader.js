@@ -365,7 +365,13 @@ export class Preloader extends Scene
         this.load.audio('level1_music', 'audio/music for each level/level 1 music/march.ogg');
         this.load.audio('level2_music', 'audio/music for each level/level 2 music/sci-fi_puzzle_stage_select_bpm105mix.ogg');
         this.load.audio('level3_music', 'audio/music for each level/level 3 music/piston.wav');
-
+        this.load.audio('level4_music', 'audio/music for each level/level 4 music/Something is near.mp3');
+        this.load.audio('level5_music', 'audio/music for each level/level 5 music/biohazardsv3.ogg');
+        this.load.audio('level6_music', 'audio/music for each level/level 6 music/return_of_the_omega_droid.wav');
+        this.load.audio('level7_music', 'audio/music for each level/level 7 music/03_racing_through_asteroids_loop.ogg');
+        this.load.audio('level8_music', 'audio/music for each level/level 8 music/Orbital Colossus.mp3');
+        // this.load.audio('epilogue_music', 'audio/music for each level/epilogue music/familyReunitedEpilogueMusic.ogg');
+        // this.load.audio('bonusScene_music', 'audio/music for each level/bonus scene music/postCreditsSceneMusic.ogg');
     
     }
 

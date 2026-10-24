@@ -14,7 +14,8 @@ setUpColorSwitches() -> process key presses if boss fight phase state machine is
 
 -> this.setBossState(ELEMENTAL_ATTACK) -> launchElementalAttackProjectiles() -> after attack duration is over -> this.setBossState(HIDDEN)
 ===============================================================================================================================================================================================
-10/24/26
+10/24/26 finished levels 3 and level 4 overhaul of controls and music. next is to work on level 5 to do the same stuff, I added the music into that level and did
+one playtest.
 
 10/18/26 I added music to level 2 and redid all player controls related code (to make it like level 1 and level 8).  I also made some changes to the 
 easter egg in level 1 by redoing the controls to enter the house and changing the easter egg sprite.  I did a test run through level 1 and into level 2, all is working good.

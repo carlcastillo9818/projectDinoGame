@@ -3,8 +3,6 @@ import { createAnimations } from './Animations.js';
 import { touchPowerup, handleSpaceDown, handleSpaceUp, hitBlock, touchSpikes, hitEnemy, shootFireBalls, fireHitsEnemy, isLeftPressed, isRightPressed } from './utilFunctions.js';
 import { playLoopingMusic } from './utilFunctions.js';
 
-// import the looping music, change the playerDino initialization code, change the controls code, change the update() code sections
-
 export class Level3 extends Scene {
     constructor() {
         super('Level3');
@@ -626,9 +624,7 @@ export class Level3 extends Scene {
         this.physics.add.overlap(this.fireBreathGroup, this.enemies3, (fireBreathGroup, pterosaur) => {
             fireHitsEnemy(this, fireBreathGroup, pterosaur);
         }, null, this);
-        
-        // left and right LETTER keys (A and D)
-        
+                
         // left and right LETTER keys (A and D)
         this.wasd = this.input.keyboard.addKeys({
             left: Phaser.Input.Keyboard.KeyCodes.A,
@@ -717,7 +713,7 @@ export class Level3 extends Scene {
         // used to track if the player rex dino is in the middle of their 'evolveDino' transform animation 
         this.isEvolving = false;
 
-        // keep gamesample text and world count text scrolling as the player moves through the level (so it appears they follow the player)
+        // keep text scrolling as the player moves through the level (so it appears they follow the player)
         this.currentWorldCountText = this.add.text(760, 10, `Level 3`, {
             fontFamily: 'PressStart2P-Regular', fontSize: 25, color: '#ffffff',
             stroke: '#000000', strokeThickness: 6
@@ -750,6 +746,7 @@ export class Level3 extends Scene {
 
         // flag var that activates when player has hit the first special block containing food powerup var 
         this.firstBlockHit = false;
+        
         // flag var that activates when player has hit the second special block in the level
         this.secondBlockHit = false;
 

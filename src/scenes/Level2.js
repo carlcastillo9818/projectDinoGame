@@ -732,7 +732,7 @@ export class Level2 extends Scene
         // used to track if the player rex dino is in the middle of their 'evolveDino' transform animation 
         this.isEvolving = false;
 
-        // keep gamesample text and world count text scrolling as the player moves through the level (so it appears they follow the player)
+        // keep text scrolling as the player moves through the level (so it appears they follow the player)
         this.currentWorldCountText = this.add.text(760, 10, `Level 2`, {
             fontFamily: 'PressStart2P-Regular', fontSize: 25, color: '#ffffff',
             stroke: '#000000', strokeThickness: 6
@@ -816,12 +816,6 @@ export class Level2 extends Scene
         }
 
 
-        /* detect if player has gotten within a certain distance of certain npcs (using their x coordinate val),
-        when they're close enough then a button prompt will appear that will allow the player to trigger
-        a conversation with the NPC. */
-        // washington is at index 5 in the npc group and carl is at index 0 (Refer to the humanNPCGroup initalization code above in create method for more info)
-        let xPositionNikoTesla = this.humanNPCGroup.getChildren().at(0).x;
-
         let xPositionTimePortal = this.timePortals.getChildren().at(0).x;
 
         // this branch is specifically for when the player is nearing the time portal at the end of the level (being careful because the portal is close to the character NPC too)
@@ -845,6 +839,11 @@ export class Level2 extends Scene
             }, [], this);
         }
 
+        /* detect if player has gotten within a certain distance of certain npcs (using their x coordinate val),
+        when they're close enough then a button prompt will appear that will allow the player to trigger
+        a conversation with the NPC. */
+        // washington is at index 5 in the npc group and carl is at index 0 (Refer to the humanNPCGroup initalization code above in create method for more info)
+        let xPositionNikoTesla = this.humanNPCGroup.getChildren().at(0).x;
 
         // different branches, the first one is for when player is in the vicinity of nikola tesla
         if ((this.playerDino.x > xPositionNikoTesla - 100) && (this.playerDino.x < xPositionNikoTesla + 100)) {

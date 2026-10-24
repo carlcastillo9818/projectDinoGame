@@ -1,6 +1,7 @@
 import { Scene } from 'phaser';
 import { createAnimations } from './Animations.js';
 import { touchPowerup, handleSpaceDown, handleSpaceUp, hitBlock, touchSpikes, hitEnemy, shootFireBalls, fireHitsEnemy, isLeftPressed, isRightPressed, touchMovingPlatformsHorizontal } from './utilFunctions.js';
+import { playLoopingMusic } from './utilFunctions.js';
 
 export class Level5 extends Scene {
     constructor() {
@@ -10,6 +11,10 @@ export class Level5 extends Scene {
     create() {
         // print test statement - delete later
         console.log('Level5.create');
+
+        // Play background music for this current scene 
+        this.bgMusic = playLoopingMusic(this, 'level5_music', 1);
+    
         // create tilemap and add tileset imgs to it
         const map5 = this.make.tilemap({ key: 'map5' });
 

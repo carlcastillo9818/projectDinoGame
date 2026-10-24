@@ -48,6 +48,7 @@
                  "height":0,
                  "id":12,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -66,6 +67,7 @@
                  "height":0,
                  "id":13,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -84,6 +86,7 @@
                  "height":0,
                  "id":16,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -102,6 +105,7 @@
                  "height":0,
                  "id":17,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -131,6 +135,7 @@
                  "height":0,
                  "id":14,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -149,6 +154,7 @@
                  "height":0,
                  "id":15,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -179,6 +185,7 @@
                  "height":0,
                  "id":20,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "rotation":0,
                  "type":"",
@@ -203,6 +210,7 @@
                  "height":0,
                  "id":19,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "rotation":0,
                  "type":"",
@@ -227,6 +235,7 @@
                  "height":0,
                  "id":18,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "rotation":0,
                  "type":"",
@@ -250,6 +259,7 @@
                  "height":0,
                  "id":21,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "rotation":0,
                  "type":"",
@@ -262,6 +272,7 @@
                  "height":0,
                  "id":22,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "rotation":0,
                  "type":"",
@@ -286,6 +297,7 @@
                  "height":0,
                  "id":23,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "rotation":0,
                  "type":"",
@@ -308,8 +320,9 @@
          "objects":[
                 {
                  "height":0,
-                 "id":24,
+                 "id":38,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -321,13 +334,14 @@
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":930,
+                 "x":934,
                  "y":400
                 }, 
                 {
                  "height":0,
-                 "id":26,
+                 "id":39,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -339,8 +353,8 @@
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":1160,
-                 "y":400
+                 "x":1157,
+                 "y":402
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -358,6 +372,7 @@
                  "height":0,
                  "id":25,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -379,13 +394,14 @@
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":930,
+                 "x":935,
                  "y":400
                 }, 
                 {
                  "height":0,
                  "id":27,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -407,8 +423,8 @@
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":1160,
-                 "y":400
+                 "x":1157,
+                 "y":402
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -496,6 +512,7 @@
                  "height":0,
                  "id":28,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "rotation":0,
                  "type":"",
@@ -520,6 +537,7 @@
                  "height":0,
                  "id":29,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -538,6 +556,7 @@
                  "height":0,
                  "id":30,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -556,6 +575,7 @@
                  "height":0,
                  "id":31,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -574,6 +594,7 @@
                  "height":0,
                  "id":32,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -592,6 +613,7 @@
                  "height":0,
                  "id":33,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -610,6 +632,7 @@
                  "height":0,
                  "id":34,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -628,6 +651,7 @@
                  "height":0,
                  "id":35,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -646,6 +670,7 @@
                  "height":0,
                  "id":36,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -676,6 +701,7 @@
                  "height":0,
                  "id":1,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "rotation":0,
                  "type":"",
@@ -700,6 +726,7 @@
                  "height":0,
                  "id":10,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -730,6 +757,7 @@
                  "height":0,
                  "id":3,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "rotation":0,
                  "type":"",
@@ -742,6 +770,7 @@
                  "height":0,
                  "id":5,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "rotation":0,
                  "type":"",
@@ -754,6 +783,7 @@
                  "height":0,
                  "id":6,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "rotation":0,
                  "type":"",
@@ -766,6 +796,7 @@
                  "height":0,
                  "id":7,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "rotation":0,
                  "type":"",
@@ -778,6 +809,7 @@
                  "height":0,
                  "id":8,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "rotation":0,
                  "type":"",
@@ -790,6 +822,7 @@
                  "height":0,
                  "id":9,
                  "name":"",
+                 "opacity":1,
                  "point":true,
                  "rotation":0,
                  "type":"",
@@ -805,10 +838,10 @@
          "y":0
         }],
  "nextlayerid":30,
- "nextobjectid":37,
+ "nextobjectid":40,
  "orientation":"orthogonal",
  "renderorder":"right-down",
- "tiledversion":"1.11.0",
+ "tiledversion":"1.12.0",
  "tileheight":32,
  "tilesets":[
         {
