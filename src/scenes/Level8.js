@@ -2,6 +2,19 @@ import { Scene } from 'phaser';
 import { createAnimations } from './Animations.js';
 import { touchPowerup, handleSpaceDown, handleSpaceUp, hitBlock, touchSpikes, hitEnemy, shootFireBalls, fireHitsEnemy, isLeftPressed, isRightPressed, projectilesHitPlayer } from './utilFunctions.js';
 
+/*
+path of final boss fight (code sequence)
+startEonamusPhase() -> this.setBossState(INTRO) -> runBossPhaseSequence(clones) -> this.setBossState(CLONE_PHASE) -> spawnClones(extraData is cloneSpawns)  -> this.setBossState(HIDDEN) -> hideBossAndButtons(true) 
+
+setUpColorSwitches() -> process key presses if boss fight phase state machine is set to 'hidden'  -> handleSwitchPress(button) ->  this.setBossState(VISIBLE) -> resetColorSwitches() 
+
+-> this.showBossAndButtons(true) -> !this.correctButtonPressed : when the incorrect button is pressed by the player then setBossState(ELEMENTAL_ATTACK)
+-> this.showBossAndButtons(true) -> this.correctButtonPressed : when the correct button is pressed by the player then setBossState(HIDDEN)
+
+-> this.setBossState(ELEMENTAL_ATTACK) -> launchElementalAttackProjectiles() -> after attack duration is over -> this.setBossState(HIDDEN)
+
+*/
+
 export class Level8 extends Scene {
     constructor() {
         super('Level8');

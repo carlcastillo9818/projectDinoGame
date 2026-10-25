@@ -1,19 +1,16 @@
 /** 
-* List of essential tasks to complete: PLAYTEST FINAL LEVEL AND EPILOGUE AND CODA SCENES.
+* List of essential tasks to complete: 
+* Add background music to each level and title menu.  The music for each level should try to reflect the time era of each level.
+* Add sound effects for firing fireball, jumping, collecting powerups, and dying.
 * Give credit for the font used : https://fonts.google.com/specimen/Press+Start+2P and to all sounds used from the Pixabay site/other sites.
 * Extra animal sprites in level 9 (epilogue) were created by DeepDiveGameStudio on itch.io https://deepdivegamestudio.itch.io/animalassetpack 
-* Work on finding and adding copyright free music and sound effects for each game scene. The music for each level should try to reflect the time era of each level.
+* 
 ===============================================================================================================================================================================================
-path of final boss fight (code sequence)
-startEonamusPhase() -> this.setBossState(INTRO) -> runBossPhaseSequence(clones) -> this.setBossState(CLONE_PHASE) -> spawnClones(extraData is cloneSpawns)  -> this.setBossState(HIDDEN) -> hideBossAndButtons(true) 
+10/25/26  finished levels 5 and level 6 overhaul of controls and music. 
+next is to work on level 7 and level 8 to do the same stuff. 
+do playtest of levels 5/6/7/8 afterwards.
 
-setUpColorSwitches() -> process key presses if boss fight phase state machine is set to 'hidden'  -> handleSwitchPress(button) ->  this.setBossState(VISIBLE) -> resetColorSwitches() 
 
--> this.showBossAndButtons(true) -> !this.correctButtonPressed : when the incorrect button is pressed by the player then setBossState(ELEMENTAL_ATTACK)
--> this.showBossAndButtons(true) -> this.correctButtonPressed : when the correct button is pressed by the player then setBossState(HIDDEN)
-
--> this.setBossState(ELEMENTAL_ATTACK) -> launchElementalAttackProjectiles() -> after attack duration is over -> this.setBossState(HIDDEN)
-===============================================================================================================================================================================================
 10/24/26 finished levels 3 and level 4 overhaul of controls and music, and main menu music. next is to work on level 5 to do the same stuff, I added the music into that level and did
 one playtest of each level up to level 5.
 

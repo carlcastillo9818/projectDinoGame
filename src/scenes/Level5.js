@@ -518,6 +518,7 @@ export class Level5 extends Scene {
         let playerStartXPos = 220;
         let playerStartYPos = 26;
 
+
         // keep the blue form for the player dino from the end of the previous level (and keep its physics size intact)
         if (this.isTransformed) {
             this.playerDino = this.physics.add.sprite(playerStartXPos, playerStartYPos, 'dinoBlueWalk');
@@ -531,15 +532,20 @@ export class Level5 extends Scene {
         }
 
         /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions.
-        As we set the game to be 1000 x 600 then the player won't be able to run outside of this area. 
+        As we set the game to be 1000 x 640 then the player won't be able to run outside of this area. 
         It will stop the player from being able to run off the edges of the screen or jump through the top.*/
         this.playerDino.setCollideWorldBounds(true);
+
+        // Set world gravity to 1000 (earth default) for the current level
+        this.physics.world.gravity.y = 1000;
+
+        this.playerDino.body.setGravity(0, 0);
 
         this.playerDino.body.moves = true; // Ensure player movement is enabled when level starts or when level restarts
 
         this.playerDino.isDead = false; // flag set to false initially, this will become true when the player is hit by enemy or projectiles
 
-        this.playerDino.isReverting = false; // flag set to false, this will become true  when the player is going from blue form to green form after colliding with enemy projectile
+        this.isReverting = false; // flag set to false, this will become true  when the player is going from blue form to green form after colliding with enemy projectile
 
         //Set World Bounds: Define the boundaries of the game world (using the tilemap's width and height).
         this.physics.world.setBounds(0, 0, map5.widthInPixels, map5.heightInPixels);
@@ -554,9 +560,8 @@ export class Level5 extends Scene {
         console.log(`The width of the player  (internal width) ${this.playerDino.displayWidth}`);
         console.log(`The x position of the player is ${this.playerDino.x}`);
 
-        //setScale - Sets the scale of this Game Object (Vertical and horizontal) 
-        // -- this is like changing the actual sprite size!
-        //this.playerDino.setScale(0.5, 0.5);
+        // setSize - Sets the internal size of this Game Object, as used for frame or physics body creation. (not the sprite image size)
+        this.playerDino.setSize(28, 50); // original was 263,420 (width and height)
 
         // add collision between the player and the specific layers that were defined above
         // const layersCollidingToPlayer = [grasslayer,platformsLayer,htpflayer];
@@ -741,24 +746,69 @@ export class Level5 extends Scene {
         this.input.keyboard.on('keydown-SPACE', () => handleSpaceDown(this));
         this.input.keyboard.on('keyup-SPACE', () => handleSpaceUp(this));
 
+        // --- NEW: TOUCH INPUT STATE & ON-SCREEN BUTTONS ---
+        this.touchInput = { left: false, right: false, shift: false, fire: false };
+        
+        // Enable multi-touch support so movement and jumping can happen simultaneously
+        this.input.addPointer(2);
+
+        // Left Button
+        let leftBtn = this.add.text(40, this.scale.height - 70, '(◀)', { fontSize: '40px', fill: '#ffffff' })
+            .setInteractive()
+            .setScrollFactor(0)
+            .setDepth(100);
+            
+        leftBtn.on('pointerdown', () => { this.touchInput.left = true; });
+        leftBtn.on('pointerup', () => { this.touchInput.left = false; });
+        leftBtn.on('pointerout', () => { this.touchInput.left = false; });
+            
+        // Right Button
+        let rightBtn = this.add.text(120, this.scale.height - 70, '(▶)', { fontSize: '40px', fill: '#ffffff' })
+            .setInteractive()
+            .setScrollFactor(0)
+            .setDepth(100);
+
+        rightBtn.on('pointerdown', () => { this.touchInput.right = true; });
+        rightBtn.on('pointerup', () => { this.touchInput.right = false; });
+        rightBtn.on('pointerout', () => { this.touchInput.right = false; });
+
+        let shiftBtn = this.add.text(this.scale.width - 250, this.scale.height - 70, '(SHIFT)', { fontSize: '30px', fill: '#ffffff' })
+            .setInteractive()
+            .setScrollFactor(0)
+            .setDepth(100);
+            
+        shiftBtn.on('pointerdown', () => { this.touchInput.shift = true; });
+        shiftBtn.on('pointerup', () => { this.touchInput.shift = false; });
+        shiftBtn.on('pointerout', () => { this.touchInput.shift = false; });
+
+        // Jump Button (triggers Spacebar logic)
+        let jumpBtn = this.add.text(this.scale.width - 110, this.scale.height - 70, '(JUMP)', { fontSize: '30px', fill: '#ffffff' })
+            .setInteractive()
+            .setScrollFactor(0)
+            .setDepth(100);
+
+        jumpBtn.on('pointerdown', () => handleSpaceDown(this));
+        jumpBtn.on('pointerup', () => handleSpaceUp(this));
+
+        // Fireball / E Button
+        let fireballBtn = this.add.text(this.scale.width - 370, this.scale.height - 70, '(FIRE)', { fontSize: '30px', fill: '#ffffff' })
+            .setInteractive()
+            .setScrollFactor(0)
+            .setDepth(100);
+
+        fireballBtn.on('pointerdown', () => { this.touchInput.fire = true; });
+        fireballBtn.on('pointerup', () => { this.touchInput.fire = false; });
+        fireballBtn.on('pointerout', () => { this.touchInput.fire = false; });
+
         // essential flag vars that handle different conditions relating to jumping, transformation of the player dino,  key input duration, text dialogue
         this.spaceDownTime = 0; // To track spacebar press duration 
         this.isJumping = false; // To check if the player is currently jumping
         this.maxJumpDuration = 500; // Maximum jump duration in milliseconds
-        this.isTransformed = false; // check if the player dino rex is in its blue form (transformed form)
-        this.invincibleDinoState = false; // becomes true (active) when player dino gets hit by an enemy while the player dino is in their blue form, it will allow for the player to be invincible against any sort of damage from enemies (for a limited amount of time then resets to false). 
+        this.invincibleDinoState = false; // becomes true (active) when player dino gets hit by an enemy while the player dino is in their blue form,
+        // it will allow for the player to be invincible against any sort of damage from enemies (for a limited amount of time then resets to false). 
 
         // used to track if the player rex dino is in the middle of their 'evolveDino' transform animation 
         this.isEvolving = false;
-
-        // game project title being displayed on screen (TEMPLATE CODE, DELETE LATER)
-        // this.gameSampleText = this.add.text(0, 580, 'project dino work in progress made by Cranatis', {
-        //     fontFamily: 'Arial Black', fontSize: 38, color: '#ffffff',
-        //     stroke: '#000000', strokeThickness: 8,
-        //     align: 'center'
-        // });
-
-        // this.gameSampleText.setScrollFactor(0);
 
         // keep gamesample text and world count text scrolling as the player moves through the level (so it appears they follow the player)
         this.currentWorldCountText = this.add.text(760, 10, `Level 5`, {
@@ -793,20 +843,15 @@ export class Level5 extends Scene {
 
         // flag var that activates when player has hit the first special block containing food powerup var 
         this.firstBlockHit = false;
+
         // flag var that activates when player has hit the second special block in the level
         this.secondBlockHit = false;
 
         // flag var that activates when the player reaches end portal (is in the vicinity of the portal)
         this.playerReachedPortal = false;
 
-        // this little sample code is for touch controls which can be added later
-        // const jumpButton = this.add.rectangle(700, 500, 100, 100, 0x00ff00)
-        //     .setInteractive()
-        //     .setScrollFactor(0);
-
-        // jumpButton.on('pointerdown', () => {
-        //     handleSpaceDown(this); // reuse your existing jump logic
-        // });
+        // becomes true when the boss heart meter has depleted
+        this.deadBoss = false;
 
         // fireball related vars, these act as a cooldown timer so the player cannot SPAM fireballs
         this.fireCooldown = 1000; // milliseconds between shots
@@ -821,11 +866,6 @@ export class Level5 extends Scene {
     }
 
     update() {
-        if (this.isEvolving){
-            console.log("player .isEvolving is true!");
-
-            return; // causes any movement or animation logic to be skipped when the player is in the midde of evolving from green to blue dino form
-        }
 
         // constantly check that the fireball has left the screen boundaries and destroy it
         // when fireball goes past the left border of the current scrolling camera screen then extinguish it 
@@ -965,14 +1005,19 @@ export class Level5 extends Scene {
 
         // make sure player is transformed before checking their ability to use the fireball
         if (this.isTransformed) {
-            console.log("player .isTransformed is true so fireballs can be shot!");
+            // console.log("player .isTransformed is true so fireballs can be shot!");
 
             const now = this.time.now;
 
-            // when blue dino player presses down on a specific key, release fireballs 
+            // Check if E key is down OR touch fire button is being held down
+            const isFirePressed = this.keyE.isDown || (this.touchInput && this.touchInput.fire);
+
+            console.log("pressing E key or touch button to shoot fireball!");
+
+            // when blue dino player presses down on a specific key/touch button, release fireballs 
             // cooldown timer is active for fireCooldown (miliseconds between fireball shots) 
-            if (this.keyE.isDown && now - this.lastFireTime >= this.fireCooldown) {
-                console.log("pressing E key on the keyboard to shoot fireball!");
+            if (isFirePressed && now - this.lastFireTime >= this.fireCooldown) {
+                console.log("pressing E key or touch button to shoot fireball!");
                 shootFireBalls(this);
                 this.lastFireTime = now;
             }
@@ -1000,15 +1045,15 @@ export class Level5 extends Scene {
             }
 
         }
-
-        // player pressing left ARROW or 'A' letter key
-        if (isLeftPressed(this.cursors, this.wasd)) {
+        
+        // player pressing left ARROW or 'A' letter key or pressing the left touch control on screen
+        if (isLeftPressed(this.cursors, this.wasd, this.touchInput)) {
             // a check to ensure the game knows which direction the player is facing
             this.playerDino.facing = 'left';
 
             // moved the former inner branches of code that set the characters velocity  (when running or walking left) and horizontal flipped state
             this.playerDino.setFlipX(true);
-            const isRunning = this.cursors.shift.isDown;
+            const isRunning = this.cursors.shift.isDown || this.touchInput.shift;
             const dinoSpeed = isRunning ? -300 : -200;
             this.playerDino.setVelocityX(dinoSpeed);
 
@@ -1028,18 +1073,19 @@ export class Level5 extends Scene {
                 }
                 else {
                     // green dino moving left 
-                    const dinoAnim = this.cursors.shift.isDown ? 'runLeftGreen' : 'walkLeftGreen';
+                    const dinoAnim = (this.cursors.shift.isDown || this.touchInput.shift) ? 'runLeftGreen' : 'walkLeftGreen';
+
                     this.playerDino.play(dinoAnim, true);
                 }
             }
 
-            // player pressing right ARROW key or 'D' letter key
-        } else if (isRightPressed(this.cursors, this.wasd)) {
+            // player pressing right ARROW key or 'D' letter key or pressing the right touch control
+        } else if (isRightPressed(this.cursors, this.wasd, this.touchInput)) {
             // a check to ensure the game knows which direction the player is facing
             this.playerDino.facing = 'right';
             this.playerDino.setFlipX(false);
 
-            const isRunning = this.cursors.shift.isDown;
+            const isRunning = this.cursors.shift.isDown || this.touchInput.shift;
             const dinoSpeed = isRunning ? 300 : 200;
             this.playerDino.setVelocityX(dinoSpeed);
 
@@ -1059,7 +1105,7 @@ export class Level5 extends Scene {
                 }
                 else {
                     // green dino moving right 
-                    const dinoAnim = this.cursors.shift.isDown ? 'runRightGreen' : 'walkRightGreen';
+                    const dinoAnim = (this.cursors.shift.isDown || this.touchInput.shift) ? 'runRightGreen' : 'walkRightGreen';
                     this.playerDino.play(dinoAnim, true);
                 }
             }
@@ -1091,8 +1137,7 @@ export class Level5 extends Scene {
                     this.playerDino.play(idleAnim, true);
                 }
             }
-        }
-    
+        }    
 
 
         // update the enemy robot tyranos position (constantly)
