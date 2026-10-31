@@ -9,7 +9,9 @@
 10/31/26 Happy Halloween!  Adjusted run speed in level 6 (boss level) -> go back to apply this value -330 and 330 (I did it for all levels!!)..
 I also made the code changes to levels 7 and 8 to make the same touch screen controls and player attributes (fireball code and movement) carry over as well.
 I playtested levels 5,6,7,8 today and they seemed to be running well.  I made some adjustments to the sprite idle animation speed for the player dino Rex character.
-I noticed the blue idle animation is a bit rushed compared to the green idle anim so I will go back to piskel to fix this.  Music is present in all levels now.
+I noticed the blue idle animation is a bit rushed compared to the green idle anim so I will go back to piskel to fix this.  I also fixed some issues regarding
+idle movement being linked to the teleporter and the player being near the teleporter, I had to fix this for levels 5,6,7. Check the other levels for this issue that
+dont have a time portal present within them. Music is present in all levels now.
 Fix the idle anim in piskel (you should still have the piskel file for that sprite anim somewhere).
 
 10/25/26  finished levels 5 and level 6 overhaul of controls and music. 

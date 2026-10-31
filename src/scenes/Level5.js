@@ -1122,17 +1122,7 @@ export class Level5 extends Scene {
             // Only run idle logic if ON THE GROUND
             if (this.playerDino.body.onFloor()) {
                 // console.log("player body is touching the floor");
-
-                if (this.playerReachedPortal) {
-                    // console.log("player is at the time portal so play teleport anim");
-
-                    const teleportAnim = this.isTransformed ? 'teleportDino2' : 'teleportDino1';
-                    if (this.playerDino.anims.currentAnim?.key !== teleportAnim) {
-                        this.playerDino.play(teleportAnim, true);
-
-                    }
-                } else if (!this.isJumping) {
-                    // console.log("player is not at the time portal yet and they're not jumping either so play idle anim");
+                if (!this.isJumping) {
                     const idleAnim = this.isTransformed ? 'blueIdle' : 'idle';
                     this.playerDino.play(idleAnim, true);
                 }
