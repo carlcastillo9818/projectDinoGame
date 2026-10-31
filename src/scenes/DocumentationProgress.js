@@ -6,6 +6,12 @@
 * Extra animal sprites in level 9 (epilogue) were created by DeepDiveGameStudio on itch.io https://deepdivegamestudio.itch.io/animalassetpack 
 * 
 ===============================================================================================================================================================================================
+10/31/26 Happy Halloween!  Adjusted run speed in level 6 (boss level) -> go back to apply this value -330 and 330 (I did it for all levels!!)..
+I also made the code changes to levels 7 and 8 to make the same touch screen controls and player attributes (fireball code and movement) carry over as well.
+I playtested levels 5,6,7,8 today and they seemed to be running well.  I made some adjustments to the sprite idle animation speed for the player dino Rex character.
+I noticed the blue idle animation is a bit rushed compared to the green idle anim so I will go back to piskel to fix this.  Music is present in all levels now.
+Fix the idle anim in piskel (you should still have the piskel file for that sprite anim somewhere).
+
 10/25/26  finished levels 5 and level 6 overhaul of controls and music. 
 next is to work on level 7 and level 8 to do the same stuff. 
 do playtest of levels 5/6/7/8 afterwards.

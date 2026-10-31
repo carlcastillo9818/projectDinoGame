@@ -960,7 +960,7 @@ export class Level2 extends Scene
             // moved the former inner branches of code that set the characters velocity  (when running or walking left) and horizontal flipped state
             this.playerDino.setFlipX(true);
             const isRunning = this.cursors.shift.isDown || this.touchInput.shift;
-            const dinoSpeed = isRunning ? -300 : -200;
+            const dinoSpeed = isRunning ? -330 : -200;
             this.playerDino.setVelocityX(dinoSpeed);
 
             // ensure player (in green or blue form) isnt in the middle of jumping before allowing for run or walks to the left.
@@ -992,7 +992,7 @@ export class Level2 extends Scene
             this.playerDino.setFlipX(false);
 
             const isRunning = this.cursors.shift.isDown || this.touchInput.shift;
-            const dinoSpeed = isRunning ? 300 : 200;
+            const dinoSpeed = isRunning ? 330 : 200;
             this.playerDino.setVelocityX(dinoSpeed);
 
             // dino isnt jumping and is currently touching a surface of a tile or some boundary (for example , a platform block)

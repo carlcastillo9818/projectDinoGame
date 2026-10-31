@@ -1,6 +1,7 @@
 import { Scene } from 'phaser';
 import { createAnimations } from './Animations.js';
 import { touchPowerup, handleSpaceDown, handleSpaceUp, hitBlock, touchSpikes, hitEnemy, shootFireBalls, fireHitsEnemy, isLeftPressed, isRightPressed, projectilesHitPlayer } from './utilFunctions.js';
+import { playLoopingMusic } from './utilFunctions.js';
 
 /*
 path of final boss fight (code sequence)
@@ -23,6 +24,10 @@ export class Level8 extends Scene {
     create() {
         // print test statement - delete later
         console.log('Level8.create');
+
+        // Play background music for this current scene 
+        this.bgMusic = playLoopingMusic(this, 'level8_music', 1);
+    
         // create tilemap and add tileset imgs to it
        this.map8 = this.make.tilemap({ key: 'map8' });
 

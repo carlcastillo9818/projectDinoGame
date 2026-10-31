@@ -97,9 +97,6 @@ export class Level6 extends Scene {
         }
 
 
-
-
-
         const roboBossObjLayer = map6.getObjectLayer('bigRoboBoss').objects.at(0); // get the first object in the Robo Boss object layer (there is only one object in this layer which is the animated Robo Boss for the boss fight)
         // for the single object, assign their sprite texture, set origin position, and play animation if it has one 
         if (roboBossObjLayer) {
@@ -140,7 +137,7 @@ export class Level6 extends Scene {
 
             // after a delay of a few seconds, the boss will switch from idle to the JUMP anim while also applying a vertical velocity change.  
             // after an additional second, stop the boss position at the top of the screen and switch back to the boss' idle anim.
-            this.time.delayedCall(1000, () => {
+            this.time.delayedCall(650, () => {
                 this.roboBoss.play('roboBossJump', true);
                 // to ensure the robo boss will rise back to the same height after every stomp, I'm using a tween.  A tween allows for a smooth transition to the desired y position (in this case its bossFlyingY).
                 this.tweens.add({
@@ -301,15 +298,10 @@ export class Level6 extends Scene {
         //the creation of a Physics Sprite and the creation of some animations that it can use.
         /* The sprite was created via the Physics Game Object Factory (this.physics.add) 
         which means it has a Dynamic Physics body by default. */
-        // 130 (x pos) puts you at beginning of level
         // when creating a sprite that will be used in create() and other methods then use 'this' to attach it to scene instance
 
         this.isTransformed = this.registry.get('isTransformed'); // check if the player dino is already transformed from the previous level
 
-        // Players starting coordinates
-        // 220 - beginning of level
-        // 3295 - middle of level
-        // 4500 - end of evel
         let playerStartXPos = 150;
         let playerStartYPos = 550;
 
@@ -399,7 +391,7 @@ export class Level6 extends Scene {
                 this.roboBoss.body.allowGravity = false; // Defy gravity to rise again
                 
                 // Wait on the ground for 1 second (Recovery state still active)
-                this.time.delayedCall(5000, () => {
+                this.time.delayedCall(600, () => {
                     // CRITICAL CHECK: If the boss died during this 1 second, stop here!
                     if (this.currentBossState === "DEAD"){
                         console.log("the boss has ran out of hearts and landed on the floor layer, now playing death anim.")
@@ -444,6 +436,16 @@ export class Level6 extends Scene {
         // collision between fireball and boss enemy
         this.physics.add.collider(this.roboBoss, this.fireBreathGroup, this.fireHitsBoss,
         null, this);
+
+        // collision between fireball and boss enemy
+        this.physics.add.collider(this.roboBoss, this.fireBreathGroup, this.fireHitsBoss,
+        null, this);
+
+        // collision between player dino sprite and boss enemy sprite
+        this.physics.add.overlap(this.playerDino, this.roboBoss, () => {
+            this.roboBossTouchPlayer();
+        }, null, this);
+
 
         // left and right LETTER keys (A and D)
         this.wasd = this.input.keyboard.addKeys({
@@ -562,9 +564,6 @@ export class Level6 extends Scene {
         //the high score text will stay on the top right corner or wherever it was initially placed
         this.HighScoreText.setScrollFactor(0);
 
-        // flag var that activates when the player and george washington engage in a dialogue but if not talking then it will be set to inactive.
-        this.activeConversation = false;
-
         // flag var that activates when player has hit the first special block containing food powerup var 
         this.firstBlockHit = false;
         // flag var that activates when player has hit the second special block in the level
@@ -584,6 +583,92 @@ export class Level6 extends Scene {
         this.freezeMovingPlatforms = false;
 
     }
+    
+    /**
+     * This method handles the collision between the big robot boss and the player.
+     */
+    roboBossTouchPlayer(){
+        console.log("Robo boss touched the player");
+        // this.playerDino.setTint(0xff0000); // flash the player red to indicate damage
+
+        // for the blue dino, initiate the blue death animation, otherwise just play the green dino animation as normal
+        if (this.isTransformed) {
+            this.playerDino.isDead = true;
+    
+            // blues dino death anim plays below
+            if (this.playerDino.anims.currentAnim && this.playerDino.anims.currentAnim.key != 'blueDie') {
+                // Disable collision on every side of the players collision box within the world bounds 
+                this.playerDino.setCollideWorldBounds(false);
+                this.playerDino.body.checkCollision.up = false;
+                this.playerDino.body.checkCollision.down = false;
+                this.playerDino.body.checkCollision.left = false;
+                this.playerDino.body.checkCollision.right = false;
+    
+                this.playerDino.anims.stop(); // stop the current animation
+                this.playerDino.play('blueDie', true); // play death animation
+    
+                // make player rise up a little bit  then drop by using velocity and gravity during their death animation
+                this.playerDino.setVelocityY(-275);
+        
+                //keyboard will not work during this time until game restarts   
+                this.input.keyboard.enabled = false;
+    
+                // Reset left and right arrow key cursor inputs (to avoid any keys continuing to be registered during player collision / death)
+                this.cursors.left.isDown = false;
+                this.cursors.right.isDown = false;
+    
+                this.time.delayedCall(2000, () => {
+                    // during delay...the scene restarts, 
+                    // and then the player can be moved once again with keyboard controls
+                    this.playerDino.isDead = false;
+    
+                    this.scene.restart();
+    
+                    this.registry.set('isTransformed', false);
+                    this.input.keyboard.enabled = true
+                });
+    
+            }
+        }
+        else {
+            // green dino death anim plays below
+            if (this.playerDino.anims.currentAnim && this.playerDino.anims.currentAnim.key != 'die') {
+                this.playerDino.isDead = true;
+    
+                // Disable collision on every side of the players collision box within the world bounds 
+                this.playerDino.setCollideWorldBounds(false);
+                this.playerDino.body.checkCollision.up = false;
+                this.playerDino.body.checkCollision.down = false;
+                this.playerDino.body.checkCollision.left = false;
+                this.playerDino.body.checkCollision.right = false;
+    
+                this.playerDino.anims.stop(); // stop the current animation
+                this.playerDino.play('die', true); // play death animation
+    
+    
+                // make player rise up a little bit  then drop by using velocity and gravity during their death animation
+                this.playerDino.setVelocityY(-100);
+    
+                //keyboard will not work during this time until game restarts   
+                this.input.keyboard.enabled = false;
+    
+                // Reset left and right arrow key cursor inputs (to avoid any keys continuing to be registered during player collision / death)
+                this.cursors.left.isDown = false;
+                this.cursors.right.isDown = false;
+    
+                this.time.delayedCall(2000, () => {
+                    this.playerDino.isDead = false;
+    
+                    // during delay...the scene restarts, 
+                    // and then the player can be moved once again with keyboard controls
+                    this.scene.restart();
+                    this.input.keyboard.enabled = true
+                });
+    
+            }
+        }
+    }
+
 
     /* This function handles what happens when the fireballs collide with the boss 
     the hearts live counter should go down each time */
@@ -614,7 +699,7 @@ export class Level6 extends Scene {
         this.roboBoss.setVelocityX(0); 
 
         // Small pause for anticipation before the drop
-        this.time.delayedCall(200, () => {
+        this.time.delayedCall(100, () => {
             this.roboBoss.body.allowGravity = true;
             this.roboBoss.setVelocityY(750); 
         }, [], this);
@@ -642,11 +727,11 @@ export class Level6 extends Scene {
             // apply a smaller buffer of (20px or any value you wish) to prevent boss from jittering
             if (Math.abs(distanceX) > 20){
                 if (distanceX > 0){
-                    this.roboBoss.setVelocityX(250); // move the boss in the 'right' direction
+                    this.roboBoss.setVelocityX(350); // move the boss in the 'right' direction
 
                 }
                 else{
-                    this.roboBoss.setVelocityX(-250); // move the boss in the 'left' direction
+                    this.roboBoss.setVelocityX(-350); // move the boss in the 'left' direction
                 }
             }
             // when the boss is DIRECTLY ABOVE the player , switch to its 'stomp' phase.
@@ -682,7 +767,7 @@ export class Level6 extends Scene {
                         else {
                             this.registry.set('isTransformed', false);
                         }
-                        this.scene.start('MainMenu');
+                        this.scene.start('Level7');
 
                     },
                     callbackScope: this,
@@ -699,10 +784,6 @@ export class Level6 extends Scene {
         if (!this.deadBoss && this.hearts.getChildren().length === 0){
             console.log("Boss is finally dead, flag is becoming true, play the death animation here");
             this.currentBossState = "DEAD";
-
-            // stop the boss 'event' where it was teleporting throughout the level to indicate the battle is done
-            // this.teleportBossEvent.remove();
-            // this.teleportBossEvent = null;
 
             // stop the boss from moving any further
             this.roboBoss.body.moves = false;
@@ -809,7 +890,7 @@ export class Level6 extends Scene {
             // moved the former inner branches of code that set the characters velocity  (when running or walking left) and horizontal flipped state
             this.playerDino.setFlipX(true);
             const isRunning = this.cursors.shift.isDown || this.touchInput.shift;
-            const dinoSpeed = isRunning ? -300 : -200;
+            const dinoSpeed = isRunning ? -330 : -200;
             this.playerDino.setVelocityX(dinoSpeed);
 
             // ensure player (in green or blue form) isnt in the middle of jumping before allowing for run or walks to the left.
@@ -841,7 +922,7 @@ export class Level6 extends Scene {
             this.playerDino.setFlipX(false);
 
             const isRunning = this.cursors.shift.isDown || this.touchInput.shift;
-            const dinoSpeed = isRunning ? 300 : 200;
+            const dinoSpeed = isRunning ? 330 : 200;
             this.playerDino.setVelocityX(dinoSpeed);
 
             // dino isnt jumping and is currently touching a surface of a tile or some boundary (for example , a platform block)
@@ -877,16 +958,8 @@ export class Level6 extends Scene {
             // Only run idle logic if ON THE GROUND
             if (this.playerDino.body.onFloor()) {
                 // console.log("player body is touching the floor");
-
-                if (this.playerReachedPortal) {
-                    // console.log("player is at the time portal so play teleport anim");
-
-                    const teleportAnim = this.isTransformed ? 'teleportDino2' : 'teleportDino1';
-                    if (this.playerDino.anims.currentAnim?.key !== teleportAnim) {
-                        this.playerDino.play(teleportAnim, true);
-
-                    }
-                } else if (!this.isJumping) {
+                
+                if (!this.isJumping) {
                     // console.log("player is not at the time portal yet and they're not jumping either so play idle anim");
                     const idleAnim = this.isTransformed ? 'blueIdle' : 'idle';
                     this.playerDino.play(idleAnim, true);

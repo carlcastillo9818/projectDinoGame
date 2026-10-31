@@ -151,7 +151,7 @@ export function createAnimations(anims){
             // frames - use the texture key (ex: dinoWalk) and then set the sprites from the spritesheet to play in the animation
             key: 'idle',
             frames: anims.generateFrameNumbers('dinoStandStill', { start: 0, end: 21 }),
-            frameRate: 14,
+            frameRate: 8,
             repeat: -1
         });
     }
@@ -248,7 +248,7 @@ export function createAnimations(anims){
             // frames - use the texture key (ex: dinoWalk) and then set the sprites from the spritesheet to play in the animation
             key: 'blueIdle',
             frames: anims.generateFrameNumbers('dinoBlueStandStill', { start: 0, end: 8 }),
-            frameRate: 7,
+            frameRate: 5,
             repeat: -1
         });
     }
