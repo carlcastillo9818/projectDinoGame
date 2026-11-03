@@ -6,6 +6,16 @@
 * Extra animal sprites in level 9 (epilogue) were created by DeepDiveGameStudio on itch.io https://deepdivegamestudio.itch.io/animalassetpack 
 * 
 ===============================================================================================================================================================================================
+11/3/26 (again) - I fixed all the issues listed in my previous post below...so now go back to the title menu and ensure play button, options
+button, and credits button work.  ensure the options scene with the audio buttons to mute and unmute work.  ensure the options scene and the credits scene
+can be accessed and backed out of correctly using the mouse or using keyboard (and touch controls on mobile).  when this is all done then go and
+do a playthrough of every level and reach the credits to test if the game can be completed in its current state.
+
+11/3/26 fixed some issues regarding idle movement being linked to the teleporter and the player being near the teleporter, I had to fix this for levels 5,6,7. Check the other levels for this issue that
+dont have a time portal present within them. I also removed a redundant line of code for .isTransformed appearing twice in level 8, go back to previous levels
+to correct this as well, it shouldnt be set to false (this will break the levels). I imported the new blue dino sprite with more frames in the spritesheet, it looks more
+natural compared to the old one.
+
 10/31/26 Happy Halloween!  Adjusted run speed in level 6 (boss level) -> go back to apply this value -330 and 330 (I did it for all levels!!)..
 I also made the code changes to levels 7 and 8 to make the same touch screen controls and player attributes (fireball code and movement) carry over as well.
 I playtested levels 5,6,7,8 today and they seemed to be running well.  I made some adjustments to the sprite idle animation speed for the player dino Rex character.

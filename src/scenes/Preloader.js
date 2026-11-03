@@ -72,7 +72,7 @@ export class Preloader extends Scene
         this.load.spritesheet('dinoWalk', 'sprites/Characters/DinoWalk2.png', { frameWidth: 102, frameHeight: 102 });
         this.load.spritesheet('dinoDie', 'sprites/Characters/DinoDeath.png', { frameWidth: 102, frameHeight: 102 });
         this.load.spritesheet('dinoTransform', 'sprites/Characters/DinoTransformation.png', { frameWidth: 120, frameHeight: 120 });
-        this.load.spritesheet('dinoBlueStandStill', 'sprites/Characters/BlueDinoIdle.png', { frameWidth: 120, frameHeight: 120 });
+        this.load.spritesheet('dinoBlueStandStill', 'sprites/Characters/BlueDinoIdle2.png', { frameWidth: 120, frameHeight: 120 });
         this.load.spritesheet('dinoBlueJump', 'sprites/Characters/DinoBlueJump.png', { frameWidth: 120, frameHeight: 120 });
         this.load.spritesheet('dinoBlueWalk', 'sprites/Characters/BlueDinoWalk.png', { frameWidth: 120, frameHeight: 120 });
         this.load.spritesheet('dinoRevert', 'sprites/Characters/DinoReverted.png', { frameWidth: 120, frameHeight: 120 });

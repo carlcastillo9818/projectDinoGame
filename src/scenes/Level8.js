@@ -694,12 +694,12 @@ export class Level8 extends Scene {
 
         // keep the blue form for the player dino from the end of the previous level (and keep its physics size intact)
         if (this.isTransformed) {
-            this.playerDino = this.physics.add.sprite(playerStartXPos, playerStartYPos, 'dinoBlueWalk');
+            this.playerDino = this.physics.add.sprite(playerStartXPos, playerStartYPos, 'dinoBlueStandStill');
             this.playerDino.setSize(50, 70); // original was 263,420 (width and height), I adjusted the physics size to account for the bigger dino size
         }
         else {
             // initialize player dino in the second level as its green form
-            this.playerDino = this.physics.add.sprite(playerStartXPos, playerStartYPos, 'dinoWalk');
+            this.playerDino = this.physics.add.sprite(playerStartXPos, playerStartYPos, 'dinoStandStill');
             // setSize - Sets the internal size of this Game Object, as used for frame or physics body creation. (not the sprite image size)
             this.playerDino.setSize(28, 50); // original was 263,420 (width and height)
         }
@@ -885,7 +885,6 @@ export class Level8 extends Scene {
         this.spaceDownTime = 0; // To track spacebar press duration 
         this.isJumping = false; // To check if the player is currently jumping
         this.maxJumpDuration = 500; // Maximum jump duration in milliseconds
-        this.isTransformed = false; // check if the player dino rex is in its blue form (transformed form)
         this.invincibleDinoState = false; // becomes true (active) when player dino gets hit by an enemy while the player dino is in their blue form, it will allow for the player to be invincible against any sort of damage from enemies (for a limited amount of time then resets to false). 
 
         // used to track if the player rex dino is in the middle of their 'evolveDino' transform animation 

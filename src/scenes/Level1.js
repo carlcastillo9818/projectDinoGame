@@ -400,8 +400,6 @@ export class Level1 extends Scene
         // load in all animations for all characters here (its important to place  these line before all the characters are created and loaded in)
         createAnimations(this.anims);
 
-        this.isTransformed = this.registry.get('isTransformed'); // check if the player dino is already transformed from the previous level
-
         // Players starting coordinates
         // 220 - beginning of level
         // 3295 - middle of level
@@ -409,18 +407,12 @@ export class Level1 extends Scene
         let playerStartXPos = 220;
         let playerStartYPos = 300;
 
-        // keep the blue form for the player dino from the end of the previous level (and keep its physics size intact)
-        if (this.isTransformed) {
-            this.playerDino = this.physics.add.sprite(playerStartXPos, playerStartYPos, 'dinoBlueWalk');
-            this.playerDino.setSize(50, 70); // original was 263,420 (width and height), I adjusted the physics size to account for the bigger dino size
-        }
-        else {
-            // initialize player dino in the second level as its green form
-            this.playerDino = this.physics.add.sprite(playerStartXPos, playerStartYPos, 'dinoWalk');
-            // setSize - Sets the internal size of this Game Object, as used for frame or physics body creation. (not the sprite image size)
-            this.playerDino.setSize(28, 50); // original was 263,420 (width and height)
-        }
-
+ 
+        // initialize player dino in the second level as its green form
+        this.playerDino = this.physics.add.sprite(playerStartXPos, playerStartYPos, 'dinoWalk');
+        // setSize - Sets the internal size of this Game Object, as used for frame or physics body creation. (not the sprite image size)
+        this.playerDino.setSize(28, 50); // original was 263,420 (width and height)
+ 
         /* The sprite is then set to collide with the world bounds. The bounds, by default, are on the outside of the game dimensions.
         As we set the game to be 1000 x 640 then the player won't be able to run outside of this area. 
         It will stop the player from being able to run off the edges of the screen or jump through the top.*/
@@ -700,7 +692,7 @@ export class Level1 extends Scene
         fireballBtn.on('pointerup', () => { this.touchInput.fire = false; });
         fireballBtn.on('pointerout', () => { this.touchInput.fire = false; });
 
-
+        this.isTransformed = false; // var to keep track of the dino if they have become evolved blue form or not
 
         // essential flag vars that handle different conditions relating to jumping, transformation of the player dino,  key input duration, text dialogue
         this.spaceDownTime = 0; // To track spacebar press duration 
