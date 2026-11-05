@@ -665,6 +665,12 @@ export class Level1 extends Scene
         leftBtn.on('pointerdown', () => { this.touchInput.left = true; });
         leftBtn.on('pointerup', () => { this.touchInput.left = false; });
 
+        let debugGraphics = this.add.graphics().setScrollFactor(0).setDepth(101);
+        debugGraphics.lineStyle(2, 0x00ff00); // Green border
+        // Draw the rectangle using the same bounds you passed into setInteractive
+        debugGraphics.strokeRect(leftBtn.x - 10, leftBtn.y - 10, 130, 90);
+
+
         // Right Button (Shifted X to 140 to cleanly separate from Left)
         let rightBtn = this.add.text(140, this.scale.height - 100, '(▶)', { fontSize: '80px', fill: '#ffffff' })
             .setInteractive(new Phaser.Geom.Rectangle(0, 0, 110, 110), Phaser.Geom.Rectangle.Contains)
@@ -673,6 +679,12 @@ export class Level1 extends Scene
 
         rightBtn.on('pointerdown', () => { this.touchInput.right = true; });
         rightBtn.on('pointerup', () => { this.touchInput.right = false; });
+
+        let debugGraphics2 = this.add.graphics().setScrollFactor(0).setDepth(101);
+        debugGraphics2.lineStyle(2, 0x00ff00); // Green border
+        // Draw the rectangle using the same bounds you passed into setInteractive
+        debugGraphics2.strokeRect(rightBtn.x - 10, rightBtn.y - 10, 130, 90);
+
 
         // Fireball / E Button (Right side, spaced neatly)
         let fireballBtn = this.add.text(this.scale.width - 480, this.scale.height - 80, '(FIRE)', { fontSize: '40px', fill: '#ffffff' })
@@ -683,6 +695,12 @@ export class Level1 extends Scene
         fireballBtn.on('pointerdown', () => { this.touchInput.fire = true; });
         fireballBtn.on('pointerup', () => { this.touchInput.fire = false; });
 
+        let debugGraphics3 = this.add.graphics().setScrollFactor(0).setDepth(101);
+        debugGraphics3.lineStyle(2, 0x00ff00); // Green border
+        // Draw the rectangle using the same bounds you passed into setInteractive
+        debugGraphics3.strokeRect(fireballBtn.x - 10, fireballBtn.y - 10, 130, 90);
+
+
         // Shift Button
         let shiftBtn = this.add.text(this.scale.width - 330, this.scale.height - 80, '(SHIFT)', { fontSize: '40px', fill: '#ffffff' })
             .setInteractive(new Phaser.Geom.Rectangle(-10, -10, 130, 90), Phaser.Geom.Rectangle.Contains)
@@ -691,6 +709,12 @@ export class Level1 extends Scene
             
         shiftBtn.on('pointerdown', () => { this.touchInput.shift = true; });
         shiftBtn.on('pointerup', () => { this.touchInput.shift = false; });
+
+        let debugGraphics4 = this.add.graphics().setScrollFactor(0).setDepth(101);
+        debugGraphics4.lineStyle(2, 0x00ff00); // Green border
+        // Draw the rectangle using the same bounds you passed into setInteractive
+        debugGraphics4.strokeRect(shiftBtn.x - 10, shiftBtn.y - 10, 130, 90);
+
 
         // Jump Button
         let jumpBtn = this.add.text(this.scale.width - 160, this.scale.height - 80, '(JUMP)', { fontSize: '40px', fill: '#ffffff' })
@@ -701,6 +725,11 @@ export class Level1 extends Scene
         jumpBtn.on('pointerdown', () => handleSpaceDown(this));
         jumpBtn.on('pointerup', () => handleSpaceUp(this));
 
+        let debugGraphics5 = this.add.graphics().setScrollFactor(0).setDepth(101);
+        debugGraphics5.lineStyle(2, 0x00ff00); // Green border
+        // Draw the rectangle using the same bounds you passed into setInteractive
+        debugGraphics5.strokeRect(jumpBtn.x - 10, jumpBtn.y - 10, 130, 90);
+
         let talkBtn = this.add.text(this.scale.width - 160, this.scale.height - 160, '(TALK)', { fontSize: '40px', fill: '#ffffff' })
             .setInteractive(new Phaser.Geom.Rectangle(-10, -10, 130, 90), Phaser.Geom.Rectangle.Contains)
             .setScrollFactor(0)
@@ -708,6 +737,11 @@ export class Level1 extends Scene
 
         talkBtn.on('pointerdown', () => { this.touchInput.talk = true; });
         talkBtn.on('pointerup', () => { this.touchInput.talk = false; });
+
+        let debugGraphics6 = this.add.graphics().setScrollFactor(0).setDepth(101);
+        debugGraphics6.lineStyle(2, 0x00ff00); // Green border
+        // Draw the rectangle using the same bounds you passed into setInteractive
+        debugGraphics6.strokeRect(talkBtn.x - 10, talkBtn.y - 10, 130, 90);
 
         this.isTransformed = false; // var to keep track of the dino if they have become evolved blue form or not
 

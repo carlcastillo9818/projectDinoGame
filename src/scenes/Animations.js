@@ -784,7 +784,7 @@ export function createAnimations(anims){
         anims.create({
             key: 'codaPlayMovie',
             frames: anims.generateFrameNumbers('bonusBeachMovie', { start: 0, end:13}),
-            frameRate: 5,
+            frameRate: 6,
             repeat: -1,
         });
     }

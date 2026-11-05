@@ -6,6 +6,9 @@
 * Extra animal sprites in level 9 (epilogue) were created by DeepDiveGameStudio on itch.io https://deepdivegamestudio.itch.io/animalassetpack 
 * 
 ===============================================================================================================================================================================================
+11/5/26 found a victory song to put in the final cutscene / coda scene, I put it in a subfolder in the music folder already
+but I need to put it in the level js files next.
+
 11/5/26 find music to add to the final two cutscenes at the end of the game...the epilogue is 15-16 seconds and the coda is endless...
 
 Copy+paste the following updated touch screen controls (from level 1) into the other levels (2,3,4,5,6,7,8) to ensure the touch controls are consistent across all levels.  
