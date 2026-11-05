@@ -16,9 +16,17 @@ export class MainMenu extends Scene
         // print test statement - delete later
         console.log('MainMenu.create');
 
-        // Play background music for this current scene 
-        this.bgMusic = playLoopingMusic(this, 'title_music', 0.8);
-    
+        // Check if background music is already playing globally (if coming back from options or credits scene files)
+        let existingMusic = this.sound.get('title_music');
+
+        if (existingMusic && existingMusic.isPlaying) {
+            // If it's already playing, just link to it so we don't duplicate
+            this.bgMusic = existingMusic;
+        } else {
+            // Otherwise, start it fresh (e.g., when the game first loads)
+            this.bgMusic = playLoopingMusic(this, 'title_music', 0.8);
+        }
+        
         // allow player to use arrow keys or wasd keys in main title menu selection of buttons
         // Arrow keys
         this.cursors = this.input.keyboard.createCursorKeys();
@@ -67,7 +75,7 @@ export class MainMenu extends Scene
             text: "PLAY",
             background: 'button1', // must be a loaded key from preload
             onPush: () => {
-                this.scene.start('Level1'); // what happens when clicked
+                this.scene.start('Epilogue'); // what happens when clicked
             }
         });
 
@@ -79,7 +87,9 @@ export class MainMenu extends Scene
             text: "OPTIONS",
             background: 'button2', // must be a loaded key from preload
             onPush: () => {
-                this.scene.start('Options'); // what happens when clicked
+                // Pause the main menu instead of destroying it, and launch Options on top
+                this.scene.pause();
+                this.scene.launch('Options');
             }
         });
 
@@ -91,7 +101,8 @@ export class MainMenu extends Scene
             text: "CREDITS",
             background: 'button3', // must be a loaded key from preload
             onPush: () => {
-                this.scene.start('Credits'); // what happens when clicked
+                this.scene.pause();
+                this.scene.launch('Credits');
             }
         });
 

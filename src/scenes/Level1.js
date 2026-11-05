@@ -639,58 +639,75 @@ export class Level1 extends Scene
         this.input.keyboard.on('keyup-SPACE', () => handleSpaceUp(this));
 
         // --- NEW: TOUCH INPUT STATE & ON-SCREEN BUTTONS ---
-        this.touchInput = { left: false, right: false, shift: false, fire: false };
+        this.touchInput = { left: false, right: false, shift: false, fire: false, talk: false };
         
         // Enable multi-touch support so movement and jumping can happen simultaneously
-        this.input.addPointer(2);
+        this.input.addPointer(4); // Allow up to 3 simultaneous touch inputs
 
-        // Left Button
-        let leftBtn = this.add.text(40, this.scale.height - 70, '(◀)', { fontSize: '40px', fill: '#ffffff' })
-            .setInteractive()
+        //Global safety listener to catch fingers lifting off outside buttons
+        this.input.on('pointerup', () => {
+            if (!this.input.pointer1.isDown && !this.input.pointer2.isDown && 
+                !this.input.pointer3.isDown && !this.input.pointer4.isDown) {
+                this.touchInput.left = false;
+                this.touchInput.right = false;
+                this.touchInput.shift = false;
+                this.touchInput.fire = false;
+                this.touchInput.talk = false;
+            }
+        });
+
+        // Left Button (X: 20 -> safe box up to X: 130)
+        let leftBtn = this.add.text(20, this.scale.height - 100, '(◀)', { fontSize: '80px', fill: '#ffffff' })
+            .setInteractive(new Phaser.Geom.Rectangle(0, 0, 110, 110), Phaser.Geom.Rectangle.Contains)
             .setScrollFactor(0)
             .setDepth(100);
             
         leftBtn.on('pointerdown', () => { this.touchInput.left = true; });
         leftBtn.on('pointerup', () => { this.touchInput.left = false; });
-        leftBtn.on('pointerout', () => { this.touchInput.left = false; });
-            
-        // Right Button
-        let rightBtn = this.add.text(120, this.scale.height - 70, '(▶)', { fontSize: '40px', fill: '#ffffff' })
-            .setInteractive()
+
+        // Right Button (Shifted X to 140 to cleanly separate from Left)
+        let rightBtn = this.add.text(140, this.scale.height - 100, '(▶)', { fontSize: '80px', fill: '#ffffff' })
+            .setInteractive(new Phaser.Geom.Rectangle(0, 0, 110, 110), Phaser.Geom.Rectangle.Contains)
             .setScrollFactor(0)
             .setDepth(100);
 
         rightBtn.on('pointerdown', () => { this.touchInput.right = true; });
         rightBtn.on('pointerup', () => { this.touchInput.right = false; });
-        rightBtn.on('pointerout', () => { this.touchInput.right = false; });
 
-        let shiftBtn = this.add.text(this.scale.width - 250, this.scale.height - 70, '(SHIFT)', { fontSize: '30px', fill: '#ffffff' })
-            .setInteractive()
+        // Fireball / E Button (Right side, spaced neatly)
+        let fireballBtn = this.add.text(this.scale.width - 480, this.scale.height - 80, '(FIRE)', { fontSize: '40px', fill: '#ffffff' })
+            .setInteractive(new Phaser.Geom.Rectangle(-10, -10, 130, 90), Phaser.Geom.Rectangle.Contains)
+            .setScrollFactor(0)
+            .setDepth(100);
+            
+        fireballBtn.on('pointerdown', () => { this.touchInput.fire = true; });
+        fireballBtn.on('pointerup', () => { this.touchInput.fire = false; });
+
+        // Shift Button
+        let shiftBtn = this.add.text(this.scale.width - 330, this.scale.height - 80, '(SHIFT)', { fontSize: '40px', fill: '#ffffff' })
+            .setInteractive(new Phaser.Geom.Rectangle(-10, -10, 130, 90), Phaser.Geom.Rectangle.Contains)
             .setScrollFactor(0)
             .setDepth(100);
             
         shiftBtn.on('pointerdown', () => { this.touchInput.shift = true; });
         shiftBtn.on('pointerup', () => { this.touchInput.shift = false; });
-        shiftBtn.on('pointerout', () => { this.touchInput.shift = false; });
 
-        // Jump Button (triggers Spacebar logic)
-        let jumpBtn = this.add.text(this.scale.width - 110, this.scale.height - 70, '(JUMP)', { fontSize: '30px', fill: '#ffffff' })
-            .setInteractive()
+        // Jump Button
+        let jumpBtn = this.add.text(this.scale.width - 160, this.scale.height - 80, '(JUMP)', { fontSize: '40px', fill: '#ffffff' })
+            .setInteractive(new Phaser.Geom.Rectangle(-10, -10, 130, 90), Phaser.Geom.Rectangle.Contains)
             .setScrollFactor(0)
             .setDepth(100);
 
         jumpBtn.on('pointerdown', () => handleSpaceDown(this));
         jumpBtn.on('pointerup', () => handleSpaceUp(this));
 
-        // Fireball / E Button
-        let fireballBtn = this.add.text(this.scale.width - 370, this.scale.height - 70, '(FIRE)', { fontSize: '30px', fill: '#ffffff' })
-            .setInteractive()
+        let talkBtn = this.add.text(this.scale.width - 160, this.scale.height - 160, '(TALK)', { fontSize: '40px', fill: '#ffffff' })
+            .setInteractive(new Phaser.Geom.Rectangle(-10, -10, 130, 90), Phaser.Geom.Rectangle.Contains)
             .setScrollFactor(0)
             .setDepth(100);
 
-        fireballBtn.on('pointerdown', () => { this.touchInput.fire = true; });
-        fireballBtn.on('pointerup', () => { this.touchInput.fire = false; });
-        fireballBtn.on('pointerout', () => { this.touchInput.fire = false; });
+        talkBtn.on('pointerdown', () => { this.touchInput.talk = true; });
+        talkBtn.on('pointerup', () => { this.touchInput.talk = false; });
 
         this.isTransformed = false; // var to keep track of the dino if they have become evolved blue form or not
 
@@ -704,14 +721,14 @@ export class Level1 extends Scene
         // used to track if the player rex dino is in the middle of their 'evolveDino' transform animation 
         this.isEvolving = false;
 
-        // game project title being displayed on screen (TEMPLATE CODE, DELETE LATER)
-        this.gameSampleText = this.add.text(0, 580, 'project dino work in progress made by Cranatis', {
-            fontFamily: 'Arial Black', fontSize: 38, color: '#ffffff',
-            stroke: '#000000', strokeThickness: 8,
-            align: 'center'
-        });
+        // // game project title being displayed on screen (TEMPLATE CODE, DELETE LATER)
+        // this.gameSampleText = this.add.text(0, 580, 'project dino work in progress made by Cranatis', {
+        //     fontFamily: 'Arial Black', fontSize: 38, color: '#ffffff',
+        //     stroke: '#000000', strokeThickness: 8,
+        //     align: 'center'
+        // });
 
-        this.gameSampleText.setScrollFactor(0);
+        // this.gameSampleText.setScrollFactor(0);
 
         // keep gamesample text and world count text scrolling as the player moves through the level (so it appears they follow the player)
         this.currentWorldCountText = this.add.text(760, 10, `Level 1`, {
@@ -845,7 +862,7 @@ export class Level1 extends Scene
             console.log("player is near george washington, ready to talk...");
            
             // detect the T key is being pressed down so the conversation between player and NPC can begin
-            if (Phaser.Input.Keyboard.JustDown(this.keyT)){
+            if (Phaser.Input.Keyboard.JustDown(this.keyT) || this.touchInput.talk) {
                 console.log("player has pressed the T key, beginning conversation with washington...");
                 // setting this flag to be active means the speech cloud won't show the small dots on screen anymore 
                 this.activeConversation = true;
@@ -881,7 +898,7 @@ export class Level1 extends Scene
             console.log("player is near carl, ready to talk...");
 
             // detect the T key is being pressed down so the conversation between player and NPC can begin
-            if (Phaser.Input.Keyboard.JustDown(this.keyT)) {
+            if (Phaser.Input.Keyboard.JustDown(this.keyT) || this.touchInput.talk) {
                 console.log("player has pressed the T key, beginning conversation with carl...");
                 // setting this flag to be active means the speech cloud won't show the small dots on screen anymore 
                 this.activeConversation = true;

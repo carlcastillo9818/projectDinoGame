@@ -60,8 +60,6 @@ export class Preloader extends Scene
         this.load.image('goBackButton', 'titleOptionsCreditsMenus/buttons/back button.png');
         this.load.image('continueButton1', 'titleOptionsCreditsMenus/buttons/Continue Button.png');
         this.load.image('goTitleScreenButton1', 'titleOptionsCreditsMenus/buttons/go back to title screen button.png');
-        this.load.image('muteButton', 'titleOptionsCreditsMenus/buttons/Mute Button.png');
-        this.load.image('soundButton', 'titleOptionsCreditsMenus/buttons/Music Button.png');
         this.load.image('creditsScreen1', 'titleOptionsCreditsMenus/CreditsBackground.png');
 
 

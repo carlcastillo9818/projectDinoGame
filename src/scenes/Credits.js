@@ -38,7 +38,8 @@ export class Credits extends Scene{
             text: "GO BACK",
             background: 'button4',
             onPush: () => {
-                this.scene.start('MainMenu'); // what happens when clicked
+                this.scene.stop();        
+                this.scene.resume('MainMenu'); // return to the Main Menu scene right where it left off
             }
         });
 

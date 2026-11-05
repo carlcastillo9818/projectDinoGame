@@ -40,7 +40,8 @@ export class Options extends Scene {
             text: "GO BACK",
             background: 'button4',
             onPush: () => {
-                this.scene.start('MainMenu'); // what happens when clicked
+                this.scene.stop();        
+                this.scene.resume('MainMenu'); // return to the Main Menu scene right where it left off
             }
         });
 
@@ -49,7 +50,7 @@ export class Options extends Scene {
             scene: this,
             x: 375, y: 350,
             scale: 0.3,
-            background: 'button5',
+            background: 'button6',
             onPush: this.muteAllAudio.bind(this)
         });
 
@@ -58,13 +59,13 @@ export class Options extends Scene {
             scene: this,
             x: 625, y: 350,
             scale: 0.3,
-            background: 'button6',
+            background: 'button5',
             onPush: this.playAllAudio.bind(this)
         });
 
 
         // menu buttons , index that represents the current selected button, and a function to highlight the current button
-        this.menuButtons = [goBackButton, muteButton, soundButton];
+        this.menuButtons = [goBackButton, soundButton,muteButton ];
         this.selectedIndex = 0;
         this.highlightButton(this.selectedIndex);
 
@@ -97,7 +98,7 @@ export class Options extends Scene {
 
     }
 
-        // This function allows for any of the menu buttons to be the highlighted button (the button that the player is currently hovering over)
+    // This function allows for any of the menu buttons to be the highlighted button (the button that the player is currently hovering over)
     highlightButton(index) {
         this.menuButtons.forEach((btn, i) => {
             if (i === index) {

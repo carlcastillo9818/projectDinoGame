@@ -6,6 +6,85 @@
 * Extra animal sprites in level 9 (epilogue) were created by DeepDiveGameStudio on itch.io https://deepdivegamestudio.itch.io/animalassetpack 
 * 
 ===============================================================================================================================================================================================
+11/5/26 find music to add to the final two cutscenes at the end of the game...the epilogue is 15-16 seconds and the coda is endless...
+
+Copy+paste the following updated touch screen controls (from level 1) into the other levels (2,3,4,5,6,7,8) to ensure the touch controls are consistent across all levels.  
+        // --- NEW: TOUCH INPUT STATE & ON-SCREEN BUTTONS ---
+        this.touchInput = { left: false, right: false, shift: false, fire: false, talk: false };
+        
+        // Enable multi-touch support so movement and jumping can happen simultaneously
+        this.input.addPointer(4); // Allow up to 3 simultaneous touch inputs
+
+        //Global safety listener to catch fingers lifting off outside buttons
+        this.input.on('pointerup', () => {
+            if (!this.input.pointer1.isDown && !this.input.pointer2.isDown && 
+                !this.input.pointer3.isDown && !this.input.pointer4.isDown) {
+                this.touchInput.left = false;
+                this.touchInput.right = false;
+                this.touchInput.shift = false;
+                this.touchInput.fire = false;
+                this.touchInput.talk = false;
+            }
+        });
+
+        // Left Button (X: 20 -> safe box up to X: 130)
+        let leftBtn = this.add.text(20, this.scale.height - 100, '(◀)', { fontSize: '80px', fill: '#ffffff' })
+            .setInteractive(new Phaser.Geom.Rectangle(0, 0, 110, 110), Phaser.Geom.Rectangle.Contains)
+            .setScrollFactor(0)
+            .setDepth(100);
+            
+        leftBtn.on('pointerdown', () => { this.touchInput.left = true; });
+        leftBtn.on('pointerup', () => { this.touchInput.left = false; });
+
+        // Right Button (Shifted X to 140 to cleanly separate from Left)
+        let rightBtn = this.add.text(140, this.scale.height - 100, '(▶)', { fontSize: '80px', fill: '#ffffff' })
+            .setInteractive(new Phaser.Geom.Rectangle(0, 0, 110, 110), Phaser.Geom.Rectangle.Contains)
+            .setScrollFactor(0)
+            .setDepth(100);
+
+        rightBtn.on('pointerdown', () => { this.touchInput.right = true; });
+        rightBtn.on('pointerup', () => { this.touchInput.right = false; });
+
+        // Fireball / E Button (Right side, spaced neatly)
+        let fireballBtn = this.add.text(this.scale.width - 480, this.scale.height - 80, '(FIRE)', { fontSize: '40px', fill: '#ffffff' })
+            .setInteractive(new Phaser.Geom.Rectangle(-10, -10, 130, 90), Phaser.Geom.Rectangle.Contains)
+            .setScrollFactor(0)
+            .setDepth(100);
+            
+        fireballBtn.on('pointerdown', () => { this.touchInput.fire = true; });
+        fireballBtn.on('pointerup', () => { this.touchInput.fire = false; });
+
+        // Shift Button
+        let shiftBtn = this.add.text(this.scale.width - 330, this.scale.height - 80, '(SHIFT)', { fontSize: '40px', fill: '#ffffff' })
+            .setInteractive(new Phaser.Geom.Rectangle(-10, -10, 130, 90), Phaser.Geom.Rectangle.Contains)
+            .setScrollFactor(0)
+            .setDepth(100);
+            
+        shiftBtn.on('pointerdown', () => { this.touchInput.shift = true; });
+        shiftBtn.on('pointerup', () => { this.touchInput.shift = false; });
+
+        // Jump Button
+        let jumpBtn = this.add.text(this.scale.width - 160, this.scale.height - 80, '(JUMP)', { fontSize: '40px', fill: '#ffffff' })
+            .setInteractive(new Phaser.Geom.Rectangle(-10, -10, 130, 90), Phaser.Geom.Rectangle.Contains)
+            .setScrollFactor(0)
+            .setDepth(100);
+
+        jumpBtn.on('pointerdown', () => handleSpaceDown(this));
+        jumpBtn.on('pointerup', () => handleSpaceUp(this));
+
+        let talkBtn = this.add.text(this.scale.width - 160, this.scale.height - 160, '(TALK)', { fontSize: '40px', fill: '#ffffff' })
+            .setInteractive(new Phaser.Geom.Rectangle(-10, -10, 130, 90), Phaser.Geom.Rectangle.Contains)
+            .setScrollFactor(0)
+            .setDepth(100);
+
+        talkBtn.on('pointerdown', () => { this.touchInput.talk = true; });
+        talkBtn.on('pointerup', () => { this.touchInput.talk = false; });
+
+Also copy+paste the talk button code into each level as well:
+            // detect the T key is being pressed down so the conversation between player and NPC can begin
+            if (Phaser.Input.Keyboard.JustDown(this.keyT) || this.touchInput.talk) {
+
+
 11/3/26 (again) - I fixed all the issues listed in my previous post below...so now go back to the title menu and ensure play button, options
 button, and credits button work.  ensure the options scene with the audio buttons to mute and unmute work.  ensure the options scene and the credits scene
 can be accessed and backed out of correctly using the mouse or using keyboard (and touch controls on mobile).  when this is all done then go and
