@@ -9,8 +9,15 @@ export class Epilogue extends Scene {
     create() {
         this.cameras.main.setBackgroundColor('#000000'); // set default background color to black for the epilogue scene
 
+        // launch the background music specifically made for this level and the next level (two final scenes)
+        if (!this.scene.isActive('EndingAudioScene')) {
+            // launch will keep the audio scene playing in the 'background' instead of overriding and hiding the level 9 (epilogue) or level 10 (coda) scenes
+            this.scene.launch('EndingAudioScene');
+        }
+
         // print test statement - delete later
         console.log('Level9 epilogue.create');
+
         // create tilemap and add tileset imgs to it
         this.map9 = this.make.tilemap({ key: 'map9' });
 
@@ -18,7 +25,7 @@ export class Epilogue extends Scene {
         createAnimations(this.anims);
         
 
-        // 1. Create a standard, smooth animation (no complex per-frame duration math needed)
+        // Create standard, smooth animation (no complex per-frame duration math needed)
         if (!this.anims.exists('epiloguePlayMovie')) {
             this.anims.create({
                 key: 'epiloguePlayMovie',

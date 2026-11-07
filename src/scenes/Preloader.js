@@ -369,7 +369,7 @@ export class Preloader extends Scene
         this.load.audio('level6_music', 'audio/music for each level/level 6 music/return_of_the_omega_droid.wav');
         this.load.audio('level7_music', 'audio/music for each level/level 7 music/03_racing_through_asteroids_loop.ogg');
         this.load.audio('level8_music', 'audio/music for each level/level 8 music/Orbital Colossus.mp3');
-        // this.load.audio('epilogue_music', 'audio/music for each level/epilogue music/familyReunitedEpilogueMusic.ogg');
+        this.load.audio('epilogue_music', 'audio/music for each level/ending coda music/lesiakower-victory-screen-150573.mp3');
         // this.load.audio('bonusScene_music', 'audio/music for each level/bonus scene music/postCreditsSceneMusic.ogg');
     
     }

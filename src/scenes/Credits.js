@@ -98,7 +98,7 @@ export class Credits extends Scene{
     highlightButton(index) {
         this.menuButtons.forEach((btn, i) => {
             if (i === index) {
-                btn.setScale(0.3); // highlighted
+                btn.setScale(0.35); // highlighted
             } else {
                 btn.setScale(0.3);  // normal
             }

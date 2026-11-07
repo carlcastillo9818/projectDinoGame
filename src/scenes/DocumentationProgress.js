@@ -6,6 +6,10 @@
 * Extra animal sprites in level 9 (epilogue) were created by DeepDiveGameStudio on itch.io https://deepdivegamestudio.itch.io/animalassetpack 
 * 
 ===============================================================================================================================================================================================
+11/6/26 successfully implemented the mp3 victory song file into the epilogue and coda scenes by cleverly using a custom js file called 'EndingAudioScene.js' and launching
+that scene within the epilogue scene (then it automatically continues playing in the coda scene).  I also fixed the main menu scene change from options to credits because
+it was incorrect order of button sequences before.  
+
 11/5/26 found a victory song to put in the final cutscene / coda scene, I put it in a subfolder in the music folder already
 but I need to put it in the level js files next.
 

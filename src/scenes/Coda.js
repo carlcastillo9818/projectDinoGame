@@ -11,6 +11,8 @@ export class Coda extends Scene {
 
         // print test statement - delete later
         console.log('Level10 coda.create');
+
+
         // create tilemap and add tileset imgs to it
         this.map10 = this.make.tilemap({ key: 'map10' });
 
@@ -36,12 +38,6 @@ export class Coda extends Scene {
 
         }
 
-
-
-        // Lock the camera bounds directly to your game screen size (using the map width pixels for perfect size fit, height remains at a fixed value but will be changed later in update method)
-        // this.cameras.main.setBounds(0, 0, this.epilogueBG.widthInPixels, 640);
-
-    
         // left and right LETTER keys (A and D)
         this.wasd = this.input.keyboard.addKeys({
             left: Phaser.Input.Keyboard.KeyCodes.A,
@@ -66,12 +62,12 @@ export class Coda extends Scene {
         // keeps the text UI fixed on the screen (object wont scroll with the camera)
         // this.gameSampleText.setScrollFactor(0);
 
-        this.currentWorldCountText = this.add.text(this.cameras.main.centerX, this.cameras.main.centerY - 160, `THE END`, {
+        this.currentWorldCountText = this.add.text(this.cameras.main.centerX, this.cameras.main.centerY - 200, `THE END`, {
             fontFamily: 'PressStart2P-Regular', fontSize: 80, color: '#ffffff',
             stroke: '#000000', strokeThickness: 6
         }).setOrigin(0.5);
 
-        this.listingCreditsText = this.add.text(this.cameras.main.centerX, this.cameras.main.centerY + 28, `CREDITS\nCarlos C. - Developer\nRania N. - Designer\nBenjamin B. - Game Tester\nNicole L. - Game Tester\nEmily T. - Game Tester\nCodeMan38 - Press Start2P Font Creator\nDeep Dive Game Studio - Animal Sprites Asset Pack\n\nRestart the game by refreshing the webpage!`, {
+        this.listingCreditsText = this.add.text(this.cameras.main.centerX, this.cameras.main.centerY + 100, `CREDITS\nCarlos C. - Developer\nRania N. - Designer\nBenjamin B. - Game Tester\nNicole L. - Game Tester\nEmily T. - Game Tester\nCodeMan38 - Press Start2P Font Creator\nDeep Dive Game Studio - Animal Sprites Asset Pack\n\n\nThank you for playing!!!\n\n\n\n\n\n\n\nRestart the game by refreshing the webpage!`, {
             fontFamily: 'PressStart2P-Regular', fontSize: 20, color: '#ffffff',
             stroke: '#000000', strokeThickness: 6, align: 'center', // <-- This centers the lines relative to each other
         }).setOrigin(0.5);

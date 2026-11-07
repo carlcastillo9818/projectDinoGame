@@ -16,7 +16,7 @@ import { Preloader } from './scenes/Preloader';
 import { FontPlugin } from 'phaser-font-plugin';
 import { Options } from './scenes/Options';
 import { Credits } from './scenes/Credits';
-
+import { EndingAudioScene } from './scenes/EndingAudioScene';
 
 const config = {
     type: Phaser.AUTO,
@@ -54,6 +54,7 @@ const config = {
     scene: [
         Boot,
         Preloader,
+        EndingAudioScene,
         MainMenu,
         Options,
         Credits,

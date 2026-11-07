@@ -9,7 +9,6 @@ export class Options extends Scene {
     create() {
         console.log('Options.create');
 
-
         // allow player to use arrow keys or wasd keys in options menu selection of buttons
         // Arrow keys
         this.cursors = this.input.keyboard.createCursorKeys();
@@ -26,6 +25,7 @@ export class Options extends Scene {
         // the background from the title scene will carry over to the options scene
         this.menuBackground = this.physics.add.sprite(500, 320, 'titleScreenBG2');
         this.menuBackground.body.allowGravity = false;
+
         // // load in all animations for all spritesheets here (its important to place  these line before all spritesheet objects are loaded in)
         createAnimations(this.anims);
 
@@ -65,7 +65,7 @@ export class Options extends Scene {
 
 
         // menu buttons , index that represents the current selected button, and a function to highlight the current button
-        this.menuButtons = [goBackButton, soundButton,muteButton ];
+        this.menuButtons = [goBackButton,muteButton,soundButton];
         this.selectedIndex = 0;
         this.highlightButton(this.selectedIndex);
 
