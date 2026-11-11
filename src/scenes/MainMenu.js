@@ -75,7 +75,7 @@ export class MainMenu extends Scene
             text: "PLAY",
             background: 'button1', // must be a loaded key from preload
             onPush: () => {
-                this.scene.start('Coda'); // what happens when clicked
+                this.scene.start('Level1'); // what happens when clicked
             }
         });
 

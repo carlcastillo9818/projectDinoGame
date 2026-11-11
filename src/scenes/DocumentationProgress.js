@@ -6,6 +6,18 @@
 * Extra animal sprites in level 9 (epilogue) were created by DeepDiveGameStudio on itch.io https://deepdivegamestudio.itch.io/animalassetpack 
 * 
 ===============================================================================================================================================================================================
+11/11/26 -> I adjusted the touch control layout in level 1 , optimizing it for better use of players hands when touching the screen,
+and also fixed the fireball fire rate speed as well as fixed the easter egg screen to allow the player to enter and exit in a clean way while
+using touch controls.  I will need to apply the new touch control layout to the other levels next.
+
+Also copy+paste the talk button code into each level as well:
+            // detect the T key is being pressed down so the conversation between player and NPC can begin
+            if (Phaser.Input.Keyboard.JustDown(this.keyT) || this.touchInput.talk) {
+
+
+
+11/10/26 happy 28th birthday carl
+
 11/6/26 successfully implemented the mp3 victory song file into the epilogue and coda scenes by cleverly using a custom js file called 'EndingAudioScene.js' and launching
 that scene within the epilogue scene (then it automatically continues playing in the coda scene).  I also fixed the main menu scene change from options to credits because
 it was incorrect order of button sequences before.  

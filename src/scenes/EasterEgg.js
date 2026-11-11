@@ -7,71 +7,59 @@ export class EasterEgg extends Scene {
     }
 
     create() {
+        // Background and object setup
         this.easterEggBackground = this.add.sprite(this.scale.width / 2, this.scale.height / 2, 'easterEggBG');
-        this.easterEggBackground.setScale(1,1.1);
-        
+        this.easterEggBackground.setScale(1, 1.1);
         this.easterEggBackground.play('easterEggAnimate2');
 
         this.easterEggObj = this.add.sprite(this.scale.width / 2, this.scale.height / 2, 'easterEgg1');
 
-        this.input.once('pointerdown', () => {
-            // stop the EE room and resume the first level progress again
-            this.scene.stop();
-            this.scene.resume("Level1");
+        // MOUSE / TOUCH EXIT BUTTON 
+        // Placed in the top-right corner so it's easy to click or tap
+        let exitBtn = this.add.text(this.scale.width - 160, 40, '[ EXIT ]', { 
+            fontSize: '36px', 
+            fill: '#ffffff', 
+            backgroundColor: '#ff0000',
+            padding: { x: 15, y: 10 }
+        })
+        .setInteractive()
+        .setScrollFactor(0)
+        .setDepth(200);
+
+        // When the button is clicked with a mouse or tapped on touch screen
+        exitBtn.on('pointerdown', () => {
+            this.exitEasterEgg();
         });
 
-        // up , down , left and right LETTER keys (W,S,A and D)
-        this.wasd = this.input.keyboard.addKeys({
-            left: Phaser.Input.Keyboard.KeyCodes.A,
-            right: Phaser.Input.Keyboard.KeyCodes.D,
-            up: Phaser.Input.Keyboard.KeyCodes.W,
-            down: Phaser.Input.Keyboard.KeyCodes.S
+        // KEYBOARD EXIT KEYS (W or Up Arrow) 
+        this.input.keyboard.once('keydown-W', () => {
+            this.exitEasterEgg();
         });
 
-        /**
-         * This populates the cursors object with four properties: up, down, left, right, 
-         * that are all instances of Key objects. Then all we need to do is poll these in 
-         * our update loop.
-         */
-        this.cursors = this.input.keyboard.createCursorKeys();
-        
-        // --- NEW: TOUCH INPUT STATE & ON-SCREEN BUTTONS ---
-        this.touchInput = { left: false, right: false, shift: false, fire: false };
-        
-        // Enable multi-touch support so movement and jumping can happen simultaneously
-        this.input.addPointer(2);
-
-        // Left Button
-        let leftBtn = this.add.text(40, this.scale.height - 70, '(◀)', { fontSize: '40px', fill: '#ffffff' })
-            .setInteractive()
-            .setScrollFactor(0)
-            .setDepth(100);
-            
-        leftBtn.on('pointerdown', () => { this.touchInput.left = true; });
-        leftBtn.on('pointerup', () => { this.touchInput.left = false; });
-        leftBtn.on('pointerout', () => { this.touchInput.left = false; });
-            
-        // Right Button
-        let rightBtn = this.add.text(120, this.scale.height - 70, '(▶)', { fontSize: '40px', fill: '#ffffff' })
-            .setInteractive()
-            .setScrollFactor(0)
-            .setDepth(100);
-
-        rightBtn.on('pointerdown', () => { this.touchInput.right = true; });
-        rightBtn.on('pointerup', () => { this.touchInput.right = false; });
-        rightBtn.on('pointerout', () => { this.touchInput.right = false; });
-
-        
+        this.input.keyboard.once('keydown-UP', () => {
+            this.exitEasterEgg();
+        });
     }
 
-    
-    update(){
-        const isButtonPressed = (this.touchInput && this.touchInput.left && this.touchInput.right) || this.wasd.up.isDown || this.cursors.up.isDown;
+    // This function stops this scene and returns to Level1 (the main game scene)
+    exitEasterEgg() {
 
-        if (isButtonPressed) {
-            // stop the EE room and resume the first level progress again
-            this.scene.stop();
-            this.scene.resume("Level1");
+        let level1Scene = this.scene.get('Level1');
+        if (level1Scene && level1Scene.playerDino) {
+            level1Scene.playerDino.x = 260; // Moves player safely outside the entry zone!
         }
+
+        // Stop background animations immediately to prevent flashing frames
+        if (this.easterEggBackground) {
+            this.easterEggBackground.stop();
+        }
+
+        // Clear out input listeners so no stray clicks/keys trigger twice
+        this.input.keyboard.removeAllListeners();
+        this.input.removeAllListeners();
+
+        // Completely stop this scene and resume Level 1
+        this.scene.stop('EasterEgg');
+        this.scene.resume('Level1');
     }
 }
