@@ -829,57 +829,92 @@ export class Level8 extends Scene {
         // --- NEW: TOUCH INPUT STATE & ON-SCREEN BUTTONS ---
         this.touchInput = { left: false, right: false, shift: false, fire: false };
         
-        // Enable multi-touch support so movement and jumping can happen simultaneously
-        this.input.addPointer(2);
+        // Enable multi-touch support (pressing on left and shift at the same time or right and shift and fire at the same time)
+        this.input.addPointer(4);
 
-        // Left Button
-        let leftBtn = this.add.text(40, this.scale.height - 70, '(◀)', { fontSize: '40px', fill: '#ffffff' })
-            .setInteractive()
-            .setScrollFactor(0)
-            .setDepth(100);
-            
-        leftBtn.on('pointerdown', () => { this.touchInput.left = true; });
-        leftBtn.on('pointerup', () => { this.touchInput.left = false; });
-        leftBtn.on('pointerout', () => { this.touchInput.left = false; });
-            
-        // Right Button
-        let rightBtn = this.add.text(120, this.scale.height - 70, '(▶)', { fontSize: '40px', fill: '#ffffff' })
-            .setInteractive()
-            .setScrollFactor(0)
-            .setDepth(100);
+        
+        // Global safety listener to catch fingers lifting off outside buttons
+        this.input.on('pointerup', () => {
+            if (!this.input.pointer1.isDown && !this.input.pointer2.isDown && 
+                !this.input.pointer3.isDown && !this.input.pointer4.isDown) {
+                this.touchInput.left = false;
+                this.touchInput.right = false;
+                this.touchInput.shift = false;
+                this.touchInput.fire = false;
+            }
+        });
 
-        rightBtn.on('pointerdown', () => { this.touchInput.right = true; });
-        rightBtn.on('pointerup', () => { this.touchInput.right = false; });
-        rightBtn.on('pointerout', () => { this.touchInput.right = false; });
 
-        let shiftBtn = this.add.text(this.scale.width - 250, this.scale.height - 70, '(SHIFT)', { fontSize: '30px', fill: '#ffffff' })
-            .setInteractive()
-            .setScrollFactor(0)
-            .setDepth(100);
-            
-        shiftBtn.on('pointerdown', () => { this.touchInput.shift = true; });
-        shiftBtn.on('pointerup', () => { this.touchInput.shift = false; });
-        shiftBtn.on('pointerout', () => { this.touchInput.shift = false; });
+        // --- Check if the user is on a mobile / tablet device 
+        // This detects touch devices cleanly without changing desktop (or laptop) gameplay
+        const isMobile = this.sys.game.device.os.android || this.sys.game.device.os.iOS || this.sys.game.device.input.touch;
 
-        // Jump Button (triggers Spacebar logic)
-        let jumpBtn = this.add.text(this.scale.width - 110, this.scale.height - 70, '(JUMP)', { fontSize: '30px', fill: '#ffffff' })
-            .setInteractive()
-            .setScrollFactor(0)
-            .setDepth(100);
+        if (isMobile) {
+            // Left Button
+            let leftBtn = this.add.text(0, this.scale.height - 130, '(◀)', { fontSize: '80px', fill: '#ffffff' })
+                .setInteractive(new Phaser.Geom.Rectangle(0, 0, 130, 90), Phaser.Geom.Rectangle.Contains)
+                .setScrollFactor(0)
+                .setDepth(100);
+                
+            leftBtn.on('pointerdown', () => { this.touchInput.left = true; });
+            leftBtn.on('pointerup', () => { this.touchInput.left = false; });
 
-        jumpBtn.on('pointerdown', () => handleSpaceDown(this));
-        jumpBtn.on('pointerup', () => handleSpaceUp(this));
+            let debugGraphics = this.add.graphics().setScrollFactor(0).setDepth(101);
+            debugGraphics.lineStyle(2, 0x00ff00);
+            debugGraphics.strokeRect(leftBtn.x, leftBtn.y - 10, 130, 90);
 
-        // Fireball / E Button
-        let fireballBtn = this.add.text(this.scale.width - 370, this.scale.height - 70, '(FIRE)', { fontSize: '30px', fill: '#ffffff' })
-            .setInteractive()
-            .setScrollFactor(0)
-            .setDepth(100);
+            // Right Button
+            let rightBtn = this.add.text(150, this.scale.height - 130, '(▶)', { fontSize: '80px', fill: '#ffffff' })
+                .setInteractive(new Phaser.Geom.Rectangle(0, 0, 130, 90), Phaser.Geom.Rectangle.Contains)
+                .setScrollFactor(0)
+                .setDepth(100);
 
-        fireballBtn.on('pointerdown', () => { this.touchInput.fire = true; });
-        fireballBtn.on('pointerup', () => { this.touchInput.fire = false; });
-        fireballBtn.on('pointerout', () => { this.touchInput.fire = false; });
+            rightBtn.on('pointerdown', () => { this.touchInput.right = true; });
+            rightBtn.on('pointerup', () => { this.touchInput.right = false; });
 
+            let debugGraphics2 = this.add.graphics().setScrollFactor(0).setDepth(101);
+            debugGraphics2.lineStyle(2, 0x00ff00);
+            debugGraphics2.strokeRect(rightBtn.x, rightBtn.y - 10, 130, 90);
+
+            // Fireball / E Button
+            let fireballBtn = this.add.text(this.scale.width - 320, this.scale.height - 200, '(FIRE)', { fontSize: '40px', fill: '#ffffff' })
+                .setInteractive(new Phaser.Geom.Rectangle(0, -10, 140, 60), Phaser.Geom.Rectangle.Contains)
+                .setScrollFactor(0)
+                .setDepth(100);
+                
+            fireballBtn.on('pointerdown', () => { this.touchInput.fire = true; });
+            fireballBtn.on('pointerup', () => { this.touchInput.fire = false; });
+
+            let debugGraphics3 = this.add.graphics().setScrollFactor(0).setDepth(101);
+            debugGraphics3.lineStyle(2, 0x00ff00);
+            debugGraphics3.strokeRect(fireballBtn.x, fireballBtn.y - 10, 140, 60);
+
+            // Shift Button
+            let shiftBtn = this.add.text(this.scale.width - 320, this.scale.height - 120, '(SHIFT)', { fontSize: '40px', fill: '#ffffff' })
+                .setInteractive(new Phaser.Geom.Rectangle(0, 0, 160, 70), Phaser.Geom.Rectangle.Contains)
+                .setScrollFactor(0)
+                .setDepth(100);
+                
+            shiftBtn.on('pointerdown', () => { this.touchInput.shift = true; });
+            shiftBtn.on('pointerup', () => { this.touchInput.shift = false; });
+
+            let debugGraphics4 = this.add.graphics().setScrollFactor(0).setDepth(101);
+            debugGraphics4.lineStyle(2, 0x00ff00);
+            debugGraphics4.strokeRect(shiftBtn.x, shiftBtn.y - 10, 160, 70);
+
+            // Jump Button
+            let jumpBtn = this.add.text(this.scale.width - 140, this.scale.height - 120, '(JUMP)', { fontSize: '40px', fill: '#ffffff' })
+                .setInteractive(new Phaser.Geom.Rectangle(0, 0, 130, 70), Phaser.Geom.Rectangle.Contains)
+                .setScrollFactor(0)
+                .setDepth(100);
+
+            jumpBtn.on('pointerdown', () => handleSpaceDown(this));
+            jumpBtn.on('pointerup', () => handleSpaceUp(this));
+
+            let debugGraphics5 = this.add.graphics().setScrollFactor(0).setDepth(101);
+            debugGraphics5.lineStyle(2, 0x00ff00);
+            debugGraphics5.strokeRect(jumpBtn.x, jumpBtn.y - 10, 130, 70);
+        }
 
         // essential flag vars that handle different conditions relating to jumping, transformation of the player dino,  key input duration, text dialogue
         this.spaceDownTime = 0; // To track spacebar press duration 
@@ -889,15 +924,6 @@ export class Level8 extends Scene {
 
         // used to track if the player rex dino is in the middle of their 'evolveDino' transform animation 
         this.isEvolving = false;
-
-        // game project title being displayed on screen (TEMPLATE CODE, DELETE LATER)
-        // this.gameSampleText = this.add.text(0, 580, 'project dino work in progress made by Cranatis', {
-        //     fontFamily: 'Arial Black', fontSize: 38, color: '#ffffff',
-        //     stroke: '#000000', strokeThickness: 8,
-        //     align: 'center'
-        // });
-
-        // this.gameSampleText.setScrollFactor(0);
 
         // keep gamesample text and world count text scrolling as the player moves through the level (so it appears they follow the player)
         this.currentWorldCountText = this.add.text(760, 10, `Level 8`, {
@@ -927,11 +953,9 @@ export class Level8 extends Scene {
         //the high score text will stay on the top right corner or wherever it was initially placed
         this.HighScoreText.setScrollFactor(0);
 
-        // flag var that activates when the player and the NPC engage in a dialogue but if not talking then it will be set to inactive.
-        this.activeConversation = false;
-
         // flag var that activates when player has hit the first special block containing food powerup var 
         this.firstBlockHit = false;
+
         // flag var that activates when player has hit the second special block in the level
         this.secondBlockHit = false;
 
@@ -990,14 +1014,6 @@ export class Level8 extends Scene {
                 triggerZone.destroy();
             }
         }, null, this);
-
-        // Add this as the VERY LAST line in create() - I tested this and confirm it works
-        // this.time.delayedCall(1000, () => {
-        //     console.log("TESTING: Immediate projectile fire!");
-        //     this.launchProjectileAttack();
-        // });
-
-       
     }
 
     // this function will handle the collision between the player and the lava blocks (player will die when touching the lava regardless of blue or green form)
@@ -1376,16 +1392,15 @@ export class Level8 extends Scene {
         // React to state changes in one centralized place
         switch (this.currentBossState) {
             case "INACTIVE":
-                // Initial state before phase starts
-                // Disable interaction upfront so buttons can't be clicked early
+                console.log("Initial state before phase starts. Disable interaction upfront so buttons can't be clicked early");
                 // this.setSwitchesInteractive(false);
             case "INTRO":
-                // Intro setup (speech box playing, boss visible, awaiting clone phase)
-                // Boss is talking, buttons remain locked
+                console.log("Intro setup (speech box playing, boss visible, awaiting clone phase). Boss is talking, buttons remain locked");
                 // this.setSwitchesInteractive(false);
                 break;
 
             case "CLONE_PHASE":
+                console.log("Clone phase. Destroy speech box and spawn clones");
                 if (this.bossSpeechBox && this.bossSpeechBox.active) {
                     this.bossSpeechBox.destroy();
                 }
@@ -1394,10 +1409,12 @@ export class Level8 extends Scene {
                 break;
 
             case "ELEMENTAL_ATTACK":
+                console.log("Elemental attack phase. Launch elemental attack projectiles");
                 this.launchElementalAttackProjectiles();
                 break;
 
             case "HIDDEN":
+                console.log("Hidden phase. Hide boss and buttons");
                 // Let state machine drive the hide behavior
                 this.hideBossAndButtons(true);
 
@@ -1409,22 +1426,17 @@ export class Level8 extends Scene {
                 break;
 
             case "VISIBLE":
-                console.log("resetting color switches for player now...");
+                console.log("Visible phase. resetting color switches for player now...");
                 // Reset tints from previous rounds so buttons are fresh to press
                 this.resetColorSwitches();
 
                 console.log("showing boss and clones now...");
                 // Reveal boss/clones (e.g., when guess is made)
                 this.showBossAndButtons(true, extraData); // extraData contains bossRoomColor
-
-
-                // // Disable buttons once revealed so player can't keep pressing
-                // this.setSwitchesInteractive(false);
-                // Optional: Shuffle the boss/clone X positions before they appear!
-
                 break;
             case 'ENDING':
                 // Handle the ending phase of the boss fight (e.g., after all hearts are gone)
+                console.log("Ending phase. Handle the ending phase of the boss fight (e.g., after all hearts are gone)");
                 this.endBossFight();
                 break;
         }

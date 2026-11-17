@@ -752,16 +752,7 @@ export class Level1 extends Scene
         // used to track if the player rex dino is in the middle of their 'evolveDino' transform animation 
         this.isEvolving = false;
 
-        // // game project title being displayed on screen (TEMPLATE CODE, DELETE LATER)
-        // this.gameSampleText = this.add.text(0, 580, 'project dino work in progress made by Cranatis', {
-        //     fontFamily: 'Arial Black', fontSize: 38, color: '#ffffff',
-        //     stroke: '#000000', strokeThickness: 8,
-        //     align: 'center'
-        // });
-
-        // this.gameSampleText.setScrollFactor(0);
-
-        // keep gamesample text and world count text scrolling as the player moves through the level (so it appears they follow the player)
+        // keep text scrolling as the player moves through the level (so it appears they follow the player)
         this.currentWorldCountText = this.add.text(760, 10, `Level 1`, {
             fontFamily: 'PressStart2P-Regular', fontSize: 25, color: '#ffffff',
             stroke: '#000000', strokeThickness: 6

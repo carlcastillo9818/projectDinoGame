@@ -1,11 +1,17 @@
 /** 
 * List of essential tasks to complete: 
-* Add background music to each level and title menu.  The music for each level should try to reflect the time era of each level.
-* Add sound effects for firing fireball, jumping, collecting powerups, and dying.
 * Give credit for the font used : https://fonts.google.com/specimen/Press+Start+2P and to all sounds used from the Pixabay site/other sites.
 * Extra animal sprites in level 9 (epilogue) were created by DeepDiveGameStudio on itch.io https://deepdivegamestudio.itch.io/animalassetpack 
-* 
 ===============================================================================================================================================================================================
+11/15/26 to 11/17/26 researched sound effects for firing fireball, jumping, collecting powerups, and dying.
+I'm going to maybe add one or two more sound effects but keeping it minimal due to time constraints.
+The sound effects are in the audio folder in their own subfolder.
+
+11/14/26 finished implementing the updated touch controls for levels 5/6/7/8. next time you must look for sound effects for 
+firing fireball, jumping, collecting powerups, and dying.
+
+11/13/26 updated/adjusted the touch control layout for levels 2,3,and 4. continue with 5,6,7,and 8 next time.
+
 11/11/26 -> I adjusted the touch control layout in level 1 , optimizing it for better use of players hands when touching the screen,
 and also fixed the fireball fire rate speed as well as fixed the easter egg screen to allow the player to enter and exit in a clean way while
 using touch controls.  I will need to apply the new touch control layout to the other levels next.

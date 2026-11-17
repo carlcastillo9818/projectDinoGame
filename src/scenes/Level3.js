@@ -649,59 +649,108 @@ export class Level3 extends Scene {
         this.input.keyboard.on('keydown-SPACE', () => handleSpaceDown(this));
         this.input.keyboard.on('keyup-SPACE', () => handleSpaceUp(this));
 
-        // --- NEW: TOUCH INPUT STATE & ON-SCREEN BUTTONS ---
-        this.touchInput = { left: false, right: false, shift: false, fire: false };
+        //TOUCH INPUT STATE & ON-SCREEN BUTTONS ---
+        this.touchInput = { left: false, right: false, shift: false, fire: false, talk: false };
         
-        // Enable multi-touch support so movement and jumping can happen simultaneously
-        this.input.addPointer(2);
+        // Enable multi-touch support (pressing on left and shift at the same time or right and shift and fire at the same time)
+        this.input.addPointer(4);
 
-        // Left Button
-        let leftBtn = this.add.text(40, this.scale.height - 70, '(◀)', { fontSize: '40px', fill: '#ffffff' })
-            .setInteractive()
-            .setScrollFactor(0)
-            .setDepth(100);
-            
-        leftBtn.on('pointerdown', () => { this.touchInput.left = true; });
-        leftBtn.on('pointerup', () => { this.touchInput.left = false; });
-        leftBtn.on('pointerout', () => { this.touchInput.left = false; });
-            
-        // Right Button
-        let rightBtn = this.add.text(120, this.scale.height - 70, '(▶)', { fontSize: '40px', fill: '#ffffff' })
-            .setInteractive()
-            .setScrollFactor(0)
-            .setDepth(100);
+        // Global safety listener to catch fingers lifting off outside buttons
+        this.input.on('pointerup', () => {
+            if (!this.input.pointer1.isDown && !this.input.pointer2.isDown && 
+                !this.input.pointer3.isDown && !this.input.pointer4.isDown) {
+                this.touchInput.left = false;
+                this.touchInput.right = false;
+                this.touchInput.shift = false;
+                this.touchInput.fire = false;
+                this.touchInput.talk = false;
+            }
+        });
 
-        rightBtn.on('pointerdown', () => { this.touchInput.right = true; });
-        rightBtn.on('pointerup', () => { this.touchInput.right = false; });
-        rightBtn.on('pointerout', () => { this.touchInput.right = false; });
 
-        let shiftBtn = this.add.text(this.scale.width - 250, this.scale.height - 70, '(SHIFT)', { fontSize: '30px', fill: '#ffffff' })
-            .setInteractive()
-            .setScrollFactor(0)
-            .setDepth(100);
-            
-        shiftBtn.on('pointerdown', () => { this.touchInput.shift = true; });
-        shiftBtn.on('pointerup', () => { this.touchInput.shift = false; });
-        shiftBtn.on('pointerout', () => { this.touchInput.shift = false; });
+        // --- Check if the user is on a mobile / tablet device 
+        // This detects touch devices cleanly without changing desktop (or laptop) gameplay
+        const isMobile = this.sys.game.device.os.android || this.sys.game.device.os.iOS || this.sys.game.device.input.touch;
 
-        // Jump Button (triggers Spacebar logic)
-        let jumpBtn = this.add.text(this.scale.width - 110, this.scale.height - 70, '(JUMP)', { fontSize: '30px', fill: '#ffffff' })
-            .setInteractive()
-            .setScrollFactor(0)
-            .setDepth(100);
+        if (isMobile) {
+            // Left Button
+            let leftBtn = this.add.text(0, this.scale.height - 130, '(◀)', { fontSize: '80px', fill: '#ffffff' })
+                .setInteractive(new Phaser.Geom.Rectangle(0, 0, 130, 90), Phaser.Geom.Rectangle.Contains)
+                .setScrollFactor(0)
+                .setDepth(100);
+                
+            leftBtn.on('pointerdown', () => { this.touchInput.left = true; });
+            leftBtn.on('pointerup', () => { this.touchInput.left = false; });
 
-        jumpBtn.on('pointerdown', () => handleSpaceDown(this));
-        jumpBtn.on('pointerup', () => handleSpaceUp(this));
+            let debugGraphics = this.add.graphics().setScrollFactor(0).setDepth(101);
+            debugGraphics.lineStyle(2, 0x00ff00);
+            debugGraphics.strokeRect(leftBtn.x, leftBtn.y - 10, 130, 90);
 
-        // Fireball / E Button
-        let fireballBtn = this.add.text(this.scale.width - 370, this.scale.height - 70, '(FIRE)', { fontSize: '30px', fill: '#ffffff' })
-            .setInteractive()
-            .setScrollFactor(0)
-            .setDepth(100);
+            // Right Button
+            let rightBtn = this.add.text(150, this.scale.height - 130, '(▶)', { fontSize: '80px', fill: '#ffffff' })
+                .setInteractive(new Phaser.Geom.Rectangle(0, 0, 130, 90), Phaser.Geom.Rectangle.Contains)
+                .setScrollFactor(0)
+                .setDepth(100);
 
-        fireballBtn.on('pointerdown', () => { this.touchInput.fire = true; });
-        fireballBtn.on('pointerup', () => { this.touchInput.fire = false; });
-        fireballBtn.on('pointerout', () => { this.touchInput.fire = false; });
+            rightBtn.on('pointerdown', () => { this.touchInput.right = true; });
+            rightBtn.on('pointerup', () => { this.touchInput.right = false; });
+
+            let debugGraphics2 = this.add.graphics().setScrollFactor(0).setDepth(101);
+            debugGraphics2.lineStyle(2, 0x00ff00);
+            debugGraphics2.strokeRect(rightBtn.x, rightBtn.y - 10, 130, 90);
+
+            // Fireball / E Button
+            let fireballBtn = this.add.text(this.scale.width - 320, this.scale.height - 200, '(FIRE)', { fontSize: '40px', fill: '#ffffff' })
+                .setInteractive(new Phaser.Geom.Rectangle(0, -10, 140, 60), Phaser.Geom.Rectangle.Contains)
+                .setScrollFactor(0)
+                .setDepth(100);
+                
+            fireballBtn.on('pointerdown', () => { this.touchInput.fire = true; });
+            fireballBtn.on('pointerup', () => { this.touchInput.fire = false; });
+
+            let debugGraphics3 = this.add.graphics().setScrollFactor(0).setDepth(101);
+            debugGraphics3.lineStyle(2, 0x00ff00);
+            debugGraphics3.strokeRect(fireballBtn.x, fireballBtn.y - 10, 140, 60);
+
+            // Shift Button
+            let shiftBtn = this.add.text(this.scale.width - 320, this.scale.height - 120, '(SHIFT)', { fontSize: '40px', fill: '#ffffff' })
+                .setInteractive(new Phaser.Geom.Rectangle(0, 0, 160, 70), Phaser.Geom.Rectangle.Contains)
+                .setScrollFactor(0)
+                .setDepth(100);
+                
+            shiftBtn.on('pointerdown', () => { this.touchInput.shift = true; });
+            shiftBtn.on('pointerup', () => { this.touchInput.shift = false; });
+
+            let debugGraphics4 = this.add.graphics().setScrollFactor(0).setDepth(101);
+            debugGraphics4.lineStyle(2, 0x00ff00);
+            debugGraphics4.strokeRect(shiftBtn.x, shiftBtn.y - 10, 160, 70);
+
+            // Jump Button
+            let jumpBtn = this.add.text(this.scale.width - 140, this.scale.height - 120, '(JUMP)', { fontSize: '40px', fill: '#ffffff' })
+                .setInteractive(new Phaser.Geom.Rectangle(0, 0, 130, 70), Phaser.Geom.Rectangle.Contains)
+                .setScrollFactor(0)
+                .setDepth(100);
+
+            jumpBtn.on('pointerdown', () => handleSpaceDown(this));
+            jumpBtn.on('pointerup', () => handleSpaceUp(this));
+
+            let debugGraphics5 = this.add.graphics().setScrollFactor(0).setDepth(101);
+            debugGraphics5.lineStyle(2, 0x00ff00);
+            debugGraphics5.strokeRect(jumpBtn.x, jumpBtn.y - 10, 130, 70);
+
+            // Talk Button
+            let talkBtn = this.add.text(this.scale.width - 140, this.scale.height - 200, '(TALK)', { fontSize: '40px', fill: '#ffffff' })
+                .setInteractive(new Phaser.Geom.Rectangle(0, -10, 130, 60), Phaser.Geom.Rectangle.Contains)
+                .setScrollFactor(0)
+                .setDepth(100);
+
+            talkBtn.on('pointerdown', () => { this.touchInput.talk = true; });
+            talkBtn.on('pointerup', () => { this.touchInput.talk = false; });
+
+            let debugGraphics6 = this.add.graphics().setScrollFactor(0).setDepth(101);
+            debugGraphics6.lineStyle(2, 0x00ff00);
+            debugGraphics6.strokeRect(talkBtn.x, talkBtn.y - 10, 130, 60);
+        }
 
         // essential flag vars that handle different conditions relating to jumping, transformation of the player dino,  key input duration, text dialogue
         this.spaceDownTime = 0; // To track spacebar press duration 
@@ -830,7 +879,7 @@ export class Level3 extends Scene {
             console.log("player is near the beatles, ready to talk...");
 
             // detect the T key is being pressed down so the conversation between player and NPC can begin
-            if (Phaser.Input.Keyboard.JustDown(this.keyT)) {
+            if (Phaser.Input.Keyboard.JustDown(this.keyT) || this.touchInput.talk) {
                 console.log("player has pressed the T key, beginning conversation with the four beatles...");
                 // setting this flag to be active means the speech cloud won't show the small dots on screen anymore 
                 this.activeConversation = true;
