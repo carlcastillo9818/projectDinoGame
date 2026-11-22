@@ -54,20 +54,30 @@ export function touchPowerup(currScene, playerDino, food) {
         // for other food items, simply increase the high score and ignore transformation (beans, ice cream, etc).
         if (food.spriteName === "bean") {
             console.log("you collected a bean!");
+            currScene.sound.play('powerUpCollectSound1', { volume: 1 }); // play the powerup sound effect when the player collects a powerup
+
         }
         else if (food.spriteName === "mintIceCream") {
             console.log("you collected the mint ice cream!");
+            currScene.sound.play('powerUpCollectSound1', { volume: 1 }); // play the powerup sound effect when the player collects a powerup
+
         }
         else if (food.spriteName === "strwbIceCream") {
             console.log("you collected the strawberry ice cream!");
+            currScene.sound.play('powerUpCollectSound1', { volume: 1 }); // play the powerup sound effect when the player collects a powerup
+
         }
         else if (food.spriteName === "ChVanillaIceCream") {
             console.log("you collected the vanilla ice cream!");
+            currScene.sound.play('powerUpCollectSound1', { volume: 1 }); // play the powerup sound effect when the player collects a powerup
+
         }
         else {
             console.log("you collected a PIZZA, THE BEST FOOD!");
             console.log("dino is in its green form...turning to blue dino now...");
             console.log("stop playing current animation and switch to evolving animation");
+            currScene.sound.play('powerUpCollectSound2', { volume: 1 }); // play the powerup sound effect when the player collects a powerup
+
             playerDino.anims.stop();
             currScene.isTransformed = true; // determines if the player is currently in their blue form
             currScene.isEvolving = true; // determines if the player is in the middle of transforming from green to blue dino form, prevents the update method from overriding the evolveDino animation with other animations.
@@ -109,6 +119,31 @@ export function touchPowerup(currScene, playerDino, food) {
         // and collect the powerup, add score points to score counter
         // nothing about the players appearance changes
         console.log("dino is already in blue form so no transformation will occur!");
+        if (food.spriteName === "bean") {
+            console.log("you collected a bean!");
+            currScene.sound.play('powerUpCollectSound1', { volume: 1 }); // play the powerup sound effect when the player collects a powerup
+
+        }
+        else if (food.spriteName === "mintIceCream") {
+            console.log("you collected the mint ice cream!");
+            currScene.sound.play('powerUpCollectSound1', { volume: 1 }); // play the powerup sound effect when the player collects a powerup
+
+        }
+        else if (food.spriteName === "strwbIceCream") {
+            console.log("you collected the strawberry ice cream!");
+            currScene.sound.play('powerUpCollectSound1', { volume: 1 }); // play the powerup sound effect when the player collects a powerup
+
+        }
+        else if (food.spriteName === "ChVanillaIceCream") {
+            console.log("you collected the vanilla ice cream!");
+            currScene.sound.play('powerUpCollectSound1', { volume: 1 }); // play the powerup sound effect when the player collects a powerup
+
+        }
+        else {
+            console.log("you collected a PIZZA, THE BEST FOOD!");
+            currScene.sound.play('powerUpCollectSound2', { volume: 1 }); // play the powerup sound effect when the player collects a powerup
+        }
+        
         food.destroy();
         currScene.highScore += 100;
         // high score will be considered global data (to carry over to future levels) so use phaser3 data manager
@@ -127,10 +162,14 @@ export function handleSpaceDown(scene) {
         scene.isJumping = true; // Player has started jumping
         scene.playerDino.setVelocityY(-130); // Initial jump force 
         if (scene.isTransformed) {
+            scene.sound.play('jumpSound', { volume: 1 }); // play the jump sound effect when the player jumps
             // play jump animation for blue dino form
             scene.playerDino.play('blueJump', true);
+            // playing JUMPING sound
         }
         else {
+            scene.sound.play('jumpSound2', { volume: 1 }); // play the jump sound effect when the player jumps
+
             scene.playerDino.play('jump', true); // play jump animation for green dino form
         }
     }
@@ -162,12 +201,6 @@ export function hitBlock(currScene, playerDino, foodBlock){
         return;
     }
 
-    // console.log("player is hitting block");
-    // console.log(`Player bottom: ${playerDino.body.bottom}`);
-    // console.log(`Block top: ${foodBlock.body.top}`);
-    // console.log(`Player velocity Y: ${playerDino.body.velocity.y}`);
-    // console.log(`currently hitting block id: ${foodBlock.tiledID} which has type ${typeof foodBlock.tiledID}`);
-    // console.log(`block x position (top left): ${foodBlock.x}`);
 
     // each level  may have food block(s) with unique IDs so those specific IDs have to be mentioned in the conditions below
     // eg: block with ID 147 is the FIRST block in the first level, block with ID 24 is the FIRST block in the second level, etc...
@@ -207,6 +240,8 @@ export function hitBlock(currScene, playerDino, foodBlock){
                 });
 
                 currScene.firstBlockHit = true;
+                currScene.sound.play('hitFoodBlockSound', { volume: 1 }); // play the block hit sound effect when the player hits a block
+
             }
             else {
                 console.log("\n\n\nYOU ARE NOT IN THE X and Y RANGE OF THE FOODBLOCK SO YOUR JUMP HIT DOESNT COUNT! TRY AGAIN!\n\n");
@@ -246,6 +281,8 @@ export function hitBlock(currScene, playerDino, foodBlock){
                 });
 
                 currScene.secondBlockHit = true;
+                currScene.sound.play('hitFoodBlockSound', { volume: 1 }); // play the block hit sound effect when the player hits a block
+
             }
             else {
                 console.log("\n\n\nYOU ARE NOT IN THE X and Y RANGE OF THE FOODBLOCK SO YOUR JUMP HIT DOESNT COUNT! TRY AGAIN!\n\n");
@@ -322,10 +359,18 @@ export function spawnSpecialPowerup(scene, blockID){
 export function touchSpikes(currScene, playerDino){
     console.log("player collided with a set of spikes somewhere in the level");
 
+    // Prevent re-running while already in the death sequence
+    if (playerDino.isDead) {
+        return;
+    }
+
     // for the blue dino, initiate the blue death animation, otherwise just play the green dino animation as normal
     if (currScene.isTransformed) {
         playerDino.isDead = true;
 
+        // Play the death sound once when death starts
+        currScene.sound.play('playerDeathSound2', { volume: 1 });
+        
         // blues dino death anim plays below
         if (playerDino.anims.currentAnim && playerDino.anims.currentAnim.key != 'blueDie') {
             // Disable collision on every side of the players collision box within the world bounds 
@@ -334,8 +379,6 @@ export function touchSpikes(currScene, playerDino){
             playerDino.body.checkCollision.down = false;
             playerDino.body.checkCollision.left = false;
             playerDino.body.checkCollision.right = false;
-
-
 
             playerDino.anims.stop(); // stop the current animation
             playerDino.play('blueDie', true); // play death animation
@@ -371,6 +414,9 @@ export function touchSpikes(currScene, playerDino){
         if (playerDino.anims.currentAnim && playerDino.anims.currentAnim.key != 'die') {
             playerDino.isDead = true;
 
+            // Play the death sound once when death starts
+            currScene.sound.play('playerDeathSound2', { volume: 1 });
+        
             // Disable collision on every side of the players collision box within the world bounds 
             playerDino.setCollideWorldBounds(false);
             playerDino.body.checkCollision.up = false;
@@ -439,6 +485,8 @@ export function hitEnemy(currScene, playerDino, enemy) {
         if ((playerDino.y < enemy.y - 50) && (playerDino.anims.currentAnim.key != 'blueDie')) {
             console.log("player has landed on top of the enemy");
             console.log(`players y height value was ${playerDino.y} and enemy y height value was ${enemy.y}`)
+            currScene.sound.play('crushEnemySound', { volume: 1 }); // stomp sound effect is played when blue form dino lands on top of an enemy directly.
+
             enemy.destroy();
             currScene.highScore += 300;
             // high score will be considered global data (to carry over to future levels) so use phaser3 data manager
@@ -447,8 +495,15 @@ export function hitEnemy(currScene, playerDino, enemy) {
         }
         else {
             console.log("dino has collided with some enemy from either the right or left side");
-
             currScene.invincibleDinoState = true; // set player dino's invincible state to be active (to take a free hit from enemies)
+            currScene.isReverting = true; // player dino is in the middle of reverting from blue to green form (to prevent update method from overriding the revertDino animation with other animations)
+            
+            if (currScene.sound.get('playerRevertFormSound') && currScene.sound.get('playerRevertFormSound').isPlaying) {
+                console.log("playerRevertFormSound is already playing, so dont play it again");
+            }
+            else{    
+                currScene.sound.play('playerRevertFormSound', { volume: 1 }); // reverting sound effect is played when player goes from blue to green dino form
+            }
 
             // allows the player dino to move left and right through the enemy while they're reverting to green form (temporarily) 
             playerDino.body.checkCollision.left = false;
@@ -456,15 +511,20 @@ export function hitEnemy(currScene, playerDino, enemy) {
 
             // delay player movement until animation is finished then resume the movement 
             // (and player dino should now be in their green form)
-            currScene.time.delayedCall(2000, () => {
+            currScene.time.delayedCall(900, () => {
+                if (playerDino.anims.currentAnim && playerDino.anims.currentAnim.key !== 'dinoRevertAnim') {
+                    playerDino.play('dinoRevertAnim'); // play the reverting animation here
+                }
+
                 console.log("revert form animation finished playing, re-enabling movement..");
                 currScene.isTransformed = false; // player is no longer be in its transformed state
                 currScene.invincibleDinoState = false; // players invincible state has finished
+
                 playerDino.body.checkCollision.left = true;
                 playerDino.body.checkCollision.right = true;
                 playerDino.setSize(28, 50); // original was 263,420 (width and height)
             });
-
+            currScene.isReverting = false; // player dino is out of their 'revert' animation (finished reverting) so allow movement again    
         }
         // at this point, the players idle animation and movement animations should now be
         // based on the green dinosaur spritesheet (until they collect another food item)
@@ -474,6 +534,8 @@ export function hitEnemy(currScene, playerDino, enemy) {
         // check if the current animation key isnt the death animation ( walking, standing still, or something else)
         if (playerDino.anims.currentAnim && playerDino.anims.currentAnim.key !== 'die') {
             playerDino.isDead = true; // dead flag is true at this point
+
+            currScene.sound.play('playerDeathSound2', { volume: 1 }); // death sound is played when the player is green form
 
             stopAllMovement(currScene); // shut down all movements between player and enemy
 
@@ -561,11 +623,15 @@ export function passThroughSpikes(scene){
 // this function handles when the fireball projectiles emerge from the player and moves in a certain direction
 export function shootFireBalls(scene){
     console.log("firing fireballs from blue dino now!");
+
+    // play the fireball sound effect when the player shoots a fireball
+    scene.sound.play('fireBallSound', { volume: 1 });
+
     const fire = scene.fireBreathGroup.create(scene.playerDino.x, scene.playerDino.y, 'blueFireBall');
     
     // adjust properties of the projectile below..
     fire.setScale(0.2, 0.2);
-
+    
     // special animation for the fireball to look like its scorching sizzling after being shot out
     fire.play('fireBallShoot');
 

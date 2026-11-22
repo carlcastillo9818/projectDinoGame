@@ -44,7 +44,6 @@ export class Preloader extends Scene
         // loading screen logo img (generic phaser logo)
         // this.load.image('logo', 'logo.png');
 
-
         // level backgrounds
         this.load.image('lvl1bg', 'backgrounds/daylightbackground.png');
         this.load.image('lvl2bg', 'backgrounds/Level2BGs/rainybg.png');
@@ -372,6 +371,24 @@ export class Preloader extends Scene
         this.load.audio('epilogue_music', 'audio/music for each level/ending coda music/lesiakower-victory-screen-150573.mp3');
         // this.load.audio('bonusScene_music', 'audio/music for each level/bonus scene music/postCreditsSceneMusic.ogg');
     
+
+        //sound effect audio files for the game go here
+        this.load.audio('jumpSound', 'audio/sound effects/Jump/OGG/Jump.ogg');
+        this.load.audio('jumpSound2', 'audio/sound effects/Jump/OGG/Jump2.ogg');
+
+        this.load.audio('playerDeathSound2', 'audio/sound effects/Lose/OGG/Lose.ogg');
+
+        this.load.audio('fireBallSound', 'audio/sound effects/Laser-weapon/OGG/Laser-weapon.ogg');
+
+        this.load.audio('hitFoodBlockSound', 'audio/sound effects/1up/OGG/hitFoodBlock.ogg');
+
+        this.load.audio('powerUpCollectSound1', 'audio/sound effects/Coins/OGG/foodCollectSound.ogg');
+        this.load.audio('powerUpCollectSound2', 'audio/sound effects/Power-up/OGG/Powerup1.ogg');
+
+        this.load.audio('playerRevertFormSound', 'audio/sound effects/1up/OGG/revertFormSound.ogg');
+        this.load.audio('crushEnemySound', 'audio/sound effects/Explosions/OGG/stompEnemyDead.ogg');
+
+        
     }
 
     create ()

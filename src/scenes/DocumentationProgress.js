@@ -3,6 +3,10 @@
 * Give credit for the font used : https://fonts.google.com/specimen/Press+Start+2P and to all sounds used from the Pixabay site/other sites.
 * Extra animal sprites in level 9 (epilogue) were created by DeepDiveGameStudio on itch.io https://deepdivegamestudio.itch.io/animalassetpack 
 ===============================================================================================================================================================================================
+11/19/26 to 11/22/26 applied the sound effects for firing fireball, touching food items, touching enemies, jumping, dying, transforming
+and did a test run in level 1 with all those sound effects included.  I fixed some glitches involved with the sound effects.
+I temporarily disabled the level 1 music so I could hear the sound effects but next time I will re-enable the music for level 1.
+
 11/15/26 to 11/17/26 researched sound effects for firing fireball, jumping, collecting powerups, and dying.
 I'm going to maybe add one or two more sound effects but keeping it minimal due to time constraints.
 The sound effects are in the audio folder in their own subfolder.

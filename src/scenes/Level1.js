@@ -17,7 +17,7 @@ export class Level1 extends Scene
 
 
         // Play background music for this current scene 
-        this.bgMusic = playLoopingMusic(this, 'level1_music', 1);
+        // this.bgMusic = playLoopingMusic(this, 'level1_music', 1);
 
 
         // create tilemap and add tileset imgs to it
