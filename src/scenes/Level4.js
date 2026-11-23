@@ -432,7 +432,7 @@ export class Level4 extends Scene {
 
         // Players starting coordinates
         // 3295 - middle of level
-        let playerStartXPos = 900;
+        let playerStartXPos = 300;
         let playerStartYPos = 520;
 
         // keep the blue form for the player dino from the end of the previous level (and keep its physics size intact)
