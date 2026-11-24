@@ -4,11 +4,15 @@
 * Extra animal sprites in level 9 (epilogue) were created by DeepDiveGameStudio on itch.io https://deepdivegamestudio.itch.io/animalassetpack 
 ===============================================================================================================================================================================================
 
-11/23/26 continue playtesting from level 6 to 8 next time.  I did a playtest from levels 1-6 today (but I will do 6 again next time). 
-Added more food pickups into levels 1 and 2, add more into level 3.  Level 4 has a time portal that should be adjusted to the right just slightly.
-Level 6 (with the giant robot boss fight) is mostly good but when the green door is revealed after the boss shows up, it only takes half a second
+11/24/26 level 3 had more food pickups added to it and traps were positioned in better spots.  Fixed level 4 time portal positioning.
+Replay level 5 and then check on Level 6 (with the giant robot boss fight) is mostly good but when the green door is revealed after the boss shows up, it only takes half a second
 for the player to be sent to the next level after the door opens, I need to see if this is because of the player touching the 'spawn' point of the
 green door animation sprite or some other reason.
+
+ 
+11/23/26 continue playtesting from level 6 to 8 next time.  I did a playtest from levels 1-6 today (but I will do 6 again next time). 
+Added more food pickups into levels 1 and 2, add more into level 3.  Level 4 has a time portal that should be adjusted to the right just slightly.
+
 
 11/19/26 to 11/22/26 applied the sound effects for firing fireball, touching food items, touching enemies, jumping, dying, transforming
 and did a test run in level 1 with all those sound effects included.  I fixed some glitches involved with the sound effects.

@@ -13,7 +13,7 @@ export class Level3 extends Scene {
         console.log('Level3.create');
 
         // Play background music for this current scene 
-        this.bgMusic = playLoopingMusic(this, 'level3_music', 1);
+        this.bgMusic = playLoopingMusic(this, 'level3_music', 0.6);
 
         
         // create tilemap and add tileset imgs to it
@@ -1193,12 +1193,12 @@ export class Level3 extends Scene {
             }
             else if (enemy.tiledID == 61) {
                 // this block will handle the SECOND robot pterosaur 
-                if (enemy.x >= 4700) {
+                if (enemy.x >= 4300) {
                     enemy.direction = -1;
                     enemy.setFlipX(false);
                     enemy.play('robotpteroswalk', true);
                 }
-                else if (enemy.x <= 4200) {
+                else if (enemy.x <= 4000) {
                     enemy.direction = 1;
                     enemy.setFlipX(true);
                     enemy.play('robotpteroswalk', true);

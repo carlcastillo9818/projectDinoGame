@@ -738,7 +738,7 @@ export function shootSkeletonMagicOrbs(scene) {
 
     // calculate a custom angle and velocity for the magic orb projectile to follow the player correctly
     const orbAngle = Phaser.Math.Angle.Between(magiOrb.x, magiOrb.y, scene.playerDino.x, scene.playerDino.y);
-    const orbSpeed = 300;
+    const orbSpeed = 400;
 
     magiOrb.setVelocity(Math.cos(orbAngle) * orbSpeed, Math.sin(orbAngle) * orbSpeed);
 

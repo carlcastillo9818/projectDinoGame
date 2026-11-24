@@ -21,7 +21,7 @@ export class Level4 extends Scene {
         console.log('Level4.create');
 
         // Play background music for this current scene 
-        this.bgMusic = playLoopingMusic(this, 'level4_music', 1);
+        this.bgMusic = playLoopingMusic(this, 'level4_music', 0.7);
 
         // create tilemap and add tileset imgs to it
         const map4 = this.make.tilemap({ key: 'map4' });
@@ -508,6 +508,12 @@ export class Level4 extends Scene {
         this.physics.add.collider(this.skeletonBossEnemy, this.fireBreathGroup, this.fireHitsSkeleton,
         null, this);
 
+        // collision between player dino sprite and boss sprite
+        this.physics.add.overlap(this.playerDino, this.skeletonBossEnemy, () => {
+            this.skeletonKingTouchPlayer();
+        }, null, this);
+
+
         // left and right LETTER keys (A and D)
         this.wasd = this.input.keyboard.addKeys({
             left: Phaser.Input.Keyboard.KeyCodes.A,
@@ -721,22 +727,12 @@ export class Level4 extends Scene {
                     // the helper function below accomplishes the algorithm above correctly.
                     this.compareSkeletonXYPositions(skeletonPosition, arrayXYPositions)
 
-                    /* Either play attack anim or go to idle anim (possible randomization?)
-                     idle - 0
-                     attack - 1 */
-                    const eachState = [0,1];
-                    let shuffleCurrentState = Phaser.Utils.Array.GetRandom(eachState);
+                
+                    // Play attack state animation
+                    // console.log("disappear animation finished, now switch to ATTACK anim for skeleton king");
+                    shootSkeletonMagicOrbs(this);
 
-                    // play idle state anim 
-                    if (shuffleCurrentState === 0){
-                        // console.log("disappear animation finished, now switch to IDLE anim for skeleton king");
-                        this.skeletonBossEnemy.play('KingIdleState');
-                    }
-                    else{
-                        // instead, play attack state annim
-                        // console.log("disappear animation finished, now switch to ATTACK anim for skeleton king");
-                        shootSkeletonMagicOrbs(this);
-                    }
+                    
                 });
 
 
@@ -745,6 +741,93 @@ export class Level4 extends Scene {
             loop:true
         });
     }
+
+
+    /**
+     * This method handles the collision between the skeleton king and the player.
+     */
+    skeletonKingTouchPlayer(){
+        console.log("Skeleton king touched the player");
+        // this.playerDino.setTint(0xff0000); // flash the player red to indicate damage
+
+        // for the blue dino, initiate the blue death animation, otherwise just play the green dino animation as normal
+        if (this.isTransformed) {
+            this.playerDino.isDead = true;
+    
+            // blues dino death anim plays below
+            if (this.playerDino.anims.currentAnim && this.playerDino.anims.currentAnim.key != 'blueDie') {
+                // Disable collision on every side of the players collision box within the world bounds 
+                this.playerDino.setCollideWorldBounds(false);
+                this.playerDino.body.checkCollision.up = false;
+                this.playerDino.body.checkCollision.down = false;
+                this.playerDino.body.checkCollision.left = false;
+                this.playerDino.body.checkCollision.right = false;
+    
+                this.playerDino.anims.stop(); // stop the current animation
+                this.playerDino.play('blueDie', true); // play death animation
+    
+                // make player rise up a little bit  then drop by using velocity and gravity during their death animation
+                this.playerDino.setVelocityY(-275);
+        
+                //keyboard will not work during this time until game restarts   
+                this.input.keyboard.enabled = false;
+    
+                // Reset left and right arrow key cursor inputs (to avoid any keys continuing to be registered during player collision / death)
+                this.cursors.left.isDown = false;
+                this.cursors.right.isDown = false;
+    
+                this.time.delayedCall(2000, () => {
+                    // during delay...the scene restarts, 
+                    // and then the player can be moved once again with keyboard controls
+                    this.playerDino.isDead = false;
+    
+                    this.scene.restart();
+    
+                    this.registry.set('isTransformed', false);
+                    this.input.keyboard.enabled = true
+                });
+    
+            }
+        }
+        else {
+            // green dino death anim plays below
+            if (this.playerDino.anims.currentAnim && this.playerDino.anims.currentAnim.key != 'die') {
+                this.playerDino.isDead = true;
+    
+                // Disable collision on every side of the players collision box within the world bounds 
+                this.playerDino.setCollideWorldBounds(false);
+                this.playerDino.body.checkCollision.up = false;
+                this.playerDino.body.checkCollision.down = false;
+                this.playerDino.body.checkCollision.left = false;
+                this.playerDino.body.checkCollision.right = false;
+    
+                this.playerDino.anims.stop(); // stop the current animation
+                this.playerDino.play('die', true); // play death animation
+    
+    
+                // make player rise up a little bit  then drop by using velocity and gravity during their death animation
+                this.playerDino.setVelocityY(-100);
+    
+                //keyboard will not work during this time until game restarts   
+                this.input.keyboard.enabled = false;
+    
+                // Reset left and right arrow key cursor inputs (to avoid any keys continuing to be registered during player collision / death)
+                this.cursors.left.isDown = false;
+                this.cursors.right.isDown = false;
+    
+                this.time.delayedCall(2000, () => {
+                    this.playerDino.isDead = false;
+    
+                    // during delay...the scene restarts, 
+                    // and then the player can be moved once again with keyboard controls
+                    this.scene.restart();
+                    this.input.keyboard.enabled = true
+                });
+    
+            }
+        }
+    }
+
 
     /* this function handles comparing the boss character's X and Y position (the first and second elements of an array) to a list of fixed positions to determine
     which animation to play for the skeleton boss character.

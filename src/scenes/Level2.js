@@ -18,7 +18,7 @@ export class Level2 extends Scene
 
 
         // Play background music for this current scene 
-        this.bgMusic = playLoopingMusic(this, 'level2_music', 1);
+        this.bgMusic = playLoopingMusic(this, 'level2_music', 0.6);
 
         
 
