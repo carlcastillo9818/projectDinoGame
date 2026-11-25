@@ -3,6 +3,7 @@
 * Give credit for the font used : https://fonts.google.com/specimen/Press+Start+2P and to all sounds used from the Pixabay site/other sites.
 * Extra animal sprites in level 9 (epilogue) were created by DeepDiveGameStudio on itch.io https://deepdivegamestudio.itch.io/animalassetpack 
 ===============================================================================================================================================================================================
+11/25/26 added more food pickups / changed positioning of food pickups to level 5 and did a quick playtest. 
 
 11/24/26 level 3 had more food pickups added to it and traps were positioned in better spots.  Fixed level 4 time portal positioning.
 Replay level 5 and then check on Level 6 (with the giant robot boss fight) is mostly good but when the green door is revealed after the boss shows up, it only takes half a second
