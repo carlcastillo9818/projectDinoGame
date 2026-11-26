@@ -993,8 +993,6 @@ export class Level4 extends Scene {
             // Check if E key is down OR touch fire button is being held down
             const isFirePressed = this.keyE.isDown || (this.touchInput && this.touchInput.fire);
 
-            console.log("pressing E key or touch button to shoot fireball!");
-
             // when blue dino player presses down on a specific key/touch button, release fireballs 
             // cooldown timer is active for fireCooldown (miliseconds between fireball shots) 
             if (isFirePressed && now - this.lastFireTime >= this.fireCooldown) {

@@ -93,6 +93,8 @@ export class Level6 extends Scene {
             // keep the door from falling down by disabling gravity
             this.secretDoor.body.allowGravity = false;
 
+            this.secretDoor.visible = false; // hide the door until the boss is defeated and the door opens up
+
 
         }
 
@@ -409,7 +411,7 @@ export class Level6 extends Scene {
                     this.tweens.add({
                         targets: this.roboBoss,
                         y : this.bossFlyingY,
-                        duration: 1000,
+                        duration: 800,
                         ease: 'Power1',
                         onComplete: () => {
                             // CRITICAL CHECK: If the boss died during the flight up, stop here!
@@ -605,7 +607,7 @@ export class Level6 extends Scene {
         // flag var that activates when player has hit the second special block in the level
         this.secondBlockHit = false;
 
-        // flag var that activates when the player reaches end portal (is in the vicinity of the portal)
+        // flag var that activates when the player reaches the hidden door (is in the vicinity of the door)
         this.playerInHiddenDoor = false;
 
         // becomes true when the boss heart meter has depleted
@@ -734,7 +736,7 @@ export class Level6 extends Scene {
         // Small pause for anticipation before the drop
         this.time.delayedCall(100, () => {
             this.roboBoss.body.allowGravity = true;
-            this.roboBoss.setVelocityY(750); 
+            this.roboBoss.setVelocityY(740); 
         }, [], this);
     }
 
@@ -779,14 +781,17 @@ export class Level6 extends Scene {
      */
     hiddenDoorWarp(currScene, player, door){
         console.log("player and door are colliding");
-
-
         // when the dead boss flag is true then allow for the portal to give the player to ability to teleport to the next level after 10 seconds and when they've been standing near it
         if (this.deadBoss) {
-            if ((this.playerDino.x < this.secretDoor.x + 105 && this.playerDino.x > this.secretDoor.x - 105) && (this.playerDino.y < this.secretDoor.y + 300 && this.playerDino.y > this.secretDoor.y - 5)) {
+            if ((this.playerDino.x < this.secretDoor.x + 100 && this.playerDino.x > this.secretDoor.x - 100) && (this.playerDino.y < this.secretDoor.y + 300 && this.playerDino.y > this.secretDoor.y - 5)) {
                 console.log("the player is within the boundaries of the secret door!!!\nstarting countdown");
 
                 this.playerInHiddenDoor = true;
+                
+                
+                // // optional: disable player movement and keyboard access until the conversation is finished (to prevent the player from ditching the npc as they're talking)
+                // this.playerDino.body.moves = false;
+                // this.input.keyboard.enabled = false;
 
                 // after a small delay, send the player to the next level
                 this.teleportPlayerNextLvl = this.time.addEvent({
@@ -801,11 +806,21 @@ export class Level6 extends Scene {
                             this.registry.set('isTransformed', false);
                         }
                         this.scene.start('Level7');
+                
+                        //allow the player to move again, and enable full keyboard for player use again
+                        // this.playerDino.body.moves = true;
+                        // this.input.keyboard.enabled = true;
+
+                        this.playerInHiddenDoor = false; // reset the flag so the player can trigger the door again (if level gets looped or restarted)
 
                     },
                     callbackScope: this,
                     loop: false
                 });
+            }
+            else{
+                // when the player is not in the vicinity of the portal then reset the flag var
+                this.playerInHiddenDoor = false;
             }
         }   
 
@@ -816,12 +831,15 @@ export class Level6 extends Scene {
         // change the flag var to be true upon the boss having no more heart points
         if (!this.deadBoss && this.hearts.getChildren().length === 0){
             console.log("Boss is finally dead, flag is becoming true, play the death animation here");
-            this.currentBossState = "DEAD";
+            this.currentBossState = "DEAD"; // state machine is set to be DEAD
 
             // stop the boss from moving any further
             this.roboBoss.body.moves = false;
 
-
+            // show the portal now that the boss has been destroyed
+            this.secretDoor.visible = true;
+            this.secretDoor.play('openDoor', true);
+            
             // change the flag to indicate the boss is defeated (so this if block doesnt run again)
             this.deadBoss = true;
         }
@@ -845,8 +863,6 @@ export class Level6 extends Scene {
             }
         });
 
-
-        //UPDATE THIS BLOCK IN THE OTHER PREVIOUS LEVELS 
         // check if the player is dead before checking for any other player  movements
         if (this.playerDino.isDead) {
             console.log("player .isDead is true!");
@@ -880,8 +896,6 @@ export class Level6 extends Scene {
 
             // Check if E key is down OR touch fire button is being held down
             const isFirePressed = this.keyE.isDown || (this.touchInput && this.touchInput.fire);
-
-            console.log("pressing E key or touch button to shoot fireball!");
 
             // when blue dino player presses down on a specific key/touch button, release fireballs 
             // cooldown timer is active for fireCooldown (miliseconds between fireball shots) 
@@ -981,8 +995,6 @@ export class Level6 extends Scene {
         }
         // No horizontal dino movement input
         else {
-            // On 2/1/26 I applied this updated version of the else block to levels 1,2 and all other levels up to this point
-
             // console.log("player body is NOT touching the floor yet....");
 
             // Always stop horizontal movement
@@ -991,9 +1003,17 @@ export class Level6 extends Scene {
             // Only run idle logic if ON THE GROUND
             if (this.playerDino.body.onFloor()) {
                 // console.log("player body is touching the floor");
-                
-                if (!this.isJumping) {
-                    // console.log("player is not at the time portal yet and they're not jumping either so play idle anim");
+
+                if (this.playerInHiddenDoor) {
+                    // console.log("player is at the hidden door that has opened so play teleport anim");
+
+                    const teleportAnim = this.isTransformed ? 'teleportDino2' : 'teleportDino1';
+                    if (this.playerDino.anims.currentAnim?.key !== teleportAnim) {
+                        this.playerDino.play(teleportAnim, true);
+
+                    }
+                } else if (!this.isJumping) {
+                    // console.log("player is not near the door yet and they're not jumping either so play idle anim");
                     const idleAnim = this.isTransformed ? 'blueIdle' : 'idle';
                     this.playerDino.play(idleAnim, true);
                 }

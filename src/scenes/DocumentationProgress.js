@@ -3,6 +3,12 @@
 * Give credit for the font used : https://fonts.google.com/specimen/Press+Start+2P and to all sounds used from the Pixabay site/other sites.
 * Extra animal sprites in level 9 (epilogue) were created by DeepDiveGameStudio on itch.io https://deepdivegamestudio.itch.io/animalassetpack 
 ===============================================================================================================================================================================================
+11/26/26 happy thanksgiving!  In level 6, I fixed up the portal timing animation with the player dino to match closer to what the time portals are doing in the previous levels.
+I did several playtests. Adjusted food item positions in level 7 as well as adding more foods to the level.  Fixed glitch with the animation that plays near ruthy the astronaut.
+next time, continue adjusting food positions for level 7 and then finally return to level 8 and do a playtest with the sound effects and make note of any enemies or boss
+that you think need an additional sound effect.  I'm definitely going to be adding at least 3 more sound effects (one for each boss) before I playtest every single level
+on desktop and on mobile.
+
 11/25/26 added more food pickups / changed positioning of food pickups to level 5 and did a quick playtest. 
 Replay level 5 and then check on Level 6 (with the giant robot boss fight) is mostly good but when the green door is revealed after the boss shows up, it only takes half a second
 for the player to be sent to the next level after the door opens, I need to see if this is because of the player touching the 'spawn' point of the

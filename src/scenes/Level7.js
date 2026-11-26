@@ -405,7 +405,7 @@ export class Level7 extends Scene {
 
         this.isTransformed = this.registry.get('isTransformed'); // check if the player dino is already transformed from the previous level
 
-        let playerStartXPos = 3500;
+        let playerStartXPos = 200;
         let playerStartYPos = 100;
 
         // keep the blue form for the player dino from the end of the previous level (and keep its physics size intact)
@@ -809,7 +809,7 @@ export class Level7 extends Scene {
         let astronautPosition = this.astronaut.x;
 
         // different branches, the first one is for when player is in the vicinity of the npc and the player is not moving.
-        if ((this.playerDino.x > astronautPosition - 100) && (this.playerDino.x < astronautPosition + 100) && (this.playerDino.body.velocity.x === 0 && this.playerDino.body.velocity.y === 0)) {
+        if ((this.playerDino.x > astronautPosition - 100) && (this.playerDino.x < astronautPosition + 10) && (this.playerDino.body.velocity.x === 0 && this.playerDino.body.velocity.y === 0)) {
             console.log("player is near the NPC.");
         
             // detect the T key is being pressed down so the conversation between player and NPC can begin
@@ -838,8 +838,11 @@ export class Level7 extends Scene {
                 this.playerDino.body.moves = false;
                 this.input.keyboard.enabled = false;
 
-                // start playing dig animation sequence for each moon floor dig block(to make it look like the astronaut npc is digging the moon blocks after talking to the player).
-                this.playSequentialDestroy(this.digBlocks);
+                // only play the dig animation sequence for the moon floor dig blocks if the player has only talked to the NPC once (this is to prevent the dig animation from playing again if the player talks to the NPC multiple times)
+                if (this.talkedToImportantNPC <= 1){
+                    // start playing dig animation sequence for each moon floor dig block(to make it look like the astronaut npc is digging the moon blocks after talking to the player).
+                    this.playSequentialDestroy(this.digBlocks);
+                }
 
                 // put time delay before resetting conversation
                 this.time.delayedCall(20000, () => {
@@ -906,18 +909,24 @@ export class Level7 extends Scene {
 
         // make sure player is transformed before checking their ability to use the fireball
         if (this.isTransformed) {
-            console.log("player .isTransformed is true so fireballs can be shot!");
+            // console.log("player .isTransformed is true so fireballs can be shot!");
 
             const now = this.time.now;
 
-            // when blue dino player presses down on a specific key, release fireballs 
+            // Check if E key is down OR touch fire button is being held down
+            const isFirePressed = this.keyE.isDown || (this.touchInput && this.touchInput.fire);
+
+            console.log("pressing E key or touch button to shoot fireball!");
+
+            // when blue dino player presses down on a specific key/touch button, release fireballs 
             // cooldown timer is active for fireCooldown (miliseconds between fireball shots) 
-            if (this.keyE.isDown && now - this.lastFireTime >= this.fireCooldown) {
-                console.log("pressing E key on the keyboard to shoot fireball!");
+            if (isFirePressed && now - this.lastFireTime >= this.fireCooldown) {
+                console.log("pressing E key or touch button to shoot fireball!");
                 shootFireBalls(this);
                 this.lastFireTime = now;
             }
         }
+
 
         // when the player is jumping, apply the correct jump physics
         if (this.isJumping) {
