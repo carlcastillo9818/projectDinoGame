@@ -136,9 +136,9 @@ export class Level8 extends Scene {
             bridgeBlock.setOrigin(0, 1);
 
             // turn off collision on bottom side of the platform so the player can jump up through the platform (think of the platforms in classic 2d mario games)
-            bridgeBlock.body.checkCollision.down = false;
-            bridgeBlock.body.checkCollision.left = false;
-            bridgeBlock.body.checkCollision.right = false;
+            // bridgeBlock.body.checkCollision.down = false;
+            // bridgeBlock.body.checkCollision.left = false;
+            // bridgeBlock.body.checkCollision.right = false;
 
         });
 
@@ -685,6 +685,7 @@ export class Level8 extends Scene {
 
         this.isTransformed = this.registry.get('isTransformed'); // check if the player dino is already transformed from the previous level
 
+        console.log("this.isTransformed is " + this.isTransformed);
         // Players starting coordinates
         // 220 - beginning of level
         // 3295 - middle of level

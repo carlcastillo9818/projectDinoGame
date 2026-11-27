@@ -526,8 +526,6 @@ export function hitEnemy(currScene, playerDino, enemy) {
             });
             currScene.isReverting = false; // player dino is out of their 'revert' animation (finished reverting) so allow movement again    
         }
-        // at this point, the players idle animation and movement animations should now be
-        // based on the green dinosaur spritesheet (until they collect another food item)
     }
     else {
         // Green dino logic

@@ -3,6 +3,9 @@
 * Give credit for the font used : https://fonts.google.com/specimen/Press+Start+2P and to all sounds used from the Pixabay site/other sites.
 * Extra animal sprites in level 9 (epilogue) were created by DeepDiveGameStudio on itch.io https://deepdivegamestudio.itch.io/animalassetpack 
 ===============================================================================================================================================================================================
+11/27/26 playtested level 7 then proceeded to level 8.  current bug is that the player is falling through the bridge platform blocks 
+after reverting from blue dino to green dino form,  find a way to fix this with assistants help.
+
 11/26/26 happy thanksgiving!  In level 6, I fixed up the portal timing animation with the player dino to match closer to what the time portals are doing in the previous levels.
 I did several playtests. Adjusted food item positions in level 7 as well as adding more foods to the level.  Fixed glitch with the animation that plays near ruthy the astronaut.
 next time, continue adjusting food positions for level 7 and then finally return to level 8 and do a playtest with the sound effects and make note of any enemies or boss
