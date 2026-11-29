@@ -388,6 +388,18 @@ export class Preloader extends Scene
         this.load.audio('playerRevertFormSound', 'audio/sound effects/1up/OGG/revertFormSound.ogg');
         this.load.audio('crushEnemySound', 'audio/sound effects/Explosions/OGG/stompEnemyDead.ogg');
 
+        this.load.audio('boss1MagicOrbSoundPlay', 'audio/sound effects/boss1Sounds/EvilOrbSound.wav');
+        
+        this.load.audio('boss2StompSound', 'audio/sound effects/boss2Sounds/bossStompSound.wav');
+
+        this.load.audio('boss3FireBallSound', 'audio/sound effects/finalBossSounds/FireBossSound.wav');
+        this.load.audio('boss3IceFrostSound', 'audio/sound effects/finalBossSounds/IceBossSound.wav');
+        this.load.audio('boss3LightningStrikeSound', 'audio/sound effects/finalBossSounds/LightningBossSound.wav');
+        this.load.audio('boss3PoisonOrbSound', 'audio/sound effects/finalBossSounds/PoisonBossSound.wav');
+
+
+        
+        
         
     }
 
@@ -397,7 +409,7 @@ export class Preloader extends Scene
         //  For example, you can define global animations here, so we can use them in other scenes.
 
         //  Move to the MainMenu. You could also swap this for a Scene Transition, such as a camera fade.
-        this.scene.start('Level8');
+        this.scene.start('Level6');
 
 
     }

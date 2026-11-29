@@ -3,9 +3,20 @@
 * Give credit for the font used : https://fonts.google.com/specimen/Press+Start+2P and to all sounds used from the Pixabay site/other sites.
 * Extra animal sprites in level 9 (epilogue) were created by DeepDiveGameStudio on itch.io https://deepdivegamestudio.itch.io/animalassetpack 
 ===============================================================================================================================================================================================
-11/27/26 playtested level 7 then proceeded to level 8.  current bug is that the player is falling through the bridge platform blocks 
-after reverting from blue dino to green dino form,  find a way to fix this with assistants help.
+current things to fix or add: 
+1)player is falling through the bridge platform blocks after reverting from blue dino to green dino form,  find a way to fix this with assistants help.
 
+2)when the player touches the lava during the eonamus phase, the lava is not killing him,
+I must add the same code from the above lava collides section to kill him when he touches the bottom lava layer too.
+
+3) add 4 different letter button prompts in the final level so the player on the touch screen devices can press the correct COLOR button keys
+to attack the boss and his clones.  There should be a R, O,  P and Y button prompts created on the right side of the screen near the other buttons.
+
+
+11/29/26 looked for sound effects for three boss fights attack moves, I have added them into each level js file and I have heard all of them,
+they sound good and trigger at the correct timings.  
+
+11/27/26 playtested level 7 then proceeded to level 8.  
 11/26/26 happy thanksgiving!  In level 6, I fixed up the portal timing animation with the player dino to match closer to what the time portals are doing in the previous levels.
 I did several playtests. Adjusted food item positions in level 7 as well as adding more foods to the level.  Fixed glitch with the animation that plays near ruthy the astronaut.
 next time, continue adjusting food positions for level 7 and then finally return to level 8 and do a playtest with the sound effects and make note of any enemies or boss

@@ -28,3 +28,8 @@ jump sound effect (1) :https://opengameart.org/content/jump-sound-16bit -> creat
 food powerup pick up sound effect (several) : https://opengameart.org/content/10-8bit-coin-sounds -> creator is Luke.RUSTLTD
 
 dino death sound effect (1) : https://opengameart.org/content/8bit-death-whirl -> creator is Fupi
+
+
+boss 1 magic orb sound and boss 2 stomp sound https://opengameart.org/content/magic-sfx-sample -> creator is Virix
+
+final boss elemental attack sounds https://opengameart.org/content/8-magic-attacks -> creator is leoh paz

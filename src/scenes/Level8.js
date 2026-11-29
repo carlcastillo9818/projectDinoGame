@@ -1540,6 +1540,23 @@ export class Level8 extends Scene {
                 // Spawn projectile into the physics group
                 const proj = this.bossProjectiles.create(spawnData.x, spawnData.y, spawnData.spriteImg);
 
+                console.log("BANANAS AND ORANGES HELL YEAH!!!");
+                console.log(spawnData.spriteImg);
+                console.log("BANANAS AND ORANGES HELL YEAH!!!");
+
+                if (spawnData.spriteImg === 'fireRoomEffect') {
+                    this.sound.play('boss3FireBallSound', { volume: 1});
+                }
+                else if (spawnData.spriteImg === 'iceRoomEffect') {
+                    this.sound.play('boss3IceFrostSound', { volume: 1});
+                }
+                else if (spawnData.spriteImg === 'poisonRoomEffect') {
+                    this.sound.play('boss3PoisonOrbSound', { volume: 1});
+                }
+                else if (spawnData.spriteImg === 'electricityRoomEffect') {
+                    this.sound.play('boss3LightningStrikeSound', { volume: 1});
+                }
+
                 // Visual setup
                 proj.setDepth(9999);
                 proj.setOrigin(0.5, 0.5);

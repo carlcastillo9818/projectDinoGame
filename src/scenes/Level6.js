@@ -374,6 +374,7 @@ export class Level6 extends Scene {
         this.physics.add.collider(this.roboBoss, this.floorLayer, () => {
             // Only trigger this if boss is currently in the STOMPING state
             if (this.currentBossState === "STOMPING") {
+                this.sound.play('boss2StompSound', { volume: 1 }); // play the stomp sound effect when the boss stomps down
                 this.currentBossState = "RECOVERING"; // Temporary state so the boss doesn't 're-stomp'
                 console.log("robo boss hit the ground with a stomp so now its switching to its recovery state");
 
@@ -738,6 +739,8 @@ export class Level6 extends Scene {
             this.roboBoss.body.allowGravity = true;
             this.roboBoss.setVelocityY(740); 
         }, [], this);
+
+        
     }
 
 

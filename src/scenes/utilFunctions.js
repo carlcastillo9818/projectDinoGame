@@ -733,6 +733,8 @@ export function shootSkeletonMagicOrbs(scene) {
     // testing out various velocity vals, delete this later and replace with a more precise velocity val
     // magiOrb.setVelocityX(-400);
 
+    scene.sound.play('boss1MagicOrbSoundPlay', { volume: 1 }); // play the magic orb sound effect when the skeleton boss shoots a magic orb
+
 
     // calculate a custom angle and velocity for the magic orb projectile to follow the player correctly
     const orbAngle = Phaser.Math.Angle.Between(magiOrb.x, magiOrb.y, scene.playerDino.x, scene.playerDino.y);
