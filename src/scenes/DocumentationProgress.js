@@ -6,12 +6,11 @@
 current things to fix or add: 
 1)player is falling through the bridge platform blocks after reverting from blue dino to green dino form,  find a way to fix this with assistants help.
 
-2)when the player touches the lava during the eonamus phase, the lava is not killing him,
-I must add the same code from the above lava collides section to kill him when he touches the bottom lava layer too.
 
-3) add 4 different letter button prompts in the final level so the player on the touch screen devices can press the correct COLOR button keys
-to attack the boss and his clones.  There should be a R, O,  P and Y button prompts created on the right side of the screen near the other buttons.
-
+12/3/26 fixed the lava glitch in the last level so the player dies when they touch both sets of lava. also added
+the touch screen buttons for the four different multi colored buttons that cause the final boss to take damage when
+the player guesses correctly.  fix the last glitch with the player falling through the bridge platform blocks after 
+reverting from blue dino to green dino form,  find a way to fix this with assistants help.
 
 11/29/26 looked for sound effects for three boss fights attack moves, I have added them into each level js file and I have heard all of them,
 they sound good and trigger at the correct timings.  

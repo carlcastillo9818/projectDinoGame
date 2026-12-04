@@ -130,15 +130,18 @@ export class Level8 extends Scene {
                         // create a custom property for the bridgeBlock sprite in phaser3 to identify it as the middle block of the bridge platform
                         bridgeBlock.middleBlock = true;
                         break;
+                    default:
+                        console.log(`No recognized custom property for bridge block with ID ${obj.id}`);
                 }
             }
             // If your bridge is an object/sprite, set its origin to the bottom-left
             bridgeBlock.setOrigin(0, 1);
 
             // turn off collision on bottom side of the platform so the player can jump up through the platform (think of the platforms in classic 2d mario games)
-            // bridgeBlock.body.checkCollision.down = false;
+            // bridgeBlock.body.checkCollision.down = true;
             // bridgeBlock.body.checkCollision.left = false;
             // bridgeBlock.body.checkCollision.right = false;
+            // bridgeBlock.body.checkCollision.top = false;
 
         });
 
@@ -683,7 +686,7 @@ export class Level8 extends Scene {
         // 130 (x pos) puts you at beginning of level
         // when creating a sprite that will be used in create() and other methods then use 'this' to attach it to scene instance
 
-        this.isTransformed = this.registry.get('isTransformed'); // check if the player dino is already transformed from the previous level
+        this.isTransformed = false; // check if the player dino is already transformed from the previous level
 
         console.log("this.isTransformed is " + this.isTransformed);
         // Players starting coordinates
@@ -790,6 +793,11 @@ export class Level8 extends Scene {
             this.touchLava();
         }, null, this);
 
+        this.physics.add.overlap(this.playerDino, this.lavaGroup2, () => {
+            this.touchLava();
+        }, null, this);
+
+
         // flag to indicate the timer is gone
         this.timerDestroyed = false;
 
@@ -828,7 +836,7 @@ export class Level8 extends Scene {
         this.input.keyboard.on('keyup-SPACE', () => handleSpaceUp(this));
 
         // --- NEW: TOUCH INPUT STATE & ON-SCREEN BUTTONS ---
-        this.touchInput = { left: false, right: false, shift: false, fire: false };
+        this.touchInput = { left: false, right: false, shift: false, fire: false, redSwitchTouch: false, orangeSwitchTouch: false, purpleSwitchTouch: false, yellowSwitchTouch: false };
         
         // Enable multi-touch support (pressing on left and shift at the same time or right and shift and fire at the same time)
         this.input.addPointer(4);
@@ -842,6 +850,10 @@ export class Level8 extends Scene {
                 this.touchInput.right = false;
                 this.touchInput.shift = false;
                 this.touchInput.fire = false;
+                this.touchInput.redSwitchTouch = false;
+                this.touchInput.orangeSwitchTouch = false;
+                this.touchInput.purpleSwitchTouch = false;
+                this.touchInput.yellowSwitchTouch = false;
             }
         });
 
@@ -849,6 +861,8 @@ export class Level8 extends Scene {
         // --- Check if the user is on a mobile / tablet device 
         // This detects touch devices cleanly without changing desktop (or laptop) gameplay
         const isMobile = this.sys.game.device.os.android || this.sys.game.device.os.iOS || this.sys.game.device.input.touch;
+        // Store the color switch controls so they can be shown when the boss fight begins.
+        this.colorSwitchTouchButtons = [];
 
         if (isMobile) {
             // Left Button
@@ -860,10 +874,6 @@ export class Level8 extends Scene {
             leftBtn.on('pointerdown', () => { this.touchInput.left = true; });
             leftBtn.on('pointerup', () => { this.touchInput.left = false; });
 
-            let debugGraphics = this.add.graphics().setScrollFactor(0).setDepth(101);
-            debugGraphics.lineStyle(2, 0x00ff00);
-            debugGraphics.strokeRect(leftBtn.x, leftBtn.y - 10, 130, 90);
-
             // Right Button
             let rightBtn = this.add.text(150, this.scale.height - 130, '(▶)', { fontSize: '80px', fill: '#ffffff' })
                 .setInteractive(new Phaser.Geom.Rectangle(0, 0, 130, 90), Phaser.Geom.Rectangle.Contains)
@@ -873,22 +883,14 @@ export class Level8 extends Scene {
             rightBtn.on('pointerdown', () => { this.touchInput.right = true; });
             rightBtn.on('pointerup', () => { this.touchInput.right = false; });
 
-            let debugGraphics2 = this.add.graphics().setScrollFactor(0).setDepth(101);
-            debugGraphics2.lineStyle(2, 0x00ff00);
-            debugGraphics2.strokeRect(rightBtn.x, rightBtn.y - 10, 130, 90);
-
             // Fireball / E Button
-            let fireballBtn = this.add.text(this.scale.width - 320, this.scale.height - 200, '(FIRE)', { fontSize: '40px', fill: '#ffffff' })
+            this.fireballBtn = this.add.text(this.scale.width - 320, this.scale.height - 200, '(FIRE)', { fontSize: '40px', fill: '#ffffff' })
                 .setInteractive(new Phaser.Geom.Rectangle(0, -10, 140, 60), Phaser.Geom.Rectangle.Contains)
                 .setScrollFactor(0)
                 .setDepth(100);
                 
-            fireballBtn.on('pointerdown', () => { this.touchInput.fire = true; });
-            fireballBtn.on('pointerup', () => { this.touchInput.fire = false; });
-
-            let debugGraphics3 = this.add.graphics().setScrollFactor(0).setDepth(101);
-            debugGraphics3.lineStyle(2, 0x00ff00);
-            debugGraphics3.strokeRect(fireballBtn.x, fireballBtn.y - 10, 140, 60);
+            this.fireballBtn.on('pointerdown', () => { this.touchInput.fire = true; });
+            this.fireballBtn.on('pointerup', () => { this.touchInput.fire = false; });
 
             // Shift Button
             let shiftBtn = this.add.text(this.scale.width - 320, this.scale.height - 120, '(SHIFT)', { fontSize: '40px', fill: '#ffffff' })
@@ -899,10 +901,6 @@ export class Level8 extends Scene {
             shiftBtn.on('pointerdown', () => { this.touchInput.shift = true; });
             shiftBtn.on('pointerup', () => { this.touchInput.shift = false; });
 
-            let debugGraphics4 = this.add.graphics().setScrollFactor(0).setDepth(101);
-            debugGraphics4.lineStyle(2, 0x00ff00);
-            debugGraphics4.strokeRect(shiftBtn.x, shiftBtn.y - 10, 160, 70);
-
             // Jump Button
             let jumpBtn = this.add.text(this.scale.width - 140, this.scale.height - 120, '(JUMP)', { fontSize: '40px', fill: '#ffffff' })
                 .setInteractive(new Phaser.Geom.Rectangle(0, 0, 130, 70), Phaser.Geom.Rectangle.Contains)
@@ -912,9 +910,41 @@ export class Level8 extends Scene {
             jumpBtn.on('pointerdown', () => handleSpaceDown(this));
             jumpBtn.on('pointerup', () => handleSpaceUp(this));
 
-            let debugGraphics5 = this.add.graphics().setScrollFactor(0).setDepth(101);
-            debugGraphics5.lineStyle(2, 0x00ff00);
-            debugGraphics5.strokeRect(jumpBtn.x, jumpBtn.y - 10, 130, 70);
+            // Position the four color switch controls in a 2x2 grid above the shift and jump buttons.
+            const switchTouchButtonPositions = [
+                { color: 'red', x: this.scale.width - 320, y: this.scale.height - 280 },
+                { color: 'orange', x: this.scale.width - 160, y: this.scale.height - 280 },
+                { color: 'purple', x: this.scale.width - 320, y: this.scale.height - 200 },
+                { color: 'yellow', x: this.scale.width - 160, y: this.scale.height - 200 }
+            ];
+
+            switchTouchButtonPositions.forEach(({ color, x, y }) => {
+                const switchTouchButton = this.add.text(
+                    x,
+                    y,
+                    `(${color.toUpperCase()})`,
+                    { fontSize: '28px', fill: '#ffffff' }
+                )
+                    .setInteractive(new Phaser.Geom.Rectangle(0, 0, 130, 60), Phaser.Geom.Rectangle.Contains)
+                    .setScrollFactor(0)
+                    .setDepth(100)
+                    .setVisible(false)
+                    .disableInteractive();
+
+                this[`${color}SwitchTouchButton`] = switchTouchButton;
+                this.colorSwitchTouchButtons.push(switchTouchButton);
+
+                switchTouchButton.on('pointerdown', (pointer) => {
+                    this.touchInput[`${color}SwitchTouch`] = true;
+                    const colorSwitch = this.switchGroup.getChildren()
+                        .find(button => button.getData('color') === color);
+                    colorSwitch?.triggerSwitch(pointer);
+                });
+                switchTouchButton.on('pointerup', () => {
+                    this.touchInput[`${color}SwitchTouch`] = false;
+                });
+            });
+
         }
 
         // essential flag vars that handle different conditions relating to jumping, transformation of the player dino,  key input duration, text dialogue
@@ -1283,6 +1313,10 @@ export class Level8 extends Scene {
                 this.handleSwitchPress(button);
             };
 
+            
+            // Make this handler available to the matching on-screen color switch.
+            button.triggerSwitch = triggerSwitch;
+
             // 1. Add keyboard listener
             const key = this.input.keyboard.addKey(keyCode);
             button.keyObj = key;
@@ -1446,6 +1480,15 @@ export class Level8 extends Scene {
 
     // This function is called when the player enters the boss arena, it will spawn the main boss and then after a delay, spawn the clones. Also spawns the speech box.
     startEonamusPhase(){
+        // Remove the fire control and show the color switch controls when the boss fight starts.
+        this.fireballBtn?.destroy(); 
+        this.touchInput.fire = false;
+        this.colorSwitchTouchButtons.forEach(button => {
+            button
+                .setVisible(true)
+                .setInteractive(new Phaser.Geom.Rectangle(0, 0, 130, 60), Phaser.Geom.Rectangle.Contains);
+        });
+
         // Special group to hold the main boss AND all clones
         this.eonamusGroup = this.physics.add.group();
 
@@ -1513,7 +1556,7 @@ export class Level8 extends Scene {
     launchElementalAttackProjectiles() {
         // Safety check: Don't fire if player is dead, missing, or evolving
         if (!this.playerDino || !this.playerDino.active || this.playerDino.isDead || this.isReverting || this.isEvolving) {
-            console.log("projectile attack function will not be firing any projectiles because the player is either dead, missing, or evolving");
+            console.log("projectile attack function will not be firing any projectiles because the player is either dead, missing, or reverting or evolving");
             return;
         }
 
