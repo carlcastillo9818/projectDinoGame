@@ -389,18 +389,28 @@ export class Preloader extends Scene
         this.load.audio('crushEnemySound', 'audio/sound effects/Explosions/OGG/stompEnemyDead.ogg');
 
         this.load.audio('boss1MagicOrbSoundPlay', 'audio/sound effects/boss1Sounds/EvilOrbSound.wav');
-        
+        this.load.audio("boss1IntroSound", "audio/sound effects/boss1Sounds/i_see_you_voice.mp3");
+        this.load.audio("boss1DamageSound", "audio/sound effects/boss1Sounds/Skeleton Roar.mp3");
+
         this.load.audio('boss2StompSound', 'audio/sound effects/boss2Sounds/bossStompSound.wav');
+        this.load.audio("boss2IntroSound", "audio/sound effects/boss2Sounds/end_of_you.mp3");
+        this.load.audio("boss2DamageSound", "audio/sound effects/boss2Sounds/mechanical_explosion.wav");
 
         this.load.audio('boss3FireBallSound', 'audio/sound effects/finalBossSounds/FireBossSound.wav');
         this.load.audio('boss3IceFrostSound', 'audio/sound effects/finalBossSounds/IceBossSound.wav');
         this.load.audio('boss3LightningStrikeSound', 'audio/sound effects/finalBossSounds/LightningBossSound.wav');
         this.load.audio('boss3PoisonOrbSound', 'audio/sound effects/finalBossSounds/PoisonBossSound.wav');
+        this.load.audio("boss3Dmg1Sound", "audio/sound effects/finalBossSounds/damage1.wav");
+        this.load.audio("boss3Dmg2Sound", "audio/sound effects/finalBossSounds/damage2.wav");
+        this.load.audio("boss3Dmg3Sound", "audio/sound effects/finalBossSounds/damage3.wav");
+        this.load.audio("boss3Dmg4Sound", "audio/sound effects/finalBossSounds/damage4.wav");
+        this.load.audio("boss3IntroLaugh", "audio/sound effects/finalBossSounds/introLaugh.wav");
 
+        this.load.audio("menuScrollSound1", "audio/sound effects/mainMenuSounds/MenuScrollSound.wav");
+        this.load.audio("menuAcceptSound1", "audio/sound effects/mainMenuSounds/MenuAcceptSound.wav");
 
-        
-        
-        
+        this.load.audio("teleporterWooshSound", "audio/sound effects/Teleport/teleporterSound.mp3");
+
     }
 
     create ()
@@ -409,7 +419,7 @@ export class Preloader extends Scene
         //  For example, you can define global animations here, so we can use them in other scenes.
 
         //  Move to the MainMenu. You could also swap this for a Scene Transition, such as a camera fade.
-        this.scene.start('Level8');
+        this.scene.start('MainMenu');
 
 
     }

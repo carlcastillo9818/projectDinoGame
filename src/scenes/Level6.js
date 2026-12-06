@@ -134,6 +134,10 @@ export class Level6 extends Scene {
             // play the idle animation for the boss when the level starts
             this.roboBoss.play('roboBossIdle', true);
 
+
+            // play the sound effect for when the boss takes damage, adjust volume if necessary
+            this.sound.play('boss2IntroSound', {volume: 0.8});
+
             // this is the y position that the boss will always rise to after its finished stomping on the ground.
             this.bossFlyingY = roboBossObjLayer.y - 520;
 
@@ -713,6 +717,11 @@ export class Level6 extends Scene {
         // reminder
         // phaser groups can only use .iterate() and .getChildren()
         // phaser PHYSICS groups can use .forEach() and .iterate()  and .getChildren()
+
+        
+        // play the sound effect for when the boss takes damage, adjust volume if necessary
+        this.sound.play('boss2DamageSound', {volume: 0.8});
+
 
         // get the group of 'children' or items that form the hearts group 
         const currentHearts = this.hearts.getChildren();

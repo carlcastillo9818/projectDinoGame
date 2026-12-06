@@ -698,6 +698,9 @@ export function fireHitsEnemy(scene,fireBall, enemy){
     // after a time delay, completely destroy the enemy object and update the high score
     scene.time.delayedCall(2000, () => {
         enemy.destroy();
+        
+        scene.sound.play('crushEnemySound', { volume: 1 }); // stomp sound effect is played when enemies are hit with the fireballs from the player (reusing the same sound effect)
+
         scene.highScore += 100;
         // high score will be considered global data (to carry over to future levels) so use phaser3 data manager
         increaseHighScore(scene, scene.highScore);

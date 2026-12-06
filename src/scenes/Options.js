@@ -84,6 +84,7 @@ export class Options extends Scene {
 
                     // Trigger button push logic
                     if (btn.onPush) {
+                        this.sound.play('menuAcceptSound1', { volume: 0.8 }); // play menu accept sound effect when the player presses enter to select a button
                         btn.onPush();
                     }
                 });
@@ -91,6 +92,8 @@ export class Options extends Scene {
                 // Optional: Highlight button when pointer hovers over it on desktop
                 target.on('pointerover', () => {
                     this.selectedIndex = index;
+                    this.sound.play('menuScrollSound1', { volume: 0.8 }); // play menu scroll sound effect when moving the menu buttons
+
                     this.highlightButton(this.selectedIndex);
                 });
             }
@@ -151,6 +154,8 @@ export class Options extends Scene {
 
         // move to the button above
         if (leftPressed) {
+            this.sound.play('menuScrollSound1', { volume: 0.8 }); // play menu scroll sound effect when moving left or right the menu buttons
+
             this.selectedIndex--;
             if (this.selectedIndex < 0) {
                 this.selectedIndex = this.menuButtons.length - 1;
@@ -160,6 +165,8 @@ export class Options extends Scene {
 
         // move to the button below
         if (rightPressed) {
+            this.sound.play('menuScrollSound1', { volume: 0.8 }); // play menu scroll sound effect when moving left or right the menu buttons
+
             this.selectedIndex++;
             if (this.selectedIndex >= this.menuButtons.length) {
                 this.selectedIndex = 0;
@@ -169,6 +176,7 @@ export class Options extends Scene {
 
         // enter triggers the current 'button' to be activated after it gets pushed
         if (enterPressed) {
+            this.sound.play('menuAcceptSound1', { volume: 0.8 }); // play menu accept sound effect when the player presses enter to select a button
             const selectedButton = this.menuButtons[this.selectedIndex];
             selectedButton.onPush();
             this.time.delayedCall(100, () => selectedButton.onPull());

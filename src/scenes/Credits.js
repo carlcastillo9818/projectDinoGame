@@ -80,6 +80,7 @@ export class Credits extends Scene{
 
                     // Trigger button push logic
                     if (btn.onPush) {
+                        this.sound.play('menuAcceptSound1', { volume: 0.8 }); // play menu accept sound effect when the player presses enter to select a button
                         btn.onPush();
                     }
                 });
@@ -107,9 +108,6 @@ export class Credits extends Scene{
 
     // This function will allow the button pressed earlier to proceed to the title screen game scene.
     goToTitleScene() {
-        // stop the music before going back to the title screen
-        //this.music.stop();
-        console.log("hi carl");
         this.scene.start('MainMenu');
     }
 
@@ -125,6 +123,8 @@ export class Credits extends Scene{
 
         // enter triggers the current 'button' to be activated after it gets pushed
         if (enterPressed) {
+            this.sound.play('menuAcceptSound1', { volume: 0.8 }); // play menu accept sound effect when the player presses enter to select a button
+
             console.log(`Enter pressed on button index: ${this.selectedIndex}`);
             const selectedButton = this.menuButtons[this.selectedIndex];
             selectedButton.onPush();

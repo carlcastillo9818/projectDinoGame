@@ -1539,6 +1539,10 @@ export class Level8 extends Scene {
                 // make the box visible and play the animation so the dialog can be seen by the player in full.
                 this.bossSpeechBox.setVisible(true);
                 this.bossSpeechBox.play("eonamusSpeechPlay", true);
+
+                // play the sound effect for when the boss appears for the first time, adjust if necessary
+                this.sound.play('boss3IntroLaugh', {volume: 0.9});
+
             } else {
                 console.warn('No "BossSpeechBox" object found in Tiled layer: "conversationBox"');
             }
@@ -1748,20 +1752,27 @@ export class Level8 extends Scene {
                                 case "red":
                                     // Handle red room logic
                                     realBoss.play('fireDamageBoss', true);
+                                    this.sound.play('boss3Dmg1Sound', {volume: 0.8});
                                     break;
                                 case "purple":
                                     // Handle purple room logic
                                     realBoss.play('poisonDamageBoss', true);
+                                    this.sound.play('boss3Dmg2Sound', {volume: 0.8});
                                     break;
                                 case 'orange':
                                     // Handle orange room logic
                                     realBoss.play('lightningDamageBoss', true);
+                                    this.sound.play('boss3Dmg3Sound', {volume: 0.8});
                                     break;
                                 case 'yellow':
                                     // Handle yellow room logic
                                     realBoss.play('frostDamageBoss', true);
+                                    this.sound.play('boss3Dmg4Sound', {volume: 0.8});
                                     break;
                             }
+
+
+                            // play the sound effect for when the boss takes damage, adjust volume if necessary
 
                             // Here you can add logic to reduce the boss's health or trigger a damage animation
                             // get the group of 'children' or items that form the hearts group 

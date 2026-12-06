@@ -267,6 +267,10 @@ export class Level4 extends Scene {
             // (after a certain amount of time has passed) the once event listener and animationcomplete will ensure the skeleton kings idle state plays directly after the king appear anim state has finished
             this.skeletonBossEnemy.once('animationcomplete-KingAppearState', () => {
                 this.time.delayedCall(3000, () => {
+
+                    // play the sound effect for when the boss appears for the first time, adjust volume if necessary
+                    this.sound.play('boss1DamageSound', {volume: 0.8});
+
                     this.skeletonBossEnemy.play('KingIdleState', true);
                 },[],this);
             });
@@ -859,6 +863,9 @@ export class Level4 extends Scene {
         // reminder
         // phaser groups can only use .iterate() and .getChildren()
         // phaser PHYSICS groups can use .forEach() and .iterate()  and .getChildren()
+        
+        // play the sound effect for when the boss takes damage, adjust volume if necessary
+        this.sound.play('boss1DamageSound', {volume: 0.8});
 
         // get the group of 'children' or items that form the hearts group 
         const currentHearts = this.hearts.getChildren();
