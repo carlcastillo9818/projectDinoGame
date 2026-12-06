@@ -67,7 +67,7 @@ export class Coda extends Scene {
             stroke: '#000000', strokeThickness: 6
         }).setOrigin(0.5);
 
-        this.listingCreditsText = this.add.text(this.cameras.main.centerX, this.cameras.main.centerY + 100, `CREDITS\nCarlos C. - Developer\nRania N. - Designer\nBenjamin B. - Game Tester\nNicole L. - Game Tester\nEmily T. - Game Tester\nCodeMan38 - Press Start2P Font Creator\nDeep Dive Game Studio - Animal Sprites Asset Pack\n\n\nThank you for playing!!!\n\n\n\n\n\n\n\nRestart the game by refreshing the webpage!`, {
+        this.listingCreditsText = this.add.text(this.cameras.main.centerX, this.cameras.main.centerY + 20, `37.29.66 — Chrono coordinates: Home\n\nWith the evil scientist Eonamus defeated\nand the animal kingdom freed from his grasp\nRex and his family finally step back\nonto the sunlit beaches of their own era.\n\nRex's journey across time is over, and peace has\nreturned to his prehistoric home.\n\nThank you for playing!!!\n\nRestart the game by refreshing the webpage!`, {
             fontFamily: 'PressStart2P-Regular', fontSize: 20, color: '#ffffff',
             stroke: '#000000', strokeThickness: 6, align: 'center', // <-- This centers the lines relative to each other
         }).setOrigin(0.5);

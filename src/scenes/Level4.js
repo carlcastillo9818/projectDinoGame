@@ -21,7 +21,7 @@ export class Level4 extends Scene {
         console.log('Level4.create');
 
         // Play background music for this current scene 
-        this.bgMusic = playLoopingMusic(this, 'level4_music', 0.7);
+        this.bgMusic = playLoopingMusic(this, 'level4_music', 0.6);
 
         // create tilemap and add tileset imgs to it
         const map4 = this.make.tilemap({ key: 'map4' });
@@ -269,7 +269,7 @@ export class Level4 extends Scene {
                 this.time.delayedCall(3000, () => {
 
                     // play the sound effect for when the boss appears for the first time, adjust volume if necessary
-                    this.sound.play('boss1DamageSound', {volume: 0.8});
+                    this.sound.play('boss1IntroSound', {volume: 0.8});
 
                     this.skeletonBossEnemy.play('KingIdleState', true);
                 },[],this);
@@ -938,7 +938,13 @@ export class Level4 extends Scene {
                 console.log("the player is within the boundaries of the portal!!!\nstarting countdown");
 
                 this.playerReachedPortal = true;
+            
+                const woosh = this.sound.get('teleporterWooshSound') || this.sound.add('teleporterWooshSound');
 
+                if (!woosh.isPlaying) {
+                    woosh.play({ volume: 0.7 });
+                }
+                
                 // after a small delay, send the player to the next level
                 this.teleportPlayerNextLvl = this.time.addEvent({
                     delay: 4000,

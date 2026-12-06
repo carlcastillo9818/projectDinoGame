@@ -26,7 +26,7 @@ export class Level8 extends Scene {
         console.log('Level8.create');
 
         // Play background music for this current scene 
-        this.bgMusic = playLoopingMusic(this, 'level8_music', 1);
+        this.bgMusic = playLoopingMusic(this, 'level8_music', 0.2);
     
         // create tilemap and add tileset imgs to it
        this.map8 = this.make.tilemap({ key: 'map8' });
@@ -1151,9 +1151,17 @@ export class Level8 extends Scene {
             }
 
             this.playerReachedPortal = true;
+            
+            const woosh = this.sound.get('teleporterWooshSound') || this.sound.add('teleporterWooshSound');
 
+            if (!woosh.isPlaying) {
+                woosh.play({ volume: 0.7 });
+            }
+            
+            this.time.delayedCall(4000, () => {
             // Start the next scene
             this.scene.start('Epilogue');
+            }, null, this);
         }
 
     }
@@ -1189,6 +1197,22 @@ export class Level8 extends Scene {
                     if (mainBoss.active) {
                         mainBoss.play('eonamusDeath');
 
+                        this.time.delayedCall(500, () => {
+                            this.sound.play('boss3Dmg1Sound', { volume: 0.7 });
+                        }, null, this);
+
+                        this.time.delayedCall(500, () => {
+                            this.sound.play('boss3Dmg2Sound', { volume: 0.7 });
+                        }, null, this);
+                        
+                        this.time.delayedCall(500, () => {
+                            this.sound.play('boss3Dmg3Sound', { volume: 0.7 });
+                        }, null, this);
+                        
+                        this.time.delayedCall(500, () => {
+                            this.sound.play('boss3Dmg4Sound', { volume: 0.7 });
+                        }, null, this);
+                        
                         // If you want to destroy the main boss after its death animation finishes:
                         mainBoss.once('animationcomplete-eonamusDeath', () => {
                             mainBoss.destroy();
@@ -1297,7 +1321,7 @@ export class Level8 extends Scene {
 
 
                 // SAFEGUARD 4: Proximity check (Player must be close to the button)
-                const maxDistance = 64;
+                const maxDistance = 100;
                 const distance = Phaser.Math.Distance.Between(this.playerDino.x, this.playerDino.y, button.x, button.y);
                 if (distance > maxDistance) {
                     console.log("player is too far away to press this switch");

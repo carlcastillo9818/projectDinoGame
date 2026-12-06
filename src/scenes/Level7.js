@@ -13,7 +13,7 @@ export class Level7 extends Scene {
         console.log('Level7.create');
 
         // Play background music for this current scene 
-        this.bgMusic = playLoopingMusic(this, 'level7_music', 1);
+        this.bgMusic = playLoopingMusic(this, 'level7_music', 0.6);
         
         
         // create tilemap and add tileset imgs to it
@@ -708,9 +708,6 @@ export class Level7 extends Scene {
         this.firstBlockHit = false;
         // flag var that activates when player has hit the second special block in the level
         this.secondBlockHit = false;
-
-        // flag var that activates when the player reaches end portal (is in the vicinity of the portal)
-        this.playerReachedPortal = false;
 
         // fireball related vars, these act as a cooldown timer so the player cannot SPAM fireballs
         this.fireCooldown = 1000; // milliseconds between shots

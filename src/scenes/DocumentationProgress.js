@@ -5,14 +5,16 @@
 ===============================================================================================================================================================================================
 current things to fix or add or check: 
 1)player is falling through the bridge platform blocks after reverting from blue dino to green dino form,  find a way to fix this with assistants help.
-2) Add teleporter sound effect to other levels that feature a teleporter portal (use the code I put in lvl 1).
-3) GO TO EACH BOSS FIGHT AND CHECK THE SOUND EFFECTS WORK CORRECTLY IN EACH BOSS FIGHT..I already tested all other sound effects...
-4) review comments in each js level file then remove this documentation progress file and keep a backup on your computer.
+2) review comments in each js level file then remove this documentation progress file and keep a backup on your computer.
+
+12/6/26 added scrolling credits text, work on making sure all credits are lined up properly and can be read properly.
 
 12/6/26 added a few more sound effects for each boss fight specifically (skeleton mage, robot, and human scientist),
 a sound that plays at the beginning of each fight and a sound that plays when the boss' are damaged and defeated. Also added
 a teleporter sound effect (applied to level 1, still have to apply to other levels featuring a portal).  Also added sound effects
 on the main menu when player is scrolling through the buttons on the menu and pressing on one of the buttons.
+I tested all boss fight sound effects to make sure they were heard and also heard the portal sound effects in each level.
+
 
 
 12/3/26 fixed the lava glitch in the last level so the player dies when they touch both sets of lava. also added

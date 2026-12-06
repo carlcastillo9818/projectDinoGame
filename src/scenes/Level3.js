@@ -852,7 +852,13 @@ export class Level3 extends Scene {
         if ((this.playerDino.x > xPositionTimePortal - 20) && (this.playerDino.x < xPositionTimePortal + 30) && (this.talkedToImportantNPC > 0)) {
             console.log("player is near the time portal...getting ready to trigger teleporation animation!");
             this.playerReachedPortal = true;
+            
+            const woosh = this.sound.get('teleporterWooshSound') || this.sound.add('teleporterWooshSound');
 
+            if (!woosh.isPlaying) {
+                woosh.play({ volume: 0.7 });
+            }
+            
 
             // after a small delay, send the player to the next level
             this.time.delayedCall(1000, () => {

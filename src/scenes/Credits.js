@@ -43,22 +43,67 @@ export class Credits extends Scene{
             }
         });
 
-        this.listingCreditsText = this.add.text(this.cameras.main.centerX, this.cameras.main.centerY, `CREDITS\nCarlos C. - Developer\nRania N. - Designer\nBenjamin B. - Game Tester\nNicole L. - Game Tester\nEmily T. - Game Tester\nCodeMan38 - Press Start2P Font Creator\nDeep Dive Game Studio - Animal Sprites Asset Pack\n`, {
-            fontFamily: 'PressStart2P-Regular', fontSize: 20, color: '#ffffff',
-            stroke: '#000000',align: 'center', // <-- This centers the lines relative to each other
-            strokeThickness: 6
-        }).setOrigin(0.5);
+        // SCROLLING TEXT IN CREDITS SETUP
+        const boxX = 80;
+        const boxY = 130;
+        const boxWidth = 860;
+        const boxHeight = 470;
+
+        this.creditsStartY = boxY + boxHeight + 10;
+        this.creditsEndY = boxY - 10;
+        this.scrollSpeed = 40; // pixels per second
+
+        const creditsContent = [
+            'CREDITS',
+            'Carlos C. - Developer',
+            'Rania N. - Designer',
+            'Benjamin B. - Game Tester',
+            'Nicole L. - Game Tester',
+            'Emily T. - Game Tester',
+            'CodeMan38 - Press Start2P Font Creator ',
+            'DeepDive Game Studio - Animal Sprites Asset Pack ',
+            'Lvl 1 Music by RasmusDamsgaard',
+            'Lvl 2 Music by MintoDog',
+            'Lvl 3 Music by Sygil',
+            'Lvl 4 Music by Marcelofg55',
+            'Lvl 5 Music by Centurion_of_war',
+            'Lvl 6 Music by Umplix',
+            'Lvl 7 Music by Leohpaz',
+            'Lvl 8 Music by MatthewPablo',
+            'Title Scene Music by Juhani Junkala',
+            'Ending Scene Music by Lesiakower',
+            'All sound FX by various artists below: phoenix1291',
+            'vinrex, greg300, prettylobster',
+            'spring spring, littlerobotsoundfactory',
+            'mobeyeeSounds,packsmithy, diego200052'
+            // Add more lines here
+        ].join('\n');
+
+        this.listingCreditsText = this.add.text(
+            500, // centerX of 1000px width
+            this.creditsStartY,
+            creditsContent,
+            {
+                fontFamily: 'PressStart2P-Regular',
+                fontSize: 20,
+                color: '#ffffff',
+                stroke: '#000000',
+                align: 'center',
+                strokeThickness: 6,
+                lineSpacing: 14
+            }
+        ).setOrigin(0.5, 0);
 
         // more sharper looking text (uses more memory)
         this.listingCreditsText.setResolution(2);
 
-        // activate the mp3 music sound for the credits game scene
-        //this.music = this.sound.add('ingameMUSIC');
-        //this.music.play();
+        // Mask clips scrolling text strictly to the credits box area
+        const maskShape = this.make.graphics({ x: 0, y: 0, add: false });
+        maskShape.fillStyle(0xffffff);
+        maskShape.fillRect(boxX, boxY, boxWidth, boxHeight);
 
-
-        // display game creators string text in the credits scene
-        //this.add.text(300, 200, "project creators\n\ncarlos castillo\n\nrania aisha nuralisa", { fontFamily: 'Dream MMA', fontSize: '35px', fill: "#7DDA58" });
+        const mask = maskShape.createGeometryMask();
+        this.listingCreditsText.setMask(mask);
 
         // menu buttons , index that represents the current selected button, and a function to highlight the current button
         this.menuButtons = [goBackButton];
@@ -111,7 +156,18 @@ export class Credits extends Scene{
         this.scene.start('MainMenu');
     }
 
-    update() {
+    update(time, delta) {
+        // Scroll only the masked credits text upward
+        if (this.listingCreditsText) {
+            const dt = delta / 1000;
+            this.listingCreditsText.y -= this.scrollSpeed * dt;
+
+            const bottomOfText = this.listingCreditsText.y + this.listingCreditsText.height;
+            if (bottomOfText < this.creditsEndY) {
+                this.listingCreditsText.y = this.creditsStartY;
+            }
+        }
+
         // Safe check in case keyboard plugin is missing on mobile
         if (!this.cursors || !this.keys) return;
 

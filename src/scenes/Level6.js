@@ -13,7 +13,7 @@ export class Level6 extends Scene {
         console.log('Level6.create');
 
         // Play background music for this current scene 
-        this.bgMusic = playLoopingMusic(this, 'level6_music', 1);
+        this.bgMusic = playLoopingMusic(this, 'level6_music', 0.6);
     
         // create tilemap and add tileset imgs to it
         const map6 = this.make.tilemap({ key: 'map6' });
@@ -807,7 +807,7 @@ export class Level6 extends Scene {
 
                 // after a small delay, send the player to the next level
                 this.teleportPlayerNextLvl = this.time.addEvent({
-                    delay: 5000, // 5 second delay before teleporting to the next level
+                    delay: 6000, // 5 second delay before teleporting to the next level
                     callback: () => {
                         // do a final check for determining whether the player should appear in their blue or green form at the start of the next level
                         // carry over this flag var val into the next level

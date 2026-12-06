@@ -872,7 +872,12 @@ export class Level2 extends Scene
             console.log("player is near the time portal...getting ready to trigger teleporation animation!");
             this.playerReachedPortal = true;
 
+            const woosh = this.sound.get('teleporterWooshSound') || this.sound.add('teleporterWooshSound');
 
+            if (!woosh.isPlaying) {
+                woosh.play({ volume: 0.7 });
+            }
+            
             // after a small delay, send the player to the next level
             this.time.delayedCall(1000, () => {
                 // do a final check for determining whether the player should appear in their blue or green form at the start of the next level

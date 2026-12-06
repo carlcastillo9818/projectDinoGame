@@ -623,7 +623,7 @@ export function shootFireBalls(scene){
     console.log("firing fireballs from blue dino now!");
 
     // play the fireball sound effect when the player shoots a fireball
-    scene.sound.play('fireBallSound', { volume: 1 });
+    scene.sound.play('fireBallSound', { volume: 0.6});
 
     const fire = scene.fireBreathGroup.create(scene.playerDino.x, scene.playerDino.y, 'blueFireBall');
     
@@ -678,14 +678,13 @@ export function fireHitsEnemy(scene,fireBall, enemy){
     // stop all movement of the enemy
     enemy.body.moves = false;
 
-    console.log(`\n\n\nTHE CURRENT ENEMY  NAME IS ${enemy.tiledName}!!!!!!!\n\n\n`);
-    console.log(`\n\n\nTHE CURRENT ENEMY  NAME IS ${enemy.tiledName}!!!!!!!\n\n\n`);
-    console.log(`\n\n\nTHE CURRENT ENEMY  NAME IS ${enemy.tiledName}!!!!!!!\n\n\n`);
+    scene.sound.play('crushEnemySound', { volume: 1.5}); // stomp sound effect is played when enemies are hit with the fireballs from the player (reusing the same sound effect)
 
     // this special animation plays only when the fireball makes contact with the enemy (could be a robot t-rex,triceratops,or pterosaur)
     if (enemy.tiledName === 'trex') {
         enemy.play("robotrexdeath", true);
         enemy.body.enable = false;// turn off physics in the sprite object so player can pass through the enemy as they're dying.
+
     } else if (enemy.tiledName === 'tcera') {
         enemy.play("robotriceradeath", true);
         enemy.body.enable = false;
@@ -693,14 +692,13 @@ export function fireHitsEnemy(scene,fireBall, enemy){
     else if (enemy.tiledName === 'pteros') {
         enemy.play("robopterodeath", true);
         enemy.body.enable = false;
+
     }
 
     // after a time delay, completely destroy the enemy object and update the high score
     scene.time.delayedCall(2000, () => {
         enemy.destroy();
         
-        scene.sound.play('crushEnemySound', { volume: 1 }); // stomp sound effect is played when enemies are hit with the fireballs from the player (reusing the same sound effect)
-
         scene.highScore += 100;
         // high score will be considered global data (to carry over to future levels) so use phaser3 data manager
         increaseHighScore(scene, scene.highScore);

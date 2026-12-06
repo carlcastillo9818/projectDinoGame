@@ -16,7 +16,7 @@ export class Level5 extends Scene {
         console.log('Level5.create');
 
         // Play background music for this current scene 
-        this.bgMusic = playLoopingMusic(this, 'level5_music', 1);
+        this.bgMusic = playLoopingMusic(this, 'level5_music', 0.6);
     
         // create tilemap and add tileset imgs to it
         const map5 = this.make.tilemap({ key: 'map5' });
@@ -895,9 +895,6 @@ export class Level5 extends Scene {
         // flag var that activates when player has hit the second special block in the level
         this.secondBlockHit = false;
 
-        // flag var that activates when the player reaches end portal (is in the vicinity of the portal)
-        this.playerReachedPortal = false;
-
         // becomes true when the boss heart meter has depleted
         this.deadBoss = false;
 
@@ -973,10 +970,6 @@ export class Level5 extends Scene {
                 //  a conversation has started with the NPC and player
                 console.log("yes you are in active conversation right now.......");
 
-                // quick update: I WILL add more speech clouds so I will create separate code blocks to handle each dialogue cloud separately (depending which NPC the player is talking to)
-                // I directly access the dialogue cloud that I want to manipulate (for the corresponding NPC george washington) and trigger the conversation to play
-                // if player is talking to a different npc in the game then I willl check their x position and retrieve a different dialogue cloud to play its animation like I did below
-                
                 console.log(this.dialogueGroup.getChildren().at(0));
 
                 // Start the npc speech dialog animation (when the current loading animation ends)
