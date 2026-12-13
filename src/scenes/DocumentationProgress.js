@@ -1,11 +1,7 @@
 /** 
-* List of essential tasks to complete: 
-* Give credit for the font used : https://fonts.google.com/specimen/Press+Start+2P and to all sounds used from the Pixabay site/other sites.
-* Extra animal sprites in level 9 (epilogue) were created by DeepDiveGameStudio on itch.io https://deepdivegamestudio.itch.io/animalassetpack 
-===============================================================================================================================================================================================
 current things to fix or add or check: 
-1)player is falling through the bridge platform blocks after reverting from blue dino to green dino form,  find a way to fix this with assistants help.
-2) review comments in each js level file then remove this documentation progress file and keep a backup on your computer.
+1)player is falling through the bridge platform blocks after reverting from blue dino to green dino form, 
+find a way to fix this with assistants help.
 
 12/12 continued going through each code js file to review comments and delete any unnecessary ones. 
 Options.js
