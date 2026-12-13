@@ -3,6 +3,7 @@ import { createAnimations } from './Animations.js';
 import ButtonComponent from './buttonComponent.js';
 import { playLoopingMusic } from './utilFunctions.js';
 
+// Main menu scene containing the title screen, background music, and navigation buttons for Play, Options, and Credits
 export class MainMenu extends Scene
 {
     constructor ()
@@ -12,10 +13,6 @@ export class MainMenu extends Scene
 
     create ()
     {
-
-        // print test statement - delete later
-        console.log('MainMenu.create');
-
         // Check if background music is already playing globally (if coming back from options or credits scene files)
         let existingMusic = this.sound.get('title_music');
 
@@ -27,8 +24,7 @@ export class MainMenu extends Scene
             this.bgMusic = playLoopingMusic(this, 'title_music', 0.8);
         }
         
-        // allow player to use arrow keys or wasd keys in main title menu selection of buttons
-        // Arrow keys
+        // allow player to use arrow keys or wasd keys 
         this.cursors = this.input.keyboard.createCursorKeys();
 
         // WASD + Enter
@@ -40,20 +36,16 @@ export class MainMenu extends Scene
             enter: Phaser.Input.Keyboard.KeyCodes.ENTER
         });
 
-
         // background's x and y coordinates will be (width / 2) and ( height / 2 ) because phaser3 defaults all image positions to the top left corner 
         this.menuBackground = this.physics.add.sprite(500, 320, 'titleScreenBG2');
         this.menuBackground.body.allowGravity = false;
 
 
-        // // load in all animations for all spritesheets here (its important to place  these line before all spritesheet objects are loaded in)
+        // load in all animations for all spritesheets here 
         createAnimations(this.anims);
-
         this.menuBackground.play('mainMenuBackgroundTwinkle');
 
-        // generic phaser logo - delete later
-        // this.add.image(512, 300, 'logo');
-
+        // game title text in big font
         this.titleScreenText = this.add.text(312, 180, 'Project Dino\n\t\tAdventure\n', {
             fontFamily: 'PressStart2P-Regular', fontSize: 32, color: '#ffffff',
             stroke: '#000000', strokeThickness: 6
@@ -75,7 +67,7 @@ export class MainMenu extends Scene
             text: "PLAY",
             background: 'button1', // must be a loaded key from preload
             onPush: () => {
-                this.scene.start('Level1'); // what happens when clicked
+                this.scene.start('Level1'); // starting at level 1
             }
         });
 
@@ -102,7 +94,7 @@ export class MainMenu extends Scene
             background: 'button3', // must be a loaded key from preload
             onPush: () => {
                 this.scene.pause();
-                this.scene.launch('Credits');
+                this.scene.launch('Credits'); // show off the credits scene that displays all people involved in the making of the game
             }
         });
 
@@ -156,7 +148,6 @@ export class MainMenu extends Scene
     update() {
         // Safe check in case keyboard plugin is missing on mobile
         if (!this.cursors || !this.keys) return;
-
         
         // keyboard WASD and arrow keys are defined and can be used to select the button to be highlighted
         const upPressed =

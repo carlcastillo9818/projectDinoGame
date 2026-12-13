@@ -1,5 +1,6 @@
-/* This function holds all the animations for every character 
-in the game .*/
+/* This function creates andholds all the animations for every character including their
+metadata such as key name, frame ranges, framerates, and if they are going to be repeating animations or not. 
+in the game. */
 export function createAnimations(anims){
     // main menu animated background
     // time portal spritesheet purple swirl animation
@@ -19,10 +20,6 @@ export function createAnimations(anims){
     // time portal spritesheet purple swirl animation
     if (!anims.exists('portalSwirl')) {
         anims.create({
-            //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
-            //repeat - The number of times to repeat playback of the current animation. -1 val means animation will repeat forever
-            // key - a custom name you set for the specific animation that will play (you can make this name up yourself)
-            // frames - use the texture key (ex: dinoWalk) and then set the sprites from the spritesheet to play in the animation
             key: 'portalSwirl',
             frames: anims.generateFrameNumbers('timePortal', { start: 0, end: 3 }),
             frameRate: 3,
@@ -33,10 +30,6 @@ export function createAnimations(anims){
     // speech idle (loading ... dots) bubble spritesheet animation
     if (!anims.exists('speechLoading')) {
         anims.create({
-            //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
-            //repeat - The number of times to repeat playback of the current animation. -1 val means animation will repeat forever
-            // key - a custom name you set for the specific animation that will play (you can make this name up yourself)
-            // frames - use the texture key (ex: dinoWalk) and then set the sprites from the spritesheet to play in the animation
             key: 'speechLoading',
             frames: anims.generateFrameNumbers('speechBubble', { start: 0,end:4}),
             frameRate: 1,
@@ -44,13 +37,9 @@ export function createAnimations(anims){
         });
     }
 
-    // upside down speech idle
+    // upside down speech idle bubble
     if (!anims.exists('upsideDownSpeechIdle')) {
         anims.create({
-            //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
-            //repeat - The number of times to repeat playback of the current animation. -1 val means animation will repeat forever
-            // key - a custom name you set for the specific animation that will play (you can make this name up yourself)
-            // frames - use the texture key (ex: dinoWalk) and then set the sprites from the spritesheet to play in the animation
             key: 'upsideDownSpeechIdle',
             frames: anims.generateFrameNumbers('lowSpeechBubble', { start: 0, end: 4}),
             frameRate: 1,
@@ -58,13 +47,9 @@ export function createAnimations(anims){
         });
     }
 
-    // George Washington speech playing bubble spritesheet animation
+    // George Washington npc speech playing bubble spritesheet animation
     if (!anims.exists('speechPlaying')) {
         anims.create({
-            //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
-            //repeat - The number of times to repeat playback of the current animation. -1 val means animation will repeat forever
-            // key - a custom name you set for the specific animation that will play (you can make this name up yourself)
-            // frames - use the texture key (ex: dinoWalk) and then set the sprites from the spritesheet to play in the animation
             key: 'speechPlaying',
             frames: anims.generateFrameNumbers('speechBubble2', { start: 0, end:17}),
             frameRate: 1,
@@ -72,13 +57,9 @@ export function createAnimations(anims){
         });
     }
 
-    // Nikola Tesla speech playing bubble spritesheet animation
+    // Nikola Tesla npc speech playing bubble spritesheet animation
     if (!anims.exists('nikolaSpeechPlaying')) {
         anims.create({
-            //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
-            //repeat - The number of times to repeat playback of the current animation. -1 val means animation will repeat forever
-            // key - a custom name you set for the specific animation that will play (you can make this name up yourself)
-            // frames - use the texture key (ex: dinoWalk) and then set the sprites from the spritesheet to play in the animation
             key: 'nikolaSpeechPlaying',
             frames: anims.generateFrameNumbers('nikolaSpeech', { start: 0, end: 13 }),
             frameRate: 1,
@@ -86,13 +67,10 @@ export function createAnimations(anims){
         });
     }
 
-    // Carl speech playing bubble spritesheet animation
+    // Carl npc speech playing bubble spritesheet animation
     if (!anims.exists('carlSpeechPlaying')) {
         anims.create({
-            //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
-            //repeat - The number of times to repeat playback of the current animation. -1 val means animation will repeat forever
-            // key - a custom name you set for the specific animation that will play (you can make this name up yourself)
-            // frames - use the texture key (ex: dinoWalk) and then set the sprites from the spritesheet to play in the animation
+            // Removed redundant comments for clarity
             key: 'carlSpeechPlaying',
             frames: anims.generateFrameNumbers('carlSpeech', { start: 0, end: 11}),
             frameRate: 1,
@@ -100,13 +78,9 @@ export function createAnimations(anims){
         });
     }
 
-    // beatles speech playing bubble spritesheet animation
+    // beatles npc speech playing bubble spritesheet animation
     if (!anims.exists('beatlesSpeechPlaying')) {
         anims.create({
-            //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
-            //repeat - The number of times to repeat playback of the current animation. -1 val means animation will repeat forever
-            // key - a custom name you set for the specific animation that will play (you can make this name up yourself)
-            // frames - use the texture key (ex: dinoWalk) and then set the sprites from the spritesheet to play in the animation
             key: 'beatlesSpeechPlaying',
             frames: anims.generateFrameNumbers('beatlesSpeech', { start: 0, end: 26 }),
             frameRate: 1,
@@ -114,13 +88,9 @@ export function createAnimations(anims){
         });
     }
 
-    // alien speech playing bubble spritesheet animation
+    // alien alpha speech playing bubble spritesheet animation
     if (!anims.exists('alienSpeechPlaying')) {
         anims.create({
-            //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
-            //repeat - The number of times to repeat playback of the current animation. -1 val means animation will repeat forever
-            // key - a custom name you set for the specific animation that will play (you can make this name up yourself)
-            // frames - use the texture key (ex: dinoWalk) and then set the sprites from the spritesheet to play in the animation
             key: 'alienSpeechPlaying',
             frames: anims.generateFrameNumbers('alienSpeech', { start: 0, end: 16}),
             frameRate: 1,
@@ -128,13 +98,9 @@ export function createAnimations(anims){
         });
     }
 
-    // astronaut speech playing bubble spritesheet animation
+    // astronaut ruthy speech playing bubble spritesheet animation
     if (!anims.exists('astronautSpeechPlaying')) {
         anims.create({
-            //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
-            //repeat - The number of times to repeat playback of the current animation. -1 val means animation will repeat forever
-            // key - a custom name you set for the specific animation that will play (you can make this name up yourself)
-            // frames - use the texture key (ex: dinoWalk) and then set the sprites from the spritesheet to play in the animation
             key: 'astronautSpeechPlaying',
             frames: anims.generateFrameNumbers('astronautSpeech', { start: 0, end: 15}),
             frameRate: 1,
@@ -142,13 +108,11 @@ export function createAnimations(anims){
         });
     }
 
-    // ALL green dino main character animations
+    // ALL green dino main character animations are located below
+    // --------------------------------------------------
     if (!anims.exists('idle')) {
         anims.create({
-            //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
-            //repeat - The number of times to repeat playback of the current animation. -1 val means animation will repeat forever
-            // key - a custom name you set for the specific animation that will play (you can make this name up yourself)
-            // frames - use the texture key (ex: dinoWalk) and then set the sprites from the spritesheet to play in the animation
+            
             key: 'idle',
             frames: anims.generateFrameNumbers('dinoStandStill', { start: 0, end: 21 }),
             frameRate: 8,
@@ -240,12 +204,12 @@ export function createAnimations(anims){
         })
     }
 
+    // --------------------------------------------------
+
+    // ALL blue dino main character animations are located below
+    // --------------------------------------------------
     if (!anims.exists('blueIdle')) {
         anims.create({
-            //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
-            //repeat - The number of times to repeat playback of the current animation. -1 val means animation will repeat forever
-            // key - a custom name you set for the specific animation that will play (you can make this name up yourself)
-            // frames - use the texture key (ex: dinoWalk) and then set the sprites from the spritesheet to play in the animation
             key: 'blueIdle',
             frames: anims.generateFrameNumbers('dinoBlueStandStill', { start: 0, end: 25}),
             frameRate: 8,
@@ -289,7 +253,6 @@ export function createAnimations(anims){
         });
     }
 
-
     // robot dino tyrano animations
     // please note: the key should NOT be the same as the key for the main character animations, 
     // otherwise they will overlap and cause issues
@@ -303,7 +266,6 @@ export function createAnimations(anims){
     }
 
     // robot dino triceratops animations
-    // please note: the key should NOT be the same as the key for the main character animations, otherwise they will overlap and cause issues
     if (!anims.exists('robotricerawalk')) {
         anims.create({
             key: 'robotricerawalk',
@@ -313,9 +275,7 @@ export function createAnimations(anims){
         });
     } 
 
-
     // robot dino pterosaur animations
-    // please note: the key should NOT be the same as the key for the main character animations, otherwise they will overlap and cause issues
     if (!anims.exists('robotpteroswalk')) {
         anims.create({
             key: 'robotpteroswalk',
@@ -324,7 +284,6 @@ export function createAnimations(anims){
             repeat: -1
         });
     }
-
 
     // easter egg background animation (starry sky background)
     if (!anims.exists('easterEggAnimate2')) {
@@ -337,6 +296,7 @@ export function createAnimations(anims){
         }
 
     // robo dinosaurs death animations (for each robot)
+    // ---------------------------------------------------
     if (!anims.exists('robotrexdeath')) {
         anims.create({
             key: 'robotrexdeath',
@@ -363,14 +323,11 @@ export function createAnimations(anims){
             repeat: 0
         });
     }
-    
+    // ---------------------------------------------------
+
     // time portal player teleportation warp animation
     if (!anims.exists('teleportDino1')) {
         anims.create({
-            //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
-            //repeat - The number of times to repeat playback of the current animation. -1 val means animation will repeat forever
-            // key - a custom name you set for the specific animation that will play (you can make this name up yourself)
-            // frames - use the texture key (ex: dinoWalk) and then set the sprites from the spritesheet to play in the animation
             key: 'teleportDino1',
             frames: anims.generateFrameNumbers('greenDinoTeleport1', { start: 0, end: 8}),
             frameRate: 5,
@@ -381,10 +338,6 @@ export function createAnimations(anims){
     // 2nd time portal player teleportation warp animation (this one is for the blue transformed dinosaur)
     if (!anims.exists('teleportDino2')) {
         anims.create({
-            //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
-            //repeat - The number of times to repeat playback of the current animation. -1 val means animation will repeat forever
-            // key - a custom name you set for the specific animation that will play (you can make this name up yourself)
-            // frames - use the texture key (ex: dinoWalk) and then set the sprites from the spritesheet to play in the animation
             key: 'teleportDino2',
             frames: anims.generateFrameNumbers('blueDinoTeleport1', { start: 0, end: 12 }),
             frameRate: 5,
@@ -393,12 +346,9 @@ export function createAnimations(anims){
     }
 
     // level 2 items spritesheets animations
+    // ---------------------------------------------------
     if (!anims.exists('lampFlash')) {
         anims.create({
-            //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
-            //repeat - The number of times to repeat playback of the current animation. -1 val means animation will repeat forever
-            // key - a custom name you set for the specific animation that will play (you can make this name up yourself)
-            // frames - use the texture key (ex: dinoWalk) and then set the sprites from the spritesheet to play in the animation
             key: 'lampFlash',
             frames: anims.generateFrameNumbers('teslaLamp', { start: 0, end : 1}),
             frameRate: 5,
@@ -408,10 +358,6 @@ export function createAnimations(anims){
 
     if (!anims.exists('coilActive')) {
         anims.create({
-            //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
-            //repeat - The number of times to repeat playback of the current animation. -1 val means animation will repeat forever
-            // key - a custom name you set for the specific animation that will play (you can make this name up yourself)
-            // frames - use the texture key (ex: dinoWalk) and then set the sprites from the spritesheet to play in the animation
             key: 'coilActive',
             frames: anims.generateFrameNumbers('teslaCoil', { start: 0, end: 5 }),
             frameRate: 5,
@@ -421,10 +367,6 @@ export function createAnimations(anims){
 
     if (!anims.exists('generatorActive')) {
         anims.create({
-            //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
-            //repeat - The number of times to repeat playback of the current animation. -1 val means animation will repeat forever
-            // key - a custom name you set for the specific animation that will play (you can make this name up yourself)
-            // frames - use the texture key (ex: dinoWalk) and then set the sprites from the spritesheet to play in the animation
             key: 'generatorActive',
             frames: anims.generateFrameNumbers('teslaGenerator', { start: 0, end: 2 }),
             frameRate: 5,
@@ -434,17 +376,16 @@ export function createAnimations(anims){
 
     if (!anims.exists('clockGlowing')) {
         anims.create({
-            //frameRate - The frame rate of playback, of the current animation, in frames per second. 0 by default
-            //repeat - The number of times to repeat playback of the current animation. -1 val means animation will repeat forever
-            // key - a custom name you set for the specific animation that will play (you can make this name up yourself)
-            // frames - use the texture key (ex: dinoWalk) and then set the sprites from the spritesheet to play in the animation
             key: 'clockGlowing',
             frames: anims.generateFrameNumbers('teslaClock', { start: 0, end: 8 }),
             frameRate: 5,
             repeat: -1
         });
     }
+    // ---------------------------------------------------
 
+    // level 3 items spritesheet animations
+    // ---------------------------------------------------
     if (!anims.exists('guitarsSelection')){
         anims.create({
             key:'guitarsSelection',
@@ -472,7 +413,10 @@ export function createAnimations(anims){
             repeat: -1
         });
     }
+    // ---------------------------------------------------
 
+    // level 4 items spritesheet animations
+    // ---------------------------------------------------
     if (!anims.exists('torchFlameActive')) {
         anims.create({
             key: 'torchFlameActive',
@@ -553,7 +497,10 @@ export function createAnimations(anims){
             repeat: -1
         });
     }
+    // ---------------------------------------------------
 
+    // level 5 items spritesheet animations
+    // ---------------------------------------------------
     if (!anims.exists('UFOglow')) {
         anims.create({
             key: 'UFOglow',
@@ -644,7 +591,10 @@ export function createAnimations(anims){
             repeat: 0
             });
     }
+    // ---------------------------------------------------
 
+    // level 7  spritesheet animations
+    // ---------------------------------------------------
     if (!anims.exists('digMoonFloor')) {
         anims.create({
             key: 'digMoonFloor',
@@ -654,6 +604,8 @@ export function createAnimations(anims){
         });
     }
 
+    // level 8  spritesheet animations
+    // ---------------------------------------------------
     if (!anims.exists('lavaFlow')) {
         anims.create({
             key: 'lavaFlow',
@@ -737,7 +689,6 @@ export function createAnimations(anims){
 
     }
 
-
     if (!anims.exists('frostDamageBoss')) {
         anims.create({
             key: 'frostDamageBoss',
@@ -766,20 +717,9 @@ export function createAnimations(anims){
             repeat: 0
         });
     }
-
-    // if (!anims.exists('epiloguePlayMovie')) {
-    //     anims.create({
-    //         key: 'epiloguePlayMovie',
-    //         frames: anims.generateFrameNumbers('epilogueEscapeMovie', { start: 0 }),
-    //         frameRate: 3,
-    //         repeat: 0,
-    //         hideOnComplete: false
-    //     });
-    // }
-
-
-
-    
+    // ---------------------------------------------------
+    // ---------------------------------------------------
+    // Coda scene beach movie spritesheet animation
     if (!anims.exists('codaPlayMovie')) {
         anims.create({
             key: 'codaPlayMovie',

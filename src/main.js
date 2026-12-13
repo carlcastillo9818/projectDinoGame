@@ -1,3 +1,5 @@
+/* This file contains all references to every level (scene) js file for the project, 
+the correct window configuration size, and other properties to ensure game runs properly.*/
 import { Boot } from './scenes/Boot';
 import { EasterEgg } from './scenes/EasterEgg';
 import { Level1 } from './scenes/Level1';
@@ -10,7 +12,6 @@ import { Level7 } from './scenes/Level7';
 import { Level8 } from './scenes/Level8';
 import { Epilogue } from './scenes/Epilogue';
 import { Coda } from './scenes/Coda';
-import { GameOver } from './scenes/GameOver';
 import { MainMenu } from './scenes/MainMenu';
 import { Preloader } from './scenes/Preloader';
 import { FontPlugin } from 'phaser-font-plugin';
@@ -69,7 +70,6 @@ const config = {
         Level8,
         Epilogue,
         Coda,
-        GameOver
     ]
 };
 

@@ -1,17 +1,19 @@
 import { Scene } from 'phaser';
 import { createAnimations } from './Animations.js';
 
+// Easter Egg scene for the game, responsible for displaying a hidden easter egg (in level 1) and allowing the player to exit back to the main game.
 export class EasterEgg extends Scene {
     constructor() {
         super('EasterEgg');
     }
 
     create() {
-        // Background and object setup
+        // Animated background 
         this.easterEggBackground = this.add.sprite(this.scale.width / 2, this.scale.height / 2, 'easterEggBG');
         this.easterEggBackground.setScale(1, 1.1);
         this.easterEggBackground.play('easterEggAnimate2');
-
+        
+        // added static image on top of the background
         this.easterEggObj = this.add.sprite(this.scale.width / 2, this.scale.height / 2, 'easterEgg1');
 
         // MOUSE / TOUCH EXIT BUTTON 
@@ -41,9 +43,8 @@ export class EasterEgg extends Scene {
         });
     }
 
-    // This function stops this scene and returns to Level1 (the main game scene)
+    // This function handles exiting the easter egg scene and returning to level 1 (with the player having been moved to a different position)
     exitEasterEgg() {
-
         let level1Scene = this.scene.get('Level1');
         if (level1Scene && level1Scene.playerDino) {
             level1Scene.playerDino.x = 260; // Moves player safely outside the entry zone!

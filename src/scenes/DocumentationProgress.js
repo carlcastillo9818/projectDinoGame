@@ -7,6 +7,22 @@ current things to fix or add or check:
 1)player is falling through the bridge platform blocks after reverting from blue dino to green dino form,  find a way to fix this with assistants help.
 2) review comments in each js level file then remove this documentation progress file and keep a backup on your computer.
 
+12/11 continued going through each code js file to review comments and delete any unnecessary ones. 
+Epilogue.js,
+MainMenu.js
+
+12/10 started going through each code js file to review comments and delete any unnecessary ones. 
+Animations.js
+Boot.js
+buttonComponent.js
+Coda.js
+Credits.js
+EasterEgg.js
+EndingAudioScene.js
+Preloader.js
+Options.js
+utilFunctions.js
+
 12/6/26 added scrolling credits text, work on making sure all credits are lined up properly and can be read properly.
 
 12/6/26 added a few more sound effects for each boss fight specifically (skeleton mage, robot, and human scientist),

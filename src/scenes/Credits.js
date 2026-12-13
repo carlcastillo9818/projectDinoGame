@@ -1,17 +1,15 @@
 import { Scene } from 'phaser';
 import ButtonComponent from './buttonComponent.js';
 import { createAnimations } from './Animations.js';
+
+// Credits scene for the game, responsible for displaying the credits and allowing the player to return to the main menu / title menu.
 export class Credits extends Scene{
     constructor() {
         super('Credits');
-        //this.music;
     }
 
     create() {
-        console.log('Credits.create');
-
         // allow player to use arrow keys or wasd keys in credit menu selection of buttons
-        // Arrow keys
         this.cursors = this.input.keyboard.createCursorKeys();
 
         // WASD + Enter
@@ -19,17 +17,16 @@ export class Credits extends Scene{
             enter: Phaser.Input.Keyboard.KeyCodes.ENTER
         });
 
-
         // the background from the title scene will carry over to the options scene
         this.menuBackground = this.physics.add.sprite(500, 320, 'titleScreenBG2');
         this.menuBackground.body.allowGravity = false;
-        // // load in all animations for all spritesheets here (its important to place  these line before all spritesheet objects are loaded in)
+
+        // load in all animations for all spritesheets here 
         createAnimations(this.anims);
 
         this.menuBackground.play('mainMenuBackgroundTwinkle');
 
-
-        /* Button component code will be used instead of the code above, this ensures the user can only proceed to the game
+        /* Button component code will be used here, this ensures the user can only proceed to the game
         if they click on the button and not anything else.*/
         const goBackButton = new ButtonComponent({
             scene: this,
@@ -43,7 +40,7 @@ export class Credits extends Scene{
             }
         });
 
-        // SCROLLING TEXT IN CREDITS SETUP
+        // Scrolling credits formatted to fit within the defined credits box
         const boxX = 80;
         const boxY = 130;
         const boxWidth = 860;
@@ -55,13 +52,13 @@ export class Credits extends Scene{
 
         const creditsContent = [
             'CREDITS',
-            'Carlos C. - Developer',
-            'Rania N. - Designer',
-            'Benjamin B. - Game Tester',
-            'Nicole L. - Game Tester',
-            'Emily T. - Game Tester',
-            'CodeMan38 - Press Start2P Font Creator ',
-            'DeepDive Game Studio - Animal Sprites Asset Pack ',
+            'Carlos C. - Programmer',
+            'Rania N. - Art Designer',
+            'Benjamin B. - Menu Tester',
+            'Nicole L. - Level Tester',
+            'Emily T. - Level Tester',
+            'Press Start2P Font Creator by CodeMan38',
+            'Animal Sprites Assets by DeepDive',
             'Lvl 1 Music by RasmusDamsgaard',
             'Lvl 2 Music by MintoDog',
             'Lvl 3 Music by Sygil',
@@ -72,10 +69,10 @@ export class Credits extends Scene{
             'Lvl 8 Music by MatthewPablo',
             'Title Scene Music by Juhani Junkala',
             'Ending Scene Music by Lesiakower',
-            'All sound FX by various artists below: phoenix1291',
+            'Sound Effects by: phoenix1291,',
             'vinrex, greg300, prettylobster',
-            'spring spring, littlerobotsoundfactory',
-            'mobeyeeSounds,packsmithy, diego200052'
+            'spring spring, littlerobotsoundfactory,',
+            'mobeyeeSounds, packsmithy, diego200052'
             // Add more lines here
         ].join('\n');
 
@@ -110,7 +107,7 @@ export class Credits extends Scene{
         this.selectedIndex = 0;
         this.highlightButton(this.selectedIndex);
 
-        // --- NEW: TOUCH CONTROL LISTENERS FOR MENU BUTTONS ---
+        // Touch control listener for menu buttons
         this.menuButtons.forEach((btn, index) => {
             // Ensure interactive is enabled on the underlying Game Object or Container
             const target = btn.gameObject || btn.container || btn;
@@ -130,7 +127,7 @@ export class Credits extends Scene{
                     }
                 });
 
-                // Optional: Highlight button when pointer hovers over it on desktop
+                // Optional: Highlight button when pointer hovers over it (using computer mouse)
                 target.on('pointerover', () => {
                     this.selectedIndex = index;
                     this.highlightButton(this.selectedIndex);
@@ -170,23 +167,18 @@ export class Credits extends Scene{
 
         // Safe check in case keyboard plugin is missing on mobile
         if (!this.cursors || !this.keys) return;
-
         
         // keyboard WASD and arrow keys are defined and can be used to select the button to be highlighted
         const enterPressed =
             Phaser.Input.Keyboard.JustDown(this.keys.enter);
 
-
         // enter triggers the current 'button' to be activated after it gets pushed
         if (enterPressed) {
             this.sound.play('menuAcceptSound1', { volume: 0.8 }); // play menu accept sound effect when the player presses enter to select a button
 
-            console.log(`Enter pressed on button index: ${this.selectedIndex}`);
             const selectedButton = this.menuButtons[this.selectedIndex];
             selectedButton.onPush();
             this.time.delayedCall(100, () => selectedButton.onPull());
         }
-
     }
-
 }

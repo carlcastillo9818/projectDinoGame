@@ -1,5 +1,6 @@
 import { Scene } from 'phaser';
 
+// This scene loads in all the assets that make up the entire game (sprites, images, tilemaps, audio)
 export class Preloader extends Scene
 {
     constructor ()
@@ -9,8 +10,7 @@ export class Preloader extends Scene
 
     init ()
     {
-
-        //  We loaded this image in our Boot Scene, so we can display it here
+        //  Loaded this image in the Boot Scene, so we can display it here
         // the x and y coordinates will be (width / 2) and ( height / 2 ) because phaser3 defaults all image positions to the top left corner 
         this.add.image(500, 320, 'titleScreenBG');
 
@@ -23,26 +23,18 @@ export class Preloader extends Scene
         //  Use the 'progress' event emitted by the LoaderPlugin to update the loading bar
         this.load.on('progress', (progress) => {
 
-            //  Update the progress bar (our bar is 464px wide, so 100% = 464px)
+            //  Update the progress bar (the bar is 464px wide, so 100% = 464px)
             bar.width = 4 + (460 * progress);
-
         });
-
-
     }
 
     preload ()
     {
-        
-        //  Load the assets for the game - indicate folder location
+        //  the main path that all game asset objects are contained in
         this.load.setPath('assets');
 
         // image and sprite sheet for the title screen
-        // this.load.image('titleScreenBG', 'assets/mainMenuBackground.png');
         this.load.spritesheet('titleScreenBG2', 'titleOptionsCreditsMenus/mainMenuBackground2.png', { frameWidth: 1000, frameHeight: 640 });
-
-        // loading screen logo img (generic phaser logo)
-        // this.load.image('logo', 'logo.png');
 
         // level backgrounds
         this.load.image('lvl1bg', 'backgrounds/daylightbackground.png');
@@ -53,14 +45,12 @@ export class Preloader extends Scene
         this.load.spritesheet('lvl6bg', 'backgrounds/Level6BGs/animalCloudySkyBossFight2.png', { frameWidth: 1920, frameHeight: 640 });
         this.load.image('lvl7bg', 'backgrounds/Level7BGs/moonMountains.png');
         this.load.image('lvl8bg', 'backgrounds/Level8BGs/GrayLabInteriorBlackBorder2.png');
-        // this.load.spritesheet('lvl9bg', 'backgrounds/Level9BGs/placeholderBg.png');
 
         // all title scene buttons (also may appear in option scene and credits scene)
         this.load.image('goBackButton', 'titleOptionsCreditsMenus/buttons/back button.png');
         this.load.image('continueButton1', 'titleOptionsCreditsMenus/buttons/Continue Button.png');
         this.load.image('goTitleScreenButton1', 'titleOptionsCreditsMenus/buttons/go back to title screen button.png');
         this.load.image('creditsScreen1', 'titleOptionsCreditsMenus/CreditsBackground.png');
-
 
         // load spritesheets below
         // green dinosaur (smaller version)
@@ -90,7 +80,7 @@ export class Preloader extends Scene
         this.load.image('beatlesImg', 'sprites/Characters/All4BeatlesUnited.png');
 
 
-        // Idle speech bubble sprite sheet (aka box,cloud) for NPC's to use when they're not speakinig (idle state)
+        // Idle speech bubble sprite sheet (aka box,cloud) for NPC's to use when they're not speaking (idle state)
         this.load.spritesheet('speechBubble', 'sprites/Misc/speechCloudSpriteSheet.png', { frameWidth: 256, frameHeight: 256 });
 
         // dialog sprite (when George Washington is talking, this replaces the dots with actual text from spritesheet)
@@ -111,21 +101,20 @@ export class Preloader extends Scene
         // dialog sprite for the alien named Alpha, in the desert level
         this.load.spritesheet('alienSpeech', 'sprites/Misc/alienDialogue5.png', { frameWidth: 256, frameHeight: 256 });
         
-        // dialog sprite for the astronaut, in the moon space level
+        // dialog sprite for the astronaut Ruthy, in the moon space level
         this.load.spritesheet('astronautSpeech', 'sprites/Misc/ruthyQuoteV5.png', { frameWidth: 256, frameHeight: 256 });
         
-        
-        // horse npcs
+        // horse npcs in lvl 1
         this.load.image('horseImg1', 'sprites/Characters/Horse 1.png');
         this.load.image('horseImg2', 'sprites/Characters/Horse 2.png');
 
-        // robot t-rex npcs
+        // robot t-rex npcs enemies
         this.load.spritesheet('roboTyrano', 'sprites/Characters/Trex Robot.png', { frameWidth: 120, frameHeight: 120 });
 
         // robot triceratops npc
         this.load.spritesheet('roboTricera', 'sprites/Characters/TriceraRobotFinal.png', { frameWidth: 250, frameHeight: 200 });
 
-        // robot terasaur npc (flying)
+        // robot pterosaur npc (flying)
         this.load.spritesheet('roboPteros', 'sprites/Characters/PterosaurRobotFinal3.png', { frameWidth: 120, frameHeight: 120 });
 
         this.load.spritesheet('roboTyranoDeath', 'sprites/Characters/DeadRoboTRex1.png', { frameWidth: 120, frameHeight: 120 });
@@ -133,8 +122,7 @@ export class Preloader extends Scene
         this.load.spritesheet('roboPterosDeath', 'sprites/Characters/DeadRoboPtero1.png', { frameWidth: 120, frameHeight: 120 });
 
 
-        // TIME PORTAL that appears at the end of the level (it will have multiple frames of animation for the swirl effect)
-        //this.load.spritesheet('timePortal','sprites/Misc/TimePortalPixelsPurple2.png', {frameWidth:256, frameHeight:256});
+        // TIME PORTAL that appears at the end of certain levels
         this.load.spritesheet('timePortal', 'sprites/Misc/TimePortalPixelsColor2.png', { frameWidth: 256, frameHeight: 256 });
 
         // food power ups 
@@ -147,17 +135,15 @@ export class Preloader extends Scene
         // blue fire projectile (that the player shoots out)
         this.load.spritesheet('blueFireBall', 'sprites/Misc/Blue flame projectile.png', { frameWidth: 512, frameHeight: 512 });
 
-        // easter egg animation in the first level (the easter egg is a secret that the player can find, and it will trigger this animation to play)
+        // easter egg animation in the first level (must press a certain button to trigger it...near the first house)
         this.load.spritesheet('easterEgg1', 'sprites/Misc/dachshundFunny.png.gif', { frameWidth: 640, frameHeight: 478 });
         this.load.spritesheet('easterEggBG', 'sprites/Misc/SecretBG.png', { frameWidth: 1000, frameHeight: 600 });
 
-        // active and inactive food blocks (that will hold the food which is a separate sprite)
+        // active and inactive food blocks (one holds the food and the other is blank)
         this.load.spritesheet('FoodBlockActive', 'sprites/Misc/FoodBlock1.png', { frameWidth: 64, frameHeight: 64 });
         this.load.spritesheet('FoodBlockInactive', 'sprites/Misc/FoodBlock2.png', { frameWidth: 64, frameHeight: 64 });
 
-        // load tileset images 
-        // BACKGROUNDS layer -> dino can jump or walk through these
-        //this.load.image('skybg', 'backgrounds/daylightbackground.png');
+        // BACKGROUNDS layer -> dino can jump or walk in front of these
         this.load.image('grasstiles2', 'backgrounds/Grass2.png');
         this.load.image('flagtiles', 'backgrounds/America Flag.png');
         this.load.image('house1tiles', 'backgrounds/house1.png');
@@ -171,7 +157,6 @@ export class Preloader extends Scene
         this.load.image('lowerblocktiles', 'platforms and obstacles/Square Platform Lower.png');
         this.load.image('upperblocktiles', 'platforms and obstacles/Square Platform Upper.png');
         
-        // I ended up taking roof 1 and merging it with house 1 tiles so roof 1 is part of house 1 tiles.
         this.load.image('roof2', 'platforms and obstacles/roof 2.png');
         this.load.image('pole1', 'platforms and obstacles/Pole 1.png');
         this.load.image('pole2', 'platforms and obstacles/pole 2.png');
@@ -260,13 +245,6 @@ export class Preloader extends Scene
         this.load.spritesheet('bunkerSprite', 'backgrounds/Level5BGs/airbaseBldg.png', { frameWidth: 512, frameHeight: 256 });
         this.load.spritesheet('signSprite', 'backgrounds/Level5BGs/restrictSigns.png', { frameWidth: 128, frameHeight: 256 });
 
-        // MOVING PLATFORMS layer -> dino can collide with these and they will LOSE the level.
-        // the images below have already been loaded in this file, many lines above, so just putting this here for reference.
-        // this.load.image('platformtiny1', 'platforms and obstacles/PlatformBlock1tiny.png');
-        // this.load.image('platformtiny2', 'platforms and obstacles/PlatformBlock2tiny.png');
-        // this.load.image('lowerblocktiles', 'platforms and obstacles/Square Platform Lower.png');
-        // this.load.image('upperblocktiles', 'platforms and obstacles/Square Platform Upper.png');
-
         // lvl 6 (boss fight 2) specific items, character, backgrounds
         this.load.spritesheet('bossFightSkyBG', 'backgrounds/Level6BGs/animalCloudySkyBossFight2.png', { frameWidth: 1920, frameHeight: 640 });
         this.load.spritesheet('UfoExteriorBG', 'backgrounds/Level6BGs/UFOExterior1.png', { frameWidth: 1920, frameHeight: 640 });
@@ -321,14 +299,12 @@ export class Preloader extends Scene
         // epilogue scene and bonus scene spritesheets
         this.load.spritesheet('epilogueEscapeMovie', 'backgrounds/Level9BGs/familyReunitedEpilogue2.png', { frameWidth: 1024, frameHeight: 640 });
         this.load.spritesheet('bonusBeachMovie', 'backgrounds/Level9BGs/postCreditsScene.png', { frameWidth: 1024, frameHeight: 640 });
-        
 
-
-        // load in each button image to be used for the button components in the mainmenu js file
-        this.load.spritesheet('button1', 'sprites/Misc/MenuButton1.png', { frameWidth: 512, frameHeight: 512 });
-        this.load.spritesheet('button2', 'sprites/Misc/MenuButton2.png', { frameWidth: 512, frameHeight: 512 });
-        this.load.spritesheet('button3', 'sprites/Misc/MenuButton3.png', { frameWidth: 512, frameHeight: 512 });
-        this.load.spritesheet('button4', 'sprites/Misc/MenuButton4.png', { frameWidth: 512, frameHeight: 512 }); // go back button on the options and credits scenes
+        // load in each button image to be used for the button components in the main menu js file
+        this.load.spritesheet('button1', 'sprites/Misc/MenuButton1.png', { frameWidth: 512, frameHeight: 512 }); // blue button
+        this.load.spritesheet('button2', 'sprites/Misc/MenuButton2.png', { frameWidth: 512, frameHeight: 512 }); // green
+        this.load.spritesheet('button3', 'sprites/Misc/MenuButton3.png', { frameWidth: 512, frameHeight: 512 }); // orange
+        this.load.spritesheet('button4', 'sprites/Misc/MenuButton4.png', { frameWidth: 512, frameHeight: 512 }); // yellow - go back button on the options and credits scenes
         this.load.spritesheet('button5', 'sprites/Misc/MenuButton5.png', { frameWidth: 512, frameHeight: 512 }); // unmute button
         this.load.spritesheet('button6', 'sprites/Misc/MenuButton6.png', { frameWidth: 512, frameHeight: 512 }); // mute button
 
@@ -357,7 +333,6 @@ export class Preloader extends Scene
         // final boss eonamous - head icon next to the hearts life meter
         this.load.spritesheet('bossIcon3', 'sprites/Misc/eonamousHeadSprite.png', { frameWidth: 64, frameHeight: 64 });
 
-
         // each levels background music goes here
         this.load.audio('title_music', 'audio/main menu theme/Juhani Junkala [Chiptune Adventures].ogg');
         this.load.audio('level1_music', 'audio/music for each level/level 1 music/march.ogg');
@@ -368,23 +343,16 @@ export class Preloader extends Scene
         this.load.audio('level6_music', 'audio/music for each level/level 6 music/return_of_the_omega_droid.wav');
         this.load.audio('level7_music', 'audio/music for each level/level 7 music/03_racing_through_asteroids_loop.ogg');
         this.load.audio('level8_music', 'audio/music for each level/level 8 music/Orbital Colossus.mp3');
-        this.load.audio('epilogue_music', 'audio/music for each level/ending coda music/lesiakower-victory-screen-150573.mp3');
-        // this.load.audio('bonusScene_music', 'audio/music for each level/bonus scene music/postCreditsSceneMusic.ogg');
-    
+        this.load.audio('epilogue_music', 'audio/music for each level/ending coda music/lesiakower-victory-screen-150573.mp3');    
 
         //sound effect audio files for the game go here
         this.load.audio('jumpSound', 'audio/sound effects/Jump/OGG/Jump.ogg');
         this.load.audio('jumpSound2', 'audio/sound effects/Jump/OGG/Jump2.ogg');
-
         this.load.audio('playerDeathSound2', 'audio/sound effects/Lose/OGG/Lose.ogg');
-
         this.load.audio('fireBallSound', 'audio/sound effects/Laser-weapon/OGG/Laser-weapon.ogg');
-
         this.load.audio('hitFoodBlockSound', 'audio/sound effects/1up/OGG/hitFoodBlock.ogg');
-
         this.load.audio('powerUpCollectSound1', 'audio/sound effects/Coins/OGG/foodCollectSound.ogg');
         this.load.audio('powerUpCollectSound2', 'audio/sound effects/Power-up/OGG/Powerup1.ogg');
-
         this.load.audio('playerRevertFormSound', 'audio/sound effects/1up/OGG/revertFormSound.ogg');
         this.load.audio('crushEnemySound', 'audio/sound effects/Explosions/OGG/stompEnemyDead.ogg');
 
@@ -408,7 +376,6 @@ export class Preloader extends Scene
 
         this.load.audio("menuScrollSound1", "audio/sound effects/mainMenuSounds/MenuScrollSound.wav");
         this.load.audio("menuAcceptSound1", "audio/sound effects/mainMenuSounds/MenuAcceptSound.wav");
-
         this.load.audio("teleporterWooshSound", "audio/sound effects/Teleport/teleporterSound.mp3");
 
     }
@@ -417,8 +384,7 @@ export class Preloader extends Scene
     {
         //  When all the assets have loaded, it's often worth creating global objects here that the rest of the game can use.
         //  For example, you can define global animations here, so we can use them in other scenes.
-
-        //  Move to the MainMenu. You could also swap this for a Scene Transition, such as a camera fade.
+        //  Starting in the MainMenu. You could also swap this for a Scene Transition, such as a camera fade.
         this.scene.start('MainMenu');
 
 

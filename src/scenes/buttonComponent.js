@@ -1,5 +1,5 @@
 // this class was used in our previous game Azetude for the main menu buttons
-//  I have modified it slightly to work better in this PROJECT DINO game
+//  I have modified it slightly to work for the PROJECT DINO game
 class ButtonComponent extends Phaser.GameObjects.Container {
     constructor(config) {
         super(config.scene);
@@ -7,6 +7,7 @@ class ButtonComponent extends Phaser.GameObjects.Container {
         this.spawnButton();
     }
 
+    // Spawns a button with a background image and text, and handles pointer interactions.
     spawnButton() {
         this.x = this.config.x;
         this.y = this.config.y;
@@ -87,4 +88,5 @@ class ButtonComponent extends Phaser.GameObjects.Container {
     }
 }
 
+// Exporting the ButtonComponent class for use in other parts of the game.
 export default ButtonComponent;

@@ -1,6 +1,7 @@
 import { Scene } from 'phaser';
 import { createAnimations } from './Animations.js';
 
+// Epilogue scene for the game, responsible for displaying the final cinematic sequence before the coda beach scene.
 export class Epilogue extends Scene {
     constructor() {
         super('Epilogue');
@@ -11,21 +12,17 @@ export class Epilogue extends Scene {
 
         // launch the background music specifically made for this level and the next level (two final scenes)
         if (!this.scene.isActive('EndingAudioScene')) {
-            // launch will keep the audio scene playing in the 'background' instead of overriding and hiding the level 9 (epilogue) or level 10 (coda) scenes
+            // launch will keep the audio scene playing in the 'background' instead of overriding and hiding the final scenes
             this.scene.launch('EndingAudioScene');
         }
 
-        // print test statement - delete later
-        console.log('Level9 epilogue.create');
-
-        // create tilemap and add tileset imgs to it
+        // create tilemap var (from Tiled)
         this.map9 = this.make.tilemap({ key: 'map9' });
 
-        // load in all animations for all spritesheets here (its important to place  these line before all spritesheet objects are loaded in)
+        // load in all animations for all spritesheets here (place this line before all spritesheet objects are loaded in)
         createAnimations(this.anims);
         
-
-        // Create standard, smooth animation (no complex per-frame duration math needed)
+        // Set up the epilogue movie animation if it doesn't already exist
         if (!this.anims.exists('epiloguePlayMovie')) {
             this.anims.create({
                 key: 'epiloguePlayMovie',
@@ -38,7 +35,6 @@ export class Epilogue extends Scene {
 
         // Grab  Tiled object layer and spawn the sprite
         const epilogueMovieObjLayer = this.map9.getObjectLayer('epilogueMovie').objects.at(0);
-
         if (epilogueMovieObjLayer) {
             const movieBG = this.add.sprite(epilogueMovieObjLayer.x, epilogueMovieObjLayer.y, 'epilogueEscapeMovie');
             movieBG.setOrigin(0, 1);
@@ -61,7 +57,7 @@ export class Epilogue extends Scene {
                     movieBG.anims.pause();
 
                     const holdTime = textFramePauses[frameNumber];
-                    console.log(`Pausing on text frame ${frameNumber} for ${holdTime}ms`);
+                    // console.log(`Pausing on text frame ${frameNumber} for ${holdTime}ms`);
 
                     // Wait for the exact millisecond duration, then resume playback
                     this.time.delayedCall(holdTime, () => {
@@ -70,7 +66,7 @@ export class Epilogue extends Scene {
                 }
             });
 
-            // Play the animation spritesheet (epilogue movie)
+            // Play the animation (an entire scene animation )
             movieBG.play('epiloguePlayMovie');
 
             // Transition to the coda scene when finished
@@ -79,43 +75,14 @@ export class Epilogue extends Scene {
             });
         }
 
-
-
-        // Lock the camera bounds directly to your game screen size (using the map width pixels for perfect size fit, height remains at a fixed value but will be changed later in update method)
-        // this.cameras.main.setBounds(0, 0, this.epilogueBG.widthInPixels, 640);
-
-    
         // left and right LETTER keys (A and D)
         this.wasd = this.input.keyboard.addKeys({
             left: Phaser.Input.Keyboard.KeyCodes.A,
             right: Phaser.Input.Keyboard.KeyCodes.D
         });
 
-        /**
-         * This populates the cursors object with four properties: up, down, left, right, 
-         * that are all instances of Key objects. Then all we need to do is poll these in 
-         * our update loop.
-         */
+        // Create cursor keys for arrow key input
         this.cursors = this.input.keyboard.createCursorKeys();
-        // check for custom keyboard keys (that arent arrow or shift or space by using the code below)
-
-        // game project title being displayed on screen (TEMPLATE CODE, DELETE LATER)
-        // this.gameSampleText = this.add.text(0, 580, 'project dino work in progress made by Cranatis', {
-        //     fontFamily: 'Arial Black', fontSize: 38, color: '#ffffff',
-        //     stroke: '#000000', strokeThickness: 8,
-        //     align: 'center'
-        // });
-
-        // this.gameSampleText.setScrollFactor(0);
-
-        // // keep gamesample text and world count text scrolling as the player moves through the level (so it appears they follow the player)
-        // this.currentWorldCountText = this.add.text(760, 10, `EPILOGUE SCENE`, {
-        //     fontFamily: 'PressStart2P-Regular', fontSize: 25, color: '#ffffff',
-        //     stroke: '#000000', strokeThickness: 6
-        // });
-
-        // keeps the text UI fixed on the screen (object wont scroll with the camera)
-        // this.currentWorldCountText.setScrollFactor(0);
 
         // initialize the high score correctly (to prevent undefined from appearing)
         if (this.registry.get('highScore') == undefined){
@@ -123,7 +90,7 @@ export class Epilogue extends Scene {
             this.registry.set('highScore', this.highScore);
         }
         else{
-            // the high score integer counter (the number will be whatever the player finished with in level 2, this high score carries over between levels)
+            // the high score integer counter (the number will be whatever the player finished with in previous lvl, this high score carries over between levels
             this.highScore = this.registry.get('highScore');
         }
 

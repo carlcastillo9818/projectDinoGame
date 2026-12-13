@@ -1,6 +1,7 @@
 import { Scene } from 'phaser';
 import { createAnimations } from './Animations.js';
 
+// Coda scene for the game, responsible for displaying the ending beach scene of project dino game.
 export class Coda extends Scene {
     constructor() {
         super('Coda');
@@ -8,10 +9,6 @@ export class Coda extends Scene {
 
     create() {
         this.cameras.main.setBackgroundColor('#000000'); // set default background color to black for the epilogue scene
-
-        // print test statement - delete later
-        console.log('Level10 coda.create');
-
 
         // create tilemap and add tileset imgs to it
         this.map10 = this.make.tilemap({ key: 'map10' });
@@ -26,7 +23,6 @@ export class Coda extends Scene {
         if (codaMovieObjLayer) {
             const movieBG = this.add.sprite(codaMovieObjLayer.x, codaMovieObjLayer.y, 'codaPlayMovie');
 
-                        
             // Adjust the sprite's origin POSITION to match the Tiled object's position 
             // using 0 as arg will set the sprites position to its top left corner.
             // using 0.5 will set the sprites position to its center.
@@ -50,17 +46,6 @@ export class Coda extends Scene {
          * our update loop.
          */
         this.cursors = this.input.keyboard.createCursorKeys();
-        // check for custom keyboard keys (that arent arrow or shift or space by using the code below)
-
-        // game project title being displayed on screen (TEMPLATE CODE, DELETE LATER)
-        // this.gameSampleText = this.add.text(0, 580, 'project dino work in progress made by Cranatis', {
-        //     fontFamily: 'Arial Black', fontSize: 38, color: '#ffffff',
-        //     stroke: '#000000', strokeThickness: 8,
-        //     align: 'center'
-        // });
-
-        // keeps the text UI fixed on the screen (object wont scroll with the camera)
-        // this.gameSampleText.setScrollFactor(0);
 
         this.currentWorldCountText = this.add.text(this.cameras.main.centerX, this.cameras.main.centerY - 200, `THE END`, {
             fontFamily: 'PressStart2P-Regular', fontSize: 80, color: '#ffffff',
@@ -78,7 +63,7 @@ export class Coda extends Scene {
             this.registry.set('highScore', this.highScore);
         }
         else{
-            // the high score integer counter (the number will be whatever the player finished with in level 2, this high score carries over between levels)
+            // the high score integer counter (the number will be whatever the player accumulated, this high score carries over between levels)
             this.highScore = this.registry.get('highScore');
         }
 

@@ -1,6 +1,8 @@
 import { Scene } from 'phaser';
 import ButtonComponent from './buttonComponent.js';
 import { createAnimations } from './Animations.js';
+
+// This scene is the options screen that appears within the main menu scene (with the ability to mute and unmute audio)
 export class Options extends Scene {
     constructor() {
         super('Options');
@@ -26,9 +28,8 @@ export class Options extends Scene {
         this.menuBackground = this.physics.add.sprite(500, 320, 'titleScreenBG2');
         this.menuBackground.body.allowGravity = false;
 
-        // // load in all animations for all spritesheets here (its important to place  these line before all spritesheet objects are loaded in)
+        // load in all animations for all spritesheets here 
         createAnimations(this.anims);
-
         this.menuBackground.play('mainMenuBackgroundTwinkle');
 
          /* Button component code will be used instead of the code above, this ensures the user can only proceed to the game
@@ -62,7 +63,6 @@ export class Options extends Scene {
             background: 'button5',
             onPush: this.playAllAudio.bind(this)
         });
-
 
         // menu buttons , index that represents the current selected button, and a function to highlight the current button
         this.menuButtons = [goBackButton,muteButton,soundButton];
@@ -116,21 +116,16 @@ export class Options extends Scene {
     goToTitleScene() {
         // stop the music before going back to the title screen
         //this.music.stop();
-        console.log("hi carl");
         this.scene.start('MainMenu');
     }
 
     // This method mutes all in-game music and sounds
     muteAllAudio() {
-
-        console.log("muting all music");
         this.sound.mute = true;
     }
 
     // This method plays all in-game music and sounds
     playAllAudio() {
-        console.log("unmuting all music");
-
         this.sound.mute = false;
     }
 
@@ -139,7 +134,6 @@ export class Options extends Scene {
         // Safe check in case keyboard plugin is missing on mobile
         if (!this.cursors || !this.keys) return;
 
-        
         // keyboard WASD and arrow keys are defined and can be used to select the button to be highlighted
         const leftPressed =
             Phaser.Input.Keyboard.JustDown(this.cursors.left) ||
