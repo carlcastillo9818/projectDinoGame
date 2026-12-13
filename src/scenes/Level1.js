@@ -12,9 +12,7 @@ export class Level1 extends Scene
 
     create ()
     {
-        // print test statement - delete later
-        console.log('Level1.create');
-
+        // console.log('Level1.create');
 
         // Play background music for this current scene 
         this.bgMusic = playLoopingMusic(this, 'level1_music', 0.6);
@@ -79,15 +77,6 @@ export class Level1 extends Scene
         platformslayer.setCollisionByProperty({collides:true});
         htpflayer.setCollisionByProperty({ collides: true });
 
-        // debuging tilemap layer to see which tiles are set to collide....
-        // for example, you may want to check which GRASS tiles in the Tiled app have collision
-        // enabled, and this will let you see that.
-        //place_variable_layer_name_here.renderDebug(this.add.graphics(), {
-        //    tileColor: null, // Non-colliding tiles won't be drawn 
-        //    collidingTileColor: new Phaser.Display.Color(243, 134, 48, 200), // Colliding tiles 
-        //    faceColor: new Phaser.Display.Color(40, 39, 37, 150) // Colliding face edges
-        //});
-
         // this object layer handles time sprite object layer
         const timePortalLayer = map.getObjectLayer('timePortal');
         const timePortalObjs = timePortalLayer.objects.filter(obj => obj.properties.some(prop => prop.name === 'spritename' && prop.value === 'portal'));
@@ -125,7 +114,7 @@ export class Level1 extends Scene
             if (obj.properties){
                 obj.properties.forEach(prop => {
                     customProperties[prop.name] = prop.value;
-                    console.log(`${prop.name} --- ${prop.value}`);
+                    // console.log(`${prop.name} --- ${prop.value}`);
                     // custom property 1 might be spriteName, customProperty 2 might be something else, etc. presented as a dict/hash map
                 })
             }
@@ -135,42 +124,42 @@ export class Level1 extends Scene
             // use the dictionary above to check if the keys in the key-val pairs match with the literal food names below
             switch (customProperties.spritename){
                 case 'pizza':
-                    console.log("sprite picked was the pizza food item");
+                    // console.log("sprite picked was the pizza food item");
                     foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup');
                     
                     // assign the two custom properties for the game object in phaser3
                     foodObj.isFirstPizza = customProperties.firstPizza;
                     foodObj.isSecondPizza = customProperties.secondPizza;
 
-                    if(foodObj.isFirstPizza){
-                        console.log("this food obj has boolean property firstPizza set to True");
-                        console.log("this food obj is the first pizza in the level");
-                    }
+                    // if(foodObj.isFirstPizza){
+                    //     console.log("this food obj has boolean property firstPizza set to True");
+                    //     console.log("this food obj is the first pizza in the level");
+                    // }
 
-                    if (foodObj.isSecondPizza){
-                        console.log("this food obj has boolean property secondPizza set to True");
-                        console.log("this food obj is the second pizza in the level");
-                    }
+                    // if (foodObj.isSecondPizza){
+                    //     console.log("this food obj has boolean property secondPizza set to True");
+                    //     console.log("this food obj is the second pizza in the level");
+                    // }
                     
                     break;
                 case 'bean':
-                    console.log("sprite picked was the bean food item");  
+                    // console.log("sprite picked was the bean food item");
                     foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup2');
                     break;
                 case 'mintIceCream':
-                    console.log("sprite picked was the mint ice cream food item");
+                    // console.log("sprite picked was the mint ice cream food item");
                     foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup3');
                     break;
                 case 'strwbIceCream':
-                    console.log("sprite picked was the strawberry ice cream food item");
+                    // console.log("sprite picked was the strawberry ice cream food item");
                     foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup4');
                     break;
                 case 'ChVanillaIceCream':
-                    console.log("sprite picked was the vanilla ice cream food item");
+                    // console.log("sprite picked was the vanilla ice cream food item");
                     foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup5');
                     break;
                 default:
-                    console.log(`UNKNOWN SPRITE NAME: ${customProperties.spriteName}`)
+                    // console.log(`UNKNOWN SPRITE NAME: ${customProperties.spriteName}`)
                     return;
             }
 
@@ -180,7 +169,6 @@ export class Level1 extends Scene
             foodObj.setOrigin(0.5);
 
             // more custom properties for the game objects in phaser3
-            //  useful for identifying id number, maybe delete this property later
             foodObj.tiledID = obj.id;
             // identifying which specific food that the current object is acting as
             foodObj.spriteName = customProperties.spritename;
@@ -218,17 +206,17 @@ export class Level1 extends Scene
         spikesLayer.objects.forEach((obj) => {
             let spikeObj;
             if (obj.properties[0].value === 'spikeBlock'){
-                console.log("sprite picked was the spike block!");
+                // console.log("sprite picked was the spike block!");
                 spikeObj = this.add.sprite(obj.x,obj.y,'spikes1');
             }
             else if (obj.properties[0].value === 'spikeField'){
-                console.log("sprite picked was the spike field (multiple spikes in a single row) !");
+                // console.log("sprite picked was the spike field (multiple spikes in a single row) !");
                 spikeObj = this.add.sprite(obj.x, obj.y, 'spikes2');
             }
             else if (obj.properties[0].value === 'spikeCeiling'){
-                console.log("sprite picked was the spike ceiling (multiple spikes upside down) !");
+                // console.log("sprite picked was the spike ceiling (multiple spikes upside down) !");
                 spikeObj = this.add.sprite(obj.x, obj.y, 'spikes3');
-                spikeObj.name = "ceilingSpikes"; // giving a custom name to the sprite object will make it easier to retrieve for operations later
+                spikeObj.name = "ceilingSpikes";
             }
 
             // Adjust the sprite's origin to match the object's position 
@@ -268,8 +256,6 @@ export class Level1 extends Scene
         humanNpcObjLayer.objects.forEach((object) => { 
             let humanObj; 
 
-            // 11-10-24 Managed to troubleshoot this section
-            // the object.properties.sprite should be object.properties[0].value instead, this will work correctly
             // here the game is deciding which sprite image to assign to the sprite var within the object layer that I created in the tiled app.
             // example: carlImg will be picked if the objects' custom property 'spritename' has the value of 'carl' in the tiled app (separate from this window)
             
@@ -295,8 +281,7 @@ export class Level1 extends Scene
             // created two custom properties for the game object
             // custom property (identifying which specific human npc that the current object is)
             humanObj.spriteName = object.properties[0].value;
-
-            console.log(`current sprite loading in is ${humanObj.spriteName}`); // delete these console log debug statements later
+            // console.log(`current sprite loading in is ${humanObj.spriteName}`);
 
             // enable physics for each human item
             this.physics.add.existing(humanObj);
@@ -312,10 +297,10 @@ export class Level1 extends Scene
             let sprite;
             if (object.properties[0].value === 'horse1') {
                 sprite = this.add.sprite(object.x, object.y, 'horseImg1');
-                console.log("sprite picked was the horse 1 sprite");
+                // console.log("sprite picked was the horse 1 sprite");
             } else if (object.properties[0].value === 'horse2') {
                 sprite = this.add.sprite(object.x, object.y, 'horseImg2');
-                console.log("sprite picked was the horse2 sprite");
+                // console.log("sprite picked was the horse2 sprite");
             }
 
             // Adjust the sprite's origin to match the object's position 
@@ -338,11 +323,11 @@ export class Level1 extends Scene
             let cloudSprite;
             if (tiledCloudObj.properties[0].value === 'cloud1'){
                 cloudSprite = this.add.sprite(tiledCloudObj.x,tiledCloudObj.y, 'speechBubble');
-                console.log("sprite picked was the cloud1 sprite");
+                // console.log("sprite picked was the cloud1 sprite");
             }
             else if (tiledCloudObj.properties[0].value === 'cloud2') {
                 cloudSprite = this.add.sprite(tiledCloudObj.x, tiledCloudObj.y, 'speechBubble');
-                console.log("sprite picked was the cloud2 sprite");
+                // console.log("sprite picked was the cloud2 sprite");
             }
 
             // Adjust the sprite's origin to match the Tiled object's position 
@@ -353,8 +338,7 @@ export class Level1 extends Scene
             // created two custom properties for the game object
             // custom property (identifying which specific cloud bubble that the current object is)
             cloudSprite.spriteName = tiledCloudObj.properties[0].value;
-
-            console.log(`CLOUD sprites: current sprite loading in is ${cloudSprite.spriteName}`); // delete these console log debug statements later
+            // console.log(`CLOUD sprites: current sprite loading in is ${cloudSprite.spriteName}`);
 
             // enable physics for each human item
             this.physics.add.existing(cloudSprite);
@@ -385,13 +369,12 @@ export class Level1 extends Scene
             // created custom properties for the game object
             // first custom property to the sprite object (useful for identifying id number when there are many identical blocks)
             block.tiledID = blockObj.id;
-
-            console.log(`block width ${block.width}`);
-            console.log(`block height ${block.width}`);
+            // console.log(`block width ${block.width}`);
+            // console.log(`block height ${block.width}`);
 
             // original y -val position is useful for later when the food block needs to get reset to its original position
             block.initialYPos = block.y;
-            console.log(`the blocks initial y position is at ${block.initialYPos}`);
+            // console.log(`the blocks initial y position is at ${block.initialYPos}`);
 
             // add each new food BLOCK obj to the physics group for collision purposes later!
             this.blocksFoodGroup.add(block);
@@ -438,10 +421,9 @@ export class Level1 extends Scene
 
         // make camera follow player
         this.cameras.main.startFollow(this.playerDino);
-
-        console.log(`The height of the player (internal height) ${this.playerDino.displayHeight}`);
-        console.log(`The width of the player  (internal width) ${this.playerDino.displayWidth}`);
-        console.log(`The x position of the player is ${this.playerDino.x}`);
+        // console.log(`The height of the player (internal height) ${this.playerDino.displayHeight}`);
+        // console.log(`The width of the player  (internal width) ${this.playerDino.displayWidth}`);
+        // console.log(`The x position of the player is ${this.playerDino.x}`);
 
         // setSize - Sets the internal size of this Game Object, as used for frame or physics body creation. (not the sprite image size)
         this.playerDino.setSize(28, 50); // original was 263,420 (width and height)
@@ -449,7 +431,6 @@ export class Level1 extends Scene
         
         //setScale - Sets the scale of this Game Object (Vertical and horizontal) 
         // -- this is like changing the actual sprite size!
-        //this.playerDino.setScale(0.5, 0.5);
 
         // add collision between the player and the specific layers that were defined above
         const layersCollidingToPlayer = [grasslayer,platformslayer,htpflayer];
@@ -549,8 +530,6 @@ export class Level1 extends Scene
             enemy.setSize(50, 50);
             // offset to fix the position of the collision box for this enemy type
             enemy.setOffset(50, 50);
-            //enemy.setScale(0.24, 0.24);
-            //enemy.setSize(500, 270);
 
             //  note: you can use the enemyObj arg to access properties of objects from the Tiled app. (check enemy.tiledID line to see example)
             // the spritename for the object in Tiled
@@ -564,8 +543,6 @@ export class Level1 extends Scene
             enemy.body.allowGravity = false;
             enemy.play('robotpteroswalk', true);
         });
-
-
 
         // collider between the player dino and the FOOD block that will get hit to trigger an item to emerge
         this.physics.add.collider(this.playerDino, this.blocksFoodGroup, (player,foodBlocksGroup) => {
@@ -803,26 +780,26 @@ export class Level1 extends Scene
     
 
     update(){        
-        //console.log(`The x position of the player is ${this.playerDino.x}`);
-        //console.log(`The x position of the time portal is ${this.timePortals.getChildren().at(0).x}`);
+        // console.log(`The x position of the player is ${this.playerDino.x}`);
+        // console.log(`The x position of the time portal is ${this.timePortals.getChildren().at(0).x}`);
 
         // constantly check that the fireball has left the screen boundaries and destroy it
         // when fireball goes past the left border of the current scrolling camera screen then extinguish it 
         this.fireBreathGroup.getChildren().forEach((currFireBall) => {
             if (currFireBall.x < this.cameras.main.worldView.left) {
                 currFireBall.destroy();
-                console.log("FIRE WAS EXTINGUISHED BECAUSE IT WENT BEYOND THE LEFT BORDER OF THE SCREEN!");
+                // console.log("FIRE WAS EXTINGUISHED BECAUSE IT WENT BEYOND THE LEFT BORDER OF THE SCREEN!");
             }
 
             if (currFireBall.x > this.cameras.main.worldView.right) {
                 currFireBall.destroy();
-                console.log("FIRE WAS EXTINGUISHED BECAUSE IT WENT BEYOND THE RIGHT BORDER OF THE SCREEN!");
+                // console.log("FIRE WAS EXTINGUISHED BECAUSE IT WENT BEYOND THE RIGHT BORDER OF THE SCREEN!");
             }
         });
         
         // to activate easter egg, a secret scene will appear
         if ((this.cursors.up.isDown || this.wasd.up.isDown || this.touchInput.fire) && (this.playerDino.x > 200 && this.playerDino.x < 220)){
-            console.log("Currently at an x position between 200 and 220. transitioning to easter egg scene now..");
+            // console.log("Currently at an x position between 200 and 220. transitioning to easter egg scene now..");
             this.scene.pause(); // pause main level until you're finished spending time in the easter egg room
             this.scene.launch('EasterEgg');
         }
@@ -837,7 +814,7 @@ export class Level1 extends Scene
 
         //  no conversations currently occurring between player or any NPC
         if (!this.activeConversation) {
-            //console.log("not in active conversation right now.......");
+            // console.log("not in active conversation right now.......");
             // I made a group (array) of dialogue speech clouds but in reality only one NPC will be talking (so only one speech cloud currently exists in dialogueGroup)
             // if I decide to add more speech clouds throughout the game then I will modify the group code to accomodate each dialogue cloud separately
             this.dialogueGroup.children.iterate(function (speechCloud) {
@@ -860,7 +837,7 @@ export class Level1 extends Scene
 
         // this branch is specifically for when the player is nearing the time portal at the end of the level (being careful because the portal is close to george washington NPC too)
         if ((this.playerDino.x > xPositionTimePortal - 20) && (this.playerDino.x < xPositionTimePortal + 30) && (this.talkedToImportantNPC > 0)){
-            console.log("player is near the time portal and has talked to the important NPC at least ONCE.....now getting ready to trigger teleporation animation!");
+            // console.log("player is near the time portal and has talked to the important NPC at least ONCE.....now getting ready to trigger teleporation animation!");
             this.playerReachedPortal = true;
 
             const woosh = this.sound.get('teleporterWooshSound') || this.sound.add('teleporterWooshSound');
@@ -885,21 +862,18 @@ export class Level1 extends Scene
 
         // different branches, the first one is for when player is in the vicinity of george washington and second one is for when player is near Carl NPC character
         if ((this.playerDino.x > xPositionGWashington - 100) && (this.playerDino.x < xPositionGWashington + 100)){
-            console.log("player is near george washington, ready to talk...");
+            // console.log("player is near george washington, ready to talk...");
            
             // detect the T key is being pressed down so the conversation between player and NPC can begin
             if (Phaser.Input.Keyboard.JustDown(this.keyT) || this.touchInput.talk) {
-                console.log("player has pressed the T key, beginning conversation with washington...");
+                // console.log("player has pressed the T key, beginning conversation with washington...");
                 // setting this flag to be active means the speech cloud won't show the small dots on screen anymore 
                 this.activeConversation = true;
                 
                 // increase this unique counter (by making it 1 then the portal to the next level should work, otherwise while its 0 the portal will not teleport the player to the next level , the player HAS to talk to the important npc at least once to proceed)
                 this.talkedToImportantNPC += 1;
+                // console.log("yes you are in active conversation right now.......");
 
-                //  a conversation has started with the NPC and player
-                console.log("yes you are in active conversation right now.......");
-
-                // quick update: I WILL add more speech clouds so I will create separate code blocks to handle each dialogue cloud separately (depending which NPC the player is talking to)
                 // I directly access the dialogue cloud that I want to manipulate (for the corresponding NPC george washington) and trigger the conversation to play
                 // if player is talking to a different npc in the game then I willl check their x position and retrieve a different dialogue cloud to play its animation like I did below
 
@@ -921,16 +895,14 @@ export class Level1 extends Scene
             }
         }
         else if ((this.playerDino.x > xPositionCarl - 100) && (this.playerDino.x < xPositionCarl + 100)){
-            console.log("player is near carl, ready to talk...");
+            // console.log("player is near carl, ready to talk...");
 
             // detect the T key is being pressed down so the conversation between player and NPC can begin
             if (Phaser.Input.Keyboard.JustDown(this.keyT) || this.touchInput.talk) {
-                console.log("player has pressed the T key, beginning conversation with carl...");
+                // console.log("player has pressed the T key, beginning conversation with carl...");
                 // setting this flag to be active means the speech cloud won't show the small dots on screen anymore 
                 this.activeConversation = true;
-
-                //  a conversation has started with the NPC and player
-                console.log("yes you are in active conversation right now.......");
+                // console.log("yes you are in active conversation right now.......");
 
                 // Start the carl speech dialog animation (when the current loading animation ends)
                 this.dialogueGroup.getChildren().at(1).play('carlSpeechPlaying', true);
@@ -951,10 +923,9 @@ export class Level1 extends Scene
         }
 
 
-        //UPDATE THIS BLOCK IN THE OTHER PREVIOUS LEVELS (MODIFIED ON 2/22/26)
         // check if the player is dead before checking for any other player  movements
         if (this.playerDino.isDead) {
-            console.log("player .isDead is true!");
+            // console.log("player .isDead is true!");
             this.playerDino.setVelocityX(0);
 
             return;
@@ -962,7 +933,7 @@ export class Level1 extends Scene
 
         // check if the BLUE FORM of the dino is in the middle of reverting to its green dino form
         if (this.isReverting) {
-            console.log("player isReverting is true!");
+            // console.log("player isReverting is true!");
             // freeze horizontal movement only
             this.playerDino.setVelocityX(0);
             return;
@@ -970,7 +941,7 @@ export class Level1 extends Scene
 
         // Ensure the player will stop moving when necessary, such as during collision with enemies or during teleporting portal animation
         if (!this.playerDino.body.moves) {
-            console.log("player body.moves is false!");
+            // console.log("player body.moves is false!");
 
             this.playerDino.setVelocity(0); // Bring velocity to 0, ensuring no more movement 
             return; // Exit early
@@ -985,13 +956,12 @@ export class Level1 extends Scene
 
             // Check if E key is down OR touch fire button is being held down
             const isFirePressed = this.keyE.isDown || (this.touchInput && this.touchInput.fire);
-
-            console.log("pressing E key or touch button to shoot fireball!");
+            // console.log("pressing E key or touch button to shoot fireball!");
 
             // when blue dino player presses down on a specific key/touch button, release fireballs 
             // cooldown timer is active for fireCooldown (miliseconds between fireball shots) 
             if (isFirePressed && now - this.lastFireTime >= this.fireCooldown) {
-                console.log("pressing E key or touch button to shoot fireball!");
+                // console.log("pressing E key or touch button to shoot fireball!");
                 shootFireBalls(this);
                 this.lastFireTime = now;
             }
@@ -999,7 +969,7 @@ export class Level1 extends Scene
 
         // when the player is jumping, apply the correct jump physics
         if (this.isJumping) {
-            console.log("player .isJumping is true so now applying correct jump physics!");
+            // console.log("player .isJumping is true so now applying correct jump physics!");
 
             const holdDuration = this.time.now - this.spaceDownTime;
             /**
@@ -1038,7 +1008,7 @@ export class Level1 extends Scene
                 if (this.isTransformed) {
                     // blue dino is hit by an enemy so revert to the green dino form
                     if (this.invincibleDinoState && !isRunning) {
-                        console.log("walking left and hit by enemy...reverting to green form..");
+                        // console.log("walking left and hit by enemy...reverting to green form..");
                         this.playerDino.play('dinoRevertAnim', true);
                     }
                     else {
@@ -1070,7 +1040,7 @@ export class Level1 extends Scene
                 if (this.isTransformed) {
                     // blue dino is hit by an enemy so revert to the green dino form
                     if (this.invincibleDinoState && !isRunning) {
-                        console.log("walking right and hit by enemy...reverting to green form..");
+                        // console.log("walking right and hit by enemy...reverting to green form..");
                         this.playerDino.play('dinoRevertAnim', true);
                     }
                     else {
@@ -1087,8 +1057,6 @@ export class Level1 extends Scene
         }
         // No horizontal dino movement input
         else {
-            // On 2/1/26 I applied this updated version of the else block to levels 1,2 and all other levels up to this point
-
             // console.log("player body is NOT touching the floor yet....");
 
             // Always stop horizontal movement

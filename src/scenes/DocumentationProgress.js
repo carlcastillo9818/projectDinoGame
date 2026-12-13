@@ -7,6 +7,11 @@ current things to fix or add or check:
 1)player is falling through the bridge platform blocks after reverting from blue dino to green dino form,  find a way to fix this with assistants help.
 2) review comments in each js level file then remove this documentation progress file and keep a backup on your computer.
 
+12/12 continued going through each code js file to review comments and delete any unnecessary ones. 
+Options.js
+utilFunctions.js
+Level1.js
+
 12/11 continued going through each code js file to review comments and delete any unnecessary ones. 
 Epilogue.js,
 MainMenu.js
@@ -20,8 +25,7 @@ Credits.js
 EasterEgg.js
 EndingAudioScene.js
 Preloader.js
-Options.js
-utilFunctions.js
+
 
 12/6/26 added scrolling credits text, work on making sure all credits are lined up properly and can be read properly.
 
