@@ -4,16 +4,14 @@ import { touchPowerup, handleSpaceDown, handleSpaceUp, hitBlock, touchSpikes, hi
 import { playLoopingMusic } from './utilFunctions.js';
 
 /*
-path of final boss fight (code sequence)
+path of final boss fight (code sequence) - keep this as a reference for the boss fight sequence and how it works in the Level8.js file.
+
 startEonamusPhase() -> this.setBossState(INTRO) -> runBossPhaseSequence(clones) -> this.setBossState(CLONE_PHASE) -> spawnClones(extraData is cloneSpawns)  -> this.setBossState(HIDDEN) -> hideBossAndButtons(true) 
-
 setUpColorSwitches() -> process key presses if boss fight phase state machine is set to 'hidden'  -> handleSwitchPress(button) ->  this.setBossState(VISIBLE) -> resetColorSwitches() 
-
 -> this.showBossAndButtons(true) -> !this.correctButtonPressed : when the incorrect button is pressed by the player then setBossState(ELEMENTAL_ATTACK)
 -> this.showBossAndButtons(true) -> this.correctButtonPressed : when the correct button is pressed by the player then setBossState(HIDDEN)
 
 -> this.setBossState(ELEMENTAL_ATTACK) -> launchElementalAttackProjectiles() -> after attack duration is over -> this.setBossState(HIDDEN)
-
 */
 
 export class Level8 extends Scene {
@@ -22,8 +20,7 @@ export class Level8 extends Scene {
     }
 
     create() {
-        // print test statement - delete later
-        console.log('Level8.create');
+        // console.log('Level8.create');
 
         // Play background music for this current scene 
         this.bgMusic = playLoopingMusic(this, 'level8_music', 0.2);
@@ -40,11 +37,8 @@ export class Level8 extends Scene {
         // No zooms, no centerOn math, no Math.min/max needed!
         // The level will naturally fill the browser screen perfectly with crisp pixel art.
 
-        // // load in all animations for all spritesheets here (its important to place  these line before all spritesheet objects are loaded in)
+        // load in all animations for all spritesheets here
         createAnimations(this.anims);
-
-        // in JS, objects are more like dictionaries/hash maps. 
-        // in python and c++ they'd be instances of classes but here that is not the case
 
         // the animated lava tiles are object layers in Tiled so import the objects contained within each object layer below.
         // the object layer names from tiled must be included as the first arg before .objects 
@@ -126,12 +120,12 @@ export class Level8 extends Scene {
                 // .value is the custom properties' value in Tiled
                 switch (obj.properties[0].value) {
                     case 'middle':
-                        console.log(`${obj.id} is the middle block of the bridge platform`);
+                        // console.log(`${obj.id} is the middle block of the bridge platform`);
                         // create a custom property for the bridgeBlock sprite in phaser3 to identify it as the middle block of the bridge platform
                         bridgeBlock.middleBlock = true;
                         break;
                     default:
-                        console.log(`No recognized custom property for bridge block with ID ${obj.id}`);
+                        // console.log(`No recognized custom property for bridge block with ID ${obj.id}`);
                 }
             }
             // If your bridge is an object/sprite, set its origin to the bottom-left
@@ -174,7 +168,6 @@ export class Level8 extends Scene {
             // If your bridge is an object/sprite, set its origin to the bottom-left
             bridgeBlock.setOrigin(0, 1);
         });
-        // TEST CODE BLOCKS BELOW, DELETE LATER IF YOU DONT NEED THEM (THIS.ENEMIES AND THIS.CANNONPROJECTILES GROUPS)
         // the enemies that roam on the bridge platform within the level (these are the projectiles that will become roaming enemies upon landing on the bridge platform)
         this.robotArmyEnemies = this.physics.add.group({
             classType: Phaser.Physics.Arcade.Sprite,
@@ -232,9 +225,8 @@ export class Level8 extends Scene {
             cannon.body.allowGravity = false; // make the cannon unaffected by gravity so it doesn't fall down
             cannon.body.setOffset(cannonOffsetX, cannonOffsetY); // adjust the position of the physics body away from the screen (to prevent the player from camping on top of the cannons and never getting hit)
             cannon.tiledName = obj.properties[0].value; // custom property from Tiled to identify the cannon (left or right) so that the cannon and projectiles are spawned in correct positions and angles
-            cannon.fireDir = (cannon.tiledName === 'leftCannon') ? 1 : -1; // (TEST CODE), DELETE LATER,custom property to determine the direction of fire for the cannon projectiles, -1 for left and 1 for right
+            cannon.fireDir = (cannon.tiledName === 'leftCannon') ? 1 : -1;
             
-            // FIRE EVERY N SECONDS (TEST CODE), DELETE LATER
             cannon.fireEvent = this.time.addEvent({
                 delay: 5000,
                 callback: () => this.fireCannon(cannon),
@@ -260,12 +252,6 @@ export class Level8 extends Scene {
             robotpteroswalk: -1,
             robotricerawalk: -1
         };
-        // moonFloorLayer.renderDebug(this.add.graphics(), {
-        //     tileColor: null,
-        //     collidingTileColor: new Phaser.Display.Color(255, 0, 0, 100),
-        //     faceColor: new Phaser.Display.Color(0, 255, 0, 255)
-        // });
-
         // food powerup object layer from tiled
         const foodsLayer = this.map8.getObjectLayer('foodItems');
         this.foodsGroup = this.physics.add.group({
@@ -280,7 +266,7 @@ export class Level8 extends Scene {
             if (obj.properties){
                 obj.properties.forEach(prop => {
                     customProperties[prop.name] = prop.value;
-                    console.log(`${prop.name} --- ${prop.value}`);
+                    // console.log(`${prop.name} --- ${prop.value}`);
                     // custom property 1 might be spriteName, customProperty 2 might be something else, etc. presented as a dict/hash map
                 })
             }
@@ -290,7 +276,7 @@ export class Level8 extends Scene {
             // use the dictionary above to check if the keys in the key-val pairs match with the literal food names below
             switch (customProperties.spritename){
                 case 'pizza':
-                    console.log("sprite picked was the pizza food item");
+                    // console.log("sprite picked was the pizza food item");
                     foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup');
                     
                     // assign the two custom properties for the game object in phaser3
@@ -298,40 +284,40 @@ export class Level8 extends Scene {
                     foodObj.isSecondPizza = customProperties.secondPizza;
 
                     if(foodObj.isFirstPizza){
-                        console.log("this food obj has boolean property firstPizza set to True");
-                        console.log("this food obj is the first pizza in the level");
+                        // console.log("this food obj has boolean property firstPizza set to True");
+                        // console.log("this food obj is the first pizza in the level");
                     }
 
                     if (foodObj.isSecondPizza){
-                        console.log("this food obj has boolean property secondPizza set to True");
-                        console.log("this food obj is the second pizza in the level");
+                        // console.log("this food obj has boolean property secondPizza set to True");
+                        // console.log("this food obj is the second pizza in the level");
                     }
                     
                     break;
                 case 'bean':
-                    console.log("sprite picked was the bean food item");  
+                    // console.log("sprite picked was the bean food item");  
                     foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup2');
                     break;
                 case 'mintIceCream':
-                    console.log("sprite picked was the mint ice cream food item");
+                    // console.log("sprite picked was the mint ice cream food item");
                     foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup3');
                     break;
                 case 'strwbIceCream':
-                    console.log("sprite picked was the strawberry ice cream food item");
+                    // console.log("sprite picked was the strawberry ice cream food item");
                     foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup4');
                     break;
                 case 'ChVanillaIceCream':
-                    console.log("sprite picked was the vanilla ice cream food item");
+                    // console.log("sprite picked was the vanilla ice cream food item");
                     foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup5');
                     break;
                 default:
-                    console.log(`UNKNOWN SPRITE NAME: ${customProperties.spriteName}`)
+                    // console.log(`UNKNOWN SPRITE NAME: ${customProperties.spriteName}`)
                     return;
             }
 
             // Adjust the sprite's origin to match the Tiled object's position 
             // using 0 as arg will set the sprites position to its top left corner
-            // using 0.5 will set the sprites position to its center (more appropriate for the food bean but maybe change if using a different food)
+            // using 0.5 will set the sprites position to its center
             foodObj.setOrigin(0.5);
 
             // more custom properties for the game objects in phaser3
@@ -351,7 +337,7 @@ export class Level8 extends Scene {
             // by enabling physics body for the foods, they can be affected by collisions
             currFood.body.enable = true;
             currFood.body.setSize(100, 100); // adjust collision area of each food
-            currFood.setScale(0.18, 0.18); // change this value around, maybe 0.20 or 0.25, see which one works best for all foods
+            currFood.setScale(0.18, 0.18);
         });
 
         // player dino fire breath (obj group) makes up each fire breath that emerges from the blue dino
@@ -457,7 +443,7 @@ export class Level8 extends Scene {
                     keyCode = Phaser.Input.Keyboard.KeyCodes.Y; // yellow is mapped to the Y key
                     break;
                 default:
-                    console.log(`unrecognized object name ${obj.name} for color switch button in Tiled`);
+                    // console.log(`unrecognized object name ${obj.name} for color switch button in Tiled`);
                     return;
             }
 
@@ -603,7 +589,7 @@ export class Level8 extends Scene {
             if (obj.properties) {
                 obj.properties.forEach(prop => {
                     customProperties[prop.name] = prop.value;
-                    console.log(`${prop.name} --- ${prop.value}`);
+                    // console.log(`${prop.name} --- ${prop.value}`);
                     // custom property 1 might be spriteName, customProperty 2 might be something else, etc. presented as a dict/hash map
                 })
             }
@@ -615,7 +601,7 @@ export class Level8 extends Scene {
             // this will allow each heart to have their own number which can be used to quickly remove them in order later
             heart.currentNum = customProperties.heartNum;
 
-            console.log(`hearts current num is ${heart.currentNum}`);
+            // console.log(`hearts current num is ${heart.currentNum}`);
 
             this.hearts.add(heart);
         });
@@ -680,19 +666,9 @@ export class Level8 extends Scene {
         });
 
 
-        //the creation of a Physics Sprite and the creation of some animations that it can use.
-        /* The sprite was created via the Physics Game Object Factory (this.physics.add) 
-        which means it has a Dynamic Physics body by default. */
-        // 130 (x pos) puts you at beginning of level
-        // when creating a sprite that will be used in create() and other methods then use 'this' to attach it to scene instance
-
         this.isTransformed = false; // check if the player dino is already transformed from the previous level
 
-        console.log("this.isTransformed is " + this.isTransformed);
-        // Players starting coordinates
-        // 220 - beginning of level
-        // 3295 - middle of level
-        // 4500 - end of evel
+        // console.log("this.isTransformed is " + this.isTransformed);
         let playerStartXPos = 500;
         let playerStartYPos = 100;
 
@@ -702,7 +678,7 @@ export class Level8 extends Scene {
             this.playerDino.setSize(50, 70); // original was 263,420 (width and height), I adjusted the physics size to account for the bigger dino size
         }
         else {
-            // initialize player dino in the second level as its green form
+            // initialize player dino in the current level as its green form
             this.playerDino = this.physics.add.sprite(playerStartXPos, playerStartYPos, 'dinoStandStill');
             // setSize - Sets the internal size of this Game Object, as used for frame or physics body creation. (not the sprite image size)
             this.playerDino.setSize(28, 50); // original was 263,420 (width and height)
@@ -738,9 +714,9 @@ export class Level8 extends Scene {
         
         
 
-        console.log(`The height of the player (internal height) ${this.playerDino.displayHeight}`);
-        console.log(`The width of the player  (internal width) ${this.playerDino.displayWidth}`);
-        console.log(`The x position of the player is ${this.playerDino.x}`);
+        // console.log(`The height of the player (internal height) ${this.playerDino.displayHeight}`);
+        // console.log(`The width of the player  (internal width) ${this.playerDino.displayWidth}`);
+        // console.log(`The x position of the player is ${this.playerDino.x}`);
 
         //setScale - Sets the scale of this Game Object (Vertical and horizontal) 
         // -- this is like changing the actual sprite size!
@@ -1049,7 +1025,7 @@ export class Level8 extends Scene {
 
     // this function will handle the collision between the player and the lava blocks (player will die when touching the lava regardless of blue or green form)
     touchLava(){
-        console.log("player collided with a set of lava blocks somewhere in the level");
+        // console.log("player collided with a set of lava blocks somewhere in the level");
     
         // for the blue dino, initiate the blue death animation, otherwise just play the green dino animation as normal
         if (this.isTransformed) {
@@ -1137,12 +1113,12 @@ export class Level8 extends Scene {
 
         // SAFEGUARD: Check if the boss object exists and is still active, and also check that the player is not dead before allowing the portal to be entered
         if (this.eonamusBoss && this.eonamusBoss.active) {
-            console.log("Portal is locked! You must defeat the boss first.");
+            // console.log("Portal is locked! You must defeat the boss first.");
             return;
         }
         else{
             if (this.playerDino.isDead) {
-                console.log("Player is dead! Cannot enter the portal.");
+                // console.log("Player is dead! Cannot enter the portal.");
                 return;
             }
             // Disable physics body so it doesn't trigger multiple times
@@ -1168,7 +1144,7 @@ export class Level8 extends Scene {
 
     // This function causes the boss physics group of sprites to all be destroyed and the player will have access to a final portal that moves them on to the epilogue and credits scene.
     endBossFight(){
-        console.log("the boss fight is over, the player has defeated the evil scientist Eonamus and his clones, calling endBossFight() function");
+        // console.log("the boss fight is over, the player has defeated the evil scientist Eonamus and his clones, calling endBossFight() function");
 
         if (this.eonamusGroup) {
             // storing the sprite group children in an array so we can filter out the clones and the main boss separately
@@ -1284,7 +1260,7 @@ export class Level8 extends Scene {
 
             const keyCode = button.getData('keyCode'); // r, o, p, y values
             if (!keyCode) {
-                console.log(`No keyCode found for button with color: ${button.getData('color')}`);
+                // console.log(`No keyCode found for button with color: ${button.getData('color')}`);
                 return;
             }
 
@@ -1298,24 +1274,24 @@ export class Level8 extends Scene {
             const triggerSwitch = (pointer) => {
                 // TEST LOG 1: Verifies if the event was fired via touch or keyboard
                 const inputType = pointer ? `TOUCH/POINTER (x: ${Math.round(pointer.x)}, y: ${Math.round(pointer.y)})` : 'KEYBOARD';
-                console.log(`[TEST] Switch trigger activated via ${inputType} for color: ${button.getData('color')}`);
+                // console.log(`[TEST] Switch trigger activated via ${inputType} for color: ${button.getData('color')}`);
 
 
                 // SAFEGUARD 1: Only process clicks if state machine is in a valid state
                 if (this.currentBossState !== "HIDDEN") {
-                    console.log("[TEST] Blocked: Boss state is not HIDDEN");
+                    // console.log("[TEST] Blocked: Boss state is not HIDDEN");
                     return;
                 }
 
                 // SAFEGUARD 2: Check if any colored switches/buttons are locked or disabled
                 if (button.input && !button.input.enabled) {
-                    console.log("[TEST] Blocked: Switch input is disabled");
+                    // console.log("[TEST] Blocked: Switch input is disabled");
                     return; // happens during intro boss state and visible boss state
                 }
 
                 // SAFEGUARD 3: Prevent double-clicking an already pressed switch
                 if (button.getData('isPressed')) {
-                    console.log("[TEST] Blocked: Switch is already pressed"); 
+                    // console.log("[TEST] Blocked: Switch is already pressed"); 
                     return;
                 }
 
@@ -1324,7 +1300,7 @@ export class Level8 extends Scene {
                 const maxDistance = 100;
                 const distance = Phaser.Math.Distance.Between(this.playerDino.x, this.playerDino.y, button.x, button.y);
                 if (distance > maxDistance) {
-                    console.log("player is too far away to press this switch");
+                    // console.log("player is too far away to press this switch");
                     return; // Player is too far away to press this switch
                 }
 
@@ -1333,7 +1309,7 @@ export class Level8 extends Scene {
                 button.setData('isPressed', true);
 
                 // Trigger actual game logic
-                console.log("[TEST] SUCCESS! Switch pressed successfully.");
+                // console.log("[TEST] SUCCESS! Switch pressed successfully.");
                 this.handleSwitchPress(button);
             };
 
@@ -1373,7 +1349,7 @@ export class Level8 extends Scene {
      */
     handleSwitchPress(button) {
         const buttonColor = button.getData('color');
-        console.log(`Player pressed the ${buttonColor} switch!`);
+        // console.log(`Player pressed the ${buttonColor} switch!`);
 
         // determine the boss room color based on the boss's current X position
         const bossRoomColor = this.getRealBossRoomColor();
@@ -1445,21 +1421,21 @@ export class Level8 extends Scene {
     setBossState(newState, extraData = null) {
         if (this.currentBossState === newState) return; // Prevent duplicate transitions
 
-        console.log(`[Boss State Machine] State changed: ${this.currentBossState} -> ${newState}`);
+        // console.log(`[Boss State Machine] State changed: ${this.currentBossState} -> ${newState}`);
         this.currentBossState = newState;
 
         // React to state changes in one centralized place
         switch (this.currentBossState) {
             case "INACTIVE":
-                console.log("Initial state before phase starts. Disable interaction upfront so buttons can't be clicked early");
+                // console.log("Initial state before phase starts. Disable interaction upfront so buttons can't be clicked early");
                 // this.setSwitchesInteractive(false);
             case "INTRO":
-                console.log("Intro setup (speech box playing, boss visible, awaiting clone phase). Boss is talking, buttons remain locked");
+                // console.log("Intro setup (speech box playing, boss visible, awaiting clone phase). Boss is talking, buttons remain locked");
                 // this.setSwitchesInteractive(false);
                 break;
 
             case "CLONE_PHASE":
-                console.log("Clone phase. Destroy speech box and spawn clones");
+                // console.log("Clone phase. Destroy speech box and spawn clones");
                 if (this.bossSpeechBox && this.bossSpeechBox.active) {
                     this.bossSpeechBox.destroy();
                 }
@@ -1468,12 +1444,12 @@ export class Level8 extends Scene {
                 break;
 
             case "ELEMENTAL_ATTACK":
-                console.log("Elemental attack phase. Launch elemental attack projectiles");
+                // console.log("Elemental attack phase. Launch elemental attack projectiles");
                 this.launchElementalAttackProjectiles();
                 break;
 
             case "HIDDEN":
-                console.log("Hidden phase. Hide boss and buttons");
+                // console.log("Hidden phase. Hide boss and buttons");
                 // Let state machine drive the hide behavior
                 this.hideBossAndButtons(true);
 
@@ -1485,17 +1461,17 @@ export class Level8 extends Scene {
                 break;
 
             case "VISIBLE":
-                console.log("Visible phase. resetting color switches for player now...");
+                // console.log("Visible phase. resetting color switches for player now...");
                 // Reset tints from previous rounds so buttons are fresh to press
                 this.resetColorSwitches();
 
-                console.log("showing boss and clones now...");
+                // console.log("showing boss and clones now...");
                 // Reveal boss/clones (e.g., when guess is made)
                 this.showBossAndButtons(true, extraData); // extraData contains bossRoomColor
                 break;
             case 'ENDING':
                 // Handle the ending phase of the boss fight (e.g., after all hearts are gone)
-                console.log("Ending phase. Handle the ending phase of the boss fight (e.g., after all hearts are gone)");
+                // console.log("Ending phase. Handle the ending phase of the boss fight (e.g., after all hearts are gone)");
                 this.endBossFight();
                 break;
         }
@@ -1521,7 +1497,7 @@ export class Level8 extends Scene {
             obj.name === 'FinalBoss' || obj.name === 'BossClone'
         ) || this.map8.getObjectLayer('madScientist')?.objects || [];
 
-        console.log(`[Spawn Debug] madScientist layer objects (final boss and three boss clones): ${bossSpawns}`);
+        // console.log(`[Spawn Debug] madScientist layer objects (final boss and three boss clones): ${bossSpawns}`);
 
         
         // Separate real boss spawn from clone spawns
@@ -1529,7 +1505,7 @@ export class Level8 extends Scene {
         const cloneSpawns = bossSpawns.filter(obj => obj.name === 'BossClone');
 
         if (mainBossSpawn) {
-            console.log(`[Spawn Debug] Found main boss spawn at X: ${mainBossSpawn.x}, Y: ${mainBossSpawn.y}`);
+            // console.log(`[Spawn Debug] Found main boss spawn at X: ${mainBossSpawn.x}, Y: ${mainBossSpawn.y}`);
 
             // set flag var to active so the boss is now active and can be attacked by the player
             this.setBossState("INTRO");
@@ -1584,7 +1560,7 @@ export class Level8 extends Scene {
     launchElementalAttackProjectiles() {
         // Safety check: Don't fire if player is dead, missing, or evolving
         if (!this.playerDino || !this.playerDino.active || this.playerDino.isDead || this.isReverting || this.isEvolving) {
-            console.log("projectile attack function will not be firing any projectiles because the player is either dead, missing, or reverting or evolving");
+            // console.log("projectile attack function will not be firing any projectiles because the player is either dead, missing, or reverting or evolving");
             return;
         }
 
@@ -1604,16 +1580,16 @@ export class Level8 extends Scene {
         for (let i = 0; i < totalProjectiles; i++) {
             this.time.delayedCall(i * delayBetweenShots, () => {
                 if (!this.playerDino || !this.playerDino.active || this.playerDino.isDead) {
-                    console.log("projectile attack function will not be firing any projectiles because the player is either dead or missing");
+                    // console.log("projectile attack function will not be firing any projectiles because the player is either dead or missing");
                     return;
                 }
 
                 // Spawn projectile into the physics group
                 const proj = this.bossProjectiles.create(spawnData.x, spawnData.y, spawnData.spriteImg);
 
-                console.log("BANANAS AND ORANGES HELL YEAH!!!");
-                console.log(spawnData.spriteImg);
-                console.log("BANANAS AND ORANGES HELL YEAH!!!");
+                // console.log("BANANAS AND ORANGES HELL YEAH!!!");
+                // console.log(spawnData.spriteImg);
+                // console.log("BANANAS AND ORANGES HELL YEAH!!!");
 
                 if (spawnData.spriteImg === 'fireRoomEffect') {
                     this.sound.play('boss3FireBallSound', { volume: 1});
@@ -1674,7 +1650,7 @@ export class Level8 extends Scene {
         });
     }
 
-    // this function causes the main boss, the clones, and the buttons in each colorful room to temporarily disappear
+    // This function causes the main boss, the clones, and the buttons in each colorful room to temporarily disappear
     hideBossAndButtons(fadeOut = true) {
         // the specific sprite groups to make disappear!
         const targets = [
@@ -1707,7 +1683,7 @@ export class Level8 extends Scene {
 
         // let projectileDelayTiming = 5000; // ms delay before the projectiles start firing (after the boss and his clones have disappeared) 
 
-        // // Wait the specified delay, then start the attacks
+        // Wait the specified delay, then start the attacks
         // this.time.delayedCall(projectileDelayTiming, this.startElementalAttackLoop, [], this);
     }
 
@@ -1761,16 +1737,16 @@ export class Level8 extends Scene {
                     // --- STATE TRANSITION TRIGGER ---
                     // If the player pressed the wrong button, transition to ELEMENTAL_ATTACK after revealing
                     if (!this.correctButtonPressed) {
-                        console.log(`The boss was hiding in the ${bossRoomColor} room, and the wrong button was pressed! Boss will now launch their elemental projectile at the player!!!`);
+                        // console.log(`The boss was hiding in the ${bossRoomColor} room, and the wrong button was pressed! Boss will now launch their elemental projectile at the player!!!`);
                         this.setBossState("ELEMENTAL_ATTACK");
 
-                        console.log("shuffling x positions for boss and clones now...");
+                        // console.log("shuffling x positions for boss and clones now...");
                         this.shuffleGroupXPositions(this.eonamusGroup);
 
                     }
                     else{
                         if (bossRoomColor) {
-                            console.log(`The boss was hiding in the ${bossRoomColor} room, and the correct button was pressed!`);
+                            // console.log(`The boss was hiding in the ${bossRoomColor} room, and the correct button was pressed!`);
 
                             switch(bossRoomColor) {
                                 case "red":
@@ -1794,8 +1770,6 @@ export class Level8 extends Scene {
                                     this.sound.play('boss3Dmg4Sound', {volume: 0.8});
                                     break;
                             }
-
-
                             // play the sound effect for when the boss takes damage, adjust volume if necessary
 
                             // Here you can add logic to reduce the boss's health or trigger a damage animation
@@ -1811,11 +1785,11 @@ export class Level8 extends Scene {
                         // after the time delay has passed, the state machine for the boss fight will either transition to the ending state or the hidden state (depending on hearts left remaining)
                         this.time.delayedCall(10000, () => {
                             if (currentHearts.length === 0) {
-                                console.log("all hearts are gone, the player has defeated the boss!");
+                                // console.log("all hearts are gone, the player has defeated the boss!");
                                 this.setBossState("ENDING");
                             }
                             else{
-                                console.log("shuffling x positions for boss and clones now...");
+                                // console.log("shuffling x positions for boss and clones now...");
                                 this.shuffleGroupXPositions(this.eonamusGroup)
                                 this.setBossState("HIDDEN"); // If the correct button was pressed, hide the boss and buttons again
                                 realBoss.play('eonamusIdle', true); // Reset to idle after damage animation
@@ -1847,15 +1821,11 @@ export class Level8 extends Scene {
             // cloneSprite.hp = 1;
             cloneSprite.play('eonamusIdle', true);
         });
-
-
     }
     
-
-    
-    // this function causes the timer to disappear upon the player touching the green bridge platform blocks (the second phase of the final level)
+    // This function causes the timer to disappear upon the player touching the green bridge platform blocks (the second phase of the final level)
     hideTimer(){
-        console.log("calling hideTimer function");
+        // console.log("calling hideTimer function");
         // Remove the countdown timer event if active
         if (this.finalCountdown) {
             this.finalCountdown.remove();
@@ -1868,7 +1838,7 @@ export class Level8 extends Scene {
     }
     
 
-    // this function updates the in-game screen timer that counts down from a certain time until reaching 0, this will be used to progress the player to the next portion of the boss fight if they survive the entire time duration
+    // This function updates the in-game screen timer that counts down from a certain time until reaching 0, this will be used to progress the player to the next portion of the boss fight if they survive the entire time duration
     updateTimer() {
         // decrease the time left each second
         this.timeLeft--;
@@ -1889,11 +1859,10 @@ export class Level8 extends Scene {
 
         // Optional: trigger event when timer hits zero
         if (this.timerText && this.timeLeft === 0) {
-            console.log("Timer finished");
+            // console.log("Timer finished");
             this.finalCountdown.remove(); // end the timer countdown EVENT so it doesnt continue running in the background during phase 2 of the final level.
             
             this.cannonFireEvents.forEach(cannonFiring => cannonFiring.remove());   // permanently stops each cannon from firing anymore enemies
-            // debugging purposes DELETE LATER
             // the cannons change color to indicate they can no longer fire (visual cue to the player)
             this.cannonGroup.children.iterate(cannon => {
                 cannon.setTint(0x555555); // gray out
@@ -1909,7 +1878,7 @@ export class Level8 extends Scene {
 
                 if (middleBlockFound) {
                     middleBlockFound.destroy();
-                    console.log("middle block destroyed to allow player to fall down to the next phase of the final level");
+                    // console.log("middle block destroyed to allow player to fall down to the next phase of the final level");
                 }
 
                 this.lavaGroup.clear(true,true); // all lava blocks disappear to allow player to proceed down to the next phase of the final level 
@@ -1954,10 +1923,10 @@ export class Level8 extends Scene {
 
         switch (proj.chosenDinoType) {
             case 'robotrexwalk':
-                console.log("robot t-rex spawning in from cannon");
+                // console.log("robot t-rex spawning in from cannon");
                 // custom scale (for the image)
                 proj.setScale(chosenScale, chosenScale);
-                // custom physics size (the internal size or the pink box you see in the debug mode)
+                // set the custom physics size
                 proj.setSize(50, 50);
                 // offset to fix the position of the collision box for this enemy type
                 proj.setOffset(40, 40);
@@ -1965,10 +1934,10 @@ export class Level8 extends Scene {
                 proj.tiledName = "trex"; // this custom property is assigned to the enemy before being added to the robot army group, however I didn't create a tiled object layer group for the enemies in this level file so I'm defining custom properties directly within the phaser3 js file instead.
                 break;
             case 'robotpteroswalk':
-                console.log("robot pteros spawning in from cannon");
+                // console.log("robot pteros spawning in from cannon");
                 // custom scale (for the image)
                 proj.setScale(chosenScale, chosenScale);
-                // custom physics size (the internal size or the pink box you see in the debug mode)
+                // set the custom physics size
                 proj.setSize(50, 50);
                 // offset to fix the position of the collision box for this enemy type
                 proj.setOffset(50, 50);
@@ -1976,10 +1945,10 @@ export class Level8 extends Scene {
 
                 break;
             case 'robotricerawalk':
-                console.log("robot tricera spawning in from cannon");
+                // console.log("robot tricera spawning in from cannon");
                 // custom scale (for the image)
                 proj.setScale(chosenScale, chosenScale);
-                // custom physics size (the internal size or the pink box you see in the debug mode)
+                // set the custom physics size
                 proj.setSize(100, 50);
                 // offset to fix the position of the collision box for this enemy type
                 proj.setOffset(60, 110);
@@ -2049,8 +2018,8 @@ export class Level8 extends Scene {
         // randomly pick the boundaries for the current enemy to move in between (x positions on left and right side of screen)
         const chosenBounds = Phaser.Utils.Array.GetRandom(boundaryPositions);
 
-        console.log("chosen boundaries values:");
-        console.log(chosenBounds.leftBound, chosenBounds.rightBound);
+        // console.log("chosen boundaries values:");
+        // console.log(chosenBounds.leftBound, chosenBounds.rightBound);
 
         // Set each left and right boundaries randomly for the current enemy
         enemy.leftBoundary = chosenBounds.leftBound;
@@ -2061,9 +2030,6 @@ export class Level8 extends Scene {
 
 
     update() {
-
-        // console.log(`Y value ${this.playerDino.y}`); // delete this later, this is just to check the player's y position for debugging purposes
-        // console.log(`X value ${this.playerDino.x}`); // delete this later, this is just to check the player's x position for debugging purposes
 
         // unlock the camera from its fixed position to allow it to freely vertically scroll down with the player as the player falls to the phase 2 of the final level (the evil scientist fight)
         // On 10/4/26 I added the extra condition that the this.timeleft must be 0 for the camera to unlock (this is because I don't want the camera to move down to phase 2 if the player gets killed by the first layer of lava blocks or by the robo enemies)
@@ -2100,7 +2066,7 @@ export class Level8 extends Scene {
 
 
         if (this.isEvolving){
-            console.log("player .isEvolving is true!");
+            // console.log("player .isEvolving is true!");
 
             return; // causes any movement or animation logic to be skipped when the player is in the midde of evolving from green to blue dino form
         }
@@ -2110,20 +2076,19 @@ export class Level8 extends Scene {
         this.fireBreathGroup.getChildren().forEach((currFireBall) => {
             if (currFireBall.x < this.cameras.main.worldView.left) {
                 currFireBall.destroy();
-                console.log("FIRE WAS EXTINGUISHED BECAUSE IT WENT BEYOND THE LEFT BORDER OF THE SCREEN!");
+                // console.log("FIRE WAS EXTINGUISHED BECAUSE IT WENT BEYOND THE LEFT BORDER OF THE SCREEN!");
             }
 
             if (currFireBall.x > this.cameras.main.worldView.right) {
                 currFireBall.destroy();
-                console.log("FIRE WAS EXTINGUISHED BECAUSE IT WENT BEYOND THE RIGHT BORDER OF THE SCREEN!");
+                // console.log("FIRE WAS EXTINGUISHED BECAUSE IT WENT BEYOND THE RIGHT BORDER OF THE SCREEN!");
             }
         });
         
 
-        //UPDATE THIS BLOCK IN THE OTHER PREVIOUS LEVELS (MODIFIED ON 2/22/26)
         // check if the player is dead before checking for any other player  movements
         if (this.playerDino.isDead) {
-            console.log("player .isDead is true!");
+            // console.log("player .isDead is true!");
             this.playerDino.setVelocityX(0);
 
             return;
@@ -2131,7 +2096,7 @@ export class Level8 extends Scene {
 
         // check if the BLUE FORM of the dino is in the middle of reverting to its green dino form
         if (this.isReverting) {
-            console.log("player isReverting is true!");
+            // console.log("player isReverting is true!");
             // freeze horizontal movement only
             this.playerDino.setVelocityX(0);
             return;
@@ -2139,12 +2104,11 @@ export class Level8 extends Scene {
 
         // Ensure the player will stop moving when necessary, such as during collision with enemies or during teleporting portal animation
         if (!this.playerDino.body.moves) {
-            console.log("player body.moves is false!");
+            // console.log("player body.moves is false!");
 
             this.playerDino.setVelocity(0); // Bring velocity to 0, ensuring no more movement 
             return; // Exit early
         }
-
 
         // make sure player is transformed before checking their ability to use the fireball
         if (this.isTransformed) {
@@ -2159,7 +2123,7 @@ export class Level8 extends Scene {
             // when blue dino player presses down on a specific key/touch button, release fireballs 
             // cooldown timer is active for fireCooldown (miliseconds between fireball shots) 
             if (isFirePressed && now - this.lastFireTime >= this.fireCooldown) {
-                console.log("pressing E key or touch button to shoot fireball!");
+                // console.log("pressing E key or touch button to shoot fireball!");
                 shootFireBalls(this);
                 this.lastFireTime = now;
             }
@@ -2167,7 +2131,7 @@ export class Level8 extends Scene {
 
         // when the player is jumping, apply the correct jump physics
         if (this.isJumping) {
-            console.log("player .isJumping is true so now applying correct jump physics!");
+            // console.log("player .isJumping is true so now applying correct jump physics!");
 
             const holdDuration = this.time.now - this.spaceDownTime;
             /**
@@ -2205,7 +2169,7 @@ export class Level8 extends Scene {
                 if (this.isTransformed) {
                     // blue dino is hit by an enemy so revert to the green dino form
                     if (this.invincibleDinoState && !isRunning) {
-                        console.log("walking left and hit by enemy...reverting to green form..");
+                        // console.log("walking left and hit by enemy...reverting to green form..");
                         this.playerDino.play('dinoRevertAnim', true);
                     }
                     else {
@@ -2237,7 +2201,7 @@ export class Level8 extends Scene {
                 if (this.isTransformed) {
                     // blue dino is hit by an enemy so revert to the green dino form
                     if (this.invincibleDinoState && !isRunning) {
-                        console.log("walking right and hit by enemy...reverting to green form..");
+                        // console.log("walking right and hit by enemy...reverting to green form..");
                         this.playerDino.play('dinoRevertAnim', true);
                     }
                     else {
@@ -2254,8 +2218,6 @@ export class Level8 extends Scene {
         }
         // No horizontal dino movement input
         else {
-            // On 2/1/26 I applied this updated version of the else block to levels 1,2 and all other levels up to this point
-
             // console.log("player body is NOT touching the floor yet....");
 
             // Always stop horizontal movement
@@ -2294,7 +2256,7 @@ export class Level8 extends Scene {
                 return;
             }
 
-            // Goomba-style movement speed (adjust as needed)
+            // movement speed for all types of robot enemies (adjust as needed)
             const speed = 3;
             enemy.x += speed * enemy.direction;
 

@@ -9,8 +9,7 @@ export class Level6 extends Scene {
     }
 
     create() {
-        // print test statement - delete later
-        console.log('Level6.create');
+        // console.log('Level6.create');
 
         // Play background music for this current scene 
         this.bgMusic = playLoopingMusic(this, 'level6_music', 0.6);
@@ -18,13 +17,9 @@ export class Level6 extends Scene {
         // create tilemap and add tileset imgs to it
         const map6 = this.make.tilemap({ key: 'map6' });
 
-        // in JS, objects are more like dictionaries/hash maps. 
-        // in python and c++ they'd be instances of classes but here that is not the case
-
-        // array of objects (tilesets in this case) used in the level
-        // args are the name of the tileset in Tiled and then the img name is the name provided in the Preloader.js file
         const tilesets = [
-            { name: 'UFOFloor2', img: 'UfoFloorTiles' }
+            { name: 'UFOFloor2', img: 'UfoFloorTiles' },
+            { name: 'PlatformBlock2tiny', img: 'platformtiny2' }
         ];
 
         // add each tileset image of the array to the tilemap (which makes up the entirety of the level)
@@ -33,6 +28,9 @@ export class Level6 extends Scene {
         }
         );
         
+        // load in all animations for all spritesheets here (its important to place  these line before all spritesheet objects are loaded in)
+        createAnimations(this.anims);
+
         // the animated sky and the animated UFO background layers are object layers in Tiled so import the objects contained within each object layer below.
         // the object layer names from tiled must be included as the first arg before .objects 
         const skyAnimatedObjLayer = map6.getObjectLayer('animatedBlueSky').objects.at(0); // get the first object in the sky object layer (there is only one object in this layer which is the animated sky background for the boss fight)
@@ -65,13 +63,14 @@ export class Level6 extends Scene {
             ufoBG.setOrigin(0,1);
         }
 
+
         // args for creating tile layer will be the layers name in TILED app followed by the tileset file name, x position, y position
         this.floorLayer = map6.createLayer('floor', 'UFOFloor2', 0, 0);
         this.floorLayer.setCollisionByProperty({ collides: true });
 
-        // load in all animations for all spritesheets here (its important to place  these line before all spritesheet objects are loaded in)
-        createAnimations(this.anims);
-
+        // args for create layer will be the layers name in TILED app followed by the tileset file name, x position, y position
+        this.platformsLayer = map6.createLayer('platforms-layer', 'PlatformBlock2tiny', 0, 0);
+        this.platformsLayer.setCollisionByProperty({ collides: true });
 
         const doorObjLayer = map6.getObjectLayer('secretDoor').objects.at(0); // get the first object in the UFO secret door chute object layer (there is only one object in this layer)
         // for the single object, assign their sprite texture, set origin position, and play animation if it has one 
@@ -81,10 +80,10 @@ export class Level6 extends Scene {
             // scale of the sprite object itself (size of the sprite image)
             this.secretDoor.setScale(1.2, 1.2);
 
-            // custom physics size (the internal size or the pink box you see in the debug mode)
+            // set the custom physics size
             this.secretDoor.setSize(96,96); 
 
-            //  Adjust the pink box position (x, y) relative to the sprite's top-left
+            // adjust the physics offset
             this.secretDoor.setOffset(0,0);
             
             this.secretDoor.setImmovable(true);
@@ -97,7 +96,6 @@ export class Level6 extends Scene {
 
 
         }
-
 
         const roboBossObjLayer = map6.getObjectLayer('bigRoboBoss').objects.at(0); // get the first object in the Robo Boss object layer (there is only one object in this layer which is the animated Robo Boss for the boss fight)
         // for the single object, assign their sprite texture, set origin position, and play animation if it has one 
@@ -113,13 +111,13 @@ export class Level6 extends Scene {
 
 
             // scale of the sprite object itself (size of the sprite image)
-            this.roboBoss.setScale(1.5, 1.5);
+            this.roboBoss.setScale(2,2);
 
-            // custom physics size (the internal size or the pink box you see in the debug mode)
-            this.roboBoss.setSize(140, 200);
+            // set the custom physics size
+            this.roboBoss.setSize(130, 200);
 
-            // 2. Adjust the pink box position (x, y) relative to the sprite's top-left
-            this.roboBoss.setOffset(65, 40);
+            // adjust the physics offset
+            this.roboBoss.setOffset(70, 40);
 
 
             // turn this off if you want the boss to actually move when hit by a blue fireball from the player 
@@ -154,6 +152,9 @@ export class Level6 extends Scene {
                     onComplete: () => {
                         this.roboBoss.play('roboBossIdle', true);
                         this.currentBossState = "HUNT"; // Switch to hunting state after intro sequence is complete
+                        // start the random shuffle-and-stomp behavior
+                        this.chooseShuffleTarget();
+                        this.scheduleRandomStomp();
                     }
                 });
 
@@ -174,8 +175,7 @@ export class Level6 extends Scene {
             if (obj.properties) {
                 obj.properties.forEach(prop => {
                     customProperties[prop.name] = prop.value;
-                    console.log(`${prop.name} --- ${prop.value}`);
-                    // custom property 1 might be spriteName, customProperty 2 might be something else, etc. presented as a dict/hash map
+                    // console.log(`${prop.name} --- ${prop.value}`);
                 })
             }
 
@@ -184,31 +184,22 @@ export class Level6 extends Scene {
             // use the dictionary above to check if the keys in the key-val pairs match with the literal food names below
             switch (customProperties.spritename) {
                 case 'pizza':
-                    console.log("sprite picked was the pizza food item");
+                    // console.log("sprite picked was the pizza food item");
                     foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup');
 
                     // assign the two custom properties for the game object in phaser3
                     foodObj.isFirstPizza = customProperties.firstPizza;
                     foodObj.isSecondPizza = customProperties.secondPizza;
 
-                    if (foodObj.isFirstPizza) {
-                        console.log("this food obj has boolean property firstPizza set to True");
-                        console.log("this food obj is the first pizza in the level");
-                    }
-
-                    if (foodObj.isSecondPizza) {
-                        console.log("this food obj has boolean property secondPizza set to True");
-                        console.log("this food obj is the second pizza in the level");
-                    }
                     break;
                 default:
-                    console.log(`UNKNOWN SPRITE NAME: ${customProperties.spriteName}`)
+                    // console.log(`UNKNOWN SPRITE NAME: ${customProperties.spriteName}`)
                     return;
             }
 
             // Adjust the sprite's origin to match the Tiled object's position 
             // using 0 as arg will set the sprites position to its top left corner
-            // using 0.5 will set the sprites position to its center (more appropriate for the food bean but maybe change if using a different food)
+            // using 0.5 will set the sprites position to its center
             foodObj.setOrigin(0.5);
 
             // more custom properties for the game objects in phaser3
@@ -228,7 +219,7 @@ export class Level6 extends Scene {
             // by enabling physics body for the foods, they can be affected by collisions
             currFood.body.enable = true;
             currFood.body.setSize(100, 100); // adjust collision area of each food
-            currFood.setScale(0.18, 0.18); // change this value around, maybe 0.20 or 0.25, see which one works best for all foods
+            currFood.setScale(0.18, 0.18);
 
 
         });
@@ -269,6 +260,47 @@ export class Level6 extends Scene {
             immovable: true
         });
         
+
+        // spike object layer from tiled
+        // import the three different type of spike platforms as objects in phaser3
+        const spikesLayer = map6.getObjectLayer('spikeObstacles');
+        // the physics group that all spikes will be added into
+        this.spikesGroup = this.physics.add.group({
+            classType: Phaser.Physics.Arcade.Sprite,
+            allowGravity: false, // disable gravity for all STATIC spike objects in this group
+            immovable: true
+        });
+
+        // define each spike object with different spike png sprite images
+        spikesLayer.objects.forEach((obj) => {
+            let spikeObj;
+            if (obj.properties[0].value === 'spikeBlock') {
+                //console.log("sprite picked was the spike block!");
+                spikeObj = this.add.sprite(obj.x, obj.y, 'spikes1');
+            }
+
+            // Adjust the sprite's origin to match the object's position 
+            spikeObj.setOrigin(0.5); // set the origin to the center of the spike object (0.5, 0.5) so that the spike's position is centered on its x and y coordinates
+
+            // enable physics for each spike obj
+            this.physics.add.existing(spikeObj);
+
+            // add each new spike obj to the physics group for collision purposes later!
+            this.spikesGroup.add(spikeObj);
+
+        });
+
+        this.spikesGroup.getChildren().forEach((currSpike) => {
+            // by enabling physics body for the spikes, they can be affected by collisions
+            currSpike.body.enable = true;
+            // check that the spikes on the ceiling have their collision boxes adjusted to a custom size
+            if (currSpike.name === 'ceilingSpikes') {
+                currSpike.body.setSize(432, 93);
+
+            }
+        });
+
+
         const bossRoboIcons = map6.getObjectLayer('roboHeadIcon').objects;
         bossRoboIcons.forEach(obj => {
             let icon;
@@ -284,8 +316,7 @@ export class Level6 extends Scene {
             if (obj.properties) {
                 obj.properties.forEach(prop => {
                     customProperties[prop.name] = prop.value;
-                    console.log(`${prop.name} --- ${prop.value}`);
-                    // custom property 1 might be spriteName, customProperty 2 might be something else, etc. presented as a dict/hash map
+                    // console.log(`${prop.name} --- ${prop.value}`);
                 })
             }
 
@@ -301,11 +332,6 @@ export class Level6 extends Scene {
         });
 
 
-        //the creation of a Physics Sprite and the creation of some animations that it can use.
-        /* The sprite was created via the Physics Game Object Factory (this.physics.add) 
-        which means it has a Dynamic Physics body by default. */
-        // when creating a sprite that will be used in create() and other methods then use 'this' to attach it to scene instance
-
         this.isTransformed = this.registry.get('isTransformed'); // check if the player dino is already transformed from the previous level
 
         let playerStartXPos = 150;
@@ -317,7 +343,7 @@ export class Level6 extends Scene {
             this.playerDino.setSize(50, 70); // original was 263,420 (width and height), I adjusted the physics size to account for the bigger dino size
         }
         else {
-            // initialize player dino in the second level as its green form
+            // initialize player dino in the current level as its green form
             this.playerDino = this.physics.add.sprite(playerStartXPos, playerStartYPos, 'dinoWalk');
             // setSize - Sets the internal size of this Game Object, as used for frame or physics body creation. (not the sprite image size)
             this.playerDino.setSize(28, 50); // original was 263,420 (width and height)
@@ -351,15 +377,15 @@ export class Level6 extends Scene {
         // make camera follow player
         this.cameras.main.startFollow(this.playerDino);
 
-        console.log(`The height of the player (internal height) ${this.playerDino.displayHeight}`);
-        console.log(`The width of the player  (internal width) ${this.playerDino.displayWidth}`);
-        console.log(`The x position of the player is ${this.playerDino.x}`);
+        // console.log(`The height of the player (internal height) ${this.playerDino.displayHeight}`);
+        // console.log(`The width of the player  (internal width) ${this.playerDino.displayWidth}`);
+        // console.log(`The x position of the player is ${this.playerDino.x}`);
 
         // setSize - Sets the internal size of this Game Object, as used for frame or physics body creation. (not the sprite image size)
         this.playerDino.setSize(28, 50); // original was 263,420 (width and height)
 
         // add collision between the player and the specific layers that were defined above
-        const layersCollidingToPlayer = [this.floorLayer];
+        const layersCollidingToPlayer = [this.floorLayer, this.platformsLayer];
 
         layersCollidingToPlayer.forEach(currentLayer => {
             this.physics.add.collider(this.playerDino, currentLayer);
@@ -376,11 +402,27 @@ export class Level6 extends Scene {
         player again. this will repeat until the boss has been defeated.
         */
         this.physics.add.collider(this.roboBoss, this.floorLayer, () => {
+            if (this.currentBossState === "DEAD") {
+                if (this.bossDeathAnimationStarted) return;
+
+                this.bossDeathAnimationStarted = true;
+                this.roboBoss.setVelocity(0);
+                this.roboBoss.body.allowGravity = false;
+                this.roboBoss.play('roboBossDeath', true);
+                this.roboBoss.once('animationcomplete-roboBossDeath', () => {
+                    this.roboBoss.destroy();
+                    this.secretDoor.visible = true;
+                    this.secretDoor.play('openDoor', true);
+                    this.deadBoss = true;
+                });
+                return;
+            }
+
             // Only trigger this if boss is currently in the STOMPING state
             if (this.currentBossState === "STOMPING") {
                 this.sound.play('boss2StompSound', { volume: 1 }); // play the stomp sound effect when the boss stomps down
                 this.currentBossState = "RECOVERING"; // Temporary state so the boss doesn't 're-stomp'
-                console.log("robo boss hit the ground with a stomp so now its switching to its recovery state");
+                // console.log("robo boss hit the ground with a stomp so now its switching to its recovery state");
 
                 // player will shake if they're touching the ground floor layer when the boss stomps the ground.
                 if (this.playerDino.body.blocked.down || this.playerDino.body.touching.down) {
@@ -388,7 +430,7 @@ export class Level6 extends Scene {
                         targets: this.playerDino,
                         x: { from: this.playerDino.x - 6, to: this.playerDino.x + 6 },
                         y: { from: this.playerDino.y - 4, to: this.playerDino.y + 4 },
-                        duration: 20, 
+                        duration: 30, 
                         repeat: 5,    
                         yoyo: true
                     });
@@ -398,37 +440,37 @@ export class Level6 extends Scene {
                 this.roboBoss.body.allowGravity = false; // Defy gravity to rise again
                 
                 // Wait on the ground for 1 second (Recovery state still active)
-                this.time.delayedCall(600, () => {
-                    // CRITICAL CHECK: If the boss died during this 1 second, stop here!
-                    if (this.currentBossState === "DEAD"){
-                        console.log("the boss has ran out of hearts and landed on the floor layer, now playing death anim.")
-                        this.roboBoss.play('roboBossDeath', true);
-                        this.roboBoss.once('animationcomplete-roboBossDeath', () =>{
-                            this.roboBoss.destroy();
-                            // play the door open animation after boss has been defeated
-                            this.secretDoor.play('openDoor', true);
-                        });
-                        return;
-                    };
+                this.recoveryTimer = this.time.delayedCall(600, () => {
+                    this.recoveryTimer = null;
+                    if (this.currentBossState === "DEAD") return;
 
                     this.roboBoss.play('roboBossJump', true);
                     // to ensure the robo boss will rise back to the same height after every stomp, I'm using a tween.  A tween allows for a smooth transition to the desired y position (in this case its bossFlyingY).
-                    this.tweens.add({
+                    this.recoveryTween = this.tweens.add({
                         targets: this.roboBoss,
                         y : this.bossFlyingY,
                         duration: 800,
                         ease: 'Power1',
                         onComplete: () => {
+                            this.recoveryTween = null;
                             // CRITICAL CHECK: If the boss died during the flight up, stop here!
                             if (this.currentBossState === "DEAD") return;
                             this.roboBoss.play('roboBossIdle', true);
                             this.currentBossState = "HUNT"; // Switch back to hunting after recovery
+                            // Restart the random shuffle-and-stomp cycle after recovery.
+                            this.chooseShuffleTarget();
+                            this.scheduleRandomStomp();
                         }
                     });
                 }, [], this);
             }
         }, null, this);
 
+
+        // collider between player and the spike objects group
+        this.physics.add.overlap(this.playerDino, this.spikesGroup, (player, spikes) => {
+            touchSpikes(this, player);
+        }, null, this);
 
         // collider between the player dino and the FOOD block that will get hit to trigger an item to emerge
         this.powerUpBlockCollider = this.physics.add.collider(this.playerDino, this.blocksFoodGroup, (player, foodBlocksGroup) => {
@@ -511,9 +553,9 @@ export class Level6 extends Scene {
             leftBtn.on('pointerdown', () => { this.touchInput.left = true; });
             leftBtn.on('pointerup', () => { this.touchInput.left = false; });
 
-            let debugGraphics = this.add.graphics().setScrollFactor(0).setDepth(101);
-            debugGraphics.lineStyle(2, 0x00ff00);
-            debugGraphics.strokeRect(leftBtn.x, leftBtn.y - 10, 130, 90);
+            // let debugGraphics = this.add.graphics().setScrollFactor(0).setDepth(101);
+            // debugGraphics.lineStyle(2, 0x00ff00);
+            // debugGraphics.strokeRect(leftBtn.x, leftBtn.y - 10, 130, 90);
 
             // Right Button
             let rightBtn = this.add.text(150, this.scale.height - 130, '(▶)', { fontSize: '80px', fill: '#ffffff' })
@@ -524,9 +566,9 @@ export class Level6 extends Scene {
             rightBtn.on('pointerdown', () => { this.touchInput.right = true; });
             rightBtn.on('pointerup', () => { this.touchInput.right = false; });
 
-            let debugGraphics2 = this.add.graphics().setScrollFactor(0).setDepth(101);
-            debugGraphics2.lineStyle(2, 0x00ff00);
-            debugGraphics2.strokeRect(rightBtn.x, rightBtn.y - 10, 130, 90);
+            // let debugGraphics2 = this.add.graphics().setScrollFactor(0).setDepth(101);
+            // debugGraphics2.lineStyle(2, 0x00ff00);
+            // debugGraphics2.strokeRect(rightBtn.x, rightBtn.y - 10, 130, 90);
 
             // Fireball / E Button
             let fireballBtn = this.add.text(this.scale.width - 320, this.scale.height - 200, '(FIRE)', { fontSize: '40px', fill: '#ffffff' })
@@ -537,9 +579,9 @@ export class Level6 extends Scene {
             fireballBtn.on('pointerdown', () => { this.touchInput.fire = true; });
             fireballBtn.on('pointerup', () => { this.touchInput.fire = false; });
 
-            let debugGraphics3 = this.add.graphics().setScrollFactor(0).setDepth(101);
-            debugGraphics3.lineStyle(2, 0x00ff00);
-            debugGraphics3.strokeRect(fireballBtn.x, fireballBtn.y - 10, 140, 60);
+            // let debugGraphics3 = this.add.graphics().setScrollFactor(0).setDepth(101);
+            // debugGraphics3.lineStyle(2, 0x00ff00);
+            // debugGraphics3.strokeRect(fireballBtn.x, fireballBtn.y - 10, 140, 60);
 
             // Shift Button
             let shiftBtn = this.add.text(this.scale.width - 320, this.scale.height - 120, '(SHIFT)', { fontSize: '40px', fill: '#ffffff' })
@@ -550,9 +592,9 @@ export class Level6 extends Scene {
             shiftBtn.on('pointerdown', () => { this.touchInput.shift = true; });
             shiftBtn.on('pointerup', () => { this.touchInput.shift = false; });
 
-            let debugGraphics4 = this.add.graphics().setScrollFactor(0).setDepth(101);
-            debugGraphics4.lineStyle(2, 0x00ff00);
-            debugGraphics4.strokeRect(shiftBtn.x, shiftBtn.y - 10, 160, 70);
+            // let debugGraphics4 = this.add.graphics().setScrollFactor(0).setDepth(101);
+            // debugGraphics4.lineStyle(2, 0x00ff00);
+            // debugGraphics4.strokeRect(shiftBtn.x, shiftBtn.y - 10, 160, 70);
 
             // Jump Button
             let jumpBtn = this.add.text(this.scale.width - 140, this.scale.height - 120, '(JUMP)', { fontSize: '40px', fill: '#ffffff' })
@@ -563,9 +605,9 @@ export class Level6 extends Scene {
             jumpBtn.on('pointerdown', () => handleSpaceDown(this));
             jumpBtn.on('pointerup', () => handleSpaceUp(this));
 
-            let debugGraphics5 = this.add.graphics().setScrollFactor(0).setDepth(101);
-            debugGraphics5.lineStyle(2, 0x00ff00);
-            debugGraphics5.strokeRect(jumpBtn.x, jumpBtn.y - 10, 130, 70);
+            // let debugGraphics5 = this.add.graphics().setScrollFactor(0).setDepth(101);
+            // debugGraphics5.lineStyle(2, 0x00ff00);
+            // debugGraphics5.strokeRect(jumpBtn.x, jumpBtn.y - 10, 130, 70);
         }
 
         // essential flag vars that handle different conditions relating to jumping, transformation of the player dino,  key input duration, text dialogue
@@ -617,6 +659,11 @@ export class Level6 extends Scene {
 
         // becomes true when the boss heart meter has depleted
         this.deadBoss = false;
+        this.bossDeathStarted = false;
+        this.bossDeathAnimationStarted = false;
+        this.recoveryTimer = null;
+        this.recoveryTween = null;
+        this.stompTimer = null;
 
         // fireball related vars, these act as a cooldown timer so the player cannot SPAM fireballs
         this.fireCooldown = 1000; // milliseconds between shots
@@ -628,7 +675,7 @@ export class Level6 extends Scene {
      * This method handles the collision between the big robot boss and the player.
      */
     roboBossTouchPlayer(){
-        console.log("Robo boss touched the player");
+        // console.log("Robo boss touched the player");
         // this.playerDino.setTint(0xff0000); // flash the player red to indicate damage
 
         // for the blue dino, initiate the blue death animation, otherwise just play the green dino animation as normal
@@ -714,14 +761,11 @@ export class Level6 extends Scene {
     the hearts live counter should go down each time */
     fireHitsBoss(roboBoss, fireball){
         fireball.destroy();
-        // reminder
         // phaser groups can only use .iterate() and .getChildren()
         // phaser PHYSICS groups can use .forEach() and .iterate()  and .getChildren()
 
-        
         // play the sound effect for when the boss takes damage, adjust volume if necessary
         this.sound.play('boss2DamageSound', {volume: 0.8});
-
 
         // get the group of 'children' or items that form the hearts group 
         const currentHearts = this.hearts.getChildren();
@@ -730,7 +774,47 @@ export class Level6 extends Scene {
             const lastHeart = currentHearts[currentHearts.length - 1];
             lastHeart.destroy();
         }
+
+        if (this.hearts.getChildren().length === 0) {
+            this.beginBossDeath();
+        }
  
+    }
+
+    /**
+     * This function starts the final boss fall and cancels pending recovery or stomp behavior.
+     */
+    beginBossDeath() {
+        if (this.bossDeathStarted) return;
+
+        this.bossDeathStarted = true;
+        this.currentBossState = "DEAD";
+
+        this.roboBoss.body.moves = true;
+        this.roboBoss.setVelocityX(0);
+
+        if (this.recoveryTimer) {
+            this.recoveryTimer.remove();
+            this.recoveryTimer = null;
+        }
+        if (this.stompTimer) {
+            this.stompTimer.remove();
+            this.stompTimer = null;
+        }
+        // Cancel the random stomp scheduling and positioning tween on boss death.
+        if (this.nextStompTimer) {
+            this.nextStompTimer.remove();
+            this.nextStompTimer = null;
+        }
+        if (this.positionTween) {
+            this.positionTween.stop();
+            this.positionTween = null;
+        }
+
+        this.tweens.killTweensOf(this.roboBoss);
+        this.recoveryTween = null;
+        this.roboBoss.body.allowGravity = true;
+        this.roboBoss.setVelocityY(800);
     }
 
     /**
@@ -739,19 +823,60 @@ export class Level6 extends Scene {
      */
     executeStomp() {
         this.currentBossState = "STOMPING";
-        console.log("Stomp initiated...");
+        // console.log("Stomp initiated...");
 
         this.roboBoss.setVelocityX(0); 
 
         // Small pause for anticipation before the drop
-        this.time.delayedCall(100, () => {
+        this.stompTimer = this.time.delayedCall(100, () => {
+            this.stompTimer = null;
+            if (this.currentBossState === "DEAD") return;
             this.roboBoss.body.allowGravity = true;
-            this.roboBoss.setVelocityY(740); 
+            this.roboBoss.setVelocityY(800); 
         }, [], this);
 
         
     }
 
+    // THis function randomly chooses a left/right shuffle target instead of targeting the player.
+    chooseShuffleTarget() {
+        const leftBound = 220;
+        const rightBound = this.physics.world.bounds.width - 220;
+        this.shuffleTargetX = Phaser.Math.Between(leftBound, rightBound);
+    }
+
+    // This function uses a random delay, random stomp position, and tweened positioning for suspenseful attacks.
+    scheduleRandomStomp() {
+        if (this.nextStompTimer) {
+            this.nextStompTimer.remove();
+        }
+
+        const delay = Phaser.Math.Between(1600, 3000);
+        this.nextStompTimer = this.time.delayedCall(delay, () => {
+            this.nextStompTimer = null;
+            if (this.currentBossState !== "HUNT") return;
+
+            const leftBound = 220;
+            const rightBound = this.physics.world.bounds.width - 220;
+            const stompTargetX = Phaser.Math.Between(leftBound, rightBound);
+            const travelDistance = Math.abs(stompTargetX - this.roboBoss.x);
+            const travelDuration = Phaser.Math.Clamp(travelDistance * 2.2, 500, 1100);
+
+            this.currentBossState = "POSITIONING";
+            this.roboBoss.setVelocityX(0);
+            this.positionTween = this.tweens.add({
+                targets: this.roboBoss,
+                x: stompTargetX,
+                duration: travelDuration,
+                ease: 'Sine.easeInOut',
+                onComplete: () => {
+                    this.positionTween = null;
+                    if (this.currentBossState === "DEAD") return;
+                    this.executeStomp();
+                }
+            });
+        }, [], this);
+    }
 
     /**
      * This method will handle the AI behaviors such as the boss chasing the player and also the boss attacking the player during the active phase of the boss fight (after the intro sequence is complete).
@@ -763,28 +888,20 @@ export class Level6 extends Scene {
             return;
         }
 
-        // the boss will switch to this state once it finishes its 'intro' sequence and it is suspended in the air.  it will start tracking the player (moving left or right) with a certain velocity.
+        // The boss switches to HUNT after its intro sequence and shuffles between random positions.
         if (this.currentBossState === "HUNT"){
-            console.log("hunting mode activated on robo boss...");
-
-            // calculate the distance from the boss to the player
-            const distanceX = this.playerDino.x - this.roboBoss.x;
-
-            // hunt movement logic for the boss
-            // apply a smaller buffer of (20px or any value you wish) to prevent boss from jittering
-            if (Math.abs(distanceX) > 20){
-                if (distanceX > 0){
-                    this.roboBoss.setVelocityX(350); // move the boss in the 'right' direction
-
-                }
-                else{
-                    this.roboBoss.setVelocityX(-350); // move the boss in the 'left' direction
-                }
+            //  Boss shuffles without tracking the player.
+            if (!this.shuffleTargetX) {
+                this.chooseShuffleTarget();
             }
-            // when the boss is DIRECTLY ABOVE the player , switch to its 'stomp' phase.
-            else{
-                this.executeStomp();
-            }   
+
+            const distanceToShuffleTarget = this.shuffleTargetX - this.roboBoss.x;
+            if (Math.abs(distanceToShuffleTarget) < 40) {
+                this.chooseShuffleTarget();
+            }
+            else {
+                this.roboBoss.setVelocityX(distanceToShuffleTarget > 0 ? 700 : -700);
+            }
         } 
     }
 
@@ -792,22 +909,27 @@ export class Level6 extends Scene {
      *  This method handles the hidden door and how it will respond when the player collides with it.
      */
     hiddenDoorWarp(currScene, player, door){
-        console.log("player and door are colliding");
+        // console.log("player and door are colliding");
         // when the dead boss flag is true then allow for the portal to give the player to ability to teleport to the next level after 10 seconds and when they've been standing near it
         if (this.deadBoss) {
             if ((this.playerDino.x < this.secretDoor.x + 100 && this.playerDino.x > this.secretDoor.x - 100) && (this.playerDino.y < this.secretDoor.y + 300 && this.playerDino.y > this.secretDoor.y - 5)) {
-                console.log("the player is within the boundaries of the secret door!!!\nstarting countdown");
+                // console.log("the player is within the boundaries of the secret door!!!\nstarting countdown");
 
                 this.playerInHiddenDoor = true;
                 
+                const teleportAnim = this.isTransformed ? 'teleportDino2' : 'teleportDino1';
+                if (this.playerDino.anims.currentAnim?.key !== teleportAnim) {
+                    this.playerDino.play(teleportAnim, true);
+
+                }
                 
                 // // optional: disable player movement and keyboard access until the conversation is finished (to prevent the player from ditching the npc as they're talking)
-                // this.playerDino.body.moves = false;
-                // this.input.keyboard.enabled = false;
+                this.playerDino.body.moves = false;
+                this.input.keyboard.enabled = false;
 
                 // after a small delay, send the player to the next level
                 this.teleportPlayerNextLvl = this.time.addEvent({
-                    delay: 6000, // 5 second delay before teleporting to the next level
+                    delay: 6000, // 6 second delay before teleporting to the next level
                     callback: () => {
                         // do a final check for determining whether the player should appear in their blue or green form at the start of the next level
                         // carry over this flag var val into the next level
@@ -842,18 +964,7 @@ export class Level6 extends Scene {
 
         // change the flag var to be true upon the boss having no more heart points
         if (!this.deadBoss && this.hearts.getChildren().length === 0){
-            console.log("Boss is finally dead, flag is becoming true, play the death animation here");
-            this.currentBossState = "DEAD"; // state machine is set to be DEAD
-
-            // stop the boss from moving any further
-            this.roboBoss.body.moves = false;
-
-            // show the portal now that the boss has been destroyed
-            this.secretDoor.visible = true;
-            this.secretDoor.play('openDoor', true);
-            
-            // change the flag to indicate the boss is defeated (so this if block doesnt run again)
-            this.deadBoss = true;
+            this.beginBossDeath();
         }
 
 
@@ -866,18 +977,18 @@ export class Level6 extends Scene {
         this.fireBreathGroup.getChildren().forEach((currFireBall) => {
             if (currFireBall.x < this.cameras.main.worldView.left) {
                 currFireBall.destroy();
-                console.log("FIRE WAS EXTINGUISHED BECAUSE IT WENT BEYOND THE LEFT BORDER OF THE SCREEN!");
+                // console.log("FIRE WAS EXTINGUISHED BECAUSE IT WENT BEYOND THE LEFT BORDER OF THE SCREEN!");
             }
 
             if (currFireBall.x > this.cameras.main.worldView.right) {
                 currFireBall.destroy();
-                console.log("FIRE WAS EXTINGUISHED BECAUSE IT WENT BEYOND THE RIGHT BORDER OF THE SCREEN!");
+                // console.log("FIRE WAS EXTINGUISHED BECAUSE IT WENT BEYOND THE RIGHT BORDER OF THE SCREEN!");
             }
         });
 
         // check if the player is dead before checking for any other player  movements
         if (this.playerDino.isDead) {
-            console.log("player .isDead is true!");
+            // console.log("player .isDead is true!");
             this.playerDino.setVelocityX(0);
 
             return;
@@ -885,7 +996,7 @@ export class Level6 extends Scene {
 
         // check if the BLUE FORM of the dino is in the middle of reverting to its green dino form
         if (this.isReverting) {
-            console.log("player isReverting is true!");
+            // console.log("player isReverting is true!");
             // freeze horizontal movement only
             this.playerDino.setVelocityX(0);
             return;
@@ -893,7 +1004,7 @@ export class Level6 extends Scene {
 
         // Ensure the player will stop moving when necessary, such as during collision with enemies or during teleporting portal animation
         if (!this.playerDino.body.moves) {
-            console.log("player body.moves is false!");
+            // console.log("player body.moves is false!");
 
             this.playerDino.setVelocity(0); // Bring velocity to 0, ensuring no more movement 
             return; // Exit early
@@ -912,7 +1023,7 @@ export class Level6 extends Scene {
             // when blue dino player presses down on a specific key/touch button, release fireballs 
             // cooldown timer is active for fireCooldown (miliseconds between fireball shots) 
             if (isFirePressed && now - this.lastFireTime >= this.fireCooldown) {
-                console.log("pressing E key or touch button to shoot fireball!");
+                // console.log("pressing E key or touch button to shoot fireball!");
                 shootFireBalls(this);
                 this.lastFireTime = now;
             }
@@ -920,7 +1031,7 @@ export class Level6 extends Scene {
 
         // when the player is jumping, apply the correct jump physics
         if (this.isJumping) {
-            console.log("player .isJumping is true so now applying correct jump physics!");
+            // console.log("player .isJumping is true so now applying correct jump physics!");
 
             const holdDuration = this.time.now - this.spaceDownTime;
             /**
@@ -958,7 +1069,7 @@ export class Level6 extends Scene {
                 if (this.isTransformed) {
                     // blue dino is hit by an enemy so revert to the green dino form
                     if (this.invincibleDinoState && !isRunning) {
-                        console.log("walking left and hit by enemy...reverting to green form..");
+                        // console.log("walking left and hit by enemy...reverting to green form..");
                         this.playerDino.play('dinoRevertAnim', true);
                     }
                     else {
@@ -990,7 +1101,7 @@ export class Level6 extends Scene {
                 if (this.isTransformed) {
                     // blue dino is hit by an enemy so revert to the green dino form
                     if (this.invincibleDinoState && !isRunning) {
-                        console.log("walking right and hit by enemy...reverting to green form..");
+                        // console.log("walking right and hit by enemy...reverting to green form..");
                         this.playerDino.play('dinoRevertAnim', true);
                     }
                     else {
@@ -1019,11 +1130,6 @@ export class Level6 extends Scene {
                 if (this.playerInHiddenDoor) {
                     // console.log("player is at the hidden door that has opened so play teleport anim");
 
-                    const teleportAnim = this.isTransformed ? 'teleportDino2' : 'teleportDino1';
-                    if (this.playerDino.anims.currentAnim?.key !== teleportAnim) {
-                        this.playerDino.play(teleportAnim, true);
-
-                    }
                 } else if (!this.isJumping) {
                     // console.log("player is not near the door yet and they're not jumping either so play idle anim");
                     const idleAnim = this.isTransformed ? 'blueIdle' : 'idle';

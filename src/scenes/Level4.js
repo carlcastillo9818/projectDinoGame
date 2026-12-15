@@ -5,20 +5,13 @@ import { touchPowerup, handleSpaceDown, handleSpaceUp, hitBlock, shootFireBalls,
 } from './utilFunctions.js';
 import { playLoopingMusic } from './utilFunctions.js';
 
-
-// import the looping music, change the playerDino initialization code, 
-// change the controls code, change the update() code sections
-
 export class Level4 extends Scene {
     constructor() {
         super('Level4');
     }
 
-    // KEEP WORKING ON THE CODE THAT WILL GO INTO CREATE METHOD. USE OTHER LEVELS AS REFERENCES.
-    
     create() {
-        // print test statement - delete later
-        console.log('Level4.create');
+        // console.log('Level4.create');
 
         // Play background music for this current scene 
         this.bgMusic = playLoopingMusic(this, 'level4_music', 0.6);
@@ -27,11 +20,6 @@ export class Level4 extends Scene {
         const map4 = this.make.tilemap({ key: 'map4' });
 
 
-        // in JS, objects are more like dictionaries/hash maps. 
-        // in python and c++ they'd be instances of classes but here that is not the case
-
-        // array of objects (tilesets in this case) used in the level
-        // args are the name of the tileset in Tiled and then the img name provided in the Boot.js file
         const tilesets = [
             { name: 'RedCarpetTileSet2', img: 'redCarpetFloor' },
             { name: 'grayCastleBackground', img: 'castleGrayWalls'},
@@ -41,8 +29,6 @@ export class Level4 extends Scene {
             { name: 'PlatformBlock1tiny', img: 'platformtiny1' }
 
         ];
-        // this.load.image('glassWindows', 'assets/backgrounds/Level4BGs/GlassWindowArt.png');
-
         // add each tileset image of the array to the tilemap (which makes up the entirety of the level)
         tilesets.forEach(tileset => {
             map4.addTilesetImage(tileset.name, tileset.img);
@@ -65,7 +51,7 @@ export class Level4 extends Scene {
         borderCeilingLayer.setCollisionByProperty({ collides: true });
         platformsLayer.setCollisionByProperty({ collides: true });
 
-        // // load in all animations for all characters here (its important to place  these line before all the characters are created and loaded in)
+        // load in all animations for all characters here
         createAnimations(this.anims);
 
         // object layers below will be initialized differently from the tile layers above.
@@ -247,8 +233,6 @@ export class Level4 extends Scene {
             // turn this off if you want the boss to actually move when hit by a blue fireball from the player 
             this.skeletonBossEnemy.setImmovable(true);
             
-            // console.log(`${this.textures.get('skeletonKingRevealed').getSourceImage()}`);
-
             // the spritename for the object in Tiled
             this.skeletonBossEnemy.tiledName = enemyObj.properties[0].value;
             // id number for the object in tiled
@@ -304,8 +288,7 @@ export class Level4 extends Scene {
             if (obj.properties) {
                 obj.properties.forEach(prop => {
                     customProperties[prop.name] = prop.value;
-                    console.log(`${prop.name} --- ${prop.value}`);
-                    // custom property 1 might be spriteName, customProperty 2 might be something else, etc. presented as a dict/hash map
+                    // console.log(`${prop.name} --- ${prop.value}`);
                 })
             }
 
@@ -314,25 +297,17 @@ export class Level4 extends Scene {
             // use the dictionary above to check if the keys in the key-val pairs match with the literal food names below
             switch (customProperties.spritename) {
                 case 'pizza':
-                    console.log("sprite picked was the pizza food item");
+                    // console.log("sprite picked was the pizza food item");
                     foodObj = this.add.sprite(obj.x, obj.y, 'foodPowerup');
 
                     // assign the two custom properties for the game object in phaser3
                     foodObj.isFirstPizza = customProperties.firstPizza;
                     foodObj.isSecondPizza = customProperties.secondPizza;
 
-                    if (foodObj.isFirstPizza) {
-                        console.log("this food obj has boolean property firstPizza set to True");
-                        console.log("this food obj is the first pizza in the level");
-                    }
 
-                    if (foodObj.isSecondPizza) {
-                        console.log("this food obj has boolean property secondPizza set to True");
-                        console.log("this food obj is the second pizza in the level");
-                    }
                     break;
                 default:
-                    console.log(`UNKNOWN SPRITE NAME: ${customProperties.spriteName}`)
+                    // console.log(`UNKNOWN SPRITE NAME: ${customProperties.spriteName}`)
                     return;
             }
 
@@ -358,7 +333,7 @@ export class Level4 extends Scene {
             // by enabling physics body for the foods, they can be affected by collisions
             currFood.body.enable = true;
             currFood.body.setSize(100, 100); // adjust collision area of each food
-            currFood.setScale(0.18, 0.18); // change this value around, maybe 0.20 or 0.25, see which one works best for all foods
+            currFood.setScale(0.18, 0.18);
 
 
         });
@@ -409,8 +384,7 @@ export class Level4 extends Scene {
             if (obj.properties) {
                 obj.properties.forEach(prop => {
                     customProperties[prop.name] = prop.value;
-                    console.log(`${prop.name} --- ${prop.value}`);
-                    // custom property 1 might be spriteName, customProperty 2 might be something else, etc. presented as a dict/hash map
+                    // console.log(`${prop.name} --- ${prop.value}`);
                 })
             }
 
@@ -428,14 +402,6 @@ export class Level4 extends Scene {
 
         this.isTransformed = this.registry.get('isTransformed'); // check if the player dino is already transformed from the previous level
   
-        // 130 (x pos) puts you at beginning of level
-        // 4847 or 4100 (x pos) puts you at end of level
-        // 2000 (x pos) right before the first set of spikes
-        // 900 x pos puts you in center of screen horizontally
-        // 520 y pos puts you in center of screen vertically
-
-        // Players starting coordinates
-        // 3295 - middle of level
         let playerStartXPos = 300;
         let playerStartYPos = 520;
 
@@ -445,7 +411,7 @@ export class Level4 extends Scene {
             this.playerDino.setSize(50, 70); // original was 263,420 (width and height), I adjusted the physics size to account for the bigger dino size
         }
         else {
-            // initialize player dino in the second level as its green form
+            // initialize player dino in the current level as its green form
             this.playerDino = this.physics.add.sprite(playerStartXPos, playerStartYPos, 'dinoWalk');
             // setSize - Sets the internal size of this Game Object, as used for frame or physics body creation. (not the sprite image size)
             this.playerDino.setSize(28, 50); // original was 263,420 (width and height)
@@ -476,9 +442,9 @@ export class Level4 extends Scene {
         // make camera follow player
         this.cameras.main.startFollow(this.playerDino);
 
-        console.log(`The height of the player (internal height) ${this.playerDino.displayHeight}`);
-        console.log(`The width of the player  (internal width) ${this.playerDino.displayWidth}`);
-        console.log(`The x position of the player is ${this.playerDino.x}`);
+        // console.log(`The height of the player (internal height) ${this.playerDino.displayHeight}`);
+        // console.log(`The width of the player  (internal width) ${this.playerDino.displayWidth}`);
+        // console.log(`The x position of the player is ${this.playerDino.x}`);
 
         // setSize - Sets the internal size of this Game Object, as used for frame or physics body creation. (not the sprite image size)
         this.playerDino.setSize(28, 50); // original was 263,420 (width and height)
@@ -575,9 +541,9 @@ export class Level4 extends Scene {
             leftBtn.on('pointerdown', () => { this.touchInput.left = true; });
             leftBtn.on('pointerup', () => { this.touchInput.left = false; });
 
-            let debugGraphics = this.add.graphics().setScrollFactor(0).setDepth(101);
-            debugGraphics.lineStyle(2, 0x00ff00);
-            debugGraphics.strokeRect(leftBtn.x, leftBtn.y - 10, 130, 90);
+            // let debugGraphics = this.add.graphics().setScrollFactor(0).setDepth(101);
+            // debugGraphics.lineStyle(2, 0x00ff00);
+            // debugGraphics.strokeRect(leftBtn.x, leftBtn.y - 10, 130, 90);
 
             // Right Button
             let rightBtn = this.add.text(150, this.scale.height - 130, '(▶)', { fontSize: '80px', fill: '#ffffff' })
@@ -588,9 +554,9 @@ export class Level4 extends Scene {
             rightBtn.on('pointerdown', () => { this.touchInput.right = true; });
             rightBtn.on('pointerup', () => { this.touchInput.right = false; });
 
-            let debugGraphics2 = this.add.graphics().setScrollFactor(0).setDepth(101);
-            debugGraphics2.lineStyle(2, 0x00ff00);
-            debugGraphics2.strokeRect(rightBtn.x, rightBtn.y - 10, 130, 90);
+            // let debugGraphics2 = this.add.graphics().setScrollFactor(0).setDepth(101);
+            // debugGraphics2.lineStyle(2, 0x00ff00);
+            // debugGraphics2.strokeRect(rightBtn.x, rightBtn.y - 10, 130, 90);
 
             // Fireball / E Button
             let fireballBtn = this.add.text(this.scale.width - 320, this.scale.height - 200, '(FIRE)', { fontSize: '40px', fill: '#ffffff' })
@@ -601,9 +567,9 @@ export class Level4 extends Scene {
             fireballBtn.on('pointerdown', () => { this.touchInput.fire = true; });
             fireballBtn.on('pointerup', () => { this.touchInput.fire = false; });
 
-            let debugGraphics3 = this.add.graphics().setScrollFactor(0).setDepth(101);
-            debugGraphics3.lineStyle(2, 0x00ff00);
-            debugGraphics3.strokeRect(fireballBtn.x, fireballBtn.y - 10, 140, 60);
+            // let debugGraphics3 = this.add.graphics().setScrollFactor(0).setDepth(101);
+            // debugGraphics3.lineStyle(2, 0x00ff00);
+            // debugGraphics3.strokeRect(fireballBtn.x, fireballBtn.y - 10, 140, 60);
 
             // Shift Button
             let shiftBtn = this.add.text(this.scale.width - 320, this.scale.height - 120, '(SHIFT)', { fontSize: '40px', fill: '#ffffff' })
@@ -614,9 +580,9 @@ export class Level4 extends Scene {
             shiftBtn.on('pointerdown', () => { this.touchInput.shift = true; });
             shiftBtn.on('pointerup', () => { this.touchInput.shift = false; });
 
-            let debugGraphics4 = this.add.graphics().setScrollFactor(0).setDepth(101);
-            debugGraphics4.lineStyle(2, 0x00ff00);
-            debugGraphics4.strokeRect(shiftBtn.x, shiftBtn.y - 10, 160, 70);
+            // let debugGraphics4 = this.add.graphics().setScrollFactor(0).setDepth(101);
+            // debugGraphics4.lineStyle(2, 0x00ff00);
+            // debugGraphics4.strokeRect(shiftBtn.x, shiftBtn.y - 10, 160, 70);
 
             // Jump Button
             let jumpBtn = this.add.text(this.scale.width - 140, this.scale.height - 120, '(JUMP)', { fontSize: '40px', fill: '#ffffff' })
@@ -627,9 +593,9 @@ export class Level4 extends Scene {
             jumpBtn.on('pointerdown', () => handleSpaceDown(this));
             jumpBtn.on('pointerup', () => handleSpaceUp(this));
 
-            let debugGraphics5 = this.add.graphics().setScrollFactor(0).setDepth(101);
-            debugGraphics5.lineStyle(2, 0x00ff00);
-            debugGraphics5.strokeRect(jumpBtn.x, jumpBtn.y - 10, 130, 70);
+            // let debugGraphics5 = this.add.graphics().setScrollFactor(0).setDepth(101);
+            // debugGraphics5.lineStyle(2, 0x00ff00);
+            // debugGraphics5.strokeRect(jumpBtn.x, jumpBtn.y - 10, 130, 70);
         }
 
 
@@ -702,7 +668,6 @@ export class Level4 extends Scene {
             delay:5000,
             callback: () => {
                 // generate random number from an array to adjust the skeleton boss x and y position after the time above has passed
-                // const randomX = Phaser.Math.Between(400, 1700); from a range (old code , delete later)
                 const arrayXYPositions = [[400,145], [550,200], [720,300], [1360,300], [1620,180], [1800,120]];
                 const randomPosition = Phaser.Utils.Array.GetRandom(arrayXYPositions);
 
@@ -751,7 +716,7 @@ export class Level4 extends Scene {
      * This method handles the collision between the skeleton king and the player.
      */
     skeletonKingTouchPlayer(){
-        console.log("Skeleton king touched the player");
+        // console.log("Skeleton king touched the player");
         // this.playerDino.setTint(0xff0000); // flash the player red to indicate damage
 
         // for the blue dino, initiate the blue death animation, otherwise just play the green dino animation as normal
@@ -883,12 +848,12 @@ export class Level4 extends Scene {
         this.fireBreathGroup.getChildren().forEach((currFireBall) => {
             if (currFireBall.x < this.cameras.main.worldView.left) {
                 currFireBall.destroy();
-                console.log("FIRE WAS EXTINGUISHED BECAUSE IT WENT BEYOND THE LEFT BORDER OF THE SCREEN!");
+                // console.log("FIRE WAS EXTINGUISHED BECAUSE IT WENT BEYOND THE LEFT BORDER OF THE SCREEN!");
             }
 
             if (currFireBall.x > this.cameras.main.worldView.right) {
                 currFireBall.destroy();
-                console.log("FIRE WAS EXTINGUISHED BECAUSE IT WENT BEYOND THE RIGHT BORDER OF THE SCREEN!");
+                // console.log("FIRE WAS EXTINGUISHED BECAUSE IT WENT BEYOND THE RIGHT BORDER OF THE SCREEN!");
             }
         });
 
@@ -935,7 +900,7 @@ export class Level4 extends Scene {
         // when the dead boss flag is true then allow for the portal to give the player to ability to teleport to the next level after 10 seconds and when they've been standing near it
         if (this.deadBoss){
             if ((this.playerDino.x < this.portal.x + 105 && this.playerDino.x > this.portal.x - 105) && (this.playerDino.y < this.portal.y + 300 && this.playerDino.y > this.portal.y - 5)){
-                console.log("the player is within the boundaries of the portal!!!\nstarting countdown");
+                // console.log("the player is within the boundaries of the portal!!!\nstarting countdown");
 
                 this.playerReachedPortal = true;
             
@@ -971,10 +936,9 @@ export class Level4 extends Scene {
         }   
 
 
-        //UPDATE THIS BLOCK IN THE OTHER PREVIOUS LEVELS (MODIFIED ON 10/20/26)
         // check if the player is dead before checking for any other player  movements
         if (this.playerDino.isDead) {
-            console.log("player .isDead is true!");
+            // console.log("player .isDead is true!");
             this.playerDino.setVelocityX(0);
 
             return;
@@ -982,7 +946,7 @@ export class Level4 extends Scene {
 
         // check if the BLUE FORM of the dino is in the middle of reverting to its green dino form
         if (this.isReverting) {
-            console.log("player isReverting is true!");
+            // console.log("player isReverting is true!");
             // freeze horizontal movement only
             this.playerDino.setVelocityX(0);
             return;
@@ -990,7 +954,7 @@ export class Level4 extends Scene {
 
         // Ensure the player will stop moving when necessary, such as during collision with enemies or during teleporting portal animation
         if (!this.playerDino.body.moves) {
-            console.log("player body.moves is false!");
+            // console.log("player body.moves is false!");
 
             this.playerDino.setVelocity(0); // Bring velocity to 0, ensuring no more movement 
             return; // Exit early
@@ -1009,7 +973,7 @@ export class Level4 extends Scene {
             // when blue dino player presses down on a specific key/touch button, release fireballs 
             // cooldown timer is active for fireCooldown (miliseconds between fireball shots) 
             if (isFirePressed && now - this.lastFireTime >= this.fireCooldown) {
-                console.log("pressing E key or touch button to shoot fireball!");
+                // console.log("pressing E key or touch button to shoot fireball!");
                 shootFireBalls(this);
                 this.lastFireTime = now;
             }
@@ -1017,7 +981,7 @@ export class Level4 extends Scene {
 
         // when the player is jumping, apply the correct jump physics
         if (this.isJumping) {
-            console.log("player .isJumping is true so now applying correct jump physics!");
+            // console.log("player .isJumping is true so now applying correct jump physics!");
 
             const holdDuration = this.time.now - this.spaceDownTime;
             /**
@@ -1055,7 +1019,7 @@ export class Level4 extends Scene {
                 if (this.isTransformed) {
                     // blue dino is hit by an enemy so revert to the green dino form
                     if (this.invincibleDinoState && !isRunning) {
-                        console.log("walking left and hit by enemy...reverting to green form..");
+                        // console.log("walking left and hit by enemy...reverting to green form..");
                         this.playerDino.play('dinoRevertAnim', true);
                     }
                     else {
@@ -1087,7 +1051,7 @@ export class Level4 extends Scene {
                 if (this.isTransformed) {
                     // blue dino is hit by an enemy so revert to the green dino form
                     if (this.invincibleDinoState && !isRunning) {
-                        console.log("walking right and hit by enemy...reverting to green form..");
+                        // console.log("walking right and hit by enemy...reverting to green form..");
                         this.playerDino.play('dinoRevertAnim', true);
                     }
                     else {
@@ -1104,8 +1068,6 @@ export class Level4 extends Scene {
         }
         // No horizontal dino movement input
         else {
-            // On 2/1/26 I applied this updated version of the else block to levels 1,2 and all other levels up to this point
-
             // console.log("player body is NOT touching the floor yet....");
 
             // Always stop horizontal movement

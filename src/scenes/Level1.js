@@ -13,10 +13,8 @@ export class Level1 extends Scene
     create ()
     {
         // console.log('Level1.create');
-
         // Play background music for this current scene 
         this.bgMusic = playLoopingMusic(this, 'level1_music', 0.6);
-
 
         // create tilemap and add tileset imgs to it
         const map = this.make.tilemap({ key: 'map' });
@@ -98,7 +96,6 @@ export class Level1 extends Scene
             allowGravity:false,
             immovable:true
         });
-
 
         // food powerup object layer from tiled
         const foodsLayer = map.getObjectLayer('FoodItems');
@@ -429,8 +426,7 @@ export class Level1 extends Scene
         this.playerDino.setSize(28, 50); // original was 263,420 (width and height)
         
         
-        //setScale - Sets the scale of this Game Object (Vertical and horizontal) 
-        // -- this is like changing the actual sprite size!
+        //setScale - Sets the scale of this Game Object (Vertical and horizontal) , this is like changing the actual sprite size!
 
         // add collision between the player and the specific layers that were defined above
         const layersCollidingToPlayer = [grasslayer,platformslayer,htpflayer];
@@ -483,7 +479,7 @@ export class Level1 extends Scene
         });
 
 
-        // this object layer handles all the ROBOT TRICERATOPS sprites instead.
+        // this object layer handles all the robot triceratops sprites instead.
         const objectLayer4 = map.getObjectLayer('RobotTriceraNPCs');
         const enemyObjects2 = objectLayer4.objects.filter(obj => obj.properties.some(prop => prop.name === 'spritename' && prop.value === 'tcera'));
         this.enemies2 = this.physics.add.group({
@@ -514,7 +510,7 @@ export class Level1 extends Scene
         });
 
 
-        // this object layer handles all the ROBOT TRICERATOPS sprites instead.
+        // this object layer handles all the robot Pterosaur sprites instead.
         const objectLayer5 = map.getObjectLayer('RobotPterosNPCs');
         const enemyObjects3 = objectLayer5.objects.filter(obj => obj.properties.some(prop => prop.name === 'spritename' && prop.value === 'pteros'));
         this.enemies3 = this.physics.add.group({
@@ -537,9 +533,7 @@ export class Level1 extends Scene
             // id number for the object in tiled
             enemy.tiledID = enemyObj.id;
             enemy.direction = -1; // symbolizes the direction enemy will go in, 1 for right, -1 for left
-            /**
-            This property determines whether the body is affected by world gravity. Setting it to false means the body will ignore gravity.
-             */
+            /** This property determines whether the body is affected by world gravity. Setting it to false means the body will ignore gravity.*/
             enemy.body.allowGravity = false;
             enemy.play('robotpteroswalk', true);
         });
@@ -604,7 +598,6 @@ export class Level1 extends Scene
         this.cursors = this.input.keyboard.createCursorKeys();
         
         // check for custom keyboard keys (that arent arrow or shift or space by using the code below)
-
         // for starting conversation with george washington npc
         this.keyT = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.T);
 
@@ -647,9 +640,9 @@ export class Level1 extends Scene
             leftBtn.on('pointerdown', () => { this.touchInput.left = true; });
             leftBtn.on('pointerup', () => { this.touchInput.left = false; });
 
-            let debugGraphics = this.add.graphics().setScrollFactor(0).setDepth(101);
-            debugGraphics.lineStyle(2, 0x00ff00);
-            debugGraphics.strokeRect(leftBtn.x, leftBtn.y - 10, 130, 90);
+            // let debugGraphics = this.add.graphics().setScrollFactor(0).setDepth(101);
+            // debugGraphics.lineStyle(2, 0x00ff00);
+            // debugGraphics.strokeRect(leftBtn.x, leftBtn.y - 10, 130, 90);
 
             // Right Button
             let rightBtn = this.add.text(150, this.scale.height - 130, '(▶)', { fontSize: '80px', fill: '#ffffff' })
@@ -660,9 +653,9 @@ export class Level1 extends Scene
             rightBtn.on('pointerdown', () => { this.touchInput.right = true; });
             rightBtn.on('pointerup', () => { this.touchInput.right = false; });
 
-            let debugGraphics2 = this.add.graphics().setScrollFactor(0).setDepth(101);
-            debugGraphics2.lineStyle(2, 0x00ff00);
-            debugGraphics2.strokeRect(rightBtn.x, rightBtn.y - 10, 130, 90);
+            // let debugGraphics2 = this.add.graphics().setScrollFactor(0).setDepth(101);
+            // debugGraphics2.lineStyle(2, 0x00ff00);
+            // debugGraphics2.strokeRect(rightBtn.x, rightBtn.y - 10, 130, 90);
 
             // Fireball / E Button
             let fireballBtn = this.add.text(this.scale.width - 320, this.scale.height - 200, '(FIRE)', { fontSize: '40px', fill: '#ffffff' })
@@ -673,9 +666,9 @@ export class Level1 extends Scene
             fireballBtn.on('pointerdown', () => { this.touchInput.fire = true; });
             fireballBtn.on('pointerup', () => { this.touchInput.fire = false; });
 
-            let debugGraphics3 = this.add.graphics().setScrollFactor(0).setDepth(101);
-            debugGraphics3.lineStyle(2, 0x00ff00);
-            debugGraphics3.strokeRect(fireballBtn.x, fireballBtn.y - 10, 140, 60);
+            // let debugGraphics3 = this.add.graphics().setScrollFactor(0).setDepth(101);
+            // debugGraphics3.lineStyle(2, 0x00ff00);
+            // debugGraphics3.strokeRect(fireballBtn.x, fireballBtn.y - 10, 140, 60);
 
             // Shift Button
             let shiftBtn = this.add.text(this.scale.width - 320, this.scale.height - 120, '(SHIFT)', { fontSize: '40px', fill: '#ffffff' })
@@ -686,9 +679,9 @@ export class Level1 extends Scene
             shiftBtn.on('pointerdown', () => { this.touchInput.shift = true; });
             shiftBtn.on('pointerup', () => { this.touchInput.shift = false; });
 
-            let debugGraphics4 = this.add.graphics().setScrollFactor(0).setDepth(101);
-            debugGraphics4.lineStyle(2, 0x00ff00);
-            debugGraphics4.strokeRect(shiftBtn.x, shiftBtn.y - 10, 160, 70);
+            // let debugGraphics4 = this.add.graphics().setScrollFactor(0).setDepth(101);
+            // debugGraphics4.lineStyle(2, 0x00ff00);
+            // debugGraphics4.strokeRect(shiftBtn.x, shiftBtn.y - 10, 160, 70);
 
             // Jump Button
             let jumpBtn = this.add.text(this.scale.width - 140, this.scale.height - 120, '(JUMP)', { fontSize: '40px', fill: '#ffffff' })
@@ -699,9 +692,9 @@ export class Level1 extends Scene
             jumpBtn.on('pointerdown', () => handleSpaceDown(this));
             jumpBtn.on('pointerup', () => handleSpaceUp(this));
 
-            let debugGraphics5 = this.add.graphics().setScrollFactor(0).setDepth(101);
-            debugGraphics5.lineStyle(2, 0x00ff00);
-            debugGraphics5.strokeRect(jumpBtn.x, jumpBtn.y - 10, 130, 70);
+            // let debugGraphics5 = this.add.graphics().setScrollFactor(0).setDepth(101);
+            // debugGraphics5.lineStyle(2, 0x00ff00);
+            // debugGraphics5.strokeRect(jumpBtn.x, jumpBtn.y - 10, 130, 70);
 
             // Talk Button
             let talkBtn = this.add.text(this.scale.width - 140, this.scale.height - 200, '(TALK)', { fontSize: '40px', fill: '#ffffff' })
@@ -712,9 +705,9 @@ export class Level1 extends Scene
             talkBtn.on('pointerdown', () => { this.touchInput.talk = true; });
             talkBtn.on('pointerup', () => { this.touchInput.talk = false; });
 
-            let debugGraphics6 = this.add.graphics().setScrollFactor(0).setDepth(101);
-            debugGraphics6.lineStyle(2, 0x00ff00);
-            debugGraphics6.strokeRect(talkBtn.x, talkBtn.y - 10, 130, 60);
+            // let debugGraphics6 = this.add.graphics().setScrollFactor(0).setDepth(101);
+            // debugGraphics6.lineStyle(2, 0x00ff00);
+            // debugGraphics6.strokeRect(talkBtn.x, talkBtn.y - 10, 130, 60);
         }
 
         this.isTransformed = false; // var to keep track of the dino if they have become evolved blue form or not

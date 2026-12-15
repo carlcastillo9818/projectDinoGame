@@ -3,16 +3,33 @@ current things to fix or add or check:
 1)player is falling through the bridge platform blocks after reverting from blue dino to green dino form, 
 find a way to fix this with assistants help.
 
-12/12 continued going through each code js file to review comments and delete any unnecessary ones. 
+12/15/26 - continued going through each code js file to review comments and delete any unnecessary ones. 
+Level4.js DONE
+Level5.js DONE
+Level6.js DONE
+Level7.js and Level8.js DONE (thanks VS code ai assistant!)
+
+I also overhauled level 6 boss fight to make it more interesting and fun...I did multiple tests on my laptop
+and the level is playing good.  Last things to do are play through the entire game on mobile and
+make changes to level 8 (the final level) such as adding a consequence for the player not defeating
+any of the enemies before the timer runs out and also adding some extra blocks or different layout so the
+player falling through the bridge blocks after de-evolving and falling into the lava doesnt keep happening.
+
+
+12/14/26 - continued going through each code js file to review comments and delete any unnecessary ones. 
+Level2.js DONE
+Level3.js DONE
+
+12/13 - continued going through each code js file to review comments and delete any unnecessary ones. 
 Options.js
 utilFunctions.js
 Level1.js
 
-12/11 continued going through each code js file to review comments and delete any unnecessary ones. 
+12/11 - continued going through each code js file to review comments and delete any unnecessary ones. 
 Epilogue.js,
 MainMenu.js
 
-12/10 started going through each code js file to review comments and delete any unnecessary ones. 
+12/10 - started going through each code js file to review comments and delete any unnecessary ones. 
 Animations.js
 Boot.js
 buttonComponent.js
@@ -22,7 +39,6 @@ EasterEgg.js
 EndingAudioScene.js
 Preloader.js
 
-
 12/6/26 added scrolling credits text, work on making sure all credits are lined up properly and can be read properly.
 
 12/6/26 added a few more sound effects for each boss fight specifically (skeleton mage, robot, and human scientist),
@@ -30,8 +46,6 @@ a sound that plays at the beginning of each fight and a sound that plays when th
 a teleporter sound effect (applied to level 1, still have to apply to other levels featuring a portal).  Also added sound effects
 on the main menu when player is scrolling through the buttons on the menu and pressing on one of the buttons.
 I tested all boss fight sound effects to make sure they were heard and also heard the portal sound effects in each level.
-
-
 
 12/3/26 fixed the lava glitch in the last level so the player dies when they touch both sets of lava. also added
 the touch screen buttons for the four different multi colored buttons that cause the final boss to take damage when
