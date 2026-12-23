@@ -34,7 +34,7 @@ export class Preloader extends Scene
         this.load.setPath('assets');
 
         // image and sprite sheet for the title screen
-        this.load.spritesheet('titleScreenBG2', 'titleOptionsCreditsMenus/mainMenuBackground2.png', { frameWidth: 1000, frameHeight: 640 });
+        this.load.spritesheet('titleScreenBG3', 'titleOptionsCreditsMenus/mainMenuBackground3.png', { frameWidth: 1000, frameHeight: 640 });
         this.load.image('cranatisLogo', 'Cranatis Logo.png');
 
         // level backgrounds

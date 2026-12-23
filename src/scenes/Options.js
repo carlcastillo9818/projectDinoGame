@@ -25,7 +25,7 @@ export class Options extends Scene {
         });
 
         // the background from the title scene will carry over to the options scene
-        this.menuBackground = this.physics.add.sprite(500, 320, 'titleScreenBG2');
+        this.menuBackground = this.physics.add.sprite(500, 320, 'titleScreenBG3');
         this.menuBackground.body.allowGravity = false;
 
         // load in all animations for all spritesheets here 

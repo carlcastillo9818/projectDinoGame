@@ -37,7 +37,7 @@ export class MainMenu extends Scene
         });
 
         // background's x and y coordinates will be (width / 2) and ( height / 2 ) because phaser3 defaults all image positions to the top left corner 
-        this.menuBackground = this.physics.add.sprite(500, 320, 'titleScreenBG2');
+        this.menuBackground = this.physics.add.sprite(500, 320, 'titleScreenBG3');
         this.menuBackground.body.allowGravity = false;
 
 
