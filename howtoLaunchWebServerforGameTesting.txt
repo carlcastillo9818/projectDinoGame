@@ -1,3 +1,0 @@
-open command prompt and copy paste this : cd C:\Users\carlc\Desktop\projectDinoGame
-
-then copy paste this : npm run dev
