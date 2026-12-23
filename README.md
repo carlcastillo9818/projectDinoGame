@@ -1,4 +1,4 @@
-A new game project made by the Cranatis team (currently myself and my team member Rania) and utilizing Phaser3 w/ Javascript. This work in progress game project involves dinosaurs, robots, time travel and it is a 2D platformer game that is playable in the web browser like our previous game Azetude. This game will utilize keyboard controls to control the main character.
+A new game project made by the Cranatis team (currently myself and my team member Rania) and utilizing Phaser3 w/ Javascript. This completed game project involves dinosaurs, robots, time travel and it is a 2D platformer game that is playable in the web browser like our previous game Azetude. This game utilizes keyboard controls and touch screen controls to control the main character.
 
 Main Character Controls:
 
