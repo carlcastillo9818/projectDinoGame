@@ -12,7 +12,7 @@ export class Preloader extends Scene
     {
         //  Loaded this image in the Boot Scene, so we can display it here
         // the x and y coordinates will be (width / 2) and ( height / 2 ) because phaser3 defaults all image positions to the top left corner 
-        this.add.image(500, 320, 'titleScreenBG');
+        this.add.image(500, 320, 'titleScreenBG3');
 
         //  A simple progress bar. This is the outline of the bar.
         this.add.rectangle(512, 384, 468, 32).setStrokeStyle(1, 0xffffff);
