@@ -150,7 +150,7 @@ export class Preloader extends Scene
         this.load.image('treetiles', 'backgrounds/Tree.png');
         this.load.image('brownpoletiles', 'backgrounds/Pole Platform.png');
         this.load.image('house2tiles', 'backgrounds/house2.png');
-        this.load.image('building3tiles', 'backgrounds/Building 3.png');
+        this.load.image('building3tiles', 'backgrounds/building 3.png');
         this.load.image('house4tiles', 'backgrounds/house 4.png');
 
         // OBSTACLES PLATFORMS layer -> dino can collide with these  
