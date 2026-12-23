@@ -54,6 +54,12 @@ export class MainMenu extends Scene
         // more sharper looking text (uses more memory)
         this.titleScreenText.setResolution(2);
 
+        // Place the Cranatis logo in the bottom-right corner of the title screen.
+        this.add.image(this.scale.width - 15, this.scale.height - 15, 'cranatisLogo')
+            .setOrigin(1, 1)
+            .setScale(0.14)
+            .setDepth(20);
+
         // After clicking on the screen to make the initial loaded game title disappear, then the buttons will appear on the center of the screen
         let offsetY1 = 10;
         let offsetY2 = offsetY1 + 100;
