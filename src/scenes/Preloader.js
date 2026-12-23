@@ -318,7 +318,7 @@ export class Preloader extends Scene
         this.load.tilemapTiledJSON('map5', 'level 5 Tiled files/level5.json');
         this.load.tilemapTiledJSON('map6', 'level 6 Tiled files/level6.json');
         this.load.tilemapTiledJSON('map7', 'level 7 Tiled files/level7.json');
-        this.load.tilemapTiledJSON('map8', 'level 8 Tiled files/level8.json');
+        this.load.tilemapTiledJSON('map8', 'level 8 Tiled Files/level8.json');
         this.load.tilemapTiledJSON('map9', 'epilogue level 9 tiled files/epilogue.json');
         this.load.tilemapTiledJSON('map10', 'epilogue level 9 tiled files/bonusScene.json');
 
