@@ -13,3 +13,6 @@ Shift -> Run/Sprint
 Talk to NPCs -> 'T' key
 
 Interact with Red/Orange/Purple/Yellow buttons (in final level) -> R key, O key, P key, and Y key.
+
+
+Touch screen controls for mobile devices is also supported in our game, the controls appear on screen and you must press them.  You can press multiple buttons at the same time, keep this in mind when doing any difficult platforming.
