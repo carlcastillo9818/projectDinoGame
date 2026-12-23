@@ -46,7 +46,7 @@ export class MainMenu extends Scene
         this.menuBackground.play('mainMenuBackgroundTwinkle');
 
         // game title text in big font
-        this.titleScreenText = this.add.text(312, 180, 'Rex: Journey\n\nThrough Time\n', {
+        this.titleScreenText = this.add.text(312, 180, 'Project Dino\n\t\tAdventure\n', {
             fontFamily: 'PressStart2P-Regular', fontSize: 32, color: '#ffffff',
             stroke: '#000000', strokeThickness: 6
         });
