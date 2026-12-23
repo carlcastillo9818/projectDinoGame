@@ -14,7 +14,7 @@ export class Boot extends Scene
         //  The smaller the file size of the assets, the better, as the Boot Scene itself has no preloader.
 
         // I decided to load in all my assets in the preloader JS file and only kept this essential background image for the title screen.
-        this.load.image('titleScreenBG3', 'assets/titleOptionsCreditsMenus/mainMenuBackground.png');
+        this.load.image('titleScreenBG3Boot', 'assets/titleOptionsCreditsMenus/mainMenuBackground3.png');
  
     }
 
