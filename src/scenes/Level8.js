@@ -23,7 +23,7 @@ export class Level8 extends Scene {
         // console.log('Level8.create');
 
         // Play background music for this current scene 
-        this.bgMusic = playLoopingMusic(this, 'level8_music', 0.2);
+        this.bgMusic = playLoopingMusic(this, 'level8_music', 0.3);
     
         // create tilemap and add tileset imgs to it
        this.map8 = this.make.tilemap({ key: 'map8' });
@@ -132,10 +132,10 @@ export class Level8 extends Scene {
             bridgeBlock.setOrigin(0, 1);
 
             // turn off collision on bottom side of the platform so the player can jump up through the platform (think of the platforms in classic 2d mario games)
-            // bridgeBlock.body.checkCollision.down = true;
-            // bridgeBlock.body.checkCollision.left = false;
-            // bridgeBlock.body.checkCollision.right = false;
-            // bridgeBlock.body.checkCollision.top = false;
+            bridgeBlock.body.checkCollision.down = false;
+            bridgeBlock.body.checkCollision.left = false;
+            bridgeBlock.body.checkCollision.right = false;
+            bridgeBlock.body.checkCollision.up = true;
 
         });
 
@@ -243,7 +243,16 @@ export class Level8 extends Scene {
         this.physics.add.collider(
             this.cannonProjectiles,
             this.bridgeGroup,
-            (proj, platform) => this.activateRoamingEnemy(proj)
+            (proj, platform) => this.activateRoamingEnemy(proj, platform)
+        );
+
+        // allow roaming enemies to fall onto lower bridge rows.
+        this.physics.add.collider(
+            this.robotArmyEnemies,
+            this.bridgeGroup,
+            (enemy, platform) => this.landEnemyOnLowerRow(enemy, platform),
+            (enemy, platform) => this.canEnemyLandOnPlatform(enemy, platform),
+            this
         );
 
         // The lookup table which will be useful to indicate which direction the default spritesheets are facing (left -1 or right 1) 
@@ -666,7 +675,7 @@ export class Level8 extends Scene {
         });
 
 
-        this.isTransformed = false; // check if the player dino is already transformed from the previous level
+        this.isTransformed = this.registry.get('isTransformed'); // check if the player dino is already transformed from the previous level
 
         // console.log("this.isTransformed is " + this.isTransformed);
         let playerStartXPos = 500;
@@ -977,8 +986,11 @@ export class Level8 extends Scene {
         // (this is important so the portal doesn't work until this counter is at least 1 indicating the player talked to the NPC at least once to get the coordinates they need)
         this.talkedToImportantNPC = 0;
 
-        // IN-GAME COUNTDOWN TIMER -  Starting time in seconds (example: 2 minutes)
+        // IN-GAME COUNTDOWN TIMER -  Starting time in seconds (example: 1 minute)
         this.timeLeft = 60;
+
+        // Flag var used to track whether the timer and enemy conditions have opened the middle bridge.
+        this.middleBridgeOpened = false;
 
         // Add text to screen (for countdown timer)
         this.timerText = this.add.text(450, 20, "01:00", {
@@ -997,7 +1009,7 @@ export class Level8 extends Scene {
             callbackScope: this,
             loop: true
         });
-        
+
         // Define boss 'final' arena entrance zone, this is the part of the level that the player will land on and then it will cause the dialog box of the final boss Eonamus to trigger and start.
         // (adjust X, Y, Width, Height to fit the arena drop)
         // 1. Position the zone based on your arena's actual X position (or cover the full width of the arena)
@@ -1134,9 +1146,20 @@ export class Level8 extends Scene {
                 woosh.play({ volume: 0.7 });
             }
             
+
+            const teleportAnim = this.isTransformed ? 'teleportDino2' : 'teleportDino1';
+            if (this.playerDino.anims.currentAnim?.key !== teleportAnim) {
+                this.playerDino.play(teleportAnim, true);
+
+            }
+
+            // optional: disable player movement and keyboard access until the conversation is finished (to prevent the player from ditching the npc as they're talking)
+            this.playerDino.body.moves = false;
+            this.input.keyboard.enabled = false;
+
             this.time.delayedCall(4000, () => {
-            // Start the next scene
-            this.scene.start('Epilogue');
+                // Start the next scene
+                this.scene.start('Epilogue');
             }, null, this);
         }
 
@@ -1189,7 +1212,7 @@ export class Level8 extends Scene {
                             this.sound.play('boss3Dmg4Sound', { volume: 0.7 });
                         }, null, this);
                         
-                        // If you want to destroy the main boss after its death animation finishes:
+                        // destroy the main boss after its death animation finishes:
                         mainBoss.once('animationcomplete-eonamusDeath', () => {
                             mainBoss.destroy();
                             this.labRooms.clear(true, true); // destroy all the lab rooms after the boss is defeated
@@ -1836,6 +1859,41 @@ export class Level8 extends Scene {
             this.timerText.destroy();
         }
     }
+
+    // This function returns true only when the countdown is zero and every active enemy/projectile is gone.
+    canOpenMiddleBridge() {
+        if (this.timeLeft !== 0) return false;
+
+        const remainingRoamingEnemies = this.robotArmyEnemies
+            ? this.robotArmyEnemies.getChildren().filter(enemy => enemy.active)
+            : [];
+
+        const remainingCannonProjectiles = this.cannonProjectiles
+            ? this.cannonProjectiles.getChildren().filter(projectile =>
+                projectile.active && !projectile.hasActivatedRoaming
+            )
+            : [];
+
+        return remainingRoamingEnemies.length === 0 &&
+            remainingCannonProjectiles.length === 0;
+    }
+
+    // This function destroy the middle bridge block and lava only after canOpenMiddleBridge() approves.
+    attemptOpenMiddleBridge() {
+        if (this.middleBridgeOpened || !this.canOpenMiddleBridge()) return;
+
+        this.middleBridgeOpened = true;
+
+        const middleBlockFound = this.bridgeGroup
+            .getChildren()
+            .find(block => block.middleBlock === true);
+
+        if (middleBlockFound) {
+            middleBlockFound.destroy();
+        }
+
+        this.lavaGroup.clear(true, true);
+    }
     
 
     // This function updates the in-game screen timer that counts down from a certain time until reaching 0, this will be used to progress the player to the next portion of the boss fight if they survive the entire time duration
@@ -1857,7 +1915,7 @@ export class Level8 extends Scene {
             `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`
         );
 
-        // Optional: trigger event when timer hits zero
+        // When the timer hits zero, stop cannon spawning and prepare the gated bridge-opening check.
         if (this.timerText && this.timeLeft === 0) {
             // console.log("Timer finished");
             this.finalCountdown.remove(); // end the timer countdown EVENT so it doesnt continue running in the background during phase 2 of the final level.
@@ -1872,16 +1930,8 @@ export class Level8 extends Scene {
                 // after a few seconds, the cannons get destroyed (play visual animation here or just delete the sprites in one frame quickly)
                 // and also removed from the cannon group created originally.
                 this.cannonGroup.clear(true,true);
-
-                // the middle platform block will be destroyed to allow the player to fall down to the next phase of the final level (the evil scientist fight).
-                const middleBlockFound = this.bridgeGroup.getChildren().find(block => block.middleBlock === true);
-
-                if (middleBlockFound) {
-                    middleBlockFound.destroy();
-                    // console.log("middle block destroyed to allow player to fall down to the next phase of the final level");
-                }
-
-                this.lavaGroup.clear(true,true); // all lava blocks disappear to allow player to proceed down to the next phase of the final level 
+                // Open  the bridge.
+                this.attemptOpenMiddleBridge();
 
             }, [], this);
 
@@ -1982,7 +2032,7 @@ export class Level8 extends Scene {
     }
 
     // This function handles the changing of the enemy state from being a projectile to being a roaming enemy AFTER it has landed on the platform in the level 
-    activateRoamingEnemy(enemy) {
+    activateRoamingEnemy(enemy, platform) {
 
         // Prevent double activation
         if (enemy.hasActivatedRoaming) return;
@@ -2004,36 +2054,84 @@ export class Level8 extends Scene {
         // also take into account if the enemy sprite is trex, ptero, or tricera (all sprites have default facing directions that are different..)
         enemy.setFlipX(enemy.direction !== enemy.defaultFacing);
 
-
         enemy.play(enemy.chosenDinoType, true);
 
-        // array of objects (these are the left boundary and right boundary that the enemy will fall in between and not go beyond)
-        // some enemies will stay on the first bridge platform, others will move down to the second bridge platform and also its possible for them to move down to the third bridge platform and remain within those boundaries for that bridge
+        enemy.currentPlatformY = platform.y;
+        this.setRandomEnemyBounds(enemy);
+        this.scheduleEnemyFall(enemy);
+    }
+
+    // This function sets random left/right bounds for the enemy.
+    setRandomEnemyBounds(enemy) {
         const boundaryPositions = [
-            // { leftBound: 300, rightBound: 590 },
-            // { leftBound: 270, rightBound: 700 },
+            { leftBound: 300, rightBound: 590 },
+            { leftBound: 250, rightBound: 720 },
             { leftBound: 85, rightBound: 900 }
         ];
-
-        // randomly pick the boundaries for the current enemy to move in between (x positions on left and right side of screen)
         const chosenBounds = Phaser.Utils.Array.GetRandom(boundaryPositions);
 
-        // console.log("chosen boundaries values:");
-        // console.log(chosenBounds.leftBound, chosenBounds.rightBound);
-
-        // Set each left and right boundaries randomly for the current enemy
         enemy.leftBoundary = chosenBounds.leftBound;
         enemy.rightBoundary = chosenBounds.rightBound;
+    }
 
+    // This function waits a random amount, then lets the enemy fall to the next lower bridge row.
+    scheduleEnemyFall(enemy) {
+        if (enemy.fallTimer) {
+            enemy.fallTimer.remove();
+        }
 
+        const lowerRowY = this.getNextLowerBridgeRow(enemy.currentPlatformY);
+        if (lowerRowY === null) return;
+
+        const delay = Phaser.Math.Between(4000, 8000);
+        enemy.fallTimer = this.time.delayedCall(delay, () => {
+            enemy.fallTimer = null;
+            if (!enemy.active || !enemy.body.moves || enemy.isFalling) return;
+
+            enemy.isFalling = true;
+            enemy.body.allowGravity = true;
+            enemy.setVelocityY(0);
+        }, [], this);
+    }
+
+    // This function finds the next bridge row below the enemy's current row.
+    getNextLowerBridgeRow(currentPlatformY) {
+        const rowPositions = [...new Set(
+            this.bridgeGroup.getChildren()
+                .filter(block => block.active)
+                .map(block => block.y)
+        )].sort((a, b) => a - b);
+
+        const currentRowIndex = rowPositions.indexOf(currentPlatformY);
+        return currentRowIndex >= 0 && currentRowIndex < rowPositions.length - 1
+            ? rowPositions[currentRowIndex + 1]
+            : null;
+    }
+
+    // This function ignores the current row while falling so the enemy can pass through it.
+    canEnemyLandOnPlatform(enemy, platform) {
+        return enemy.isFalling && platform.y > enemy.currentPlatformY;
+    }
+
+    // This function stops gravity when the enemy reaches the next lower bridge row.
+    landEnemyOnLowerRow(enemy, platform) {
+        if (!enemy.isFalling) return;
+
+        enemy.isFalling = false;
+        enemy.body.allowGravity = false;
+        enemy.setVelocityY(0);
+        enemy.currentPlatformY = platform.y;
+        this.setRandomEnemyBounds(enemy);
+        this.scheduleEnemyFall(enemy);
     }
 
 
     update() {
+        // Continuously re-check the timer-and-enemy condition after enemies are defeated.
+        this.attemptOpenMiddleBridge();
 
-        // unlock the camera from its fixed position to allow it to freely vertically scroll down with the player as the player falls to the phase 2 of the final level (the evil scientist fight)
-        // On 10/4/26 I added the extra condition that the this.timeleft must be 0 for the camera to unlock (this is because I don't want the camera to move down to phase 2 if the player gets killed by the first layer of lava blocks or by the robo enemies)
-        if (!this.cameraUnlocked && this.playerDino.y > 460 && this.timeLeft == 0) {
+        // unlock the vertical camera only after the gated middle bridge is actually opened.
+        if (!this.cameraUnlocked && this.playerDino.y > 460 && this.middleBridgeOpened) {
 
             this.cameraUnlocked = true;
 
@@ -2229,12 +2327,6 @@ export class Level8 extends Scene {
 
                 if (this.playerReachedPortal) {
                     // console.log("player is at the time portal so play teleport anim");
-
-                    const teleportAnim = this.isTransformed ? 'teleportDino2' : 'teleportDino1';
-                    if (this.playerDino.anims.currentAnim?.key !== teleportAnim) {
-                        this.playerDino.play(teleportAnim, true);
-
-                    }
                 } else if (!this.isJumping) {
                     // console.log("player is not at the time portal yet and they're not jumping either so play idle anim");
                     const idleAnim = this.isTransformed ? 'blueIdle' : 'idle';
@@ -2257,7 +2349,7 @@ export class Level8 extends Scene {
             }
 
             // movement speed for all types of robot enemies (adjust as needed)
-            const speed = 3;
+            const speed = 6;
             enemy.x += speed * enemy.direction;
 
             // Boundary checks (replace with your own)

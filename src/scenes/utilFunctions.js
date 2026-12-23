@@ -45,37 +45,39 @@ export function touchPowerup(currScene, playerDino, food) {
     // player can move again after its in blue form.
     if (!currScene.isTransformed) {
         food.destroy();
-        currScene.highScore += 100;
-        // high score will be considered global data (to carry over to future levels) so use phaser3 data manager
-        increaseHighScore(currScene, currScene.highScore);
-        currScene.HighScoreText.setText(`High Score\n${currScene.highScore}`);
         // only allow the player to transform if they collect the best food item (pizza)
         // for other food items, simply increase the high score and ignore transformation (beans, ice cream, etc).
         if (food.spriteName === "bean") {
             // console.log("you collected a bean!");
             currScene.sound.play('powerUpCollectSound1', { volume: 0.8 }); // play the powerup sound effect when the player collects a powerup
+            currScene.highScore += 80;
 
         }
         else if (food.spriteName === "mintIceCream") {
             // console.log("you collected the mint ice cream!");
             currScene.sound.play('powerUpCollectSound1', { volume: 0.8 }); 
+            currScene.highScore += 40;
+
 
         }
         else if (food.spriteName === "strwbIceCream") {
             // console.log("you collected the strawberry ice cream!");
             currScene.sound.play('powerUpCollectSound1', { volume: 0.8 }); 
+            currScene.highScore += 60;
 
         }
         else if (food.spriteName === "ChVanillaIceCream") {
             // console.log("you collected the vanilla ice cream!");
             currScene.sound.play('powerUpCollectSound1', { volume: 0.8 }); 
+            currScene.highScore += 50;
 
         }
         else {
             // console.log("you collected a PIZZA, THE BEST FOOD!");
             // console.log("dino is in its green form...turning to blue dino now...");
             // console.log("stop playing current animation and switch to evolving animation");
-            currScene.sound.play('powerUpCollectSound2', { volume: 0.8 }); // play the powerup sound effect when the player collects a powerup
+            currScene.sound.play('powerUpCollectSound2', { volume: 0.8 }); // play the powerup sound effect when the player collects the best powerup pizza
+            currScene.highScore += 100;
 
             playerDino.anims.stop();
             currScene.isTransformed = true; // determines if the player is currently in their blue form
@@ -114,35 +116,39 @@ export function touchPowerup(currScene, playerDino, food) {
         // console.log("dino is already in blue form so no transformation will occur!");
         if (food.spriteName === "bean") {
             console.log("you collected a bean!");
-            currScene.sound.play('powerUpCollectSound1', { volume: 1 }); // play the powerup sound effect when the player collects a powerup
+            currScene.sound.play('powerUpCollectSound1', { volume: 0.8 }); // play the powerup sound effect when the player collects a powerup
+            currScene.highScore += 80;
 
         }
         else if (food.spriteName === "mintIceCream") {
             console.log("you collected the mint ice cream!");
-            currScene.sound.play('powerUpCollectSound1', { volume: 1 });
+            currScene.sound.play('powerUpCollectSound1', { volume: 0.8 });
+            currScene.highScore += 40;
+
 
         }
         else if (food.spriteName === "strwbIceCream") {
             console.log("you collected the strawberry ice cream!");
-            currScene.sound.play('powerUpCollectSound1', { volume: 1 }); 
+            currScene.sound.play('powerUpCollectSound1', { volume: 0.8 }); 
+            currScene.highScore += 60;
 
         }
         else if (food.spriteName === "ChVanillaIceCream") {
             console.log("you collected the vanilla ice cream!");
-            currScene.sound.play('powerUpCollectSound1', { volume: 1 }); 
-
+            currScene.sound.play('powerUpCollectSound1', { volume: 0.8 }); 
+            currScene.highScore += 50;
         }
         else {
             console.log("you collected a PIZZA, THE BEST FOOD!");
             currScene.sound.play('powerUpCollectSound2', { volume: 1 });
+        
         }
         
         food.destroy();
-        currScene.highScore += 100;
-        // high score will be considered global data (to carry over to future levels) so use phaser3 data manager
-        increaseHighScore(currScene, currScene.highScore);
-        currScene.HighScoreText.setText(`High Score\n${currScene.highScore}`);
-    }
+}
+    // high score will be considered global data (to carry over to future levels) so use phaser3 data manager
+    increaseHighScore(currScene, currScene.highScore);
+    currScene.HighScoreText.setText(`High Score\n${currScene.highScore}`);
 }
 
 // This function handles when the player presses down on the spacebar, records the start time and sets the jump state to be active.
@@ -438,53 +444,40 @@ export function hitEnemy(currScene, playerDino, enemy) {
     if (currScene.isTransformed) {
         // console.log("dino is in BLUE FORM");
 
-        // quick update 3/3/25 at 5:57pm, I added a second condition here to make sure that the player doesnt KILL an enemy while its in the middle of dying and falling down the level
-        if ((playerDino.y < enemy.y - 50) && (playerDino.anims.currentAnim.key != 'blueDie')) {
-            // console.log("player has landed on top of the enemy");
-            // console.log(`players y height value was ${playerDino.y} and enemy y height value was ${enemy.y}`);
-            currScene.sound.play('crushEnemySound', { volume: 1.1 }); // stomp sound effect is played when blue form dino lands on top of an enemy directly.
+        // Blue dino always takes damage from enemy contact; jumping above an enemy no longer crushes it.
+        currScene.invincibleDinoState = true; // set player dino's invincible state to be active (to take a free hit from enemies)
+        currScene.isReverting = true; // player dino is in the middle of reverting from blue to green form (to prevent update method from overriding the revertDino animation with other animations)
 
-            enemy.destroy();
-            currScene.highScore += 300;
-            // high score will be considered global data (to carry over to future levels) so use phaser3 data manager
-            increaseHighScore(currScene, currScene.highScore);
-            currScene.HighScoreText.setText(`High Score\n${currScene.highScore}`);
+        if (currScene.sound.get('playerRevertFormSound') && currScene.sound.get('playerRevertFormSound').isPlaying) {
+            // console.log("playerRevertFormSound is already playing, so dont play it again");
         }
-        else {
-            // console.log("dino has collided with some enemy from either the right or left side");
-            currScene.invincibleDinoState = true; // set player dino's invincible state to be active (to take a free hit from enemies)
-            currScene.isReverting = true; // player dino is in the middle of reverting from blue to green form (to prevent update method from overriding the revertDino animation with other animations)
-            
-            if (currScene.sound.get('playerRevertFormSound') && currScene.sound.get('playerRevertFormSound').isPlaying) {
-                console.log("playerRevertFormSound is already playing, so dont play it again");
-            }
-            else{    
-                currScene.sound.play('playerRevertFormSound', { volume: 1 }); // reverting sound effect is played when player goes from blue to green dino form
+        else{    
+            currScene.sound.play('playerRevertFormSound', { volume: 1 }); // reverting sound effect is played when player goes from blue to green dino form
+        }
+
+        // allows the player dino to move left and right through the enemy while they're reverting to green form (temporarily) 
+        playerDino.body.checkCollision.left = false;
+        playerDino.body.checkCollision.right = false;
+
+        // delay player movement until animation is finished then resume the movement 
+        // (and player dino should now be in their green form)
+        currScene.time.delayedCall(900, () => {
+            if (playerDino.anims.currentAnim && playerDino.anims.currentAnim.key !== 'dinoRevertAnim') {
+                playerDino.play('dinoRevertAnim'); // play the reverting animation here
             }
 
-            // allows the player dino to move left and right through the enemy while they're reverting to green form (temporarily) 
-            playerDino.body.checkCollision.left = false;
-            playerDino.body.checkCollision.right = false;
+            // console.log("revert form animation finished playing, re-enabling movement..");
+            currScene.isTransformed = false; // player is no longer be in its transformed state
+            currScene.invincibleDinoState = false; // players invincible state has finished
 
-            // delay player movement until animation is finished then resume the movement 
-            // (and player dino should now be in their green form)
-            currScene.time.delayedCall(900, () => {
-                if (playerDino.anims.currentAnim && playerDino.anims.currentAnim.key !== 'dinoRevertAnim') {
-                    playerDino.play('dinoRevertAnim'); // play the reverting animation here
-                }
-
-                // console.log("revert form animation finished playing, re-enabling movement..");
-                currScene.isTransformed = false; // player is no longer be in its transformed state
-                currScene.invincibleDinoState = false; // players invincible state has finished
-
-                playerDino.body.checkCollision.left = true;
-                playerDino.body.checkCollision.right = true;
-                playerDino.setSize(28, 50); // original was 263,420 (width and height)
-            });
-            currScene.isReverting = false; // player dino is out of their 'revert' animation (finished reverting) so allow movement again    
-        }
+            playerDino.body.checkCollision.left = true;
+            playerDino.body.checkCollision.right = true;
+            playerDino.setSize(28, 50); // original was 263,420 (width and height)
+        });
+        currScene.isReverting = false; // player dino is out of their 'revert' animation (finished reverting) so allow movement again    
     }
     else {
+
         // Green dino logic
         // check if the current animation key isnt the death animation ( walking, standing still, or something else)
         if (playerDino.anims.currentAnim && playerDino.anims.currentAnim.key !== 'die') {
@@ -578,7 +571,7 @@ export function shootFireBalls(scene){
     // console.log("firing fireballs from blue dino now!");
 
     // play the fireball sound effect when the player shoots a fireball
-    scene.sound.play('fireBallSound', { volume: 0.6});
+    scene.sound.play('fireBallSound', { volume: 0.5});
 
     const fire = scene.fireBreathGroup.create(scene.playerDino.x, scene.playerDino.y, 'blueFireBall');
     
@@ -624,7 +617,7 @@ export function fireHitsEnemy(scene,fireBall, enemy){
     // stop all movement of the enemy
     enemy.body.moves = false;
 
-    scene.sound.play('crushEnemySound', { volume: 1.5}); // stomp sound effect when enemies are hit with fireballs from the player (reusing the same sound effect)
+    scene.sound.play('crushEnemySound', { volume: 1}); // stomp sound effect when enemies are hit with fireballs from the player (reusing the same sound effect)
 
     // this special animation plays only when the fireball makes contact with the enemy (could be a robot t-rex,triceratops,or pterosaur)
     if (enemy.tiledName === 'trex') {
@@ -645,7 +638,7 @@ export function fireHitsEnemy(scene,fireBall, enemy){
     scene.time.delayedCall(2000, () => {
         enemy.destroy();
         
-        scene.highScore += 100;
+        scene.highScore += 300;
         // high score will be considered global data (to carry over to future levels) so use phaser3 data manager
         increaseHighScore(scene, scene.highScore);
 

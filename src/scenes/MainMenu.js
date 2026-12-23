@@ -67,7 +67,7 @@ export class MainMenu extends Scene
             text: "PLAY",
             background: 'button1', // must be a loaded key from preload
             onPush: () => {
-                this.scene.start('Level1'); // starting at level 1
+                this.scene.start('Level5'); // starting at level 1
             }
         });
 

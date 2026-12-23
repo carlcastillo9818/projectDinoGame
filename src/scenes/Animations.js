@@ -301,7 +301,7 @@ export function createAnimations(anims){
         anims.create({
             key: 'robotrexdeath',
             frames: anims.generateFrameNumbers('roboTyranoDeath', { start: 0, end: 6}),
-            frameRate: 7,
+            frameRate: 12,
             repeat: 0
         });
     }
@@ -310,7 +310,7 @@ export function createAnimations(anims){
         anims.create({
             key: 'robotriceradeath',
             frames: anims.generateFrameNumbers('roboTriceraDeath', { start: 0, end: 5 }),
-            frameRate: 7,
+            frameRate: 12,
             repeat: 0
         });
     }
@@ -319,7 +319,7 @@ export function createAnimations(anims){
         anims.create({
             key: 'robopterodeath',
             frames: anims.generateFrameNumbers('roboPterosDeath', { start: 0, end: 5}),
-            frameRate: 7,
+            frameRate: 12,
             repeat: 0
         });
     }
@@ -655,7 +655,7 @@ export function createAnimations(anims){
         anims.create({
             key: 'eonamusIdle',
             frames: anims.generateFrameNumbers('eonamusTheFinalBoss', { start: 0, end: 6 }),
-            frameRate: 7,
+            frameRate: 9,
             repeat: -1
         });
     }
@@ -664,7 +664,7 @@ export function createAnimations(anims){
         anims.create({
             key: 'eonamusSpeechPlay',
             frames: anims.generateFrameNumbers('eonamusSpeech', { start: 0, end: 31}),
-            frameRate: 3,
+            frameRate: 2,
             repeat: 0
         });
     }
@@ -673,7 +673,7 @@ export function createAnimations(anims){
         anims.create({
             key: 'poisonDamageBoss',
             frames: anims.generateFrameNumbers('purpleDamageBossEffect', { start: 0, end: 11 }),
-            frameRate: 3,
+            frameRate: 9,
             repeat: -1
         });
 
@@ -683,7 +683,7 @@ export function createAnimations(anims){
         anims.create({
             key: 'lightningDamageBoss',
             frames: anims.generateFrameNumbers('orangeDamageBossEffect', { start: 0, end: 8 }),
-            frameRate: 3,
+            frameRate: 9,
             repeat: -1
         });
 
@@ -693,7 +693,7 @@ export function createAnimations(anims){
         anims.create({
             key: 'frostDamageBoss',
             frames: anims.generateFrameNumbers('yellowDamageBossEffect', { start: 0, end: 14 }),
-            frameRate: 3,
+            frameRate: 9,
             repeat: -1
         });
 
@@ -703,7 +703,7 @@ export function createAnimations(anims){
         anims.create({
             key: 'fireDamageBoss',
             frames: anims.generateFrameNumbers('redDamageBossEffect', { start: 0, end: 11 }),
-            frameRate: 3,
+            frameRate: 9,
             repeat: -1
         });
 
@@ -713,7 +713,7 @@ export function createAnimations(anims){
         anims.create({
             key: 'eonamusDeath',
             frames: anims.generateFrameNumbers('bossFinalDeath', { start: 0, end: 42 }),
-            frameRate: 3,
+            frameRate: 7,
             repeat: 0
         });
     }

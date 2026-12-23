@@ -44,7 +44,7 @@ export class Preloader extends Scene
         this.load.image('lvl5bg', 'backgrounds/Level5BGs/desertBg.png');
         this.load.spritesheet('lvl6bg', 'backgrounds/Level6BGs/animalCloudySkyBossFight2.png', { frameWidth: 1920, frameHeight: 640 });
         this.load.image('lvl7bg', 'backgrounds/Level7BGs/moonMountains.png');
-        this.load.image('lvl8bg', 'backgrounds/Level8BGs/GrayLabInteriorBlackBorder2.png');
+        this.load.image('lvl8bg', 'backgrounds/Level8BGs/Lvl8BgRevised1.png');
 
         // all title scene buttons (also may appear in option scene and credits scene)
         this.load.image('goBackButton', 'titleOptionsCreditsMenus/buttons/back button.png');
@@ -385,7 +385,7 @@ export class Preloader extends Scene
         //  When all the assets have loaded, it's often worth creating global objects here that the rest of the game can use.
         //  For example, you can define global animations here, so we can use them in other scenes.
         //  Starting in the MainMenu. You could also swap this for a Scene Transition, such as a camera fade.
-        this.scene.start('Level6');
+        this.scene.start('MainMenu');
 
 
     }

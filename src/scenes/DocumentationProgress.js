@@ -3,6 +3,26 @@ current things to fix or add or check:
 1)player is falling through the bridge platform blocks after reverting from blue dino to green dino form, 
 find a way to fix this with assistants help.
 
+
+12/23/26 changed various sound effect volume levels and adjusted high score counts for each powerup
+pickup that is collected. also changed the background of the final level and adjusted the ai positions
+for the projectile enemies that spawn in and also added more platforms within the final level.
+also made changes to level 8 functions for handling the enemy projectiles that spawn into the
+first phase of the level.  finally I did a playtest on mobile version of the game and made it up to
+the beginning of level 5. I made some small adjustments to level 3 because it was almost impossible on mobile before.
+continue playing from level 5 up to level 8, if the game can be beaten on mobile too then
+its ready to publish through github pages or some other available website host tool.
+
+
+12/22/26 add the boss hearts (remaining 7 or 8 to eonamus' health bar).
+playtest every level in MOBILE device and reach the end credits
+
+12/19/26 made some changes to level 8 and playtested the level to check the intro phase and the second phase with
+eonamus would play correctly.  Animation speeds were increased for eonamus himself.  
+
+12/16/26 change the middle block condition in level 8 so that the block won't disappear unless the player
+has reached the time of 0 and also the player has defeated all remaining enemies
+
 12/15/26 - continued going through each code js file to review comments and delete any unnecessary ones. 
 Level4.js DONE
 Level5.js DONE

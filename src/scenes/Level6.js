@@ -923,7 +923,7 @@ export class Level6 extends Scene {
 
                 }
                 
-                // // optional: disable player movement and keyboard access until the conversation is finished (to prevent the player from ditching the npc as they're talking)
+                // optional: disable player movement and keyboard access until the conversation is finished (to prevent the player from ditching the npc as they're talking)
                 this.playerDino.body.moves = false;
                 this.input.keyboard.enabled = false;
 
@@ -961,12 +961,10 @@ export class Level6 extends Scene {
     }
 
     update() {
-
         // change the flag var to be true upon the boss having no more heart points
         if (!this.deadBoss && this.hearts.getChildren().length === 0){
             this.beginBossDeath();
         }
-
 
         if (this.roboBoss){
             this.handleBossAI(); // call the method that handles the boss' behavior and attacks in the update loop so that the boss can move around and do attacks during the active phase of the boss fight
