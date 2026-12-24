@@ -52,11 +52,11 @@ export class Credits extends Scene{
 
         const creditsContent = [
             'CREDITS',
-            'Carlos C. - Programmer',
+            'Carlos C. - Lead Developer',
             'Rania N. - Art Designer',
-            'Benjamin B. - Menu Tester',
-            'Nicole L. - Level Tester',
-            'Emily T. - Level Tester',
+            'Benjamin B. - Menu QA Tester',
+            'Nicole L. - Level QA Tester',
+            'Emily T. - Level QA Tester',
             'Press Start2P Font Creator by CodeMan38',
             'Animal Sprites Assets by DeepDive',
             'Lvl 1 Music by RasmusDamsgaard',
