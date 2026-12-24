@@ -632,7 +632,7 @@ export class Level1 extends Scene
 
         if (isMobile) {
             // Left Button
-            let leftBtn = this.add.text(0, this.scale.height - 130, '(◀)', { fontSize: '80px', fill: '#ffffff' })
+            let leftBtn = this.add.text(0, this.scale.height - 130, '(◀)', { fontFamily: 'PressStart2P-Regular', fontSize: '50px', fill: '#ffffff', stroke:'#000000',strokeThickness: 6})
                 .setInteractive(new Phaser.Geom.Rectangle(0, 0, 130, 90), Phaser.Geom.Rectangle.Contains)
                 .setScrollFactor(0)
                 .setDepth(100);
@@ -645,7 +645,7 @@ export class Level1 extends Scene
             // debugGraphics.strokeRect(leftBtn.x, leftBtn.y - 10, 130, 90);
 
             // Right Button
-            let rightBtn = this.add.text(150, this.scale.height - 130, '(▶)', { fontSize: '80px', fill: '#ffffff' })
+            let rightBtn = this.add.text(150, this.scale.height - 130, '(▶)', { fontFamily: 'PressStart2P-Regular', fontSize: '50px', fill: '#ffffff', stroke:'#000000', strokeThickness: 6})
                 .setInteractive(new Phaser.Geom.Rectangle(0, 0, 130, 90), Phaser.Geom.Rectangle.Contains)
                 .setScrollFactor(0)
                 .setDepth(100);
@@ -658,7 +658,8 @@ export class Level1 extends Scene
             // debugGraphics2.strokeRect(rightBtn.x, rightBtn.y - 10, 130, 90);
 
             // Fireball / E Button
-            let fireballBtn = this.add.text(this.scale.width - 320, this.scale.height - 200, '(FIRE)', { fontSize: '40px', fill: '#ffffff' })
+            let fireballBtn = this.add.text(this.scale.width - 320, this.scale.height - 200, '(FIRE)', {fontFamily: 'PressStart2P-Regular', fontSize: 25, color: '#ffffff',
+            stroke: '#000000', strokeThickness: 6})
                 .setInteractive(new Phaser.Geom.Rectangle(0, -10, 140, 60), Phaser.Geom.Rectangle.Contains)
                 .setScrollFactor(0)
                 .setDepth(100);
@@ -671,7 +672,8 @@ export class Level1 extends Scene
             // debugGraphics3.strokeRect(fireballBtn.x, fireballBtn.y - 10, 140, 60);
 
             // Shift Button
-            let shiftBtn = this.add.text(this.scale.width - 320, this.scale.height - 120, '(SHIFT)', { fontSize: '40px', fill: '#ffffff' })
+            let shiftBtn = this.add.text(this.scale.width - 320, this.scale.height - 120, '(SHIFT)', {fontFamily: 'PressStart2P-Regular', fontSize: 25, color: '#ffffff',
+            stroke: '#000000', strokeThickness: 6})
                 .setInteractive(new Phaser.Geom.Rectangle(0, 0, 160, 70), Phaser.Geom.Rectangle.Contains)
                 .setScrollFactor(0)
                 .setDepth(100);
@@ -684,7 +686,8 @@ export class Level1 extends Scene
             // debugGraphics4.strokeRect(shiftBtn.x, shiftBtn.y - 10, 160, 70);
 
             // Jump Button
-            let jumpBtn = this.add.text(this.scale.width - 140, this.scale.height - 120, '(JUMP)', { fontSize: '40px', fill: '#ffffff' })
+            let jumpBtn = this.add.text(this.scale.width - 140, this.scale.height - 120, '(JUMP)', {fontFamily: 'PressStart2P-Regular', fontSize: 25, color: '#ffffff',
+            stroke: '#000000', strokeThickness: 6})
                 .setInteractive(new Phaser.Geom.Rectangle(0, 0, 130, 70), Phaser.Geom.Rectangle.Contains)
                 .setScrollFactor(0)
                 .setDepth(100);

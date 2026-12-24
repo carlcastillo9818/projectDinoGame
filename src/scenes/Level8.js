@@ -851,7 +851,7 @@ export class Level8 extends Scene {
 
         if (isMobile) {
             // Left Button
-            let leftBtn = this.add.text(0, this.scale.height - 130, '(◀)', { fontSize: '80px', fill: '#ffffff' })
+            let leftBtn = this.add.text(0, this.scale.height - 130, '(◀)', { fontFamily: 'PressStart2P-Regular', fontSize: '50px', fill: '#ffffff', stroke:'#000000',strokeThickness: 6})
                 .setInteractive(new Phaser.Geom.Rectangle(0, 0, 130, 90), Phaser.Geom.Rectangle.Contains)
                 .setScrollFactor(0)
                 .setDepth(100);
@@ -860,7 +860,7 @@ export class Level8 extends Scene {
             leftBtn.on('pointerup', () => { this.touchInput.left = false; });
 
             // Right Button
-            let rightBtn = this.add.text(150, this.scale.height - 130, '(▶)', { fontSize: '80px', fill: '#ffffff' })
+            let rightBtn = this.add.text(150, this.scale.height - 130, '(▶)', { fontFamily: 'PressStart2P-Regular', fontSize: '50px', fill: '#ffffff', stroke:'#000000', strokeThickness: 6})
                 .setInteractive(new Phaser.Geom.Rectangle(0, 0, 130, 90), Phaser.Geom.Rectangle.Contains)
                 .setScrollFactor(0)
                 .setDepth(100);
@@ -869,7 +869,8 @@ export class Level8 extends Scene {
             rightBtn.on('pointerup', () => { this.touchInput.right = false; });
 
             // Fireball / E Button
-            this.fireballBtn = this.add.text(this.scale.width - 320, this.scale.height - 200, '(FIRE)', { fontSize: '40px', fill: '#ffffff' })
+            this.fireballBtn = this.add.text(this.scale.width - 320, this.scale.height - 200, '(FIRE)', {fontFamily: 'PressStart2P-Regular', fontSize: 25, color: '#ffffff',
+            stroke: '#000000', strokeThickness: 6})
                 .setInteractive(new Phaser.Geom.Rectangle(0, -10, 140, 60), Phaser.Geom.Rectangle.Contains)
                 .setScrollFactor(0)
                 .setDepth(100);
@@ -878,7 +879,8 @@ export class Level8 extends Scene {
             this.fireballBtn.on('pointerup', () => { this.touchInput.fire = false; });
 
             // Shift Button
-            let shiftBtn = this.add.text(this.scale.width - 320, this.scale.height - 120, '(SHIFT)', { fontSize: '40px', fill: '#ffffff' })
+            let shiftBtn = this.add.text(this.scale.width - 320, this.scale.height - 120, '(SHIFT)', {fontFamily: 'PressStart2P-Regular', fontSize: 25, color: '#ffffff',
+            stroke: '#000000', strokeThickness: 6})
                 .setInteractive(new Phaser.Geom.Rectangle(0, 0, 160, 70), Phaser.Geom.Rectangle.Contains)
                 .setScrollFactor(0)
                 .setDepth(100);
@@ -887,7 +889,8 @@ export class Level8 extends Scene {
             shiftBtn.on('pointerup', () => { this.touchInput.shift = false; });
 
             // Jump Button
-            let jumpBtn = this.add.text(this.scale.width - 140, this.scale.height - 120, '(JUMP)', { fontSize: '40px', fill: '#ffffff' })
+            let jumpBtn = this.add.text(this.scale.width - 140, this.scale.height - 120, '(JUMP)', {fontFamily: 'PressStart2P-Regular', fontSize: 25, color: '#ffffff',
+            stroke: '#000000', strokeThickness: 6})
                 .setInteractive(new Phaser.Geom.Rectangle(0, 0, 130, 70), Phaser.Geom.Rectangle.Contains)
                 .setScrollFactor(0)
                 .setDepth(100);
@@ -908,8 +911,7 @@ export class Level8 extends Scene {
                     x,
                     y,
                     `(${color.toUpperCase()})`,
-                    { fontSize: '28px', fill: '#ffffff' }
-                )
+                    { fontFamily: 'PressStart2P-Regular', fontSize: '20px', fill: '#ffffff', stroke:'#000000',strokeThickness: 6})
                     .setInteractive(new Phaser.Geom.Rectangle(0, 0, 130, 60), Phaser.Geom.Rectangle.Contains)
                     .setScrollFactor(0)
                     .setDepth(100)
