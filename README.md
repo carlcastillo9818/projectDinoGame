@@ -22,3 +22,26 @@ Rex, a green dinosaur, lives peacefully with his family during the Jurassic peri
 Determined to rescue his family and liberate the animal kingdom, Rex embarks on an epic journey through time. Along the way, he interacts with famous historical figures, collects key coordinates, and battles robotic foes across challenging platforming levels and three major boss fights. By entering the time portal at the end of each stage, Rex tracks Eonamus to his secret lunar base. There, he must defeat Eonamus's final forces, free his family and all captured animals, and return home to the peaceful beaches of the Jurassic era.
 
 The game consists of 8 levels playable in a PC or mobile phone browser. Some levels may be easier with keyboard controls than touch controls, as the project was originally built for keyboard only before touch support was added.
+
+Credits to all people involved below:
+Carlos C. - Lead Developer,
+Rania N. - Art Designer,
+Benjamin B. - Menu QA Tester,
+Nicole L. - Level QA Tester,
+Emily T. - Level QA Tester,
+Press Start2P Font Creator by CodeMan38,
+Animal Sprites Assets by DeepDive,
+Lvl 1 Music by RasmusDamsgaard,
+Lvl 2 Music by MintoDog,
+Lvl 3 Music by Sygil,
+Lvl 4 Music by Marcelofg55,
+Lvl 5 Music by Centurion_of_war,
+Lvl 6 Music by Umplix,
+Lvl 7 Music by Leohpaz,
+Lvl 8 Music by MatthewPablo,
+Title Scene Music by Juhani Junkala,
+Ending Scene Music by Lesiakower,
+Sound Effects by: phoenix1291,
+vinrex, greg300, prettylobster,
+spring spring, littlerobotsoundfactory,
+mobeyeeSounds, packsmithy, diego200052
