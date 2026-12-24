@@ -1,7 +1,5 @@
 A new game project made by the Cranatis team (currently myself and my team member Rania) and utilizing Phaser3 w/ Javascript. This completed game project involves dinosaurs, robots, time travel and it is a 2D platformer game that is playable in the web browser like our previous game Azetude. This game utilizes keyboard controls and touch screen controls to control the main character.
 
-
-
 Main Character Controls:
 
 Jump -> Spacebar
@@ -16,6 +14,7 @@ Talk to NPCs -> 'T' key
 
 Interact with Red/Orange/Purple/Yellow buttons (in final level) -> R key, O key, P key, and Y key.
 
+You can press multiple buttons at the same time, keep this in mind when doing any difficult platforming.
 
 
 Final Version of the Story Synopsis:
@@ -26,4 +25,3 @@ Determined to rescue his family and liberate the animal kingdom, Rex embarks on 
 The game consists of 8 levels which can be played on a PC browser or on a mobile phone browser.  Some levels may be easier with keyboard versus touch controls as this was originally built for keyboard only but I wanted to ensure touch controls were supported for this game project.
 
 
-Touch screen controls for mobile devices is also supported in our game, the controls appear on screen and you must press them.  You can press multiple buttons at the same time, keep this in mind when doing any difficult platforming.
