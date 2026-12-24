@@ -633,7 +633,7 @@ export class Level1 extends Scene
         if (isMobile) {
             // Left Button
             let leftBtn = this.add.text(0, this.scale.height - 130, '(◀)', { fontFamily: 'PressStart2P-Regular', fontSize: '50px', fill: '#ffffff', stroke:'#000000',strokeThickness: 6})
-                .setInteractive(new Phaser.Geom.Rectangle(0, 0, 130, 90), Phaser.Geom.Rectangle.Contains)
+                .setInteractive(new Phaser.Geom.Rectangle(0, 0, 150, 65), Phaser.Geom.Rectangle.Contains)
                 .setScrollFactor(0)
                 .setDepth(100);
                 
@@ -646,7 +646,7 @@ export class Level1 extends Scene
 
             // Right Button
             let rightBtn = this.add.text(150, this.scale.height - 130, '(▶)', { fontFamily: 'PressStart2P-Regular', fontSize: '50px', fill: '#ffffff', stroke:'#000000', strokeThickness: 6})
-                .setInteractive(new Phaser.Geom.Rectangle(0, 0, 130, 90), Phaser.Geom.Rectangle.Contains)
+                .setInteractive(new Phaser.Geom.Rectangle(0, 0, 150, 65), Phaser.Geom.Rectangle.Contains)
                 .setScrollFactor(0)
                 .setDepth(100);
 
@@ -660,7 +660,7 @@ export class Level1 extends Scene
             // Fireball / E Button
             let fireballBtn = this.add.text(this.scale.width - 320, this.scale.height - 200, '(FIRE)', {fontFamily: 'PressStart2P-Regular', fontSize: 25, color: '#ffffff',
             stroke: '#000000', strokeThickness: 6})
-                .setInteractive(new Phaser.Geom.Rectangle(0, -10, 140, 60), Phaser.Geom.Rectangle.Contains)
+                .setInteractive(new Phaser.Geom.Rectangle(0, 0, 155, 45), Phaser.Geom.Rectangle.Contains)
                 .setScrollFactor(0)
                 .setDepth(100);
                 
@@ -674,7 +674,7 @@ export class Level1 extends Scene
             // Shift Button
             let shiftBtn = this.add.text(this.scale.width - 320, this.scale.height - 120, '(SHIFT)', {fontFamily: 'PressStart2P-Regular', fontSize: 25, color: '#ffffff',
             stroke: '#000000', strokeThickness: 6})
-                .setInteractive(new Phaser.Geom.Rectangle(0, 0, 160, 70), Phaser.Geom.Rectangle.Contains)
+                .setInteractive(new Phaser.Geom.Rectangle(0, 0, 165, 45), Phaser.Geom.Rectangle.Contains)
                 .setScrollFactor(0)
                 .setDepth(100);
                 
@@ -688,7 +688,7 @@ export class Level1 extends Scene
             // Jump Button
             let jumpBtn = this.add.text(this.scale.width - 140, this.scale.height - 120, '(JUMP)', {fontFamily: 'PressStart2P-Regular', fontSize: 25, color: '#ffffff',
             stroke: '#000000', strokeThickness: 6})
-                .setInteractive(new Phaser.Geom.Rectangle(0, 0, 130, 70), Phaser.Geom.Rectangle.Contains)
+                .setInteractive(new Phaser.Geom.Rectangle(0, 0, 155, 45), Phaser.Geom.Rectangle.Contains)
                 .setScrollFactor(0)
                 .setDepth(100);
 
@@ -702,7 +702,7 @@ export class Level1 extends Scene
             // Talk Button
             let talkBtn = this.add.text(this.scale.width - 140, this.scale.height - 200, '(TALK)', {fontFamily: 'PressStart2P-Regular', fontSize: 25, color: '#ffffff',
             stroke: '#000000', strokeThickness: 6})
-                .setInteractive(new Phaser.Geom.Rectangle(0, -10, 130, 60), Phaser.Geom.Rectangle.Contains)
+                .setInteractive(new Phaser.Geom.Rectangle(0, 0, 155, 45), Phaser.Geom.Rectangle.Contains)
                 .setScrollFactor(0)
                 .setDepth(100);
 
