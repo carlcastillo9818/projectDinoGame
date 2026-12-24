@@ -731,7 +731,8 @@ export class Level3 extends Scene {
             // debugGraphics5.strokeRect(jumpBtn.x, jumpBtn.y - 10, 130, 70);
 
             // Talk Button
-            let talkBtn = this.add.text(this.scale.width - 140, this.scale.height - 200, '(TALK)', { fontSize: '40px', fill: '#ffffff' })
+            let talkBtn = this.add.text(this.scale.width - 140, this.scale.height - 200, '(TALK)', {fontFamily: 'PressStart2P-Regular', fontSize: 25, color: '#ffffff',
+            stroke: '#000000', strokeThickness: 6})
                 .setInteractive(new Phaser.Geom.Rectangle(0, -10, 130, 60), Phaser.Geom.Rectangle.Contains)
                 .setScrollFactor(0)
                 .setDepth(100);
