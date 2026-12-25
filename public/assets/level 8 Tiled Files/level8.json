@@ -1,4 +1,12 @@
 { "compressionlevel":-1,
+ "editorsettings":
+    {
+     "export":
+        {
+         "format":"json",
+         "target":"level8.json"
+        }
+    },
  "height":45,
  "infinite":false,
  "layers":[
@@ -125,22 +133,9 @@
                  "y":1440
                 }, 
                 {
-                 "gid":1,
+                 "gid":2147483649,
                  "height":96,
-                 "id":501,
-                 "name":"",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":96,
-                 "x":960,
-                 "y":1440
-                }, 
-                {
-                 "gid":1,
-                 "height":96,
-                 "id":510,
+                 "id":512,
                  "name":"",
                  "opacity":1,
                  "rotation":0,
@@ -148,6 +143,19 @@
                  "visible":true,
                  "width":96,
                  "x":864,
+                 "y":1440
+                }, 
+                {
+                 "gid":1,
+                 "height":96,
+                 "id":513,
+                 "name":"",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":96,
+                 "x":960,
                  "y":1440
                 }],
          "opacity":1,
@@ -1600,6 +1608,139 @@
                  "width":0,
                  "x":130,
                  "y":1409
+                }, 
+                {
+                 "height":0,
+                 "id":503,
+                 "name":"",
+                 "opacity":1,
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"currentNum",
+                         "type":"string",
+                         "value":"2"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":196,
+                 "y":1409
+                }, 
+                {
+                 "height":0,
+                 "id":504,
+                 "name":"",
+                 "opacity":1,
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"currentNum",
+                         "type":"string",
+                         "value":"3"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":262,
+                 "y":1409
+                }, 
+                {
+                 "height":0,
+                 "id":505,
+                 "name":"",
+                 "opacity":1,
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"currentNum",
+                         "type":"string",
+                         "value":"4"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":328,
+                 "y":1409
+                }, 
+                {
+                 "height":0,
+                 "id":506,
+                 "name":"",
+                 "opacity":1,
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"currentNum",
+                         "type":"string",
+                         "value":"5"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":394,
+                 "y":1409
+                }, 
+                {
+                 "height":0,
+                 "id":507,
+                 "name":"",
+                 "opacity":1,
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"currentNum",
+                         "type":"string",
+                         "value":"6"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":460,
+                 "y":1409
+                }, 
+                {
+                 "height":0,
+                 "id":508,
+                 "name":"",
+                 "opacity":1,
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"currentNum",
+                         "type":"string",
+                         "value":"7"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":526,
+                 "y":1409
+                }, 
+                {
+                 "height":0,
+                 "id":509,
+                 "name":"",
+                 "opacity":1,
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"currentNum",
+                         "type":"string",
+                         "value":"8"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":592,
+                 "y":1409
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -1805,7 +1946,7 @@
                  "visible":true,
                  "width":0,
                  "x":864,
-                 "y":937
+                 "y":955
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -1814,7 +1955,7 @@
          "y":0
         }],
  "nextlayerid":28,
- "nextobjectid":511,
+ "nextobjectid":514,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.0",
